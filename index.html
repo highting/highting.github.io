@@ -131,53 +131,20 @@ kbd {padding:1px 6px; border:1px solid var(--rule); border-radius:4px; font:13px
   .blog-tools [data-tone]::before {margin-right:4px}
 }
 @media print {.blog-tools, .blog-theme, .blog-switch {display:none}}
-.blog-hero {display:block}/* Only included on an initial, text-only blog with no public posts. */
-body .blog-navigation, body .blog-tools, body .blog-results, body .blog-list,
-body[data-wiki=blog] > .wk-ui, body[data-wiki=blog] .blog-list {display:none!important}
-body > main:has(.cover-author), body[data-wiki=blog] > main:has(.cover-author) {
-  box-sizing:border-box;width:min(760px,100% - 48px);
-  margin-inline:auto;padding:clamp(28px,7vh,80px) 0;
-}
-.cover-author {
-  display:flex;align-items:center;justify-content:space-between;gap:1em;flex-wrap:wrap;
-  padding-bottom:16px;border-bottom:1px solid var(--wk-rule,#c7ced7);
-}
-.cover-author strong {font:600 18px/1.5 ui-monospace,monospace;letter-spacing:-.03em}
-.cover-author strong::after {
-  content:"";display:inline-block;width:.34em;height:.34em;border-radius:50%;
-  background:#139789;margin-left:.3em
-}
-.cover-author a {color:var(--wk-link,#235eaa);text-decoration:none;padding:8px 0}
-.cover-author a:is(:hover,:focus-visible) {text-decoration:underline;text-underline-offset:4px}
-body main:has(.cover-author) .blog-hero {
-  margin-top:clamp(68px,15vh,160px);padding:0 0 clamp(40px,9vh,86px);
-  border-bottom:1px solid var(--wk-rule,#c7ced7);
-}
-body main .cover-author + .blog-hero .blog-intro h1 {
-  font:700 clamp(42px,7.4vw,74px)/1.3 Georgia,"Songti SC",SimSun,serif;
-  margin:0 0 22px;letter-spacing:.04em;
-}
-body main .cover-author + .blog-hero .blog-intro p {
-  font-size:clamp(17px,2.25vw,21px);line-height:1.9;max-width:32em;text-wrap:balance;
-  color:var(--wk-muted,#505760)
-}
-body main:has(.cover-author) #posts [role=status] {
-  text-align:left;padding:18px 0;margin:0;font-size:14px;color:var(--wk-muted,#505760)
-}
-</style><link rel="canonical" href="https://highting.github.io/"><style>
+.blog-hero {display:block}</style><link rel="canonical" href="https://highting.github.io/"><style>
 @media screen {
-/* The reading column is centered in the viewport. The two margins have equal widths. */
+/* Each rail reserves space only on its own side. */
 html:has(body[data-wiki]) { background:#fff; scrollbar-gutter:auto; scroll-padding-top:16px }
+html:has(body[data-wiki]:not([data-wiki=article])) {scrollbar-gutter:stable}
 html:has(body[data-wiki][data-wk-tone=dark]) { background:#000; color-scheme:dark }
 body[data-wiki] {
   --wk-paper:#fff; --wk-ink:#000; --wk-muted:#505760; --wk-rule:#c9cdd2;
   --wk-wash:#f3f5f7; --wk-accent:#152e50; --wk-link:#28549b;
   --wk-title:"Noto Serif SC","Source Han Serif SC","Songti SC","STSong","SimSun",serif;
   --wk-sans:"Noto Sans SC","Noto Sans CJK SC","PingFang SC","Microsoft YaHei UI",system-ui,sans-serif;
-  --wk-foot:0px; --wk-room:calc((100vw - var(--wk-measure))/2);
-  --wk-gutter:clamp(28px,3vw,50px); --wk-side:clamp(174px,calc(var(--wk-room) - var(--wk-gutter) - 25px),238px);
-  --wk-edge:max(18px,calc(var(--wk-room) - var(--wk-gutter) - var(--wk-side)));
-  --wk-pad:clamp(16px,4.62vw,32px);
+  --wk-edge:24px; --wk-side:clamp(180px,15vw,238px); --wk-gap:clamp(56px,4.6vw,72px);
+  --wk-before:96px; --wk-after:116px; --wk-scroll:0px;
+  --wk-rail:calc(var(--wk-edge) + var(--wk-side) + var(--wk-gap));
   min-height:100dvh; background-color:var(--wk-paper); color:var(--wk-ink); color-scheme:light;
   font-family:var(--wk-sans); isolation:isolate; overflow-wrap:anywhere;
 }
@@ -198,7 +165,7 @@ body[data-wiki][data-wk-tone][data-paper] {
 /* Only white paper has ambient light. Its main text area stays unpainted. */
 body[data-wiki][data-wk-tone=light]::after {
   content:""; position:fixed; inset:0; z-index:-1; pointer-events:none; opacity:var(--wk-strength,.48);
-  --edge:clamp(22px,calc(var(--wk-room) - 5px),32vw);
+  --edge:calc(min(var(--wk-before),var(--wk-after)) - 5px);
   background:
     linear-gradient(90deg,#d5e4f6,transparent var(--edge),transparent calc(100% - var(--edge)),#d7efe9),
     radial-gradient(ellipse 74vw 149px at 36% -24px,#dbe8fa,transparent),
@@ -230,37 +197,41 @@ body[data-wiki] .wk-actions button {min-height:36px;padding:0 2px;gap:9px}
 body[data-wiki] :is(.wk-cap a,.wk-cap button,.wk-open,.wk-focus,.wk-up):hover {
   color:var(--wk-link); text-decoration:underline; text-underline-offset:4px
 }
-body[data-wiki] .wk-open {position:fixed; z-index:9; min-height:44px; min-width:44px; font-size:14px}
-.wk-open[data-panel=left] {left:var(--wk-edge)}
-.wk-open[data-panel=right] {right:var(--wk-edge)}
+body[data-wiki] .wk-open {position:fixed; top:12px; z-index:9; min-height:44px; min-width:44px; font-size:14px}
+.wk-open[data-panel=left] {left:16px}
+.wk-open[data-panel=right] {right:16px}
 .wk-open[data-panel=right] span:first-child {font:500 18px/1.2 Georgia,serif}
 .wk-open svg {width:20px;height:20px}
-body[data-wiki][data-wk-mode=wide] .wk-open {display:none}
-body[data-wk-mode=focus] > .wk-focus {position:fixed;top:30px;right:var(--wk-edge);min-height:42px;z-index:9}
-body[data-wk-mode=focus] .wk-open[data-panel=left] {top:30px}
-body[data-wk-mode=focus] .wk-open[data-panel=right] {display:none}
+body[data-wk-mode=focus] > .wk-focus {position:fixed;top:12px;right:16px;min-height:44px;z-index:9}
 body[data-wiki] .wk-panel {
   display:flex; flex-direction:column; position:fixed; z-index:3;
   width:var(--wk-side); top:38px; bottom:24px; min-width:0;
   color:var(--wk-ink); font-size:14px; scrollbar-width:thin
 }
-.wk-left {left:var(--wk-edge)}
-body[data-wiki] > .wk-right {right:var(--wk-edge); bottom:200px}
+body[data-wiki] > .wk-left {
+  left:var(--wk-edge);height:fit-content;max-height:50dvh
+}
+body[data-wiki][data-wk-compact] .wk-symbol {display:none}
+body[data-wiki=blog] > .wk-left {overflow:auto;overscroll-behavior:contain}
+body[data-wiki=blog] .wk-left > .wk-blog-topics {overflow:visible;flex:none}
+body[data-wiki] > .wk-right {right:var(--wk-edge); bottom:var(--wk-roxy-height,200px)}
 body[data-wiki][data-wk-roxy=off] > .wk-right {bottom:24px}
-body[data-wiki]:not([data-wk-mode=wide]) > .wk-panel { display:none }
 body[data-wiki].article-figure-busy > .wk-panel { z-index:0 }
 .wk-cap {flex:none; gap:8px; min-height:36px; padding-bottom:10px; border-bottom:1px solid var(--wk-rule)}
 .wk-cap strong {font-size:16px; font-weight:650; flex:1}
 body[data-wiki] .wk-context {
-  display:grid;gap:6px;max-height:24%;overflow:auto;flex:none;
+  display:grid;gap:6px;max-height:12dvh;overflow:auto;flex:none;
   padding:12px 0 4px;margin-top:12px;border-top:1px solid var(--wk-rule);font-size:13px;line-height:1.65
 }
 .wk-context .course-nav-pos {color:var(--wk-muted)}
 .wk-context a {color:var(--wk-link);text-decoration:none}
 .wk-context a:hover {text-decoration:underline}
 body[data-wiki] .wk-cap .wk-reset {font-size:13px; padding:2px 4px; color:var(--wk-link)}
-.wk-panel .wk-close { display:none }
-.wk-outline { min-height:0; flex:1; margin-top:12px }
+body[data-wiki] .wk-cap .wk-close {padding:6px; color:var(--wk-muted); justify-content:center}
+.wk-left .wk-cap {flex-wrap:wrap}
+.wk-left .wk-cap strong {white-space:nowrap}
+.wk-left .wk-cap > .wk-home {order:1;flex-basis:100%}
+.wk-outline { min-height:0; flex:0 1 auto; margin-top:12px }
 body[data-wiki] .wk-outline input {
   border:1px solid var(--wk-rule); border-radius:4px; padding:7px 10px; margin-bottom:12px;
   background:color-mix(in srgb,var(--wk-paper) 76%,transparent)
@@ -299,19 +270,8 @@ body[data-wiki] .wk-options :is(.wk-size,.wk-measure) button[aria-pressed=true] 
   border-color:var(--wk-link); z-index:1; background:color-mix(in srgb,var(--wk-link) 8%,var(--wk-paper)); color:var(--wk-link);font-weight:600
 }
 body[data-wiki] .wk-options :is(.wk-size,.wk-measure) button:hover {color:var(--wk-link);background:var(--wk-wash)}
-body[data-wiki] .wk-drawer {
-  position:fixed; inset:0 auto 0 0; padding:0; margin:0; border:0; background:var(--wk-paper);
-  max-width:none; max-height:none; width:min(342px,calc(100vw - 38px)); height:100dvh
-}
-.wk-drawer:not([open]) {display:none}
-body[data-wiki] .wk-drawer[data-side=right] {inset:0 0 0 auto}
-.wk-drawer::backdrop {background:rgba(0,0,0,.32)}
-body[data-wiki] .wk-drawer .wk-panel {position:static; width:100%; height:100%; padding:16px 20px}
-.wk-drawer .wk-panel .wk-close {display:flex; padding:8px}
-.wk-drawer .wk-outline input {font-size:16px}
-.wk-drawer .wk-tone button {min-height:42px}
 body[data-wiki] .wk-up {
-  position:fixed; z-index:9; left:var(--wk-edge); bottom:14px;
+  position:fixed; z-index:9; left:16px; bottom:14px;
   min-width:62px;height:42px;font-size:13px;font-variant-numeric:tabular-nums
 }
 .wk-up::after {
@@ -319,18 +279,34 @@ body[data-wiki] .wk-up {
   background:linear-gradient(to right,var(--wk-link) var(--wk-progress),var(--wk-rule) var(--wk-progress))
 }
 body[data-wiki]:has(> .wk-up:not([hidden])) > .wk-left {bottom:64px}
-body[data-wiki][data-wk-compact] {--wk-foot:48px}
-body[data-wiki][data-wk-compact][data-wk-roxy=on] {--wk-foot:64px}
-body[data-wiki][data-wk-compact] .wk-open {bottom:calc((var(--wk-foot) - 44px)/2)}
-body[data-wiki][data-wk-compact] .wk-open[data-panel=left] {left:var(--wk-pad)}
-body[data-wiki][data-wk-compact] .wk-open[data-panel=right] {right:var(--wk-pad)}
-body[data-wiki][data-wk-compact][data-wk-roxy=on] .wk-open[data-panel=right] {right:82px}
-body[data-wiki][data-wk-compact] .wk-up {left:calc(var(--wk-pad) + 69px);bottom:calc((var(--wk-foot) - 42px)/2)}
-body[data-wiki][data-wk-compact]:not([data-wiki=article]) > main {
-  clip-path:inset(-5px -8px calc(100% - 100dvh + var(--wk-foot) - var(--wk-offset,0px)) -8px)
+body[data-wiki][data-wk-broad] {
+  --wk-edge:18px;--wk-side:clamp(164px,13vw,208px);--wk-gap:54px;
+  --wk-before:84px;--wk-after:108px
+}
+body[data-wiki][data-wk-compact] {
+  --wk-edge:16px;--wk-side:clamp(144px,16vw,192px);--wk-gap:44px;
+  --wk-before:92px;--wk-after:104px
+}
+body[data-wiki][data-wk-compact]:where([data-wk-broad]) {
+  --wk-edge:12px;--wk-side:clamp(134px,14vw,176px);--wk-gap:40px;
+  --wk-before:82px;--wk-after:94px
+}
+body[data-wiki][data-wk-left] {--wk-before:var(--wk-rail)}
+body[data-wiki][data-wk-right] {--wk-after:var(--wk-rail)}
+@media (width < 700px) {
+  body[data-wiki][data-wk-compact] {
+    --wk-edge:10px;--wk-side:140px;--wk-gap:32px
+  }
+  body[data-wiki][data-wk-compact]:not([data-wk-left]) {--wk-before:44px}
+  body[data-wiki][data-wk-compact]:not([data-wk-right]) {--wk-after:64px}
+  .wk-open[data-panel=left] {left:0}
+  .wk-open[data-panel=right] {right:0}
+  .wk-open span:last-child {display:none}
+  body[data-wiki] .wk-up {left:0; min-width:44px; height:52px; gap:0; flex-direction:column; font-size:12px}
 }
 body[data-wiki] > .reader-dock,body[data-wiki] > .toc,body[data-wiki] .document > .reader-return {display:none!important}
-body:not([data-wiki]) > .reader-guide {display:none}
+/* The unmounted guide must not take up a row in the article grid. */
+body > .reader-guide {display:none}
 body[data-wiki=article] .document > .blog-navigation {display:none}
 body[data-wiki=article] .blog-navigation + .masthead {display:flex;flex-direction:column}
 body[data-wiki=article] .blog-navigation + .masthead .reading-controls {order:1;margin-top:10px}
@@ -338,12 +314,13 @@ body[data-wiki=article] .blog-navigation + .masthead .eyebrow {margin:0}
 body[data-wiki=article] .wk-companion .guide-hint {display:none}
 body[data-wiki=article] .reading-page .prose .lead {font-weight:400}
 body[data-wiki=article][data-layout] > .reading-page {
-  margin:0 0 var(--wk-foot) !important; background:none!important;
-  scrollbar-gutter:stable both-edges; min-height:0;
+  margin:0!important; background:none!important;
+  padding-inline:0; scrollbar-gutter:stable both-edges; min-height:0
 }
 body[data-wiki=article][data-layout] > .reading-page .document {
-  width:min(calc(100% - 2 * var(--wk-pad)),var(--wk-measure))!important;
-  margin:0 auto; padding:33px 0 88px
+  /* The inner scroller already reserves a native scrollbar gutter on each edge. */
+  width:calc(100vw - var(--wk-before) - var(--wk-after))!important;
+  margin:0 0 0 calc(var(--wk-before) - (100vw - 100%) / 2); padding:33px 0 28px
 }
 body[data-wiki=article][data-layout] .document .masthead h1,
 body[data-wiki] .wrap .hero h1 {
@@ -372,27 +349,77 @@ body[data-wiki=article] .reading-page :is(figure,.table-wrap,pre,.equation) {min
 body[data-wiki=article] .reading-page .prose .reader-section-number {color:var(--wk-muted)}
 body[data-wiki=article][data-wk-tone=dark] .reading-page .prose .figure-hover-active .figure-trigger > img {background:white}
 body[data-wiki] .reader-block-action[data-copy-edge],body[data-wiki] .reader-copy[data-copy-edge] {z-index:12}
-body[data-wiki]:not([data-wiki=article]) {padding:0 0 var(--wk-foot); margin:0; width:auto}
-body[data-wiki] > main.wrap {width:min(calc(100% - 2 * var(--wk-pad)),var(--wk-measure));margin:0 auto; padding:31px 0 28px}
+body[data-wiki][data-wk-compact] > :is(.reader-block-action,.reader-copy)[data-copy-edge] {width:40px}
+body[data-wiki]:not([data-wiki=article]) {padding:0 var(--wk-after) 0 var(--wk-before); margin:0; width:auto}
+body[data-wiki] > main.wrap {width:100%;max-width:none;margin:0; padding:31px 0 28px}
 @media (max-width:760px) {
   .wk-options .wk-measure {display:none}
-  body[data-wiki] {--wk-edge:14px}
   body[data-wiki=article][data-layout] > .reading-page .document,body[data-wiki] > main.wrap {padding-top:22px}
   body[data-wiki=article][data-layout] .document .masthead h1,body[data-wiki] .wrap .hero h1 {font-size:clamp(24px,6.6vw,28px)}
 }
 @media (max-width:480px) {
-  body[data-wiki=article][data-layout] > .reading-page {scrollbar-gutter:auto}
-  body[data-wiki] {--wk-pad:18px}
-  .wk-open[data-panel=right] span:last-child {display:none}
-  body[data-wiki][data-wk-compact] .wk-up {left:78px; min-width:54px; gap:2px}
   body[data-wiki] .wk-panel {font-size:15px}
   body[data-wiki=article] .document .masthead .subtitle{font-size:14px;line-height:1.7}
   body[data-wiki=article] .reading-page .prose h2 {font-size:max(21px,1.24em)}
 }
 
+body[data-wiki][data-wk-compact] .wk-panel {top:16px}
+body[data-wiki][data-wk-right] > .wk-right {
+  --wk-inset:max(var(--wk-edge),var(--wk-scroll) + 2px);
+  right:var(--wk-inset);
+  width:calc(var(--wk-side) + var(--wk-edge) - var(--wk-inset))
+}
+body[data-wiki][data-wk-compact] .wk-cap {gap:4px}
+body[data-wiki][data-wk-compact] .wk-outline input {font-size:16px}
+body[data-wiki][data-wk-compact] .wk-tone button {min-height:42px}
+/* Keep the copy action beside progress, below the open chapter list. */
+body[data-wiki=article][data-wk-left] > .wk-left {bottom:68px}
+body[data-wiki=article][data-wk-left] > :is(.reader-block-action,.reader-copy)[data-copy-edge] {
+  left:calc(var(--wk-edge) + var(--wk-side) - 42px)!important;
+  top:auto!important;bottom:16px
+}
+@media (max-width:480px) {
+  body[data-wiki][data-wk-compact] {
+    --wk-edge:6px;--wk-side:clamp(104px,33vw,136px);--wk-gap:24px
+  }
+  body[data-wiki][data-wk-compact][data-wk-left] {--wk-after:44px}
+  body[data-wiki][data-wk-compact][data-wk-left] > .wk-companion {display:none}
+  body[data-wiki][data-wk-compact] .wk-panel {font-size:14px}
+  body[data-wiki][data-wk-compact] .wk-cap strong {font-size:15px}
+  body[data-wiki][data-wk-compact] .wk-outline input {padding-inline:4px}
+  body[data-wiki][data-wk-compact] .wk-softness {gap:4px;font-size:12px}
+  body[data-wiki][data-wk-compact] .wk-options {padding-inline:1px}
+  body[data-wiki][data-wk-compact] .wk-actions button {gap:5px;padding:0}
+  body[data-wiki][data-wk-compact] .wk-options .wk-tone button {gap:4px;font-size:13px}
+  body[data-wiki][data-wk-compact] .wk-tone button[aria-pressed=true]::after {margin-right:2px}
+  body[data-wiki][data-wk-compact] .wk-right .wk-cap {gap:1px}
+  body[data-wiki][data-wk-compact] .wk-right .wk-close {padding-inline:4px}
+  body[data-wiki=article][data-wk-left] > .wk-open[data-panel=right] {
+    right:var(--wk-scroll);min-width:calc(44px - var(--wk-scroll))
+  }
+  body[data-wiki=article][data-wk-right] > .wk-companion {right:calc(4px + var(--wk-scroll))}
+}
+@media (max-width:350px) {
+  body[data-wiki][data-wk-compact] .wk-options .wk-tone button {gap:2px;font-size:12px}
+  body[data-wiki][data-wk-compact] .wk-softness {font-size:11px}
+}
+@media (max-height:560px) {
+  body[data-wiki] .wk-left .wk-cap {gap:2px;min-height:0;padding-bottom:3px}
+  body[data-wiki] .wk-left .wk-close {padding-block:3px}
+  body[data-wiki] .wk-outline {margin-top:5px}
+  body[data-wiki] .wk-outline input {padding-block:3px;margin-bottom:5px}
+  body[data-wiki] .wk-outline li > a {padding-block:4px}
+  body[data-wiki] .wk-context {margin-top:4px;padding:3px 0;max-height:8dvh}
+}
+@media (max-height:330px) {
+  body[data-wiki] > .wk-left {overflow:auto;overscroll-behavior:contain}
+  body[data-wiki] .wk-left > :is(.wk-outline,.nav,.wk-course-nav,.wk-context),
+  body[data-wiki] .wk-outline > ul {flex:none;max-height:none;overflow:visible}
+}
+
 body[data-wiki=blog] .blog-navigation {display:none}
 body[data-wiki=blog] > main {
-  width:min(calc(100% - 2 * var(--wk-pad)),var(--wk-measure)); margin-inline:auto; padding:32px 0
+  width:100%; max-width:none; margin-inline:0; padding:32px 0
 }
 body[data-wiki=blog] .blog-hero {display:block;padding:0 0 24px}
 body[data-wiki=blog] .blog-hero h1 {font:700 clamp(27px,2.45vw,34px)/1.4 var(--wk-title)}
@@ -417,8 +444,50 @@ body[data-wiki=blog] .wk-blog-topics button[aria-pressed=true] {border-color:cur
 }
 @media print {.wk-ui{display:none!important}}
 </style></head>
-<body data-paper="white">
-<script>try {const p=localStorage.getItem('craft-paper'); if(['cream','dark'].includes(p)) document.body.dataset.paper=p} catch {}</script>
+<body data-paper="white"><script>(() => {
+  const body = document.body;
+  const key = 'reader.wiki.appearance.1';
+  const system = matchMedia('(prefers-color-scheme: dark)');
+  const defaults = {tone:'auto', intensity:48, size:17, measure:760};
+  function saved() {
+    let stored;
+    try { stored = JSON.parse(localStorage.getItem(key)); } catch {}
+    const state = {...defaults};
+    for (const name of ['left', 'right']) state[name] = stored?.[name] !== false;
+    if (['auto','light','dark'].includes(stored?.tone)) state.tone = stored.tone;
+    if ([15,17,19].includes(stored?.size)) state.size = stored.size;
+    if ([760,940].includes(stored?.measure)) state.measure = stored.measure;
+    if (Number.isInteger(stored?.intensity) && stored.intensity >= 0 && stored.intensity <= 100)
+      state.intensity = stored.intensity;
+    return state;
+  }
+  function setAppearance(prefs) {
+    const dark = prefs.tone === 'dark' || (prefs.tone === 'auto' && system.matches);
+    body.dataset.wkTone = dark ? 'dark' : 'light';
+    body.dataset.paper = dark ? 'dark' : 'white';
+    body.style.setProperty('--wk-strength', String(prefs.intensity/100));
+    body.toggleAttribute('data-wk-broad', prefs.measure === 940);
+    body.style.setProperty('--layout-text','100%');
+    body.style.setProperty('--reader-size',prefs.size + 'px');
+    return dark;
+  }
+  function setMode(prefs, focused, temporary) {
+    const next = innerWidth < 1208 ? 'compact' : focused ? 'focus' : 'wide';
+    body.dataset.wkMode = next;
+    body.toggleAttribute('data-wk-compact', next === 'compact');
+    for (const side of ['left','right']) {
+      const visible = next === 'wide' ? prefs[side] : temporary?.has(side);
+      body.toggleAttribute('data-wk-' + side, Boolean(visible));
+    }
+    return next;
+  }
+
+  const prefs = saved();
+  body.dataset.wiki = "blog";
+  setAppearance(prefs);
+  setMode(prefs, false);
+})();</script>
+<script>if (!document.body.hasAttribute('data-wiki')) try {const p=localStorage.getItem('craft-paper'); if(['cream','dark'].includes(p)) document.body.dataset.paper=p} catch {}</script>
 <header class="blog-navigation"><a class="blog-brand" href="index.html" title="highting">highting</a>
 <nav aria-label="站点"><a href="#posts">文章</a><a href="https://github.com/highting">GitHub <span aria-hidden="true">↗</span></a>
 <div class="blog-theme" hidden>
@@ -428,17 +497,22 @@ body[data-wiki=blog] .wk-blog-topics button[aria-pressed=true] {border-color:cur
 <div id="palette" role="group" aria-label="配色" hidden>
 <button data-value="white">白色</button><button data-value="cream">米色</button><button data-value="dark">深色</button>
 </div></div></nav></header>
-<main><div class="cover-author"><strong>highting</strong><a href="https://github.com/highting">GitHub <span aria-hidden="true">↗</span></a></div><div class="blog-hero"><div class="blog-intro"><h1>研究笔记</h1>
+<main><div class="blog-hero"><div class="blog-intro"><h1>研究笔记</h1>
 <p>从一个具体问题出发，用可以复算的例子理解模型、数据和实验。</p></div></div>
 <section id="posts" aria-label="文章" tabindex="-1">
 <div class="blog-tools" hidden><div role="group" aria-label="文章分类">
-<button aria-pressed="true" data-category="">全部文章</button></div>
+<button aria-pressed="true" data-category="">全部文章</button><button aria-pressed="false" data-tone="0" data-category="训练实践">训练实践</button></div>
 <label><svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true">
 <circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
 <input type="search" placeholder="搜索文章" aria-label="搜索文章" aria-keyshortcuts="/" enterkeyhint="go"><kbd aria-hidden="true">/</kbd></label></div>
 <div class="blog-results" hidden><span></span><button type="button">清空条件</button></div>
-<ul class="blog-list"></ul>
-<p role="status">还没有公开文章。</p>
+<ul class="blog-list with-dates"><li data-category="训练实践"><a href="posts/marin-training/index.html">
+<span class="blog-stamp"><time datetime="2026-12-27">2026-12-27</time></span>
+<div><h2>Marin 的大模型训练路线，从数据配比到后训练</h2><p>按数据策略、预训练、中训练、长上下文和后训练读懂 Marin。复算 8B、32B 与 Mochi 的配比，追查 Snowball 重复生成和强化学习崩溃的原因。</p></div>
+<span class="blog-category" data-tone="0">训练实践</span>
+<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg>
+</a></li></ul>
+<p role="status" hidden>没有匹配的文章</p>
 </section></main>
 <script>(() => {
   // A standalone site has no link to a private library. Only expose the directory
@@ -603,7 +677,7 @@ body[data-wiki=blog] .wk-blog-topics button[aria-pressed=true] {border-color:cur
     }
   });
   window.addEventListener('pageshow', () => {
-    try {
+    if (!document.body.hasAttribute('data-wiki')) try {
       const paper = localStorage.getItem('craft-paper');
       if (options.some(item => item.dataset.value === paper)) document.body.dataset.paper = paper;
     } catch {}
@@ -666,13 +740,14 @@ body[data-wiki=blog] .wk-blog-topics button[aria-pressed=true] {border-color:cur
   const purpose = document.querySelector('[data-purpose]') ? 'samples'
     : meta.purpose === 'article' && document.querySelector('nav[aria-label="课程翻页"]') ? 'lesson' : meta.purpose;
   const book = readerGlyph(purpose);
-  const key = 'reader.wiki.appearance.1';
+    const key = 'reader.wiki.appearance.1';
   const system = matchMedia('(prefers-color-scheme: dark)');
   const defaults = {tone:'auto', intensity:48, size:17, measure:760};
   function saved() {
     let stored;
     try { stored = JSON.parse(localStorage.getItem(key)); } catch {}
     const state = {...defaults};
+    for (const name of ['left', 'right']) state[name] = stored?.[name] !== false;
     if (['auto','light','dark'].includes(stored?.tone)) state.tone = stored.tone;
     if ([15,17,19].includes(stored?.size)) state.size = stored.size;
     if ([760,940].includes(stored?.measure)) state.measure = stored.measure;
@@ -680,7 +755,28 @@ body[data-wiki=blog] .wk-blog-topics button[aria-pressed=true] {border-color:cur
       state.intensity = stored.intensity;
     return state;
   }
-  let prefs = saved(), focused = false, outline, opener, frame;
+  function setAppearance(prefs) {
+    const dark = prefs.tone === 'dark' || (prefs.tone === 'auto' && system.matches);
+    body.dataset.wkTone = dark ? 'dark' : 'light';
+    body.dataset.paper = dark ? 'dark' : 'white';
+    body.style.setProperty('--wk-strength', String(prefs.intensity/100));
+    body.toggleAttribute('data-wk-broad', prefs.measure === 940);
+    body.style.setProperty('--layout-text','100%');
+    body.style.setProperty('--reader-size',prefs.size + 'px');
+    return dark;
+  }
+  function setMode(prefs, focused, temporary) {
+    const next = innerWidth < 1208 ? 'compact' : focused ? 'focus' : 'wide';
+    body.dataset.wkMode = next;
+    body.toggleAttribute('data-wk-compact', next === 'compact');
+    for (const side of ['left','right']) {
+      const visible = next === 'wide' ? prefs[side] : temporary?.has(side);
+      body.toggleAttribute('data-wk-' + side, Boolean(visible));
+    }
+    return next;
+  }
+
+  let prefs = saved(), focused = false, outline, frame;
   const icon = d => '<svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="' + d + '"/></svg>';
   const create = (tag, name, html) => {
     const node = document.createElement(tag);
@@ -750,7 +846,7 @@ body[data-wiki=blog] .wk-blog-topics button[aria-pressed=true] {border-color:cur
     setting('size','字号', [[15,'小'],[17,'标准'],[19,'大']]) +
     setting('measure','栏宽', [[760,'标准'],[940,'宽版']]) + '<div class="wk-actions"></div></div>');
   right.setAttribute('aria-label','外观');
-  const drawer = create('dialog','wk-drawer','');
+  const temporary = new Set();
   const panels = {left, right};
   const actions = right.querySelector('.wk-actions');
   const focusButton = create('button','wk-focus',
@@ -764,7 +860,8 @@ body[data-wiki=blog] .wk-blog-topics button[aria-pressed=true] {border-color:cur
   for (const [name, button] of Object.entries(openers)) {
     button.type = 'button';
     button.dataset.panel = name;
-    button.setAttribute('aria-haspopup','dialog');
+    panels[name].id = 'wk-panel-' + name;
+    button.setAttribute('aria-controls',panels[name].id);
     button.setAttribute('aria-label',name === 'left' ? contents : '外观');
     button.setAttribute('aria-expanded','false');
     button.addEventListener('click',() => openPanel(name));
@@ -775,42 +872,36 @@ body[data-wiki=blog] .wk-blog-topics button[aria-pressed=true] {border-color:cur
   top.hidden = true;
   top.setAttribute('aria-label','回到开头');
   body.prepend(left, right, openers.left, openers.right);
-  body.append(drawer, top);
+  body.append(top);
   body.dataset.wiki = meta.kind;
-  if (isCourse) outline = mountCourse(left, () => dismiss(false));
-  else if (isBlog) mountBlog(left, () => dismiss(false));
-  else if (!isArticle) mountDirectory(left, () => dismiss(false));
-  function dismiss(restore = true) {
-    if (!drawer.open) return;
-    const panel = drawer.firstElementChild;
-    drawer.close();
-    if (panel) body.append(panel);
-    opener?.setAttribute('aria-expanded','false');
-    if (restore) opener?.focus({preventScroll:true});
-    opener = null;
-  }
-  function openPanel(which) {
-    if (body.dataset.wkMode === 'wide') {
-      if (which === 'left') outline?.focus();
-      return;
+  function visit() {
+    if (temporary.size) {
+      temporary.clear();
+      updateLayout();
+      document.dispatchEvent(new Event('craft:layout-change'));
     }
-    if (drawer.open) dismiss(false);
-    const panel = panels[which];
-    opener = openers[which];
-    opener.setAttribute('aria-expanded','true');
-    drawer.setAttribute('aria-label',panel.getAttribute('aria-label'));
-    drawer.dataset.side = which;
-    drawer.append(panel);
-    drawer.showModal();
-    if (which === 'left' && outline) {
-      outline.sync();
-      if (matchMedia('(pointer:fine)').matches) outline.focus();
-    } else panel.querySelector('.wk-close').focus({preventScroll:true});
   }
+  if (isCourse) outline = mountCourse(left, visit);
+  else if (isBlog) mountBlog(left, visit);
+  else if (!isArticle) mountDirectory(left, visit);
+  function togglePanel(which, open) {
+    if (body.dataset.wkMode === 'wide') {
+      prefs[which] = open;
+      save();
+    } else {
+      if (open) temporary.add(which);
+      else temporary.delete(which);
+    }
+    reflow(updateLayout);
+    if (!open) openers[which].focus({preventScroll:true});
+    else if (which === 'left' && outline && matchMedia('(pointer:fine)').matches) outline.focus();
+    else panels[which].querySelector('.wk-close').focus({preventScroll:true});
+  }
+  function openPanel(which) { togglePanel(which, true); }
   if (isArticle) {
     outline = mountOutline(left.querySelector('.wk-outline'), pane, () => {
-      if (!drawer.open) return;
-      dismiss(false);
+      if (!temporary.size) return;
+      visit();
       if (location.hash.length > 1) {
         let target;
         try { target = document.getElementById(decodeURIComponent(location.hash.slice(1))); } catch {}
@@ -821,34 +912,64 @@ body[data-wiki=blog] .wk-blog-topics button[aria-pressed=true] {border-color:cur
       }
     });
   }
-  for (const panel of [left,right]) panel.querySelector('.wk-close').addEventListener('click', () => dismiss());
-  drawer.addEventListener('cancel', e => { e.preventDefault(); dismiss(); });
-  drawer.addEventListener('click', e => { if (e.target === drawer) dismiss(); });
-  drawer.addEventListener('keydown', e => {
-    // Only the open drawer may act on Escape or search shortcuts.
-    if (e.isComposing || !['Escape','/'].includes(e.key)) return;
-    e.stopPropagation();
-    if (e.key === 'Escape' && !e.defaultPrevented) {
-      e.preventDefault();
-      dismiss();
-    }
-  });
+  for (const [name, panel] of Object.entries(panels)) {
+    panel.querySelector('.wk-close').addEventListener('click', () => togglePanel(name, false));
+    panel.addEventListener('keydown', e => {
+      if (e.isComposing || !['Escape','/'].includes(e.key)) return;
+      e.stopPropagation();
+      // The outline search clears its query before Escape reaches the panel.
+      if (e.key === 'Escape' && !e.defaultPrevented) {
+        e.preventDefault();
+        togglePanel(name, false);
+      }
+    });
+  }
   document.addEventListener('keydown', e => {
     if (e.isComposing || e.defaultPrevented || document.querySelector('#image-viewer[open]')) return;
+    if (e.key === 'Escape' && temporary.size &&
+        !e.target.closest('.wk-panel,.wk-companion,input,textarea,[contenteditable]') &&
+        !document.querySelector('dialog[open],.guide-pick:not([hidden])')) {
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      togglePanel([...temporary].pop(), false);
+    }
     if (isArticle && e.altKey && !e.metaKey && !e.ctrlKey && e.code === 'KeyM') {
       e.preventDefault();
       e.stopImmediatePropagation();
-      if (drawer.open && drawer.dataset.side === 'left') dismiss();
+      if (temporary.has('left')) togglePanel('left', false);
       else openPanel('left');
     }
   },true);
   function updateLayout() {
-    const enough = innerWidth >= prefs.measure + 448;
+    if (innerWidth < 840 && temporary.size > 1) {
+      const keep = [...temporary].pop();
+      temporary.clear();
+      temporary.add(keep);
+    }
+    const next = setMode(prefs, focused, temporary);
+    const enough = next !== 'compact';
     if (!enough) focused = false;
-    const next = !enough ? 'compact' : focused ? 'focus' : 'wide';
-    if (next === 'wide') dismiss(false);
-    body.dataset.wkMode = next;
-    body.toggleAttribute('data-wk-compact', next === 'compact');
+    const active = document.activeElement;
+    const wide = next === 'wide';
+    if (wide) temporary.clear();
+    for (const [name, panel] of Object.entries(panels)) {
+      const button = openers[name];
+      const close = panel.querySelector('.wk-close');
+      const visible = body.hasAttribute('data-wk-' + name);
+      panel.hidden = !visible;
+      button.hidden = visible || (focused && name === 'right');
+      button.setAttribute('aria-expanded',String(visible));
+      const label = wide ? (name === 'left' ? '收起导航' : '收起外观') : '关闭面板';
+      close.setAttribute('aria-label',label);
+      close.title = label;
+      if (visible && active === button) close.focus({preventScroll:true});
+      if (!visible && !button.hidden && (panel.contains(active) || (name === 'right' && active === focusButton)))
+        button.focus({preventScroll:true});
+    }
+    // With symmetric native scrollbar gutters, clientLeft is the reserved
+    // width on each edge. The fixed rails use viewport coordinates.
+    if (pane && next === 'compact' && temporary.size)
+      body.style.setProperty('--wk-scroll', pane.clientLeft + 'px');
     focusButton.hidden = !enough;
     if (focused && focusButton.parentElement !== body) body.append(focusButton);
     else if (!focused && focusButton.parentElement !== actions) actions.prepend(focusButton);
@@ -857,10 +978,7 @@ body[data-wiki=blog] .wk-blog-topics button[aria-pressed=true] {border-color:cur
     outline?.sync();
   }
   function paint() {
-    const dark = prefs.tone === 'dark' || (prefs.tone === 'auto' && system.matches);
-    body.dataset.wkTone = dark ? 'dark' : 'light';
-    body.dataset.paper = dark ? 'dark' : 'white';
-    body.style.setProperty('--wk-strength', String(prefs.intensity/100));
+    const dark = setAppearance(prefs);
     right.querySelector('.wk-softness').hidden = dark;
     range.value = prefs.intensity;
     right.querySelector('output').textContent = prefs.intensity + '%';
@@ -869,33 +987,65 @@ body[data-wiki=blog] .wk-blog-topics button[aria-pressed=true] {border-color:cur
   }
   function apply() {
     paint();
-    body.style.setProperty('--wk-measure',prefs.measure + 'px');
-    body.style.setProperty('--layout-text',prefs.measure + 'px');
-    body.style.setProperty('--reader-size',prefs.size + 'px');
     updateLayout();
   }
   function save() {
     try { localStorage.setItem(key, JSON.stringify(prefs)); } catch {}
   }
   function setPrefs(next) {
-    const reflow = prefs.size !== next.size || prefs.measure !== next.measure;
+    const needsReflow = prefs.size !== next.size || prefs.measure !== next.measure;
     prefs = next;
     save();
-    if (!reflow) { paint(); return; }
+    if (!needsReflow) { paint(); return; }
+    reflow(apply);
+  }
+  function reflow(change) {
     // Anchor the first visible paragraph while the column reflows under the controls.
     const scroller = pane || document.scrollingElement;
     const limit = 12;
     const anchor = scroller.scrollTop > 0 && [...document.querySelectorAll(
       '.prose h2,.prose h3,.prose p,.prose figure,.prose pre,.prose .table-wrap,.card,.sources li'
     )].find(n => n.checkVisibility?.() && n.getBoundingClientRect().bottom > limit);
-    const y = anchor && anchor.getBoundingClientRect().top;
+    const before = anchor && anchor.getBoundingClientRect();
+    let line, lineTop, fraction = 0;
+    if (before && before.top < 0 && anchor.matches('p')) {
+      // A paragraph can span multiple screens in a narrow column. Keep a
+      // visible text position, not the distance from its off-screen start.
+      const x = before.left + before.width / 2;
+      const end = Math.min(before.bottom, scroller.clientHeight, 96);
+      fraction = (Math.min(48, end / 2) - before.top) / before.height;
+      for (let y = 16; y < end; y += 12) {
+        const caret = document.caretPositionFromPoint?.(x, y);
+        const range = caret ? document.createRange() : document.caretRangeFromPoint?.(x, y);
+        if (caret) {
+          range.setStart(caret.offsetNode, caret.offset);
+          range.collapse(true);
+        }
+        if (range?.startContainer.nodeType !== Node.TEXT_NODE || !anchor.contains(range.startContainer)) continue;
+        const box = range.getBoundingClientRect();
+        if (box.height && box.top >= 0 && box.top <= y && y <= box.bottom) {
+          line = range;
+          lineTop = box.top;
+          break;
+        }
+      }
+    }
     const previous = scroller.style.overflowAnchor;
     scroller.style.overflowAnchor = 'none';
-    apply();
-    window.dispatchEvent(new Event('resize'));
-    document.dispatchEvent(new Event('craft:layout-change'));
-    if (anchor) scroller.scrollBy({top:anchor.getBoundingClientRect().top - y, behavior:'instant'});
-    scroller.style.overflowAnchor = previous;
+    try {
+      change();
+      window.dispatchEvent(new Event('resize'));
+      document.dispatchEvent(new Event('craft:layout-change'));
+      if (anchor) {
+        const after = anchor.getBoundingClientRect();
+        const box = line?.getBoundingClientRect();
+        const delta = box?.height ? box.top - lineTop :
+          after.top - before.top + fraction * (after.height - before.height);
+        scroller.scrollBy({top:delta, behavior:'instant'});
+      }
+    } finally {
+      scroller.style.overflowAnchor = previous;
+    }
   }
   right.addEventListener('click', e => {
     const b = e.target.closest('button[data-pref]');
@@ -904,12 +1054,12 @@ body[data-wiki=blog] .wk-blog-topics button[aria-pressed=true] {border-color:cur
     setPrefs({...prefs,[prop]:prop === 'tone' ? b.value : Number(b.value)});
   });
   range.addEventListener('input', () => setPrefs({...prefs,intensity:Number(range.value)}));
-  right.querySelector('.wk-reset').addEventListener('click', () => setPrefs({...defaults}));
+  right.querySelector('.wk-reset').addEventListener('click', () => setPrefs({...prefs,...defaults}));
   focusButton.addEventListener('click', () => {
+    temporary.clear();
     focused = !focused;
-    updateLayout();
+    reflow(updateLayout);
     focusButton.focus({preventScroll:true});
-    document.dispatchEvent(new Event('craft:layout-change'));
   });
   function progress() {
     const node = pane || document.scrollingElement;
@@ -919,10 +1069,6 @@ body[data-wiki=blog] .wk-blog-topics button[aria-pressed=true] {border-color:cur
     if (number.textContent !== percent + '%') number.textContent = percent + '%';
     top.title = '阅读进度 ' + percent + '%，回到开头';
     top.style.setProperty('--wk-progress',percent + '%');
-    if (!isArticle && body.hasAttribute('data-wk-compact')) {
-      // Clip the moving list before the controls without painting a bar over the paper.
-      document.querySelector('main').style.setProperty('--wk-offset',node.scrollTop + 'px');
-    }
   }
   top.addEventListener('click', () => {
     if (isArticle) { body.querySelector('.reader-top').click(); return; }
