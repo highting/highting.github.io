@@ -170,7 +170,7 @@ body[data-wiki][data-wk-tone][data-paper] {
 }
 /* The light stays at the viewport edges, independent of rail visibility. */
 body[data-wiki][data-wk-tone]::after {
-  content:""; position:fixed; inset:0; z-index:-1; pointer-events:none; opacity:var(--wk-strength,.48);
+  content:""; position:fixed; inset:0; z-index:-2; pointer-events:none; opacity:var(--wk-strength,.48);
   background:
     radial-gradient(ellipse 29vw 84vh at 0 26%,var(--wk-blue),transparent),
     radial-gradient(ellipse 23vw 68vh at 0 94%,var(--wk-violet),transparent),
@@ -178,6 +178,76 @@ body[data-wiki][data-wk-tone]::after {
     radial-gradient(ellipse 24vw 67vh at 98% 0,var(--wk-violet),transparent)
 }
 body[data-wiki][data-wk-tone=dark].has-progress::before { background:#fff }
+/* Only the margins carry water and scroll light. The text column is clear even
+   with one or both rails closed. No layer participates in layout or hit testing. */
+body[data-wiki] > .wk-coast {
+  display:none; position:fixed; inset:0; z-index:-1; overflow:hidden;
+  pointer-events:none; user-select:none; opacity:var(--wk-strength,.48);
+  --wk-water:rgb(67 134 202 / .085); --wk-foam:rgb(255 255 255 / .75);
+  --wk-beam:rgb(89 162 228 / .105);
+}
+body[data-wiki][data-wk-tone=dark] > .wk-coast {
+  --wk-water:rgb(79 155 209 / .092); --wk-foam:rgb(103 183 226 / .079);
+  --wk-beam:rgb(86 174 218 / .10);
+}
+.wk-glint {display:none}
+@media (min-width:700px) and (min-height:460px) and (forced-colors:none) {
+  body[data-wiki] > .wk-coast {display:block}
+  .wk-tide {
+    position:absolute; left:0; bottom:7vh;
+    width:min(328px,calc(var(--wk-before) - 22px)); height:clamp(130px,32vh,310px);
+    mask-image:linear-gradient(90deg,#000,rgba(0,0,0,.86) 35%,transparent 97%);
+    filter:blur(2.2px);
+  }
+  .wk-tide:nth-child(2) {
+    left:auto; right:0; bottom:3vh; width:min(328px,calc(var(--wk-after) - 25px));
+    scale:-1 .87;
+  }
+  .wk-tide::before,.wk-tide::after {
+    content:""; position:absolute; inset:0 auto 0 0; width:max(100%,210px);
+    background:radial-gradient(ellipse 106% 54% at 14% -13%,transparent 91%,var(--wk-water) 96%,transparent);
+  }
+  .wk-tide::after {top:13%; opacity:.68; transform:scaleX(1.05); transform-origin:left}
+  @supports (clip-path:shape(from 0% 0%,line to 100% 100%,close)) {
+    .wk-tide::before {
+      clip-path:shape(from -5% 34%,curve to 47% 26% with 17% 39% / 23% 22%,
+        curve to 106% 35% with 72% 30% / 82% 48%,line to 106% 45%,
+        curve to 48% 31% with 80% 51% / 73% 40%,curve to -5% 44% with 27% 24% / 15% 46%,close);
+      background:linear-gradient(114deg,var(--wk-water) 32%,transparent 75%);
+    }
+    .wk-tide::after {
+      clip-path:shape(from -5% 43%,curve to 53% 29% with 20% 47% / 34% 27%,
+        curve to 105% 42% with 75% 32% / 86% 49%,line to 105% 54%,
+        curve to 52% 35% with 83% 57% / 68% 36%,curve to -5% 49% with 27% 33% / 28% 61%,close);
+      background:linear-gradient(160deg,var(--wk-foam) 36%,transparent 79%);
+    }
+  }
+}
+@media (min-width:700px) and (min-height:460px) and (prefers-reduced-motion:no-preference) and (forced-colors:none) {
+  .wk-coast[data-motion] .wk-tide {animation:wk-swell 32s ease-in-out infinite}
+  .wk-coast[data-motion] .wk-tide:nth-child(2) {animation-duration:39s; animation-delay:-16s}
+  .wk-coast[data-motion] .wk-tide::after {animation:wk-undertow 29s ease-in-out -9s infinite}
+  .wk-coast[data-motion][data-drift] .wk-tide,
+  .wk-coast[data-motion][data-drift] .wk-tide::after {animation-play-state:paused}
+  @keyframes wk-undertow {
+    0%,100% {translate:-3px -5px}
+    50% {translate:3px 6px}
+  }
+  @keyframes wk-swell {
+    0%,100% {translate:0 5px; opacity:.69}
+    50% {translate:0 -6px; opacity:1}
+  }
+  .wk-coast[data-motion] .wk-glint {
+    display:block; position:absolute; right:0; top:28%; width:min(64px,calc(var(--wk-after) - 27px));
+    height:40%; opacity:0;
+    background:radial-gradient(ellipse 100% 50% at 100% 50%,var(--wk-beam),transparent);
+    transition:opacity .75s ease-out,translate 1.2s ease-in-out;
+  }
+  .wk-coast[data-motion][data-drift] .wk-glint {
+    opacity:1; translate:0 2.4vh; transition:opacity .44s ease-out,translate 1.1s ease-out;
+  }
+  .wk-coast[data-motion][data-drift=up] .wk-glint {translate:0 -2.4vh}
+}
 body[data-wiki] .wk-ui { font:400 14px/1.55 var(--wk-sans); color:var(--wk-ink) }
 body[data-wiki] .wk-ui[hidden],body[data-wiki] .wk-ui [hidden] { display:none!important }
 body[data-wiki] :is(.wk-cap,.wk-options) button {
@@ -263,6 +333,24 @@ body[data-wiki] .wk-tone button:hover {color:var(--wk-link)}
 .wk-softness {display:grid; grid-template-columns:1fr auto; gap:4px 10px; color:var(--wk-muted); font-size:13px; margin-top:10px}
 .wk-softness output {font-variant-numeric:tabular-nums}
 .wk-softness input {width:100%; min-width:0; grid-column:1/-1; cursor:pointer; accent-color:var(--wk-link); margin:0; height:22px}
+body[data-wiki] .wk-options .wk-motion {
+  width:100%; margin-top:4px; padding:3px 0; justify-content:space-between;
+  color:var(--wk-muted);font-size:13px;text-align:left;
+}
+body[data-wiki] .wk-options .wk-motion::after {
+  content:""; flex:none; width:30px; height:18px; border-radius:20px;
+  background:radial-gradient(circle at 9px 50%,#fff 6px,transparent 7px) rgb(126 130 141 / .5);
+}
+body[data-wiki] .wk-options .wk-motion[aria-pressed=true]::after {
+  background:radial-gradient(circle at 21px 50%,#fff 6px,transparent 7px) #1477d3;
+}
+@media (max-width:699px), (max-height:459px) {
+  body[data-wiki] .wk-options .wk-motion {display:none}
+}
+@media (forced-colors:active) {
+  body[data-wiki] .wk-options .wk-motion::after {content:"关";width:auto;height:auto}
+  body[data-wiki] .wk-options .wk-motion[aria-pressed=true]::after {content:"开"}
+}
 .wk-options :is(.wk-size,.wk-measure)>div {display:flex;gap:2px;padding:3px;border-radius:11px;background:var(--wk-track)}
 body[data-wiki] .wk-options :is(.wk-size,.wk-measure) button {
   font-size:13px; flex:1; padding:3px 1px; min-width:0; min-height:28px;
@@ -515,11 +603,12 @@ body[data-wiki=blog] .wk-blog-topics button[aria-pressed=true] {
   const body = document.body;
   const key = 'reader.wiki.appearance.1';
   const system = matchMedia('(prefers-color-scheme: dark)');
-  const defaults = {tone:'auto', intensity:48, size:17, measure:760};
+  const defaults = {tone:'auto', intensity:48, motion:true, size:17, measure:760};
   function saved() {
     let stored;
     try { stored = JSON.parse(localStorage.getItem(key)); } catch {}
     const state = {...defaults};
+    if (typeof stored?.motion === 'boolean') state.motion = stored.motion;
     for (const name of ['left', 'right']) state[name] = stored?.[name] !== false;
     if (['auto','light','dark'].includes(stored?.tone)) state.tone = stored.tone;
     if ([15,17,19].includes(stored?.size)) state.size = stored.size;
@@ -819,11 +908,12 @@ body[data-wiki=blog] .wk-blog-topics button[aria-pressed=true] {
   const book = readerGlyph(purpose);
     const key = 'reader.wiki.appearance.1';
   const system = matchMedia('(prefers-color-scheme: dark)');
-  const defaults = {tone:'auto', intensity:48, size:17, measure:760};
+  const defaults = {tone:'auto', intensity:48, motion:true, size:17, measure:760};
   function saved() {
     let stored;
     try { stored = JSON.parse(localStorage.getItem(key)); } catch {}
     const state = {...defaults};
+    if (typeof stored?.motion === 'boolean') state.motion = stored.motion;
     for (const name of ['left', 'right']) state[name] = stored?.[name] !== false;
     if (['auto','light','dark'].includes(stored?.tone)) state.tone = stored.tone;
     if ([15,17,19].includes(stored?.size)) state.size = stored.size;
@@ -861,6 +951,11 @@ body[data-wiki=blog] .wk-blog-topics button[aria-pressed=true] {
     node.innerHTML = html;
     return node;
   };
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  const coast = create('div','wk-coast',
+    '<span class="wk-tide"></span><span class="wk-tide"></span><span class="wk-glint"></span>');
+  coast.setAttribute('aria-hidden','true');
+  coast.inert = true;
   const contents = isArticle ? '本页目录' : isCourse ? '课程导航' : '主题';
   const route = originalReturn?.matches('.reader-up[data-direct]') ? '返回结果'
     : isArticle ? (originalReturn ? '返回目录' : '回到开头')
@@ -920,6 +1015,7 @@ body[data-wiki=blog] .wk-blog-topics button[aria-pressed=true] {
     setting('tone','配色', [['auto','跟随系统'],['light','浅色'],['dark','深色']]) +
     '<label class="wk-softness"><span>背景渐变</span><output></output>' +
     '<input type="range" min="0" max="100" step="1" aria-label="背景渐变强度"></label>' +
+    '<button type="button" class="wk-motion">背景动效</button>' +
     setting('size','字号', [[15,'小'],[17,'标准'],[19,'大']]) +
     setting('measure','栏宽', [[760,'标准'],[940,'宽版']]) + '<div class="wk-actions"></div></div>');
   right.setAttribute('aria-label','外观');
@@ -944,12 +1040,13 @@ body[data-wiki=blog] .wk-blog-topics button[aria-pressed=true] {
     button.addEventListener('click',() => openPanel(name));
   }
   const range = right.querySelector('input');
+  const motion = right.querySelector('.wk-motion');
   const top = create('button','wk-up',icon('M12 20V4m-7 7 7-7 7 7') + '<span></span>');
   top.type = 'button';
   top.hidden = true;
   top.setAttribute('aria-label','回到开头');
   body.prepend(left, right, openers.left, openers.right);
-  body.append(top);
+  body.append(top, coast);
   body.dataset.wiki = meta.kind;
   function visit() {
     if (temporary.size) {
@@ -1054,8 +1151,35 @@ body[data-wiki=blog] .wk-blog-topics button[aria-pressed=true] {
     focusButton.querySelector('span').textContent = focused ? '显示侧栏' : '专注阅读';
     outline?.sync();
   }
+  let driftTimer, lastTop = 0, quietUntil = 0, away = false;
+  function stopDrift() {
+    clearTimeout(driftTimer);
+    if (coast.hasAttribute('data-drift')) coast.removeAttribute('data-drift');
+  }
+  function syncMotion() {
+    motion.hidden = reducedMotion.matches;
+    motion.setAttribute('aria-pressed',String(prefs.motion));
+    const enabled = prefs.motion && prefs.intensity > 0 && !reducedMotion.matches && !document.hidden && !away;
+    coast.toggleAttribute('data-motion', enabled);
+    if (!enabled) stopDrift();
+  }
+  function settle() {
+    // A restore or a column resize can move the scroll position without user input.
+    quietUntil = performance.now() + 180;
+    stopDrift();
+  }
+  function drift(delta) {
+    if (!delta || !coast.hasAttribute('data-motion') || performance.now() < quietUntil ||
+        innerWidth < 700 || innerHeight < 460) return;
+    if (Math.abs(delta) > innerHeight * .6) { stopDrift(); return; }
+    const direction = delta > 0 ? 'down' : 'up';
+    if (coast.dataset.drift !== direction) coast.dataset.drift = direction;
+    clearTimeout(driftTimer);
+    driftTimer = setTimeout(stopDrift, 240);
+  }
   function paint() {
     setAppearance(prefs);
+    syncMotion();
     range.value = prefs.intensity;
     right.querySelector('output').textContent = prefs.intensity + '%';
     for (const b of right.querySelectorAll('button[data-pref]'))
@@ -1130,6 +1254,7 @@ body[data-wiki=blog] .wk-blog-topics button[aria-pressed=true] {
     setPrefs({...prefs,[prop]:prop === 'tone' ? b.value : Number(b.value)});
   });
   range.addEventListener('input', () => setPrefs({...prefs,intensity:Number(range.value)}));
+  motion.addEventListener('click', () => setPrefs({...prefs,motion:!prefs.motion}));
   right.querySelector('.wk-reset').addEventListener('click', () => setPrefs({...prefs,...defaults}));
   focusButton.addEventListener('click', () => {
     temporary.clear();
@@ -1137,10 +1262,13 @@ body[data-wiki=blog] .wk-blog-topics button[aria-pressed=true] {
     reflow(updateLayout);
     focusButton.focus({preventScroll:true});
   });
-  function progress() {
+  function progress(fromScroll) {
     const node = pane || document.scrollingElement;
-    top.hidden = node.scrollTop < Math.min(120, Math.max(1, node.scrollHeight - node.clientHeight));
-    const percent = Math.min(100, Math.round(100*node.scrollTop/Math.max(1,node.scrollHeight - node.clientHeight)));
+    const offset = node.scrollTop, length = Math.max(1, node.scrollHeight - node.clientHeight);
+    if (fromScroll === true) drift(offset - lastTop);
+    lastTop = offset;
+    top.hidden = offset < Math.min(120, length);
+    const percent = Math.min(100, Math.round(100*offset/length));
     const number = top.querySelector('span');
     if (number.textContent !== percent + '%') number.textContent = percent + '%';
     top.title = '阅读进度 ' + percent + '%，回到开头';
@@ -1151,11 +1279,17 @@ body[data-wiki=blog] .wk-blog-topics button[aria-pressed=true] {
     window.scrollTo({top:0,behavior:'instant'});
   });
   (pane || window).addEventListener('scroll', () => {
-    if (!frame) frame = requestAnimationFrame(() => { frame = 0; progress(); if (isCourse) outline.sync(); });
+    if (!frame) frame = requestAnimationFrame(() => { frame = 0; progress(true); if (isCourse) outline.sync(); });
   },{passive:true});
   system.addEventListener('change', () => { if (prefs.tone === 'auto') paint(); });
+  reducedMotion.addEventListener('change', syncMotion);
+  document.addEventListener('visibilitychange', () => { settle(); syncMotion(); });
+  addEventListener('pagehide', () => { away = true; syncMotion(); });
   addEventListener('storage', e => { if (e.key === key) { prefs = saved(); apply(); } });
   addEventListener('pageshow', e => {
+    away = false;
+    settle();
+    syncMotion();
     if (e.persisted) { prefs = saved(); apply(); progress(); }
     else if (isBlog) paint();
     else if (pane && location.hash.length > 1) {
@@ -1171,7 +1305,7 @@ body[data-wiki=blog] .wk-blog-topics button[aria-pressed=true] {
       });
     }
   });
-  addEventListener('resize', () => { updateLayout(); progress(); });
+  addEventListener('resize', () => { settle(); updateLayout(); progress(); });
   new ResizeObserver(progress).observe(document.querySelector('main'));
   if (pane) new ResizeObserver(progress).observe(pane);
   apply();
