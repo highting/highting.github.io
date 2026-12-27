@@ -1006,10 +1006,13 @@ html:has(body[data-wiki]) { background:#fff; scrollbar-gutter:auto; scroll-paddi
 html:has(body[data-wiki]:not([data-wiki=article])) {scrollbar-gutter:stable}
 html:has(body[data-wiki][data-wk-tone=dark]) { background:#000; color-scheme:dark }
 body[data-wiki] {
-  --wk-paper:#fff; --wk-ink:#000; --wk-muted:#505760; --wk-rule:#c9cdd2;
-  --wk-wash:#f3f5f7; --wk-accent:#152e50; --wk-link:#28549b;
-  --wk-title:"Noto Serif SC","Source Han Serif SC","Songti SC","STSong","SimSun",serif;
-  --wk-sans:"Noto Sans SC","Noto Sans CJK SC","PingFang SC","Microsoft YaHei UI",system-ui,sans-serif;
+  --wk-paper:#fff; --wk-ink:#1d1d1f; --wk-muted:#555860; --wk-rule:#cfd4dc;
+  --wk-wash:#f5f5f7; --wk-accent:#18365a; --wk-link:#005ebc;
+  --wk-sans:-apple-system,BlinkMacSystemFont,"Helvetica Neue","PingFang SC","Microsoft YaHei UI",system-ui,sans-serif;
+  --wk-title:var(--wk-sans);
+  --wk-blue:#ccdef9; --wk-violet:#e2dcf9; --wk-aqua:#c4ebe9;
+  --wk-control:rgb(255 255 255 / .65); --wk-track:rgb(60 60 67 / .08);
+  --wk-shine:inset 0 1px 0 rgb(255 255 255 / .74),0 1px 4px rgb(22 36 56 / .1);
   --wk-edge:24px; --wk-side:clamp(180px,15vw,238px); --wk-gap:clamp(56px,4.6vw,72px);
   --wk-before:96px; --wk-after:116px; --wk-scroll:0px;
   --wk-rail:calc(var(--wk-edge) + var(--wk-side) + var(--wk-gap));
@@ -1017,8 +1020,11 @@ body[data-wiki] {
   font-family:var(--wk-sans); isolation:isolate; overflow-wrap:anywhere;
 }
 body[data-wiki][data-wk-tone=dark] {
-  color-scheme:dark; --wk-paper:#000; --wk-ink:#fff; --wk-muted:#b1b5be; --wk-rule:#3b3e43;
-  --wk-wash:#131518; --wk-accent:#f4f6fa; --wk-link:#97b9f8;
+  color-scheme:dark; --wk-paper:#000; --wk-ink:#f5f5f7; --wk-muted:#b6bcc7; --wk-rule:#393e49;
+  --wk-wash:#191a20; --wk-accent:#f4f6fa; --wk-link:#75baff;
+  --wk-blue:#2a4576; --wk-violet:#3e335e; --wk-aqua:#15474e;
+  --wk-control:rgb(76 83 98 / .56); --wk-track:rgb(200 212 239 / .12);
+  --wk-shine:inset 0 1px 0 rgb(255 255 255 / .14),0 1px 4px rgb(0 0 0 / .24);
 }
 body[data-wiki][data-wk-tone][data-paper] {
   --paper:var(--wk-paper)!important; --canvas:var(--wk-paper); --ink:var(--wk-ink)!important;
@@ -1030,17 +1036,15 @@ body[data-wiki][data-wk-tone][data-paper] {
   --table-rule:var(--wk-rule); --table-strong:var(--wk-muted);
   --selection-bg:color-mix(in srgb,var(--wk-link) 19%,var(--wk-paper)); --selection-ink:var(--wk-ink)
 }
-/* Only white paper has ambient light. Its main text area stays unpainted. */
-body[data-wiki][data-wk-tone=light]::after {
+/* The light stays at the viewport edges, independent of rail visibility. */
+body[data-wiki][data-wk-tone]::after {
   content:""; position:fixed; inset:0; z-index:-1; pointer-events:none; opacity:var(--wk-strength,.48);
-  --edge:calc(min(var(--wk-before),var(--wk-after)) - 5px);
   background:
-    linear-gradient(90deg,#d5e4f6,transparent var(--edge),transparent calc(100% - var(--edge)),#d7efe9),
-    radial-gradient(ellipse 74vw 149px at 36% -24px,#dbe8fa,transparent),
-    radial-gradient(ellipse 34vw 135px at 100% 0,#ccece6,transparent);
-  mask-image:linear-gradient(#000 0,rgba(0,0,0,.54) 45%,rgba(0,0,0,.34) 92%,rgba(0,0,0,.47))
+    radial-gradient(ellipse 29vw 84vh at 0 26%,var(--wk-blue),transparent),
+    radial-gradient(ellipse 23vw 68vh at 0 94%,var(--wk-violet),transparent),
+    radial-gradient(ellipse 27vw 75vh at 100% 62%,var(--wk-aqua),transparent),
+    radial-gradient(ellipse 24vw 67vh at 98% 0,var(--wk-violet),transparent)
 }
-body[data-wiki][data-wk-tone=dark]::after { content:none; background:none }
 body[data-wiki][data-wk-tone=dark].has-progress::before { background:#fff }
 body[data-wiki] .wk-ui { font:400 14px/1.55 var(--wk-sans); color:var(--wk-ink) }
 body[data-wiki] .wk-ui[hidden],body[data-wiki] .wk-ui [hidden] { display:none!important }
@@ -1101,8 +1105,8 @@ body[data-wiki] .wk-cap .wk-close {padding:6px; color:var(--wk-muted); justify-c
 .wk-left .wk-cap > .wk-home {order:1;flex-basis:100%}
 .wk-outline { min-height:0; flex:0 1 auto; margin-top:12px }
 body[data-wiki] .wk-outline input {
-  border:1px solid var(--wk-rule); border-radius:4px; padding:7px 10px; margin-bottom:12px;
-  background:color-mix(in srgb,var(--wk-paper) 76%,transparent)
+  border:1px solid color-mix(in srgb,var(--wk-ink) 11%,transparent); border-radius:11px;
+  padding:7px 10px; margin-bottom:12px; background:var(--wk-control); box-shadow:var(--wk-shine)
 }
 body[data-wiki] .wk-outline > ul { padding:1px 3px 20px 0 }
 body[data-wiki] .wk-outline li > a { padding-block:6px }
@@ -1113,13 +1117,13 @@ body[data-wiki] .wk-outline :focus-visible {outline-offset:-2px}
 .wk-options legend {font:600 14px/1.5 var(--wk-sans); color:var(--wk-ink); padding:0; margin:0 0 9px}
 .wk-options button {display:flex;gap:10px; align-items:center; justify-content:center; min-height:34px}
 .wk-options .wk-tone {margin-top:15px}
-body[data-wiki] .wk-options .wk-tone button {width:100%; justify-content:flex-start; padding:5px 1px}
+body[data-wiki] .wk-options .wk-tone button {width:100%; justify-content:flex-start; padding:5px 6px; border-radius:9px}
 .wk-tone button::before {
   content:"";border:1px solid #969ba4; width:17px; height:17px; flex:none; border-radius:50%; background:#fff
 }
 .wk-tone button[value="dark"]::before { background:#000 }
 .wk-tone button[value="auto"]::before {background:linear-gradient(125deg,#fff 49%,#000 50%)}
-body[data-wiki] .wk-tone button[aria-pressed=true] {font-weight:600}
+body[data-wiki] .wk-tone button[aria-pressed=true] {font-weight:600;background:color-mix(in srgb,var(--wk-link) 10%,transparent)}
 .wk-tone button[aria-pressed=true]::after {
   content:"";margin-left:auto;width:9px;height:5px;border:solid var(--wk-link);border-width:0 0 2px 2px;transform:rotate(-45deg);margin-right:6px
 }
@@ -1127,17 +1131,15 @@ body[data-wiki] .wk-tone button:hover {color:var(--wk-link)}
 .wk-softness {display:grid; grid-template-columns:1fr auto; gap:4px 10px; color:var(--wk-muted); font-size:13px; margin-top:10px}
 .wk-softness output {font-variant-numeric:tabular-nums}
 .wk-softness input {width:100%; min-width:0; grid-column:1/-1; cursor:pointer; accent-color:var(--wk-link); margin:0; height:22px}
-.wk-options :is(.wk-size,.wk-measure)>div {display:flex;gap:0}
+.wk-options :is(.wk-size,.wk-measure)>div {display:flex;gap:2px;padding:3px;border-radius:11px;background:var(--wk-track)}
 body[data-wiki] .wk-options :is(.wk-size,.wk-measure) button {
-  font-size:13px; flex:1; padding:3px 1px; border:1px solid var(--wk-rule); margin-left:-1px; min-width:0;
-  color:var(--wk-muted);background:color-mix(in srgb,var(--wk-paper) 56%,transparent)
-}
-.wk-options :is(.wk-size,.wk-measure) button:first-child {margin-left:0;border-radius:4px 0 0 4px}
-.wk-options :is(.wk-size,.wk-measure) button:last-child {border-radius:0 4px 4px 0}
-body[data-wiki] .wk-options :is(.wk-size,.wk-measure) button[aria-pressed=true] {
-  border-color:var(--wk-link); z-index:1; background:color-mix(in srgb,var(--wk-link) 8%,var(--wk-paper)); color:var(--wk-link);font-weight:600
+  font-size:13px; flex:1; padding:3px 1px; min-width:0; min-height:28px;
+  color:var(--wk-muted); border-radius:8px
 }
 body[data-wiki] .wk-options :is(.wk-size,.wk-measure) button:hover {color:var(--wk-link);background:var(--wk-wash)}
+body[data-wiki] .wk-options :is(.wk-size,.wk-measure) button[aria-pressed=true] {
+  background:var(--wk-control); box-shadow:var(--wk-shine); color:var(--wk-ink);font-weight:600
+}
 body[data-wiki] .wk-up {
   position:fixed; z-index:9; left:16px; bottom:14px;
   min-width:62px;height:42px;font-size:13px;font-variant-numeric:tabular-nums
@@ -1192,7 +1194,7 @@ body[data-wiki=article][data-layout] > .reading-page .document {
 }
 body[data-wiki=article][data-layout] .document .masthead h1,
 body[data-wiki] .wrap .hero h1 {
-  color:var(--wk-ink); font:700 clamp(27px,2.45vw,34px)/1.42 var(--wk-title);
+  color:var(--wk-ink); font:700 clamp(27px,2.65vw,38px)/1.36 var(--wk-title);
   letter-spacing:-.012em; text-wrap:balance; margin:0; word-break:normal; overflow-wrap:anywhere;
 }
 body[data-wiki=article] .document .masthead h1 {padding-bottom:10px; border-bottom:1px solid var(--wk-rule)}
@@ -1205,7 +1207,7 @@ body[data-wiki=article][data-layout] .reading-page .prose h2::before {
   content:"";position:absolute;left:-13px!important;top:.28em!important;
   width:3px!important;height:.95em!important;background:var(--wk-link)!important
 }
-body[data-wiki=article] .reading-page .prose h3 {font-size:max(19px,1.14em);line-height:1.55}
+body[data-wiki=article] .reading-page .prose h3 {font-family:var(--wk-title);font-size:max(19px,1.14em);line-height:1.55}
 body[data-wiki=article] :is(.prose,.prose .lead) {color:var(--wk-ink)}
 body[data-wiki=article] .reading-page .prose a {color:var(--wk-link);text-decoration:none}
 body[data-wiki=article] .reading-page .prose a:hover {text-decoration:underline}
@@ -1258,7 +1260,7 @@ body[data-wiki=article][data-wk-left] > :is(.reader-block-action,.reader-copy)[d
   body[data-wiki][data-wk-compact] .wk-softness {gap:4px;font-size:12px}
   body[data-wiki][data-wk-compact] .wk-options {padding-inline:1px}
   body[data-wiki][data-wk-compact] .wk-actions button {gap:5px;padding:0}
-  body[data-wiki][data-wk-compact] .wk-options .wk-tone button {gap:4px;font-size:13px}
+  body[data-wiki][data-wk-compact] .wk-options .wk-tone button {gap:4px;font-size:13px;padding-inline:2px}
   body[data-wiki][data-wk-compact] .wk-tone button[aria-pressed=true]::after {margin-right:2px}
   body[data-wiki][data-wk-compact] .wk-right .wk-cap {gap:1px}
   body[data-wiki][data-wk-compact] .wk-right .wk-close {padding-inline:4px}
@@ -1333,14 +1335,9 @@ body[data-wiki=article][data-wk-left] > :is(.reader-block-action,.reader-copy)[d
   color: var(--wk-accent);
   font-weight: 650;
 }
-.wk-outline a[aria-current]::before {
-  content: "";
-  position: absolute;
-  left: 0;
-  top: 6px;
-  height: 19px;
-  width: 2px;
-  background: currentColor;
+.wk-outline a[aria-current] {
+  border-radius: 9px;
+  background: color-mix(in srgb, var(--wk-link) 10%, transparent);
 }
 .wk-outline button {
   position: absolute;
@@ -1355,7 +1352,7 @@ body[data-wiki=article][data-wk-left] > :is(.reader-block-action,.reader-copy)[d
   color: var(--wk-ink);
   cursor: pointer;
 }
-.wk-outline button:hover { background: var(--wk-wash); }
+.wk-outline button:hover { border-radius: 7px; background: var(--wk-wash); }
 .wk-outline button::before {
   content: "";
   display: block;
@@ -3232,7 +3229,7 @@ export WANDB_MODE=offline
 <div class="quiz-card" id="next-round"><p><strong>练习 8</strong>　你继承了一份 32B 中训练起点。换入新的数学与代码数据后，数学题得分提高，训练损失却在后半程出现台阶。预算只够再跑一条短支线。哪些证据不用训练就能查？你会把这条支线花在哪里？</p>
 <details class="predict"><summary>展开答案与解析</summary><p>先核旧缓存、测试题命中和提示模板，再回放异常前后各批的来源、重复率和文档长度。对同一检查点用固定的干净验证集复评，并把新旧提示的结果分开。这样可以先判断数学提升是否值得相信，损失台阶是否与采样顺序同时发生。</p>
 <p>若证据集中指向顺序异常，优先从台阶前最近的可用检查点分叉，只改打乱规则，保持数据份额、学习率、全局批量、窗口和验证集不变。检查同一段预算内，批间来源差异与损失台阶是否一起缩小。若台阶消失而固定验证成绩不变，说明修复主要改善了训练数据的均匀性。回答哪份数学配方更好，仍需要另一组有清洁评测的对照。</p>
-</details></div><p>读完一轮训练，试着留下四行可核查的结论。<strong>从哪份权重出发，实际读了什么，哪些条件保持不变，改完以后哪项独立证据支持继续。</strong> 这四行也是下一次遇到训练异常时，最值得先去找的记录。</p></article><a class="blog-home" href="../../index.html#posts"><span aria-hidden="true">← </span>返回目录</a></main></div>
+</details></div><p>读完一轮训练，试着留下四行可核查的结论。<strong>从哪份权重出发，实际读了什么，哪些条件保持不变，改完以后哪项独立证据支持继续。</strong> 这四行也是下一次遇到训练异常时，最值得先去找的记录。</p></article><nav class="blog-next" aria-label="相邻文章"><a href="../qwen4-flash-next/index.html"><span>下一篇</span>从 Qwen3.8-Flash-Next 到 Qwen4：架构、效率与训练稳定性</a></nav><a class="blog-home" href="../../index.html#posts"><span aria-hidden="true">← </span>返回目录</a></main></div>
 <dialog id="image-viewer" class="image-viewer" aria-label="查看大图"><header class="viewer-head"><span class="viewer-label"></span><button type="button" data-close>关闭</button></header><div class="viewer-canvas" tabindex="0"></div></dialog><script>/* Offline reading: paper colour, native zoom, local scrolling and image detail. */
 (() => {
   'use strict';
@@ -5135,9 +5132,9 @@ function mountOutline(host, pane, visit) {
   const right = create('aside','wk-panel wk-right',
     '<div class="wk-cap"><strong>外观</strong><button type="button" class="wk-reset">重置</button>' + closeButton + '</div>' +
     '<div class="wk-options">' +
-    setting('tone','配色', [['auto','跟随系统'],['light','纯白'],['dark','纯黑']]) +
-    '<label class="wk-softness"><span>白底渐变</span><output></output>' +
-    '<input type="range" min="0" max="100" step="1" aria-label="白底渐变强度"></label>' +
+    setting('tone','配色', [['auto','跟随系统'],['light','浅色'],['dark','深色']]) +
+    '<label class="wk-softness"><span>背景渐变</span><output></output>' +
+    '<input type="range" min="0" max="100" step="1" aria-label="背景渐变强度"></label>' +
     setting('size','字号', [[15,'小'],[17,'标准'],[19,'大']]) +
     setting('measure','栏宽', [[760,'标准'],[940,'宽版']]) + '<div class="wk-actions"></div></div>');
   right.setAttribute('aria-label','外观');
@@ -5273,8 +5270,7 @@ function mountOutline(host, pane, visit) {
     outline?.sync();
   }
   function paint() {
-    const dark = setAppearance(prefs);
-    right.querySelector('.wk-softness').hidden = dark;
+    setAppearance(prefs);
     range.value = prefs.intensity;
     right.querySelector('output').textContent = prefs.intensity + '%';
     for (const b of right.querySelectorAll('button[data-pref]'))
