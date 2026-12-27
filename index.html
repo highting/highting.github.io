@@ -1,0 +1,963 @@
+<!doctype html>
+<html lang="zh-CN"><head><!-- reader-wiki:1 --><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>研究笔记 · highting</title><link rel="icon" href="data:,"><meta name="description" content="从一个具体问题出发，用可以复算的例子理解模型、数据和实验。">
+
+<style>.blog-navigation {
+  display:flex; align-items:center; justify-content:space-between; gap:12px;
+  border-bottom:1px solid var(--rule); font:500 15px/1.5 var(--sans);
+  color:var(--ink); overflow-wrap:anywhere;
+}
+.blog-navigation a, .blog-next a {color:inherit; text-decoration:none}
+[data-tone]::before {content:""; display:inline-block; width:7px; height:7px; margin:0 8px 2px 0; border-radius:50%; background:var(--blue)}
+[data-tone="1"]::before {background:#139789}
+[data-tone="2"]::before {background:#e58a38}
+.blog-navigation .blog-brand {
+  font:700 24px/1.25 Georgia,serif; letter-spacing:-.04em; min-width:0;
+  white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+}
+.blog-brand::after {content:""; display:inline-block; width:5px; height:5px; margin-left:3px; border-radius:50%; background:#139789}
+.blog-navigation a:is(:hover,:focus-visible), .blog-next a:is(:hover,:focus-visible) {color:var(--blue)}
+.blog-navigation a:focus-visible, .blog-next a:focus-visible {outline:2px solid var(--blue); outline-offset:4px}
+@media (max-width:529px) {
+  .blog-navigation {gap:8px}
+  .blog-navigation .blog-brand {font-size:clamp(18px,5.4vw,21px)}
+}
+* {box-sizing:border-box}
+[hidden] {display:none!important}
+body {
+  --paper:#fff; --ink:#1e242c; --muted:#576271; --rule:#e1e5e9; --blue:#2563eb;
+  --entry-rule:#cbd7e5; --entry-active:#82a5cf;
+  --serif:"Noto Serif SC","Songti SC","SimSun",serif;
+  --sans:Arial,"PingFang SC","Microsoft YaHei",sans-serif;
+  width:min(960px,92%); margin:0 auto; padding-bottom:72px; color:var(--ink);
+  background:var(--paper); font:16px/1.65 var(--sans); overflow-wrap:anywhere;
+}
+body[data-paper=cream] {--paper:#fbf7ee; --ink:#302d27; --muted:#6c6356; --rule:#ded7ca; --entry-rule:#d6cbb8; --entry-active:#ac9c82}
+body[data-paper=dark] {
+  color-scheme:dark; --paper:#101824; --ink:#edf3ff; --muted:#acbbd1; --rule:#2b3b51; --blue:#90b6ff;
+  --entry-rule:#425570; --entry-active:#7996bd;
+}
+h1,h2,p,ul {margin:0; padding:0}
+button,input {font:inherit; color:inherit; background:none; border:none; padding:0; min-width:0}
+button {cursor:pointer; overflow-wrap:anywhere}
+button:hover, button[aria-pressed=true] {color:var(--blue)}
+:is(a,button):focus-visible {outline:2px solid var(--blue); outline-offset:3px}
+:is(.blog-theme,.blog-tools,.blog-list) svg {display:block; flex:none; fill:none; stroke:currentColor; stroke-width:1.6; stroke-linecap:round}
+.blog-navigation {padding:17px 0}
+.blog-navigation nav {display:flex; align-items:center; gap:clamp(14px,3vw,36px); flex:none}
+.blog-theme {position:relative}
+.blog-theme > button {padding:7px; margin-right:-7px; display:block}
+#palette {
+  position:absolute; z-index:4; top:100%; right:0; width:108px; background:var(--paper);
+  border:1px solid var(--rule); border-radius:10px; padding:5px;
+}
+#palette button {display:block; width:100%; padding:8px; text-align:left}
+#palette button[aria-pressed=true]::after {content:"✓" / ""; float:right}
+.blog-hero {
+  display:grid; grid-template-columns:minmax(0,1fr) clamp(370px,45%,440px);
+  align-items:center; gap:16px; padding:18px 0;
+}
+.blog-intro h1 {font:700 clamp(28px,3vw,36px)/1.38 var(--serif); letter-spacing:-.02em; text-wrap:balance}
+.blog-intro p {margin-top:10px; color:var(--muted); line-height:1.8; text-wrap:pretty}
+.blog-library {display:inline-block;margin-bottom:10px;color:var(--blue);font-size:14px;text-decoration:none}
+.blog-library:hover {text-decoration:underline}
+#experiments {width:min(100%,660px); margin:48px auto 0; scroll-margin-top:24px}
+.blog-feature, .blog-feature-links {display:grid; grid-template-columns:minmax(0,1fr); position:relative; min-width:0}
+.blog-feature-links {margin-top:18px; text-wrap:balance}
+.blog-feature-links a {color:var(--blue); font-size:clamp(14px,1.28vw,15px); text-decoration:none; justify-self:start; align-self:start; line-height:1.7}
+.blog-feature-links a:hover, .blog-switch:hover {text-decoration:underline; text-underline-offset:4px}
+/* Both experiments reserve the same grid cell so switching never shifts the list. */
+.blog-demo, .blog-feature-links a {grid-area:1 / 1; min-width:0}
+.blog-demo[inert], .blog-feature-links a[inert] {visibility:hidden}
+.blog-switch {position:absolute; right:0; top:-4px; padding:6px 0; color:var(--blue); font-size:14px; z-index:1}
+.blog-switch:not([hidden]) ~ .blog-demo .lab-question {padding-right:78px}
+#posts {scroll-margin-top:16px; outline:none}
+.blog-tools, .blog-tools > div {display:flex; align-items:center; gap:0 clamp(18px,2.6vw,34px)}
+.blog-tools {justify-content:space-between; color:var(--muted)}
+.blog-tools > div {flex-wrap:wrap}
+.blog-tools button {padding:15px 0; border-bottom:2px solid transparent; margin-bottom:-1px}
+.blog-tools button[aria-pressed=true] {border-color:currentColor; font-weight:700}
+.blog-tools label {display:flex; align-items:center; gap:9px; font-size:14px; padding:6px 11px; flex:none; border:1px solid var(--rule); border-radius:8px}
+.blog-tools label:focus-within {border-color:var(--blue); color:var(--blue)}
+.blog-tools input {outline:none; color:var(--ink); width:9em}
+.blog-tools input::placeholder {color:var(--muted)}
+.blog-results {display:flex; align-items:center; gap:18px; padding:6px 0; color:var(--muted); font-size:14px}
+.blog-results button {color:var(--blue); padding:6px 0; text-decoration:underline; text-underline-offset:4px}
+kbd {padding:1px 6px; border:1px solid var(--rule); border-radius:4px; font:13px/1.4 monospace}
+.blog-list {display:grid; grid-template-columns:minmax(0,1fr); gap:12px; margin-top:12px; list-style:none; --stamp:42px}
+.blog-list.with-dates {--stamp:96px}
+.blog-list a {
+  display:grid; grid-template-columns:var(--stamp) minmax(0,1fr) fit-content(22%) 24px;
+  align-items:center; gap:20px; padding:14px 16px; text-decoration:none; color:var(--muted);
+  border:1px solid var(--entry-rule); border-radius:9px; background:var(--paper);
+}
+.blog-list h2 {font:700 clamp(20px,1.9vw,24px)/1.5 var(--serif); color:var(--ink); letter-spacing:-.015em; text-wrap:balance}
+.blog-list p {margin-top:6px; font-size:15px; line-height:1.75; text-wrap:pretty}
+.blog-stamp {font:14px/1.6 Consolas,monospace; align-self:start; padding-top:6px}
+.blog-category {font-size:14px}
+.blog-list a:is(:hover,:focus-visible) :is(h2,svg,.blog-stamp) {color:var(--blue)}
+.blog-list a.blog-returned {
+  background:color-mix(in srgb,var(--blue) 8%,var(--paper));
+  border-color:var(--blue);
+}
+.blog-list a:is(:hover,:focus-visible) {border-color:var(--entry-active)}
+.blog-list a.blog-returned h2 {color:var(--blue)}
+#posts > p {padding:48px 0; text-align:center; color:var(--muted)}
+@media (prefers-reduced-motion:no-preference) {
+  @keyframes blog-reveal {from {opacity:.45}}
+  .blog-switch.has-switched ~ .blog-demo:not([inert]) {animation:blog-reveal .2s ease-out}
+  .blog-list :is(h2,.blog-stamp), .blog-tools button, .blog-navigation a {transition:color .16s}
+}
+@media (max-width:760px) {
+  .blog-navigation {font-size:clamp(13px,3.65vw,14px); padding:9px 0}
+  .blog-navigation nav {gap:clamp(8px,3vw,20px)}
+  .blog-hero {grid-template-columns:minmax(0,1fr); gap:0; padding:14px 0 8px}
+  .blog-intro p {margin-top:4px; font-size:15px; line-height:1.6}
+  .blog-hero .reader-guide {max-width:460px; justify-self:center}
+  .blog-tools {flex-direction:column-reverse; align-items:stretch}
+  .blog-tools label {padding:5px 10px}
+  .blog-tools > div {column-gap:clamp(8px,3vw,22px)}
+  .blog-tools input {flex:1; font-size:16px}
+  .blog-tools button {font-size:clamp(13px,3.8vw,15px); padding:10px 0}
+  .blog-list a {grid-template-columns:auto minmax(0,1fr) 24px; gap:4px 14px; padding:12px}
+  .blog-list p {margin-top:4px; line-height:1.6}
+  .blog-stamp {padding:0; align-self:center}
+  .blog-list a div {grid-area:2 / 1 / 3 / -1}
+}
+@media (max-width:360px) {
+  .blog-navigation nav a span {display:none}
+  .blog-tools > div {column-gap:7px}
+  .blog-tools [data-tone]::before {margin-right:4px}
+}
+@media print {.blog-tools, .blog-theme, .blog-switch {display:none}}
+.blog-hero {display:block}/* Only included on an initial, text-only blog with no public posts. */
+body .blog-navigation, body .blog-tools, body .blog-results, body .blog-list,
+body[data-wiki=blog] > .wk-ui, body[data-wiki=blog] .blog-list {display:none!important}
+body > main:has(.cover-author), body[data-wiki=blog] > main:has(.cover-author) {
+  box-sizing:border-box;width:min(760px,100% - 48px);
+  margin-inline:auto;padding:clamp(28px,7vh,80px) 0;
+}
+.cover-author {
+  display:flex;align-items:center;justify-content:space-between;gap:1em;flex-wrap:wrap;
+  padding-bottom:16px;border-bottom:1px solid var(--wk-rule,#c7ced7);
+}
+.cover-author strong {font:600 18px/1.5 ui-monospace,monospace;letter-spacing:-.03em}
+.cover-author strong::after {
+  content:"";display:inline-block;width:.34em;height:.34em;border-radius:50%;
+  background:#139789;margin-left:.3em
+}
+.cover-author a {color:var(--wk-link,#235eaa);text-decoration:none;padding:8px 0}
+.cover-author a:is(:hover,:focus-visible) {text-decoration:underline;text-underline-offset:4px}
+body main:has(.cover-author) .blog-hero {
+  margin-top:clamp(68px,15vh,160px);padding:0 0 clamp(40px,9vh,86px);
+  border-bottom:1px solid var(--wk-rule,#c7ced7);
+}
+body main .cover-author + .blog-hero .blog-intro h1 {
+  font:700 clamp(42px,7.4vw,74px)/1.3 Georgia,"Songti SC",SimSun,serif;
+  margin:0 0 22px;letter-spacing:.04em;
+}
+body main .cover-author + .blog-hero .blog-intro p {
+  font-size:clamp(17px,2.25vw,21px);line-height:1.9;max-width:32em;text-wrap:balance;
+  color:var(--wk-muted,#505760)
+}
+body main:has(.cover-author) #posts [role=status] {
+  text-align:left;padding:18px 0;margin:0;font-size:14px;color:var(--wk-muted,#505760)
+}
+</style><link rel="canonical" href="https://highting.github.io/"><style>
+@media screen {
+/* The reading column is centered in the viewport. The two margins have equal widths. */
+html:has(body[data-wiki]) { background:#fff; scrollbar-gutter:auto; scroll-padding-top:16px }
+html:has(body[data-wiki][data-wk-tone=dark]) { background:#000; color-scheme:dark }
+body[data-wiki] {
+  --wk-paper:#fff; --wk-ink:#000; --wk-muted:#505760; --wk-rule:#c9cdd2;
+  --wk-wash:#f3f5f7; --wk-accent:#152e50; --wk-link:#28549b;
+  --wk-title:"Noto Serif SC","Source Han Serif SC","Songti SC","STSong","SimSun",serif;
+  --wk-sans:"Noto Sans SC","Noto Sans CJK SC","PingFang SC","Microsoft YaHei UI",system-ui,sans-serif;
+  --wk-foot:0px; --wk-room:calc((100vw - var(--wk-measure))/2);
+  --wk-gutter:clamp(28px,3vw,50px); --wk-side:clamp(174px,calc(var(--wk-room) - var(--wk-gutter) - 25px),238px);
+  --wk-edge:max(18px,calc(var(--wk-room) - var(--wk-gutter) - var(--wk-side)));
+  --wk-pad:clamp(16px,4.62vw,32px);
+  min-height:100dvh; background-color:var(--wk-paper); color:var(--wk-ink); color-scheme:light;
+  font-family:var(--wk-sans); isolation:isolate; overflow-wrap:anywhere;
+}
+body[data-wiki][data-wk-tone=dark] {
+  color-scheme:dark; --wk-paper:#000; --wk-ink:#fff; --wk-muted:#b1b5be; --wk-rule:#3b3e43;
+  --wk-wash:#131518; --wk-accent:#f4f6fa; --wk-link:#97b9f8;
+}
+body[data-wiki][data-wk-tone][data-paper] {
+  --paper:var(--wk-paper)!important; --canvas:var(--wk-paper); --ink:var(--wk-ink)!important;
+  --heading-ink:var(--wk-ink)!important; --muted:var(--wk-muted)!important; --quiet:var(--wk-muted);
+  --rule:var(--wk-rule)!important; --line:var(--wk-rule); --secondary:var(--wk-ink);
+  --accent:var(--wk-link)!important; --blue:var(--wk-link); --blue-dark:var(--wk-accent);
+  --accent-soft:var(--wk-wash)!important; --section-accent:var(--wk-link); --green:var(--wk-accent);
+  --surface:var(--wk-wash)!important; --soft:var(--wk-wash); --pale:var(--wk-wash);
+  --table-rule:var(--wk-rule); --table-strong:var(--wk-muted);
+  --selection-bg:color-mix(in srgb,var(--wk-link) 19%,var(--wk-paper)); --selection-ink:var(--wk-ink)
+}
+/* Only white paper has ambient light. Its main text area stays unpainted. */
+body[data-wiki][data-wk-tone=light]::after {
+  content:""; position:fixed; inset:0; z-index:-1; pointer-events:none; opacity:var(--wk-strength,.48);
+  --edge:clamp(22px,calc(var(--wk-room) - 5px),32vw);
+  background:
+    linear-gradient(90deg,#d5e4f6,transparent var(--edge),transparent calc(100% - var(--edge)),#d7efe9),
+    radial-gradient(ellipse 74vw 149px at 36% -24px,#dbe8fa,transparent),
+    radial-gradient(ellipse 34vw 135px at 100% 0,#ccece6,transparent);
+  mask-image:linear-gradient(#000 0,rgba(0,0,0,.54) 45%,rgba(0,0,0,.34) 92%,rgba(0,0,0,.47))
+}
+body[data-wiki][data-wk-tone=dark]::after { content:none; background:none }
+body[data-wiki][data-wk-tone=dark].has-progress::before { background:#fff }
+body[data-wiki] .wk-ui { font:400 14px/1.55 var(--wk-sans); color:var(--wk-ink) }
+body[data-wiki] .wk-ui[hidden],body[data-wiki] .wk-ui [hidden] { display:none!important }
+body[data-wiki] :is(.wk-cap,.wk-options) button {
+  font:inherit; background:none; color:inherit; border:none; cursor:pointer; margin:0
+}
+body[data-wiki] .wk-ui :is(a,button,input):focus-visible,body[data-wiki] button.wk-ui:focus-visible {
+  outline:2px solid var(--wk-link); outline-offset:2px
+}
+.wk-cap,.wk-close {display:flex; align-items:center}
+body[data-wiki] .wk-cap .wk-home {color:var(--wk-link); text-decoration:none; white-space:nowrap; font-size:13px}
+body[data-wiki] .wk-cap strong .wk-home {color:inherit; font:inherit}
+.wk-symbol,.wk-symbol svg {display:block; width:22px; height:22px; flex:none}
+.wk-symbol svg {stroke-width:1.6}
+.wk-actions {display:flex;flex-direction:column;align-items:flex-start;gap:2px;margin-top:20px}
+body[data-wiki] :is(.wk-open,.wk-focus,.wk-up,.wk-actions button) {
+  display:inline-flex;align-items:center;justify-content:center;gap:7px;
+  padding:0;cursor:pointer;border:0;box-shadow:none;border-radius:0;white-space:nowrap;
+  background:transparent; color:var(--wk-muted); text-decoration:none
+}
+body[data-wiki] .wk-actions button {min-height:36px;padding:0 2px;gap:9px}
+body[data-wiki] :is(.wk-cap a,.wk-cap button,.wk-open,.wk-focus,.wk-up):hover {
+  color:var(--wk-link); text-decoration:underline; text-underline-offset:4px
+}
+body[data-wiki] .wk-open {position:fixed; z-index:9; min-height:44px; min-width:44px; font-size:14px}
+.wk-open[data-panel=left] {left:var(--wk-edge)}
+.wk-open[data-panel=right] {right:var(--wk-edge)}
+.wk-open[data-panel=right] span:first-child {font:500 18px/1.2 Georgia,serif}
+.wk-open svg {width:20px;height:20px}
+body[data-wiki][data-wk-mode=wide] .wk-open {display:none}
+body[data-wk-mode=focus] > .wk-focus {position:fixed;top:30px;right:var(--wk-edge);min-height:42px;z-index:9}
+body[data-wk-mode=focus] .wk-open[data-panel=left] {top:30px}
+body[data-wk-mode=focus] .wk-open[data-panel=right] {display:none}
+body[data-wiki] .wk-panel {
+  display:flex; flex-direction:column; position:fixed; z-index:3;
+  width:var(--wk-side); top:38px; bottom:24px; min-width:0;
+  color:var(--wk-ink); font-size:14px; scrollbar-width:thin
+}
+.wk-left {left:var(--wk-edge)}
+body[data-wiki] > .wk-right {right:var(--wk-edge); bottom:200px}
+body[data-wiki][data-wk-roxy=off] > .wk-right {bottom:24px}
+body[data-wiki]:not([data-wk-mode=wide]) > .wk-panel { display:none }
+body[data-wiki].article-figure-busy > .wk-panel { z-index:0 }
+.wk-cap {flex:none; gap:8px; min-height:36px; padding-bottom:10px; border-bottom:1px solid var(--wk-rule)}
+.wk-cap strong {font-size:16px; font-weight:650; flex:1}
+body[data-wiki] .wk-context {
+  display:grid;gap:6px;max-height:24%;overflow:auto;flex:none;
+  padding:12px 0 4px;margin-top:12px;border-top:1px solid var(--wk-rule);font-size:13px;line-height:1.65
+}
+.wk-context .course-nav-pos {color:var(--wk-muted)}
+.wk-context a {color:var(--wk-link);text-decoration:none}
+.wk-context a:hover {text-decoration:underline}
+body[data-wiki] .wk-cap .wk-reset {font-size:13px; padding:2px 4px; color:var(--wk-link)}
+.wk-panel .wk-close { display:none }
+.wk-outline { min-height:0; flex:1; margin-top:12px }
+body[data-wiki] .wk-outline input {
+  border:1px solid var(--wk-rule); border-radius:4px; padding:7px 10px; margin-bottom:12px;
+  background:color-mix(in srgb,var(--wk-paper) 76%,transparent)
+}
+body[data-wiki] .wk-outline > ul { padding:1px 3px 20px 0 }
+body[data-wiki] .wk-outline li > a { padding-block:6px }
+body[data-wiki] .wk-outline li ul a {font-size:13px;line-height:1.6}
+body[data-wiki] .wk-outline :focus-visible {outline-offset:-2px}
+.wk-options,.wk-left > .nav,.wk-course-nav {overflow:auto; overscroll-behavior:contain; scrollbar-width:thin; min-height:0; padding:0 3px 5px}
+.wk-options fieldset { border:0; padding:0; min-width:0; margin:20px 0 0; }
+.wk-options legend {font:600 14px/1.5 var(--wk-sans); color:var(--wk-ink); padding:0; margin:0 0 9px}
+.wk-options button {display:flex;gap:10px; align-items:center; justify-content:center; min-height:34px}
+.wk-options .wk-tone {margin-top:15px}
+body[data-wiki] .wk-options .wk-tone button {width:100%; justify-content:flex-start; padding:5px 1px}
+.wk-tone button::before {
+  content:"";border:1px solid #969ba4; width:17px; height:17px; flex:none; border-radius:50%; background:#fff
+}
+.wk-tone button[value="dark"]::before { background:#000 }
+.wk-tone button[value="auto"]::before {background:linear-gradient(125deg,#fff 49%,#000 50%)}
+body[data-wiki] .wk-tone button[aria-pressed=true] {font-weight:600}
+.wk-tone button[aria-pressed=true]::after {
+  content:"";margin-left:auto;width:9px;height:5px;border:solid var(--wk-link);border-width:0 0 2px 2px;transform:rotate(-45deg);margin-right:6px
+}
+body[data-wiki] .wk-tone button:hover {color:var(--wk-link)}
+.wk-softness {display:grid; grid-template-columns:1fr auto; gap:4px 10px; color:var(--wk-muted); font-size:13px; margin-top:10px}
+.wk-softness output {font-variant-numeric:tabular-nums}
+.wk-softness input {width:100%; min-width:0; grid-column:1/-1; cursor:pointer; accent-color:var(--wk-link); margin:0; height:22px}
+.wk-options :is(.wk-size,.wk-measure)>div {display:flex;gap:0}
+body[data-wiki] .wk-options :is(.wk-size,.wk-measure) button {
+  font-size:13px; flex:1; padding:3px 1px; border:1px solid var(--wk-rule); margin-left:-1px; min-width:0;
+  color:var(--wk-muted);background:color-mix(in srgb,var(--wk-paper) 56%,transparent)
+}
+.wk-options :is(.wk-size,.wk-measure) button:first-child {margin-left:0;border-radius:4px 0 0 4px}
+.wk-options :is(.wk-size,.wk-measure) button:last-child {border-radius:0 4px 4px 0}
+body[data-wiki] .wk-options :is(.wk-size,.wk-measure) button[aria-pressed=true] {
+  border-color:var(--wk-link); z-index:1; background:color-mix(in srgb,var(--wk-link) 8%,var(--wk-paper)); color:var(--wk-link);font-weight:600
+}
+body[data-wiki] .wk-options :is(.wk-size,.wk-measure) button:hover {color:var(--wk-link);background:var(--wk-wash)}
+body[data-wiki] .wk-drawer {
+  position:fixed; inset:0 auto 0 0; padding:0; margin:0; border:0; background:var(--wk-paper);
+  max-width:none; max-height:none; width:min(342px,calc(100vw - 38px)); height:100dvh
+}
+.wk-drawer:not([open]) {display:none}
+body[data-wiki] .wk-drawer[data-side=right] {inset:0 0 0 auto}
+.wk-drawer::backdrop {background:rgba(0,0,0,.32)}
+body[data-wiki] .wk-drawer .wk-panel {position:static; width:100%; height:100%; padding:16px 20px}
+.wk-drawer .wk-panel .wk-close {display:flex; padding:8px}
+.wk-drawer .wk-outline input {font-size:16px}
+.wk-drawer .wk-tone button {min-height:42px}
+body[data-wiki] .wk-up {
+  position:fixed; z-index:9; left:var(--wk-edge); bottom:14px;
+  min-width:62px;height:42px;font-size:13px;font-variant-numeric:tabular-nums
+}
+.wk-up::after {
+  content:"";position:absolute;bottom:4px;inset-inline:3px;height:2px;
+  background:linear-gradient(to right,var(--wk-link) var(--wk-progress),var(--wk-rule) var(--wk-progress))
+}
+body[data-wiki]:has(> .wk-up:not([hidden])) > .wk-left {bottom:64px}
+body[data-wiki][data-wk-compact] {--wk-foot:48px}
+body[data-wiki][data-wk-compact][data-wk-roxy=on] {--wk-foot:64px}
+body[data-wiki][data-wk-compact] .wk-open {bottom:calc((var(--wk-foot) - 44px)/2)}
+body[data-wiki][data-wk-compact] .wk-open[data-panel=left] {left:var(--wk-pad)}
+body[data-wiki][data-wk-compact] .wk-open[data-panel=right] {right:var(--wk-pad)}
+body[data-wiki][data-wk-compact][data-wk-roxy=on] .wk-open[data-panel=right] {right:82px}
+body[data-wiki][data-wk-compact] .wk-up {left:calc(var(--wk-pad) + 69px);bottom:calc((var(--wk-foot) - 42px)/2)}
+body[data-wiki][data-wk-compact]:not([data-wiki=article]) > main {
+  clip-path:inset(-5px -8px calc(100% - 100dvh + var(--wk-foot) - var(--wk-offset,0px)) -8px)
+}
+body[data-wiki] > .reader-dock,body[data-wiki] > .toc,body[data-wiki] .document > .reader-return {display:none!important}
+body:not([data-wiki]) > .reader-guide {display:none}
+body[data-wiki=article] .document > .blog-navigation {display:none}
+body[data-wiki=article] .blog-navigation + .masthead {display:flex;flex-direction:column}
+body[data-wiki=article] .blog-navigation + .masthead .reading-controls {order:1;margin-top:10px}
+body[data-wiki=article] .blog-navigation + .masthead .eyebrow {margin:0}
+body[data-wiki=article] .wk-companion .guide-hint {display:none}
+body[data-wiki=article] .reading-page .prose .lead {font-weight:400}
+body[data-wiki=article][data-layout] > .reading-page {
+  margin:0 0 var(--wk-foot) !important; background:none!important;
+  scrollbar-gutter:stable both-edges; min-height:0;
+}
+body[data-wiki=article][data-layout] > .reading-page .document {
+  width:min(calc(100% - 2 * var(--wk-pad)),var(--wk-measure))!important;
+  margin:0 auto; padding:33px 0 88px
+}
+body[data-wiki=article][data-layout] .document .masthead h1,
+body[data-wiki] .wrap .hero h1 {
+  color:var(--wk-ink); font:700 clamp(27px,2.45vw,34px)/1.42 var(--wk-title);
+  letter-spacing:-.012em; text-wrap:balance; margin:0; word-break:normal; overflow-wrap:anywhere;
+}
+body[data-wiki=article] .document .masthead h1 {padding-bottom:10px; border-bottom:1px solid var(--wk-rule)}
+body[data-wiki=article] .document .masthead .subtitle {margin:11px 0 0;font-size:14px;color:var(--wk-muted)}
+body[data-wiki=article] .reading-page .prose h2 {border:0;padding:0 0 8px!important;margin-top:40px;border-bottom:1px solid var(--wk-rule);font:700 max(23px,1.42em)/1.48 var(--wk-title)}
+body[data-wiki=article][data-layout] .reading-page .prose h2 {
+  position:relative;scroll-margin-top:20px
+}
+body[data-wiki=article][data-layout] .reading-page .prose h2::before {
+  content:"";position:absolute;left:-13px!important;top:.28em!important;
+  width:3px!important;height:.95em!important;background:var(--wk-link)!important
+}
+body[data-wiki=article] .reading-page .prose h3 {font-size:max(19px,1.14em);line-height:1.55}
+body[data-wiki=article] :is(.prose,.prose .lead) {color:var(--wk-ink)}
+body[data-wiki=article] .reading-page .prose a {color:var(--wk-link);text-decoration:none}
+body[data-wiki=article] .reading-page .prose a:hover {text-decoration:underline}
+body[data-wiki=article] .reading-page .prose h2 + h3 {margin-top:20px}
+body[data-wiki=article] .prose > nav.course-nav-top {display:none}
+body[data-wiki=article] .prose .figure-trigger > img {background:white}
+body[data-wiki=article] .reading-page .prose .paper-overview {border-color:var(--wk-link)}
+body[data-wiki=article] .reading-page :is(figure,.table-wrap,pre,.equation) {min-width:0}
+body[data-wiki=article] .reading-page .prose .reader-section-number {color:var(--wk-muted)}
+body[data-wiki=article][data-wk-tone=dark] .reading-page .prose .figure-hover-active .figure-trigger > img {background:white}
+body[data-wiki] .reader-block-action[data-copy-edge],body[data-wiki] .reader-copy[data-copy-edge] {z-index:12}
+body[data-wiki]:not([data-wiki=article]) {padding:0 0 var(--wk-foot); margin:0; width:auto}
+body[data-wiki] > main.wrap {width:min(calc(100% - 2 * var(--wk-pad)),var(--wk-measure));margin:0 auto; padding:31px 0 28px}
+@media (max-width:760px) {
+  .wk-options .wk-measure {display:none}
+  body[data-wiki] {--wk-edge:14px}
+  body[data-wiki=article][data-layout] > .reading-page .document,body[data-wiki] > main.wrap {padding-top:22px}
+  body[data-wiki=article][data-layout] .document .masthead h1,body[data-wiki] .wrap .hero h1 {font-size:clamp(24px,6.6vw,28px)}
+}
+@media (max-width:480px) {
+  body[data-wiki=article][data-layout] > .reading-page {scrollbar-gutter:auto}
+  body[data-wiki] {--wk-pad:18px}
+  .wk-open[data-panel=right] span:last-child {display:none}
+  body[data-wiki][data-wk-compact] .wk-up {left:78px; min-width:54px; gap:2px}
+  body[data-wiki] .wk-panel {font-size:15px}
+  body[data-wiki=article] .document .masthead .subtitle{font-size:14px;line-height:1.7}
+  body[data-wiki=article] .reading-page .prose h2 {font-size:max(21px,1.24em)}
+}
+
+body[data-wiki=blog] .blog-navigation {display:none}
+body[data-wiki=blog] > main {
+  width:min(calc(100% - 2 * var(--wk-pad)),var(--wk-measure)); margin-inline:auto; padding:32px 0
+}
+body[data-wiki=blog] .blog-hero {display:block;padding:0 0 24px}
+body[data-wiki=blog] .blog-hero h1 {font:700 clamp(27px,2.45vw,34px)/1.4 var(--wk-title)}
+body[data-wiki=blog] .blog-hero p {margin:8px 0 0}
+body[data-wiki=blog] .blog-tools {display:block}
+body[data-wiki=blog] .blog-tools[hidden] {display:none}
+body[data-wiki=blog] .blog-tools label {max-width:390px;border-radius:4px;background:var(--wk-paper)}
+body[data-wiki=blog] .blog-tools input {flex:1; min-width:0; font-size:16px}
+body[data-wiki=blog] .blog-list {gap:0;border-top:1px solid var(--wk-ink);margin:24px 0 0}
+body[data-wiki=blog] .blog-list a {padding:18px 0;border:0;border-bottom:1px solid var(--wk-rule); border-radius:0;background:none}
+body[data-wiki=blog] .blog-list h2 {text-wrap:pretty;color:var(--wk-link);font-size:calc(var(--reader-size) + 3px)}
+body[data-wiki=blog] .blog-list p {font-size:calc(var(--reader-size) - 1px)}
+body[data-wiki=blog] .blog-list a.blog-returned {background:var(--wk-wash)}
+body[data-wiki=blog] .blog-list a:hover h2 {text-decoration:underline}
+body[data-wiki=blog] .wk-blog-topics {display:grid;gap:3px;margin-top:12px;overflow:auto}
+body[data-wiki=blog] .wk-blog-topics button {padding:8px 10px;border-left:2px solid transparent;text-align:left;color:var(--wk-link)}
+body[data-wiki=blog] .wk-blog-topics button[aria-pressed=true] {border-color:currentColor;color:var(--wk-ink);font-weight:600}
+.wk-blog-links {margin-top:18px; border-top:1px solid var(--wk-rule); padding:12px 8px;display:grid;gap:10px}
+.wk-blog-links a {color:var(--wk-link);text-decoration:none}
+.wk-blog-links a:hover,.wk-blog-topics button:hover {text-decoration:underline}
+
+}
+@media print {.wk-ui{display:none!important}}
+</style></head>
+<body data-paper="white">
+<script>try {const p=localStorage.getItem('craft-paper'); if(['cream','dark'].includes(p)) document.body.dataset.paper=p} catch {}</script>
+<header class="blog-navigation"><a class="blog-brand" href="index.html" title="highting">highting</a>
+<nav aria-label="站点"><a href="#posts">文章</a><a href="https://github.com/highting">GitHub <span aria-hidden="true">↗</span></a>
+<div class="blog-theme" hidden>
+<button aria-label="配色" aria-expanded="false" aria-controls="palette">
+<svg width="21" height="21" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/>
+<path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg></button>
+<div id="palette" role="group" aria-label="配色" hidden>
+<button data-value="white">白色</button><button data-value="cream">米色</button><button data-value="dark">深色</button>
+</div></div></nav></header>
+<main><div class="cover-author"><strong>highting</strong><a href="https://github.com/highting">GitHub <span aria-hidden="true">↗</span></a></div><div class="blog-hero"><div class="blog-intro"><h1>研究笔记</h1>
+<p>从一个具体问题出发，用可以复算的例子理解模型、数据和实验。</p></div></div>
+<section id="posts" aria-label="文章" tabindex="-1">
+<div class="blog-tools" hidden><div role="group" aria-label="文章分类">
+<button aria-pressed="true" data-category="">全部文章</button></div>
+<label><svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true">
+<circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+<input type="search" placeholder="搜索文章" aria-label="搜索文章" aria-keyshortcuts="/" enterkeyhint="go"><kbd aria-hidden="true">/</kbd></label></div>
+<div class="blog-results" hidden><span></span><button type="button">清空条件</button></div>
+<ul class="blog-list"></ul>
+<p role="status">还没有公开文章。</p>
+</section></main>
+<script>(() => {
+  // A standalone site has no link to a private library. Only expose the directory
+  // that just led to this local copy, and never carry it to the published version.
+  if (location.protocol === 'file:') {
+    try {
+      const key = 'reader:parent:' + location.pathname;
+      const raw = sessionStorage.getItem(key);
+      if (raw) {
+        const url = new URL(raw);
+        if (url.protocol === 'file:' && url.host === location.host &&
+            url.pathname.endsWith('/index.html') && location.pathname.startsWith(new URL('.',url).pathname) &&
+            location.pathname !== url.pathname) {
+          const a = document.createElement('a');
+          a.className = 'blog-library';
+          a.textContent = '← 阅读目录';
+          a.href = url.href;
+          a.addEventListener('click', () => {
+            try { sessionStorage.setItem('reader:last:'+url.pathname,JSON.stringify({page:location.pathname,returning:true})); }
+            catch {}
+          });
+          document.querySelector('.blog-intro').prepend(a);
+        }
+      }
+    } catch {}
+  }
+  const switcher = document.querySelector('.blog-switch');
+  if (switcher) {
+    const entries = document.querySelectorAll('.blog-demo, .blog-feature-links a');
+    switcher.addEventListener('click', () => {
+      switcher.classList.add('has-switched');
+      for (const entry of entries) entry.toggleAttribute('inert');
+    });
+    switcher.hidden = false;
+  }
+  const theme = document.querySelector('.blog-theme');
+  const toggle = theme.querySelector('button');
+  const palette = document.getElementById('palette');
+  const options = [...palette.querySelectorAll('button')];
+  function syncPaper() {
+    for (const option of options) {
+      option.setAttribute('aria-pressed', String(option.dataset.value === document.body.dataset.paper));
+    }
+  }
+  function showPalette(open) {
+    palette.hidden = !open;
+    toggle.setAttribute('aria-expanded', String(open));
+  }
+  toggle.addEventListener('click', () => showPalette(palette.hidden));
+  for (const option of options) {
+    option.addEventListener('click', () => {
+      document.body.dataset.paper = option.dataset.value;
+      try { localStorage.setItem('craft-paper', option.dataset.value); } catch {}
+      syncPaper();
+      showPalette(false);
+      toggle.focus();
+    });
+  }
+  document.addEventListener('click', event => {
+    if (!theme.contains(event.target)) showPalette(false);
+  });
+  theme.addEventListener('focusout', event => {
+    if (!theme.contains(event.relatedTarget)) showPalette(false);
+  });
+  syncPaper();
+  theme.hidden = false;
+
+  const tools = document.querySelector('.blog-tools');
+  const search = tools.querySelector('input');
+  const buttons = [...tools.querySelectorAll('button')];
+  const rows = [...document.querySelectorAll('.blog-list li')];
+  const normalize = value => value.normalize('NFKC').toLowerCase();
+  const contents = rows.map(row => normalize(row.textContent));
+  const status = document.querySelector('#posts > [role=status]');
+  const results = document.querySelector('.blog-results');
+  const stateKey = 'reader:blog:' + location.pathname.slice(0, location.pathname.lastIndexOf('/') + 1);
+  const lastKey = 'reader:last:' + document.querySelector('.blog-brand').pathname;
+  let category = '';
+  function filter() {
+    for (const item of buttons) item.setAttribute('aria-pressed', String(item.dataset.category === category));
+    const terms = normalize(search.value).match(/\S+/g) || [];
+    for (const [index, row] of rows.entries()) {
+      row.hidden = (category && row.dataset.category !== category) ||
+        !terms.every(term => contents[index].includes(term));
+    }
+    const count = rows.filter(row => !row.hidden).length;
+    status.hidden = count > 0;
+    results.hidden = !rows.length || (!category && !search.value);
+    results.querySelector('span').textContent = count + ' 篇文章';
+    document.dispatchEvent(new CustomEvent('reader:filter'));
+  }
+  function save(page) {
+    const state = {category, query: search.value, page};
+    try { sessionStorage.setItem(stateKey, JSON.stringify(state)); } catch {}
+  }
+  function update() {
+    filter();
+    save();
+  }
+  document.addEventListener('click', event => {
+    const link = event.target.closest('a');
+    if (!link || !rows.some(row => row.querySelector('a').pathname === link.pathname)) return;
+    save(link.pathname);
+  });
+  function restore() {
+    let last, state;
+    try {
+      state = JSON.parse(sessionStorage.getItem(stateKey));
+    } catch {}
+    if (typeof state?.query === 'string') {
+      category = buttons.some(item => item.dataset.category === state.category) ? state.category : '';
+      search.value = state.query;
+    }
+    filter();
+    try {
+      last = JSON.parse(sessionStorage.getItem(lastKey));
+      if (last?.returning !== true) return;
+      sessionStorage.removeItem(lastKey);
+    } catch { return; }
+    // A neighboring post can fall outside the original filters.
+    const visible = rows.filter(row => !row.hidden).map(row => row.querySelector('a'));
+    const link = visible.find(a => a.pathname === last.page) || visible.find(a => a.pathname === state?.page);
+    if (!link) return;
+    link.classList.add('blog-returned');
+    // Let native #posts navigation finish before positioning the selected row.
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+      link.focus({preventScroll:true});
+      link.scrollIntoView({block:'center', behavior:'instant'});
+    }));
+  }
+  for (const button of buttons) {
+    button.addEventListener('click', () => {
+      category = button.dataset.category;
+      update();
+    });
+  }
+  results.querySelector('button').addEventListener('click', () => {
+    category = '';
+    search.value = '';
+    update();
+    search.focus();
+  });
+  search.addEventListener('input', update);
+  if (rows.length) tools.hidden = false;
+  filter();
+  document.addEventListener('keydown', event => {
+    if (event.defaultPrevented || event.isComposing || event.keyCode === 229 ||
+        event.ctrlKey || event.altKey || event.metaKey || event.target.closest('.blog-demo, .guide-pick')) return;
+    if (event.key === 'Enter' && event.target === search) {
+      event.preventDefault();
+      rows.find(row => !row.hidden)?.querySelector('a').click();
+    } else if (event.key === 'Escape' && !palette.hidden) {
+      showPalette(false);
+      toggle.focus();
+    } else if (event.key === 'Escape' && search.value) {
+      event.preventDefault();
+      search.value = '';
+      update();
+    } else if (event.key === '/' && event.target !== search && !tools.hidden) {
+      event.preventDefault();
+      search.focus();
+    }
+  });
+  window.addEventListener('pageshow', () => {
+    try {
+      const paper = localStorage.getItem('craft-paper');
+      if (options.some(item => item.dataset.value === paper)) document.body.dataset.paper = paper;
+    } catch {}
+    syncPaper();
+    restore();
+  });
+})();
+</script><script>
+(() => {
+  'use strict';
+  const meta = {"kind": "blog", "purpose": "blog"};
+  function readerGlyph(kind) {
+  // These interface signs identify the page function. The tab uses the shared portrait.
+  const signs = {
+    catalog: 'M3 4h4v16H3zM10 4h3v16h-3zM15.5 5l3.3-1 3.5 15-3.4 1zM3 8h4M10 16h3',
+    article: 'M12 6Q8 3 2 4v15q6-1 10 2 4-3 10-2V4q-6-1-10 2Zm0 0v15M5 8q2-.1 4 1m-4 3q2-.1 4 1',
+    paper: 'M5 3h10l4 4v14H5zM14 3v5h5M8 12h8M8 15h8M8 18h5',
+    course: 'm2 9 10-5 10 5-10 5zM6 11v6q6 4 12 0v-6M22 9v7',
+    lesson: 'M3 4h18v13H3zM8 21l4-4 4 4M7 9h5M7 12h8',
+    assignment: 'M9 4H5v17h14V4h-4M9 3h6v4H9zm-1 11 3 3 5-6',
+    blog: 'M4 20h5L21 8l-5-5L4 15zM13 6l5 5M4 15l5 5M13 20h8',
+    prototype: 'M2 4h20v3H2zm2 3v10h16V7m-8 10v4m-4 0h8M8 14l3-3 3 2 3-3',
+    portrait: 'M6 2h13v18H6zM3 6v16h12M9 6h7M9 9h5m-5 7 3-3 2 2 2-2',
+    resume: 'M2 5h20v15H2zM10 10a2 2 0 1 1-4 0 2 2 0 1 1 4 0Zm-6 7q4-6 8 0M14 10h5m-5 4h4',
+    figure: 'M3 3v17h18M7 16v-4m5 4V7m5 9V4',
+    samples: 'M3 3h7v7H3zm11 0h7v7h-7zM3 14h7v7H3zm11 0h7v7h-7z'
+  };
+  return '<svg class="reader-glyph" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="' +
+    (signs[kind] || signs.article) + '"/></svg>';
+}
+
+  function mountBlog(host, visit) {
+  const topics = document.querySelector('.blog-tools > div');
+  topics.classList.add('wk-blog-topics');
+  host.append(topics);
+  topics.addEventListener('click', e => {
+    if (!e.target.closest('button')) return;
+    visit();
+    window.scrollTo({top:0,behavior:'instant'});
+  });
+  const links = document.querySelector('.blog-navigation nav');
+  const extra = document.createElement('div');
+  extra.className = 'wk-blog-links';
+  for (const a of links.querySelectorAll('a')) extra.append(a);
+  extra.addEventListener('click', visit);
+  host.append(extra);
+  document.querySelector('.wk-home').addEventListener('click', () => {
+    document.querySelector('.blog-results button').click();
+  });
+}
+
+  // Text-only guide area.
+
+  const body = document.body;
+  const pane = document.querySelector('body > .reading-page');
+  const originalReturn = document.querySelector('.reader-dock .reader-up[data-direct],.reader-return a,.course-nav-top a[href],.topline a[href]:not([href^="#"]),.document .blog-navigation a[href$="#posts"]');
+  const isArticle = Boolean(pane);
+  const isCourse = meta.kind === 'course';
+  const isBlog = meta.kind === 'blog';
+  const purpose = document.querySelector('[data-purpose]') ? 'samples'
+    : meta.purpose === 'article' && document.querySelector('nav[aria-label="课程翻页"]') ? 'lesson' : meta.purpose;
+  const book = readerGlyph(purpose);
+  const key = 'reader.wiki.appearance.1';
+  const system = matchMedia('(prefers-color-scheme: dark)');
+  const defaults = {tone:'auto', intensity:48, size:17, measure:760};
+  function saved() {
+    let stored;
+    try { stored = JSON.parse(localStorage.getItem(key)); } catch {}
+    const state = {...defaults};
+    if (['auto','light','dark'].includes(stored?.tone)) state.tone = stored.tone;
+    if ([15,17,19].includes(stored?.size)) state.size = stored.size;
+    if ([760,940].includes(stored?.measure)) state.measure = stored.measure;
+    if (Number.isInteger(stored?.intensity) && stored.intensity >= 0 && stored.intensity <= 100)
+      state.intensity = stored.intensity;
+    return state;
+  }
+  let prefs = saved(), focused = false, outline, opener, frame;
+  const icon = d => '<svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="' + d + '"/></svg>';
+  const create = (tag, name, html) => {
+    const node = document.createElement(tag);
+    node.className = 'wk-ui ' + name;
+    node.innerHTML = html;
+    return node;
+  };
+  const contents = isArticle ? '本页目录' : isCourse ? '课程导航' : '主题';
+  const route = originalReturn?.matches('.reader-up[data-direct]') ? '返回结果'
+    : isArticle ? (originalReturn ? '返回目录' : '回到开头')
+    : isCourse ? (originalReturn ? '全部课程' : '课程首页')
+    : isBlog ? '文章目录' : purpose === 'samples' ? '模板目录' : '阅读目录';
+  const home = create('a','wk-home',route);
+  home.href = originalReturn?.getAttribute('href') || '#';
+  if (!originalReturn) home.addEventListener('click', e => {
+    if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+    e.preventDefault();
+    if (isArticle) body.querySelector('.reader-top').click();
+    else {
+      body.querySelector('.nav button')?.click();
+      const search = document.getElementById('catalog-filter');
+      if (search?.value) { search.value=''; search.dispatchEvent(new Event('input')); }
+      window.scrollTo({top:0,behavior:'instant'});
+    }
+  });
+  if (originalReturn) home.addEventListener('click', event => {
+    if (event.metaKey || event.ctrlKey || event.altKey || event.shiftKey || event.button) return;
+    event.preventDefault();
+    originalReturn.click();
+  });
+  // A tab keeps the same portrait when a page is copied without its asset folder.
+  const favicon = document.querySelector('link[rel=icon]');
+  const fallback = "";
+  if (favicon && fallback) {
+    const check = new Image();
+    check.onerror = () => { favicon.href = fallback; };
+    check.src = favicon.href;
+  }
+
+  const closeButton = '<button type="button" class="wk-close" aria-label="关闭面板">' + icon('m6 6 12 12M18 6 6 18') + '</button>';
+  const left = create('nav','wk-panel wk-left',
+    '<div class="wk-cap"><span class="wk-symbol" aria-hidden="true">' + book + '</span><strong>' + contents + '</strong>' + closeButton + '</div>' +
+    (isArticle ? '<div class="wk-outline"></div>' : ''));
+  left.setAttribute('aria-label', contents);
+  const caption = left.querySelector('strong');
+  if (originalReturn || isArticle) caption.after(home);
+  else caption.replaceChildren(home);
+  const courseNav = pane?.querySelector('.course-nav-top');
+  if (courseNav) {
+    const context = create('div','wk-context','');
+    const where = courseNav.querySelector('.course-nav-pos');
+    if (where) context.append(where.cloneNode(true));
+    for (const link of courseNav.querySelectorAll('.course-nav-links:last-child a:not([href^="#"])')) {
+      context.append(link.cloneNode(true));
+    }
+    if (context.childElementCount) left.append(context);
+  }
+  const setting = (name, title, choices) => '<fieldset class="wk-' + name + '"><legend>' + title + '</legend><div>' +
+    choices.map(([value,label]) => '<button type="button" aria-pressed="false" data-pref="' + name +
+      '" value="' + value + '">' + label + '</button>').join('') + '</div></fieldset>';
+  const right = create('aside','wk-panel wk-right',
+    '<div class="wk-cap"><strong>外观</strong><button type="button" class="wk-reset">重置</button>' + closeButton + '</div>' +
+    '<div class="wk-options">' +
+    setting('tone','配色', [['auto','跟随系统'],['light','纯白'],['dark','纯黑']]) +
+    '<label class="wk-softness"><span>白底渐变</span><output></output>' +
+    '<input type="range" min="0" max="100" step="1" aria-label="白底渐变强度"></label>' +
+    setting('size','字号', [[15,'小'],[17,'标准'],[19,'大']]) +
+    setting('measure','栏宽', [[760,'标准'],[940,'宽版']]) + '<div class="wk-actions"></div></div>');
+  right.setAttribute('aria-label','外观');
+  const drawer = create('dialog','wk-drawer','');
+  const panels = {left, right};
+  const actions = right.querySelector('.wk-actions');
+  const focusButton = create('button','wk-focus',
+    icon('M3 9V4h5m8 0h5v5m0 6v5h-5M8 20H3v-5') + '<span>专注阅读</span>');
+  focusButton.type = 'button';
+  actions.append(focusButton);
+  const openers = {
+    left: create('button','wk-open',book + '<span>' + (isArticle || isCourse ? '目录' : '分类') + '</span>'),
+    right: create('button','wk-open','<span aria-hidden="true">Aa</span><span>外观</span>')
+  };
+  for (const [name, button] of Object.entries(openers)) {
+    button.type = 'button';
+    button.dataset.panel = name;
+    button.setAttribute('aria-haspopup','dialog');
+    button.setAttribute('aria-label',name === 'left' ? contents : '外观');
+    button.setAttribute('aria-expanded','false');
+    button.addEventListener('click',() => openPanel(name));
+  }
+  const range = right.querySelector('input');
+  const top = create('button','wk-up',icon('M12 20V4m-7 7 7-7 7 7') + '<span></span>');
+  top.type = 'button';
+  top.hidden = true;
+  top.setAttribute('aria-label','回到开头');
+  body.prepend(left, right, openers.left, openers.right);
+  body.append(drawer, top);
+  body.dataset.wiki = meta.kind;
+  if (isCourse) outline = mountCourse(left, () => dismiss(false));
+  else if (isBlog) mountBlog(left, () => dismiss(false));
+  else if (!isArticle) mountDirectory(left, () => dismiss(false));
+  function dismiss(restore = true) {
+    if (!drawer.open) return;
+    const panel = drawer.firstElementChild;
+    drawer.close();
+    if (panel) body.append(panel);
+    opener?.setAttribute('aria-expanded','false');
+    if (restore) opener?.focus({preventScroll:true});
+    opener = null;
+  }
+  function openPanel(which) {
+    if (body.dataset.wkMode === 'wide') {
+      if (which === 'left') outline?.focus();
+      return;
+    }
+    if (drawer.open) dismiss(false);
+    const panel = panels[which];
+    opener = openers[which];
+    opener.setAttribute('aria-expanded','true');
+    drawer.setAttribute('aria-label',panel.getAttribute('aria-label'));
+    drawer.dataset.side = which;
+    drawer.append(panel);
+    drawer.showModal();
+    if (which === 'left' && outline) {
+      outline.sync();
+      if (matchMedia('(pointer:fine)').matches) outline.focus();
+    } else panel.querySelector('.wk-close').focus({preventScroll:true});
+  }
+  if (isArticle) {
+    outline = mountOutline(left.querySelector('.wk-outline'), pane, () => {
+      if (!drawer.open) return;
+      dismiss(false);
+      if (location.hash.length > 1) {
+        let target;
+        try { target = document.getElementById(decodeURIComponent(location.hash.slice(1))); } catch {}
+        if (target && pane.contains(target)) {
+          target.focus({preventScroll:true});
+          target.scrollIntoView({behavior:'instant'});
+        }
+      }
+    });
+  }
+  for (const panel of [left,right]) panel.querySelector('.wk-close').addEventListener('click', () => dismiss());
+  drawer.addEventListener('cancel', e => { e.preventDefault(); dismiss(); });
+  drawer.addEventListener('click', e => { if (e.target === drawer) dismiss(); });
+  drawer.addEventListener('keydown', e => {
+    // Only the open drawer may act on Escape or search shortcuts.
+    if (e.isComposing || !['Escape','/'].includes(e.key)) return;
+    e.stopPropagation();
+    if (e.key === 'Escape' && !e.defaultPrevented) {
+      e.preventDefault();
+      dismiss();
+    }
+  });
+  document.addEventListener('keydown', e => {
+    if (e.isComposing || e.defaultPrevented || document.querySelector('#image-viewer[open]')) return;
+    if (isArticle && e.altKey && !e.metaKey && !e.ctrlKey && e.code === 'KeyM') {
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      if (drawer.open && drawer.dataset.side === 'left') dismiss();
+      else openPanel('left');
+    }
+  },true);
+  function updateLayout() {
+    const enough = innerWidth >= prefs.measure + 448;
+    if (!enough) focused = false;
+    const next = !enough ? 'compact' : focused ? 'focus' : 'wide';
+    if (next === 'wide') dismiss(false);
+    body.dataset.wkMode = next;
+    body.toggleAttribute('data-wk-compact', next === 'compact');
+    focusButton.hidden = !enough;
+    if (focused && focusButton.parentElement !== body) body.append(focusButton);
+    else if (!focused && focusButton.parentElement !== actions) actions.prepend(focusButton);
+    focusButton.setAttribute('aria-pressed',String(focused));
+    focusButton.querySelector('span').textContent = focused ? '显示侧栏' : '专注阅读';
+    outline?.sync();
+  }
+  function paint() {
+    const dark = prefs.tone === 'dark' || (prefs.tone === 'auto' && system.matches);
+    body.dataset.wkTone = dark ? 'dark' : 'light';
+    body.dataset.paper = dark ? 'dark' : 'white';
+    body.style.setProperty('--wk-strength', String(prefs.intensity/100));
+    right.querySelector('.wk-softness').hidden = dark;
+    range.value = prefs.intensity;
+    right.querySelector('output').textContent = prefs.intensity + '%';
+    for (const b of right.querySelectorAll('button[data-pref]'))
+      b.setAttribute('aria-pressed',String(String(prefs[b.dataset.pref]) === b.value));
+  }
+  function apply() {
+    paint();
+    body.style.setProperty('--wk-measure',prefs.measure + 'px');
+    body.style.setProperty('--layout-text',prefs.measure + 'px');
+    body.style.setProperty('--reader-size',prefs.size + 'px');
+    updateLayout();
+  }
+  function save() {
+    try { localStorage.setItem(key, JSON.stringify(prefs)); } catch {}
+  }
+  function setPrefs(next) {
+    const reflow = prefs.size !== next.size || prefs.measure !== next.measure;
+    prefs = next;
+    save();
+    if (!reflow) { paint(); return; }
+    // Anchor the first visible paragraph while the column reflows under the controls.
+    const scroller = pane || document.scrollingElement;
+    const limit = 12;
+    const anchor = scroller.scrollTop > 0 && [...document.querySelectorAll(
+      '.prose h2,.prose h3,.prose p,.prose figure,.prose pre,.prose .table-wrap,.card,.sources li'
+    )].find(n => n.checkVisibility?.() && n.getBoundingClientRect().bottom > limit);
+    const y = anchor && anchor.getBoundingClientRect().top;
+    const previous = scroller.style.overflowAnchor;
+    scroller.style.overflowAnchor = 'none';
+    apply();
+    window.dispatchEvent(new Event('resize'));
+    document.dispatchEvent(new Event('craft:layout-change'));
+    if (anchor) scroller.scrollBy({top:anchor.getBoundingClientRect().top - y, behavior:'instant'});
+    scroller.style.overflowAnchor = previous;
+  }
+  right.addEventListener('click', e => {
+    const b = e.target.closest('button[data-pref]');
+    if (!b) return;
+    const prop = b.dataset.pref;
+    setPrefs({...prefs,[prop]:prop === 'tone' ? b.value : Number(b.value)});
+  });
+  range.addEventListener('input', () => setPrefs({...prefs,intensity:Number(range.value)}));
+  right.querySelector('.wk-reset').addEventListener('click', () => setPrefs({...defaults}));
+  focusButton.addEventListener('click', () => {
+    focused = !focused;
+    updateLayout();
+    focusButton.focus({preventScroll:true});
+    document.dispatchEvent(new Event('craft:layout-change'));
+  });
+  function progress() {
+    const node = pane || document.scrollingElement;
+    top.hidden = node.scrollTop < Math.min(120, Math.max(1, node.scrollHeight - node.clientHeight));
+    const percent = Math.min(100, Math.round(100*node.scrollTop/Math.max(1,node.scrollHeight - node.clientHeight)));
+    const number = top.querySelector('span');
+    if (number.textContent !== percent + '%') number.textContent = percent + '%';
+    top.title = '阅读进度 ' + percent + '%，回到开头';
+    top.style.setProperty('--wk-progress',percent + '%');
+    if (!isArticle && body.hasAttribute('data-wk-compact')) {
+      // Clip the moving list before the controls without painting a bar over the paper.
+      document.querySelector('main').style.setProperty('--wk-offset',node.scrollTop + 'px');
+    }
+  }
+  top.addEventListener('click', () => {
+    if (isArticle) { body.querySelector('.reader-top').click(); return; }
+    window.scrollTo({top:0,behavior:'instant'});
+  });
+  (pane || window).addEventListener('scroll', () => {
+    if (!frame) frame = requestAnimationFrame(() => { frame = 0; progress(); if (isCourse) outline.sync(); });
+  },{passive:true});
+  system.addEventListener('change', () => { if (prefs.tone === 'auto') paint(); });
+  addEventListener('storage', e => { if (e.key === key) { prefs = saved(); apply(); } });
+  addEventListener('pageshow', e => {
+    if (e.persisted) { prefs = saved(); apply(); progress(); }
+    else if (isBlog) paint();
+    else if (pane && location.hash.length > 1) {
+      // Chrome can restore an inner pane to zero on reload despite a chapter fragment.
+      const hash = location.hash;
+      let target;
+      try { target = document.getElementById(decodeURIComponent(hash.slice(1))); } catch {}
+      if (target && pane.contains(target)) requestAnimationFrame(() => {
+        if (location.hash !== hash || pane.scrollTop > 1 ||
+            target.closest('details:not([open]),[hidden]') || !target.getClientRects().length) return;
+        target.scrollIntoView({behavior:'instant'});
+        outline.sync();
+      });
+    }
+  });
+  addEventListener('resize', () => { updateLayout(); progress(); });
+  new ResizeObserver(progress).observe(document.querySelector('main'));
+  if (pane) new ResizeObserver(progress).observe(pane);
+  apply();
+  if (body.querySelector('.reader-guide')) mountCompanion();
+  else body.dataset.wkRoxy = 'off';
+  progress();
+  window.dispatchEvent(new Event('resize'));
+  window.wikiReady = true;
+})();
+
+</script></body></html>
