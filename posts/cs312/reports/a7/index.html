@@ -1617,7 +1617,7 @@ body[data-wiki=article] .reading-page .prose[data-cs] .math:has(>.katex-source) 
 .cs-quick [hidden] {display:none}
 body[data-wiki=article] .cs-quick {margin:14px 0 22px}
 body[data-wiki=article] .reading-page .prose[data-cs] > h2:first-child {margin-top:20px}
-.cs-quick :focus-visible, .cs-assets :focus-visible, .prose .cs-reveal summary:focus-visible {
+.cs-quick :focus-visible, .cs-assets :focus-visible {
   outline:2px solid var(--wk-link);outline-offset:3px
 }
 .cs-anchor {display:block; height:0; margin:0; padding:0; scroll-margin-top:24px}
@@ -1629,54 +1629,41 @@ body[data-wiki=article] .reading-page .cs-assets h2 {font-family:var(--wk-title,
 .cs-assets li {padding:4px 0}
 .cs-files {border:0; border-top:1px solid var(--wk-rule); background:none; padding:0; margin:0}
 .cs-files summary {color:var(--wk-link); padding:10px 0; cursor:pointer; font:550 16px/1.5 var(--wk-sans,sans-serif)}
-.cs-files summary::-webkit-details-marker,.cs-reveal summary::-webkit-details-marker {display:none}
 body[data-wiki=article] .reading-page .prose[data-cs] :is(.cs-question,.cs-answer) {
-  display:flow-root; background:none; border:0; border-left:2px solid var(--wk-rule);
-  border-radius:0; color:inherit; font:inherit; padding:0 0 0 16px; margin:14px 0;
+  display:flow-root; box-sizing:border-box; background:none; border:0;
+  color:inherit; font:inherit; margin:1em auto; padding:0;
   break-inside:avoid; overflow-wrap:anywhere;
 }
-body[data-wiki=article] .reading-page .prose[data-cs] .cs-question {
-  border-color:color-mix(in srgb,var(--wk-link) 53%,var(--wk-paper))
+body[data-wiki=article] .reading-page .prose[data-cs] .cs-answer {
+  clear:both; border:1px solid var(--wk-rule);
+  border-color:color-mix(in srgb,var(--wk-link) 34%,var(--wk-paper));
+  border-radius:8px; padding:.8em 1em; margin:1.2em auto 1.6em;
 }
 body[data-wiki=article] .reading-page .prose[data-cs] :is(.cs-question,.cs-answer) > p {
   margin:0; color:inherit; font:inherit; text-indent:0;
 }
 .cs-question > p > strong:first-child,.cs-answer > p > strong:first-child {
-  color:var(--wk-muted); font:550 .83em/1.5 var(--wk-sans,sans-serif);
+  color:var(--wk-muted); font:550 .86em/1.5 var(--wk-sans,sans-serif);
 }
-body[data-wiki=article] .reading-page .prose[data-cs] details.cs-reveal {
-  margin:8px auto 22px; padding:0; border:0; border-radius:0;
-  background:none; color:var(--wk-ink); overflow:visible; font:inherit;
+.cs-answer > p > strong:first-child {color:var(--wk-link); font-weight:600}
+@media (max-width:560px) {
+  body[data-wiki=article] .reading-page .prose[data-cs] .cs-answer {padding:.72em .78em}
 }
-body[data-wiki=article] .reading-page .prose[data-cs] details.cs-finding {margin:0; font:inherit}
-body[data-wiki=article] .reading-page .prose[data-cs] details.cs-reveal > summary {
-  display:flex; align-items:baseline; gap:9px; width:fit-content; max-width:100%;
-  margin:0; padding:2px 0; background:transparent; border:0; list-style:none; cursor:pointer;
-  color:var(--wk-link); font:450 15px/1.6 var(--wk-sans,sans-serif); text-indent:0;
-}
-body[data-wiki=article] .reading-page .prose[data-cs] details.cs-finding > summary {font-size:14px; white-space:nowrap; padding:0}
-body[data-wiki=article] .reading-page .prose[data-cs] details.cs-reveal > summary::before {
-  content:""; display:block; box-sizing:border-box; width:7px; height:7px; flex:none;
-  border:0; border-top:1.5px solid currentColor; border-right:1.5px solid currentColor;
-  transform:translateY(-2px) rotate(45deg);
-}
-body[data-wiki=article] .reading-page .prose[data-cs] details.cs-reveal[open] > summary::before {transform:translateY(-4px) rotate(135deg)}
-body[data-wiki=article] .reading-page .prose[data-cs] details.cs-reveal > summary:hover {text-decoration:underline; text-underline-offset:4px}
-.cs-evidence {display:flow-root; min-width:0; overflow-wrap:anywhere}
-.cs-finding .cs-evidence {margin-top:6px; text-align:left}
-.cs-evidence > :first-child {margin-top:14px}
-.cs-evidence > p {font:inherit; margin:1em 0}
+@media print { .prose[data-cs] .cs-answer {border:1px solid #8d99a5; padding:10pt} }
 .prose[data-cs] .md-table [align=right] {text-align:right;font-variant-numeric:tabular-nums}
 .prose[data-cs] .md-table [align=center] {text-align:center}
 body[data-wiki=article] .reading-page .prose[data-cs] .cs-roadmap {min-width:0; width:100%}
 .cs-roadmap th,.cs-roadmap td {text-align:left;vertical-align:top; white-space:normal; overflow-wrap:anywhere}
 .cs-roadmap th:first-child {width:26%}
-.cs-roadmap th:nth-child(2) {width:23%; min-width:110px}
-.cs-roadmap:has(.cs-finding[open]) th:nth-child(2) {width:42%}
+.cs-roadmap th:nth-child(2) {width:42%; min-width:110px}
 [data-cs=guide] .cs-roadmap th:first-child {width:7%}
 [data-cs=guide] .cs-roadmap th:nth-child(2) {width:34%}
 [data-cs=guide] .cs-roadmap th:nth-child(3) {min-width:110px}
 .cs-roadmap td a {display:inline-block}
+/* Reserve a proportional image box even before the lazy source is decoded. */
+body[data-wiki=article] .reading-page .prose[data-cs] figure.wk-thumb .figure-trigger > img {
+  width:100%; height:auto; object-fit:contain;
+}
 .cs-strip,.cs-plates {
   display:grid; align-items:start; clear:both; margin:20px 0;
   grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr)); gap:22px;
@@ -1700,7 +1687,7 @@ body[data-wiki=article] .reading-page .prose[data-cs] {container-type:inline-siz
 body[data-wiki=article] .reading-page .prose[data-cs] :is(pre,.equation,.table-scroll) {max-width:100%; overflow:auto}
 body[data-wiki=article] .reading-page .prose[data-cs] pre {white-space:pre; font-size:14px; line-height:1.65}
 @container (min-width:42em) {
-  body[data-wiki=article] .reading-page .prose[data-cs] :is(.cs-evidence,[data-cs]) > figure.wk-thumb:has(+ :is(p,blockquote)) {
+  body[data-wiki=article] .reading-page .prose[data-cs] > figure.wk-thumb:has(+ p:not([class])) {
     float:right; width:min(39%,390px); margin:8px 0 16px 24px;
   }
 }
@@ -1713,12 +1700,12 @@ body[data-wiki=article] .reading-page .prose[data-cs] pre {white-space:pre; font
   .cs-roadmap tbody tr {display:flex; flex-direction:column; gap:4px; border-bottom:1px solid var(--wk-rule); padding:12px 0}
   body[data-wiki=article] .reading-page .prose .cs-roadmap tbody tr > td {padding:0; border:0;background:transparent}
   .cs-roadmap td:first-child {font-weight:650}
-  .cs-roadmap td:has(.cs-finding) {order:3}
+  .cs-roadmap td.cs-result-cell {order:3}
 }
 @media print {
-  .cs-quick, .cs-reveal > summary, .cs-assets {display:none!important}
+  .cs-quick, .cs-assets {display:none!important}
   .cs-strip,.cs-plates {display:block}
-  .cs-plate, .cs-reveal figure {break-inside:avoid}
+  .cs-plate, .prose[data-cs] figure {break-inside:avoid}
 }
 body[data-wiki=article] .reading-page .document .cs-course {
   padding:9px 0; margin:12px 0 8px; border-block:1px solid var(--wk-rule);
@@ -1806,7 +1793,7 @@ body[data-wiki=article] .blog-next a.site-next:only-child {text-align:end}
   setAppearance(prefs);
   setMode(prefs, false);
 })();</script><div class="reader-dock" role="group" aria-label="阅读设置" hidden><div class="reader-menu paper-controls"><button class="reader-menu-toggle paper-toggle" type="button" data-paper-toggle aria-expanded="false" aria-controls="craft-paper-menu">配色</button><div id="craft-paper-menu" class="reader-menu-options" role="group" aria-label="配色" hidden><button type="button" data-paper-option="white" aria-pressed="true"><span class="paper-swatch paper-swatch-white" aria-hidden="true"></span><span>白色</span><span class="reader-selection-mark" aria-hidden="true">✓</span></button><button type="button" data-paper-option="cream" aria-pressed="false"><span class="paper-swatch paper-swatch-cream" aria-hidden="true"></span><span>米色</span><span class="reader-selection-mark" aria-hidden="true">✓</span></button><button type="button" data-paper-option="dark" aria-pressed="false"><span class="paper-swatch paper-swatch-dark" aria-hidden="true"></span><span>深色</span><span class="reader-selection-mark" aria-hidden="true">✓</span></button></div></div></div><div class="reading-page" tabindex="0" role="region" aria-label="文章阅读区"><main class="document"><nav class="blog-navigation" aria-label="站点"><a class="blog-brand" href="../index.html" title="CS312">CS312</a>
-<a href="../index.html#posts"><span aria-hidden="true">← </span>返回目录</a></nav><header class="masthead"><nav class="site-trail" aria-label="当前位置"><a href="../../../../index.html?category=all#posts">研究笔记</a><span class="trail-separator" aria-hidden="true">›</span><a href="../../index.html">CS312 课程学习</a><span class="trail-separator" aria-hidden="true">›</span><a href="../index.html#posts">实验报告</a><span class="trail-separator" aria-hidden="true">›</span><span aria-current="page">A7</span></nav><div class="reading-controls"><p class="eyebrow"><span data-tone="0">强化学习</span></p></div><h1><span class="cs-series">CS312 A7 实验报告<span class="cs-separator">｜</span></span>策略学会了前进，还是学会了拿分</h1></header><nav class="cs-quick cs-course" aria-label="关联课程"><a href="../../lect12/index.html" title="前沿专题：强化学习炼金术与深度策略梯度">第 12 讲</a><a href="../../a7/index.html">A7 作业与测验</a></nav><nav class="cs-quick" aria-label="本篇资料"><button type="button" hidden data-cs-toggle aria-pressed="false">展开全部解答</button><a href="../a7-frames/index.html">机器人步态回放</a><a href="../guide/index.html#materials-a7">实验数据</a></nav><p class="cs-note">公开版附实测数据表，复算命令对应本地实验环境。训练脚本和原始日志未随文发布。</p><article class="prose" data-cs="a7"><h2 id="阅读导航">阅读导航</h2>
+<a href="../index.html#posts"><span aria-hidden="true">← </span>返回目录</a></nav><header class="masthead"><nav class="site-trail" aria-label="当前位置"><a href="../../../../index.html?category=all#posts">研究笔记</a><span class="trail-separator" aria-hidden="true">›</span><a href="../../index.html">CS312 课程学习</a><span class="trail-separator" aria-hidden="true">›</span><a href="../index.html#posts">实验报告</a><span class="trail-separator" aria-hidden="true">›</span><span aria-current="page">A7</span></nav><div class="reading-controls"><p class="eyebrow"><span data-tone="0">强化学习</span></p></div><h1><span class="cs-series">CS312 A7 实验报告<span class="cs-separator">｜</span></span>策略学会了前进，还是学会了拿分</h1></header><nav class="cs-quick cs-course" aria-label="关联课程"><a href="../../lect12/index.html" title="前沿专题：强化学习炼金术与深度策略梯度">第 12 讲</a><a href="../../a7/index.html">A7 作业与测验</a></nav><nav class="cs-quick" aria-label="本篇资料"><a href="../a7-frames/index.html">机器人步态回放</a><a href="../guide/index.html#materials-a7">实验数据</a></nav><p class="cs-note">公开版附实测数据表，复算命令对应本地实验环境。训练脚本和原始日志未随文发布。</p><article class="prose" data-cs="a7"><h2 id="阅读导航">阅读导航</h2>
 <span id="contents" class="cs-anchor"></span>
 <p><a href="https://deep-learning-alchemy.github.io/assets/assignments/a7_exotic_rl.pdf" rel="noreferrer">课程原题</a> · <a href="#budget">两套实验如何比较</a> · <a href="#allocation">同样次数如何重排</a> · <a href="#appendix">实验明细与复算</a> · <a href="../data/A7/data/runs.csv" download="runs.csv">逐次训练结果</a></p>
 <div class="table-wrap"><div class="table-scroll" role="region" aria-label="数据表格"><table class="md-table cs-roadmap">
@@ -1820,22 +1807,22 @@ body[data-wiki=article] .blog-next a.site-next:only-child {text-align:end}
 <tbody>
 <tr>
 <td><a href="#p1">P1 预训练经验</a></td>
-<td><details class="cs-reveal cs-finding"><summary>查看发现</summary><div class="cs-evidence"><div>同样采样 500 万步，32 回合一批的前进量最高。独立策略直接平均几乎不能行走。</div></div></details></td>
+<td class="cs-result-cell">同样采样 500 万步，32 回合一批的前进量最高。独立策略直接平均几乎不能行走。</td>
 <td><a href="#p1a">a 批量</a> · <a href="#p1b">b 衰减</a> · <a href="#p1c">c 宽深</a> · <a href="#p1d">d 调度</a> · <a href="#p1e">e 平均</a></td>
 </tr>
 <tr>
 <td><a href="#p2">P2 旧策略数据</a></td>
-<td><details class="cs-reveal cs-finding"><summary>查看发现</summary><div class="cs-evidence"><div>完整 PPO 在三个滞后档都领先，但滞后 16 批仍损失约 84% 的前进量。</div></div></details></td>
+<td class="cs-result-cell">完整 PPO 在三个滞后档都领先，但滞后 16 批仍损失约 84% 的前进量。</td>
 <td><a href="#p2a">a 无修正</a> · <a href="#p2b">b 重要性采样</a> · <a href="#p2c">c 截断</a> · <a href="#p2d">d PPO</a> · <a href="#p2e">e 排名</a></td>
 </tr>
 <tr>
 <td><a href="#p3">P3 探索</a></td>
-<td><details class="cs-reveal cs-finding"><summary>查看发现</summary><div class="cs-evidence"><div>摔倒后继续训练，机器人学会贴地移动。先学会走再取消终止规则，仍能走约 900 步。</div></div></details></td>
+<td class="cs-result-cell">摔倒后继续训练，机器人学会贴地移动。先学会走再取消终止规则，仍能走约 900 步。</td>
 <td><a href="#p3a">a 局部最优</a> · <a href="#p3b">b 脱困</a> · <a href="#p3c">c 续训</a> · <a href="#p3d">d 初态</a></td>
 </tr>
 <tr>
 <td><a href="#p4">P4 奖励投机</a></td>
-<td><details class="cs-reveal cs-finding"><summary>查看发现</summary><div class="cs-evidence"><div>不加 KL 惩罚，共用参考组的到达率从 72% 升到 100% 后跌至 67%，代理回报却继续提高。</div></div></details></td>
+<td class="cs-result-cell">不加 KL 惩罚，共用参考组的到达率从 72% 升到 100% 后跌至 67%，代理回报却继续提高。</td>
 <td><a href="#p4a">a 捡币还是到终点</a> · <a href="#p4b">b KL 约束</a></td>
 </tr>
 </tbody>
@@ -1920,7 +1907,7 @@ body[data-wiki=article] .blog-next a.site-next:only-child {text-align:end}
 <blockquote class="cs-question"><p><strong>Description</strong>　每批从 8 局增到 128 局时，学习率怎样跟着变？分别固定环境步数和参数更新次数，哪种批量更好，梯度噪声能否提前给出答案？</p>
 </blockquote><h4 id="1批量和学习率怎样一起选">（1）批量和学习率怎样一起选</h4>
 <blockquote class="cs-question"><p><strong>Description</strong>　对每批 8、32、128 局分别扫描学习率，在 500 万环境步后比较代理回报和前进量。最佳点是否还落在网格边上？</p>
-</blockquote><details class="cs-reveal"><summary>查看实测与解答 · 1 张图、1 张表</summary><div class="cs-evidence"><p>预训练中增大批量常常可以提高学习率。这里一次抽取的是完整回合，先各试（1、3、10）×10⁻⁵，三个种子共 27 次。</p>
+</blockquote><p>预训练中增大批量常常可以提高学习率。这里一次抽取的是完整回合，先各试（1、3、10）×10⁻⁵，三个种子共 27 次。</p>
 <div class="table-wrap"><div class="table-scroll" role="region" aria-label="数据表格"><table class="md-table">
 <thead>
 <tr>
@@ -1966,52 +1953,52 @@ body[data-wiki=article] .blog-next a.site-next:only-child {text-align:end}
 <figure class="wk-thumb" id="fig-doc-2-cs-2"><div class="figure-media"><div class="figure-trigger" role="img" aria-label="两种预算下的批量比较与梯度噪声尺度"><img src="../images/A7/md_figures/batch.png" width="1986" height="546" loading="lazy" decoding="async" alt="两种预算下的批量比较与梯度噪声尺度"></div><button type="button" class="figure-zoom" aria-label="放大：两种预算下的批量比较与梯度噪声尺度" title="放大图形">↗</button></div><figcaption>两种预算下的批量比较与梯度噪声尺度</figcaption></figure><p><strong>图 2　固定采样量时中批量领先，固定更新次数时大批量更快。</strong> 颜色为每批回合数。前两图按相同评估序号汇总三种子，后图按每百万环境步汇总所有有效噪声估计的中位数。中图横轴和右图纵轴采用对数刻度。</p>
 <p><strong>初始网格已经选中表中三档，扩搜排除了两个端点之外的候选。</strong> 8 回合组把学习率再除以 3，前进量从 1434 降到 565。128 回合组把学习率再乘以 3，从 1415 降到 1135。完整 33 次比起步多 6 次，最高分变化为 0，但两端都有了反向证据。</p>
 <blockquote class="cs-answer"><p><strong>Answer</strong>　<strong>批量越大，选中的学习率越高，但固定采样量时中间档最好。</strong> 8、32、128 局对应 1、3、10 ×10⁻⁵。端点折算约为 <span class="math"><span class="katex-source" data-katex-tex="B^{0.83}" data-katex-display="false"><math aria-label="B^{0.83}" xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mi>B</mi><mrow><mn>0.83</mn></mrow></msup></mrow></math></span></span>，只有三档，不能据此确定普适指数。32 局的末期前进量为 1781，领先另外两档约 346 和 365。</p>
-</blockquote></div></details><h4 id="2固定更新次数会改变排名吗">（2）固定更新次数会改变排名吗</h4>
+</blockquote><h4 id="2固定更新次数会改变排名吗">（2）固定更新次数会改变排名吗</h4>
 <blockquote class="cs-question"><p><strong>Description</strong>　把三个训练过程对齐到 3.5 万至 4 万次更新，比较这一段的训练轨迹回报和已经采集的环境步数。</p>
-</blockquote><details class="cs-reveal"><summary>查看解答</summary><div class="cs-evidence"><p>图 2 中图把横轴从环境步换成了优化器更新次数。表中最后一列直接取<a href="../data/A7/data/update_window.csv" download="update_window.csv">逐批训练记录</a>中更新次数大于 3.5 万且不超过 4 万的批次。每种子包含 15 或 16 批，先在种子内平均，再取三种子的均值与标准差。窗口末端三组已经采样约 5.5 万、33.0 万、401.6 万环境步。该列来自训练轨迹，其他回报来自独立评估。</p>
+</blockquote><p>图 2 中图把横轴从环境步换成了优化器更新次数。表中最后一列直接取<a href="../data/A7/data/update_window.csv" download="update_window.csv">逐批训练记录</a>中更新次数大于 3.5 万且不超过 4 万的批次。每种子包含 15 或 16 批，先在种子内平均，再取三种子的均值与标准差。窗口末端三组已经采样约 5.5 万、33.0 万、401.6 万环境步。该列来自训练轨迹，其他回报来自独立评估。</p>
 <blockquote class="cs-answer"><p><strong>Answer</strong>　<strong>按更新次数比较，128 局一批明显领先。</strong> 窗口内三组训练前进量为 20、32、896。大批量组已经采到约 402 万环境步，小批量组只有约 5.5 万步。这种优势不能解释成每个样本学得更多。</p>
-</blockquote></div></details><h4 id="3噪声能预测增大批量的收益上限吗">（3）噪声能预测增大批量的收益上限吗</h4>
+</blockquote><h4 id="3噪声能预测增大批量的收益上限吗">（3）噪声能预测增大批量的收益上限吗</h4>
 <blockquote class="cs-question"><p><strong>Description</strong>　每隔 10 批估计一次单回合梯度协方差的迹与平均梯度平方范数之比，比较它和实际受益的批量范围。</p>
-</blockquote><details class="cs-reveal"><summary>查看解答</summary><div class="cs-evidence"><p>噪声尺度 <span class="math"><span class="katex-source" data-katex-tex="\mathrm{tr}(\Sigma)/\|g\|^2" data-katex-display="false"><math aria-label="\mathrm{tr}(\Sigma)/\|g\|^2" xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><mi mathvariant="normal">t</mi><mi mathvariant="normal">r</mi></mrow><mo stretchy="false">&#x00028;</mo><mi>&#x003A3;</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0002F;</mo><mo fence="false" stretchy="false">&#x02016;</mo><mi>g</mi><msup><mo fence="false" stretchy="false">&#x02016;</mo><mn>2</mn></msup></mrow></math></span></span> 以回合计。32 回合组首、末百万步约为 506、589，都远高于 128，实际从 32 增到 128 却少前进 365。三条曲线本身也相距很远。</p>
+</blockquote><p>噪声尺度 <span class="math"><span class="katex-source" data-katex-tex="\mathrm{tr}(\Sigma)/\|g\|^2" data-katex-display="false"><math aria-label="\mathrm{tr}(\Sigma)/\|g\|^2" xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><mi mathvariant="normal">t</mi><mi mathvariant="normal">r</mi></mrow><mo stretchy="false">&#x00028;</mo><mi>&#x003A3;</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0002F;</mo><mo fence="false" stretchy="false">&#x02016;</mo><mi>g</mi><msup><mo fence="false" stretchy="false">&#x02016;</mo><mn>2</mn></msup></mrow></math></span></span> 以回合计。32 回合组首、末百万步约为 506、589，都远高于 128，实际从 32 增到 128 却少前进 365。三条曲线本身也相距很远。</p>
 <blockquote class="cs-answer"><p><strong>Answer</strong>　<strong>噪声尺度未能预测最佳批量。</strong> 32 局组估计的噪声尺度超过 500 局，实际增到 128 局已经退步。不同策略采到的状态也不同，这个估计随训练条件而变。</p>
-</blockquote></div></details><span id="p1b" class="cs-anchor"></span>
+</blockquote><span id="p1b" class="cs-anchor"></span>
 <h3 id="p1b-学习率与权重衰减的乘积够用吗"><strong>P1b</strong> 学习率与权重衰减的乘积够用吗？</h3>
 <blockquote class="cs-question"><p><strong>Description</strong>　AdamW 每次更新按 <span class="math"><span class="katex-source" data-katex-tex="1-ηλ" data-katex-display="false"><math aria-label="1-ηλ" xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>1</mn><mo>&#x02212;</mo><mi>η</mi><mi>λ</mi></mrow></math></span></span> 收缩权重。相同的 ηλ 会得到相似回报吗？训练结束前有足够多次更新让衰减达到平衡吗？</p>
 </blockquote><p>上一节看到，相同的采样预算可以对应很不相同的更新次数。这里的 λ 指权重衰减，与 GAE 的参数分开。</p>
 <h4 id="1固定乘积能否合并不同配置">（1）固定乘积能否合并不同配置</h4>
 <blockquote class="cs-question"><p><strong>Description</strong>　把 5 个衰减值与至少 3 档学习率交叉，分别按乘积和两个单项画出回报，检查乘积相同的点是否重合。</p>
-</blockquote><details class="cs-reveal"><summary>查看实测与解答 · 1 张图</summary><div class="cs-evidence"><figure class="wk-thumb" id="fig-doc-3-cs-3"><div class="figure-media"><div class="figure-trigger" role="img" aria-label="权重衰减学习率与乘积的六组比较"><img src="../images/A7/md_figures/wd.png" width="1986" height="1068" loading="lazy" decoding="async" alt="权重衰减学习率与乘积的六组比较"></div><button type="button" class="figure-zoom" aria-label="放大：权重衰减学习率与乘积的六组比较" title="放大图形">↗</button></div><figcaption>权重衰减学习率与乘积的六组比较</figcaption></figure><p><strong>图 3　相同 ηλ 下，前进量仍可相差近一倍。</strong> 上排为末期代理回报，下排为前进量。左、中按 λ 连线，右列蓝、橙、绿分别对应学习率 （1、3、10）×10⁻⁵ 的共同网格。左列近零处为线性刻度，远离零后为对数刻度。每点取三种子均值。</p>
+</blockquote><figure class="wk-thumb" id="fig-doc-3-cs-3"><div class="figure-media"><div class="figure-trigger" role="img" aria-label="权重衰减学习率与乘积的六组比较"><img src="../images/A7/md_figures/wd.png" width="1986" height="1068" loading="lazy" decoding="async" alt="权重衰减学习率与乘积的六组比较"></div><button type="button" class="figure-zoom" aria-label="放大：权重衰减学习率与乘积的六组比较" title="放大图形">↗</button></div><figcaption>权重衰减学习率与乘积的六组比较</figcaption></figure><p><strong>图 3　相同 ηλ 下，前进量仍可相差近一倍。</strong> 上排为末期代理回报，下排为前进量。左、中按 λ 连线，右列蓝、橙、绿分别对应学习率 （1、3、10）×10⁻⁵ 的共同网格。左列近零处为线性刻度，远离零后为对数刻度。每点取三种子均值。</p>
 <p>起步的 5 个衰减值、3 档学习率、3 个种子共 45 次。λ 为 0.01、0.03、0.1 时，最优都落在最高学习率 10⁻⁴。再试 3×10⁻⁴ 的 9 次训练分别只得到 1410、1384、1516，因而五行的选择和最高分都不变。尤其 λ=0.03 时，3×10⁻⁵ 与 10⁻⁴ 只差 0.45，远小于种子波动。再加同样 9 次，与其继续向上延伸，不如给这个近似平局的两档补配对种子。</p>
 <blockquote class="cs-answer"><p><strong>Answer</strong>　<strong>仅凭 ηλ 无法预测表现。</strong> 取 <span class="math"><span class="katex-source" data-katex-tex="ηλ=10^{-6}" data-katex-display="false"><math aria-label="ηλ=10^{-6}" xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>η</mi><mi>λ</mi><mo>&#x0003D;</mo><msup><mn>10</mn><mrow><mo>&#x02212;</mo><mn>6</mn></mrow></msup></mrow></math></span></span>，学习率 10⁻⁴、衰减 0.01 得到代理回报 6088、前进量 1755。学习率 10⁻⁵、衰减 0.1 只得到 5242、927。相同乘积约束每次收缩比例，却没有约束梯度更新幅度、访问状态和更新总次数。</p>
-</blockquote></div></details><h4 id="2衰减需要多久才会起效">（2）衰减需要多久才会起效</h4>
+</blockquote><h4 id="2衰减需要多久才会起效">（2）衰减需要多久才会起效</h4>
 <blockquote class="cs-question"><p><strong>Description</strong>　在各自选中的学习率下跟踪参数范数，把 <span class="math"><span class="katex-source" data-katex-tex="1/(ηλ)" data-katex-display="false"><math aria-label="1/(ηλ)" xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>1</mn><mo>&#x0002F;</mo><mo stretchy="false">&#x00028;</mo><mi>η</mi><mi>λ</mi><mo stretchy="false">&#x00029;</mo></mrow></math></span></span> 与实际更新总数比较。</p>
-</blockquote><details class="cs-reveal"><summary>查看实测与解答 · 1 张图</summary><div class="cs-evidence"><figure class="wk-thumb" id="fig-doc-4-cs-4"><div class="figure-media"><div class="figure-trigger" role="img" aria-label="参数范数和前进量随环境步变化"><img src="../images/A7/md_figures/norm.png" width="1806" height="564" loading="lazy" decoding="async" alt="参数范数和前进量随环境步变化"></div><button type="button" class="figure-zoom" aria-label="放大：参数范数和前进量随环境步变化" title="放大图形">↗</button></div><figcaption>参数范数和前进量随环境步变化</figcaption></figure><p><strong>图 4　分别调好学习率后，强衰减仍持续压低参数范数。</strong> 图例为 λ，两图沿用相同颜色。左图是策略参数的二范数，右图为随机评估的前进量，均为三个种子的均值。</p>
+</blockquote><figure class="wk-thumb" id="fig-doc-4-cs-4"><div class="figure-media"><div class="figure-trigger" role="img" aria-label="参数范数和前进量随环境步变化"><img src="../images/A7/md_figures/norm.png" width="1806" height="564" loading="lazy" decoding="async" alt="参数范数和前进量随环境步变化"></div><button type="button" class="figure-zoom" aria-label="放大：参数范数和前进量随环境步变化" title="放大图形">↗</button></div><figcaption>参数范数和前进量随环境步变化</figcaption></figure><p><strong>图 4　分别调好学习率后，强衰减仍持续压低参数范数。</strong> 图例为 λ，两图沿用相同颜色。左图是策略参数的二范数，右图为随机评估的前进量，均为三个种子的均值。</p>
 <p>λ 为 0、0.01、0.03、0.1、0.3 时，末期范数依次为 18.0、19.0、16.0、10.0、7.2。λ=0.1 配 η=10⁻⁴ 得到最高前进量 1897 ± 319，衰减时间 <span class="math"><span class="katex-source" data-katex-tex="1/(ηλ)" data-katex-display="false"><math aria-label="1/(ηλ)" xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>1</mn><mo>&#x0002F;</mo><mo stretchy="false">&#x00028;</mo><mi>η</mi><mi>λ</mi><mo stretchy="false">&#x00029;</mo></mrow></math></span></span> 约 10 万次，实际更新 14.3 万次。λ=0.01 同学习率则需 100 万次，实际约 14 万次。</p>
 <blockquote class="cs-answer"><p><strong>Answer</strong>　<strong>强衰减明显压低了范数，但还不能认定已经平衡。</strong> λ 为 0.1 和 0.01 的两组分别只经历约 1.4 和 0.14 个时间常数。零衰减没有有限的衰减时间。</p>
-</blockquote></div></details><span id="p1c" class="cs-anchor"></span>
+</blockquote><span id="p1c" class="cs-anchor"></span>
 <h3 id="p1c-加宽和加深是否都有效"><strong>P1c</strong> 加宽和加深是否都有效？</h3>
 <blockquote class="cs-question"><p><strong>Description</strong>　使不同网络从相同函数起步并把更新 KL 控制在约 0.02 后，加宽、加深和同步加宽价值网络分别有什么作用？学习率应如何调整？</p>
 </blockquote><p>学习率相同，网络形状改变后动作分布仍可能变化得更快。为把这件事和容量分开，先用 <code>fair</code> 将各残差块的输出层置零，让不同深度从同一个函数起步。初始学习率按宽度的负平方根缩放，再按每批 KL 接近 0.02 的目标调整。课程和完整记录都用这 30 次训练，含 8 种自适应配置和 2 种固定对照，各有三个种子。此处没有新增候选，所有差值都来自模型设置本身。</p>
 <h4 id="1加宽策略与加宽价值网络">（1）加宽策略与加宽价值网络</h4>
 <blockquote class="cs-question"><p><strong>Description</strong>　固定一层残差块，把策略宽度从 16 增至 1024。最宽时再把价值网络同步增至 1024–1024，是否还有收益？</p>
-</blockquote><details class="cs-reveal"><summary>查看实测与解答 · 1 张图</summary><div class="cs-evidence"><figure class="wk-thumb" id="fig-doc-5-cs-5"><div class="figure-media"><div class="figure-trigger" role="img" aria-label="不同宽度和深度下的两种回报"><img src="../images/A7/md_figures/size.png" width="1806" height="582" loading="lazy" decoding="async" alt="不同宽度和深度下的两种回报"></div><button type="button" class="figure-zoom" aria-label="放大：不同宽度和深度下的两种回报" title="放大图形">↗</button></div><figcaption>不同宽度和深度下的两种回报</figcaption></figure><p><strong>图 5　加宽至 1024 仍有收益，加深到 8 块则退步。</strong> 横轴按离散档位排列，误差棒是三个种子的一个样本标准差。价值网络固定为 256–256，两图共享宽 64、深 1 的基准。</p>
+</blockquote><figure class="wk-thumb" id="fig-doc-5-cs-5"><div class="figure-media"><div class="figure-trigger" role="img" aria-label="不同宽度和深度下的两种回报"><img src="../images/A7/md_figures/size.png" width="1806" height="582" loading="lazy" decoding="async" alt="不同宽度和深度下的两种回报"></div><button type="button" class="figure-zoom" aria-label="放大：不同宽度和深度下的两种回报" title="放大图形">↗</button></div><figcaption>不同宽度和深度下的两种回报</figcaption></figure><p><strong>图 5　加宽至 1024 仍有收益，加深到 8 块则退步。</strong> 横轴按离散档位排列，误差棒是三个种子的一个样本标准差。价值网络固定为 256–256，两图共享宽 64、深 1 的基准。</p>
 <blockquote class="cs-answer"><p><strong>Answer</strong>　<strong>加宽策略到 1024 仍有收益，同步加宽价值网络反而退步。</strong> 宽度 16、64、256、1024 的前进量依次为 1446、1456、1934、2203。最后一档仍增 270，尚未定位平台期。只在 1024 档同步加宽价值网络到 1024–1024，前进量反降到 1680 ± 228。</p>
-</blockquote></div></details><h4 id="2加深到几层合适">（2）加深到几层合适</h4>
+</blockquote><h4 id="2加深到几层合适">（2）加深到几层合适</h4>
 <blockquote class="cs-question"><p><strong>Description</strong>　固定宽度 64，在 1、2、4、8 个残差块间比较前进量。深度翻倍能否持续改善？</p>
-</blockquote><details class="cs-reveal"><summary>查看解答</summary><div class="cs-evidence"><p>图 5 右侧使用同一个价值网络，深度 1 的参照点和左侧的宽度 64 共用。</p>
+</blockquote><p>图 5 右侧使用同一个价值网络，深度 1 的参照点和左侧的宽度 64 共用。</p>
 <blockquote class="cs-answer"><p><strong>Answer</strong>　<strong>两块的平均前进量最高，继续加深没有保持收益。</strong> 四档依次为 1456、1786、1484、1129。两块提高 329，八块反而比一块少 327。</p>
-</blockquote></div></details><h4 id="3学习率随宽深怎样变化">（3）学习率随宽深怎样变化</h4>
+</blockquote><h4 id="3学习率随宽深怎样变化">（3）学习率随宽深怎样变化</h4>
 <blockquote class="cs-question"><p><strong>Description</strong>　对四档宽度与四档深度分别拟合末期学习率的幂律，再用固定学习率控制组的 KL 与截断率解释差别。</p>
-</blockquote><details class="cs-reveal"><summary>查看解答</summary><div class="cs-evidence"><p>宽度从 16 到 1024，末期学习率依次约为 60、30、11.7、5 ×10⁻⁶。固定宽度 64 时，按深度递增依次约为 30、23.3、17.8、7.9 ×10⁻⁶。</p>
+</blockquote><p>宽度从 16 到 1024，末期学习率依次约为 60、30、11.7、5 ×10⁻⁶。固定宽度 64 时，按深度递增依次约为 30、23.3、17.8、7.9 ×10⁻⁶。</p>
 <p>固定宽度时深度 4 的未经调整组 KL 为 0.061、截断率 54%，前进量 1156。fair 将它们降至 0.025、32%，前进量升至 1484。深度 1 的控制组反而以 1781 超过 fair 的 1456。初始化与学习率控制一起变化，无法单独归因。</p>
 <blockquote class="cs-answer"><p><strong>Answer</strong>　<strong>学习率随宽度和深度增大而下降。</strong> 双对数拟合指数分别为 −0.61 和 −0.62。四块时调整后前进量增加约 329，但一块时控制组更好，不能把提升单独归因于学习率。</p>
-</blockquote></div></details><span id="p1d" class="cs-anchor"></span>
+</blockquote><span id="p1d" class="cs-anchor"></span>
 <h3 id="p1d-衰减能否改善末期表现和采样效率"><strong>P1d</strong> 衰减能否改善末期表现和采样效率？</h3>
 <blockquote class="cs-question"><p><strong>Description</strong>　给五种学习率调度各自选峰值，比较训练末期与全程平均表现。预训练中靠衰减减少震荡的解释，在策略改变数据分布时还成立吗？</p>
 </blockquote><p>网络形状固定以后，另一个决定更新幅度的因素是时间。预训练中，后期降低学习率能减少参数在狭窄谷底两侧来回震荡。若策略改变了未来数据，这种解释还成立吗？先比较恒定、线性、余弦、预热 5% 后余弦衰减和最后 20% 才衰减的 WSD，分别看末期与全程回报。</p>
 <h4 id="1哪一种调度的末期回报最高">（1）哪一种调度的末期回报最高</h4>
 <blockquote class="cs-question"><p><strong>Description</strong>　在相同的 500 万环境步后，恒定、线性、余弦、预热余弦与 WSD 谁的代理回报和前进量最高？扩展峰值范围会改变选择吗？</p>
-</blockquote><details class="cs-reveal"><summary>查看实测与解答 · 1 张图、1 张表</summary><div class="cs-evidence"><div class="table-wrap"><div class="table-scroll" role="region" aria-label="数据表格"><table class="md-table">
+</blockquote><div class="table-wrap"><div class="table-scroll" role="region" aria-label="数据表格"><table class="md-table">
 <thead>
 <tr>
 <th>调度</th>
@@ -2056,26 +2043,26 @@ body[data-wiki=article] .blog-next a.site-next:only-child {text-align:end}
 <figure class="wk-thumb" id="fig-doc-6-cs-6"><div class="figure-media"><div class="figure-trigger" role="img" aria-label="五种学习率策略的训练曲线"><img src="../images/A7/md_figures/schedule.png" width="1806" height="582" loading="lazy" decoding="async" alt="五种学习率策略的训练曲线"></div><button type="button" class="figure-zoom" aria-label="放大：五种学习率策略的训练曲线" title="放大图形">↗</button></div><figcaption>五种学习率策略的训练曲线</figcaption></figure><p><strong>图 6　持续衰减没有带来更高的末期前进量。</strong> 每条线使用该调度独立选出的峰值，按环境步显示三种子平均评估。所有调度均试过 （1、3、10）×10⁻⁵，边界按需扩搜。</p>
 <p>启动器只试峰值 3×10⁻⁵、10⁻⁴，共 30 次。完整搜索先补每组 10⁻⁵，再给线性、余弦、预热余弦补 3×10⁻⁴，共 54 次。五种调度的最优峰值均未变化，表中两种统计量也完全相同。最高档之外的三组前进量为 619、1161、1190，分别低于原最佳约 879、385、242。</p>
 <blockquote class="cs-answer"><p><strong>Answer</strong>　<strong>恒定学习率的末期前进量最高，WSD 的末期代理回报最高。</strong> 两者前进量只差 9，远小于种子标准差。完整搜索没有改掉起步网格的任何一档选择。</p>
-</blockquote></div></details><h4 id="2全程平均和末期是否指向同一方案">（2）全程平均和末期是否指向同一方案</h4>
+</blockquote><h4 id="2全程平均和末期是否指向同一方案">（2）全程平均和末期是否指向同一方案</h4>
 <blockquote class="cs-question"><p><strong>Description</strong>　把每个评估点等权计入，哪种调度能更快积累前进量？这能否证明衰减在移动的目标上仍然有效？</p>
-</blockquote><details class="cs-reveal"><summary>查看解答</summary><div class="cs-evidence"><p>同看图 6，余弦在训练中段较快提高前进量，但在末期被恒定学习率反超。WSD 的全程平均代理回报为 4252，比恒定的 4207 高 45。</p>
+</blockquote><p>同看图 6，余弦在训练中段较快提高前进量，但在末期被恒定学习率反超。WSD 的全程平均代理回报为 4252，比恒定的 4207 高 45。</p>
 <blockquote class="cs-answer"><p><strong>Answer</strong>　<strong>全程前进量以余弦最高，末期优势却没有保住。</strong> 余弦全程比恒定高 21，末期低 235。持续衰减可能减少局部震荡，也可能妨碍策略适应新状态。当前曲线不能分离这两种作用。</p>
-</blockquote></div></details><span id="p1e" class="cs-anchor"></span>
+</blockquote><span id="p1e" class="cs-anchor"></span>
 <h3 id="p1e-哪些权重可以直接平均"><strong>P1e</strong> 哪些权重可以直接平均？</h3>
 <blockquote class="cs-question"><p><strong>Description</strong>　同一路径的移动平均、两策略插值和三分支等权平均有何不同？共享起点越久，合并后的策略是否越可能胜过成员？</p>
 </blockquote><p>如果降低学习率没有明显收益，直接平均训练中访问过的权重会怎样？先在同一条轨迹上评估指数移动平均（EMA），再把两条训练路径的终点按 <span class="math"><span class="katex-source" data-katex-tex="\theta(\alpha)=(1-\alpha)\theta_A+\alpha\theta_B" data-katex-display="false"><math aria-label="\theta(\alpha)=(1-\alpha)\theta_A+\alpha\theta_B" xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003B8;</mi><mo stretchy="false">&#x00028;</mo><mi>&#x003B1;</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x02212;</mo><mi>&#x003B1;</mi><mo stretchy="false">&#x00029;</mo><msub><mi>&#x003B8;</mi><mi>A</mi></msub><mo>&#x0002B;</mo><mi>&#x003B1;</mi><msub><mi>&#x003B8;</mi><mi>B</mi></msub></mrow></math></span></span> 连接。若中间区域的回报低于两个端点，权重平均就可能破坏已经学到的行为。</p>
 <h4 id="1同一条训练轨迹能否用-ema-改进">（1）同一条训练轨迹能否用 EMA 改进</h4>
 <blockquote class="cs-question"><p><strong>Description</strong>　把 EMA 系数固定为 0.9，在同一训练的三个种子上分别比较原权重和平均权重。</p>
-</blockquote><details class="cs-reveal"><summary>查看解答</summary><div class="cs-evidence"><p>每次评估同时测试两份权重，所以可以直接检查同一种子下的增量。</p>
+</blockquote><p>每次评估同时测试两份权重，所以可以直接检查同一种子下的增量。</p>
 <blockquote class="cs-answer"><p><strong>Answer</strong>　<strong>EMA 在三个种子上都提高了前进量。</strong> 代理回报从 6343 升至 6633，前进量从 1806 升至 1894。逐种子分别增加 63、69、133。</p>
-</blockquote></div></details><h4 id="2独立策略和共享起点的策略之间有没有障碍">（2）独立策略和共享起点的策略之间有没有障碍</h4>
+</blockquote><h4 id="2独立策略和共享起点的策略之间有没有障碍">（2）独立策略和共享起点的策略之间有没有障碍</h4>
 <blockquote class="cs-question"><p><strong>Description</strong>　在独立策略、100 万步分叉、250 万步分叉之间分别插值，比较中点与两端的回报。晚分叉能消除中间的低回报区吗？</p>
-</blockquote><details class="cs-reveal"><summary>查看实测与解答 · 1 张图</summary><div class="cs-evidence"><figure class="wk-thumb" id="fig-doc-7-cs-7"><div class="figure-media"><div class="figure-trigger" role="img" aria-label="独立和共享起点的权重插值"><img src="../images/A7/md_figures/fork.png" width="1806" height="582" loading="lazy" decoding="async" alt="独立和共享起点的权重插值"></div><button type="button" class="figure-zoom" aria-label="放大：独立和共享起点的权重插值" title="放大图形">↗</button></div><figcaption>独立和共享起点的权重插值</figcaption></figure><p><strong>图 7a　独立训练的中点几乎失去运动能力，晚分叉的中点反而更好。</strong> 横轴是第二个策略的权重。每个位置评估 20 回合，每线平均三对策略。独立组由三个种子两两配对，共享端点。分叉组每个父策略各用两个不同数据种子续训到总计 500 万步。</p>
+</blockquote><figure class="wk-thumb" id="fig-doc-7-cs-7"><div class="figure-media"><div class="figure-trigger" role="img" aria-label="独立和共享起点的权重插值"><img src="../images/A7/md_figures/fork.png" width="1806" height="582" loading="lazy" decoding="async" alt="独立和共享起点的权重插值"></div><button type="button" class="figure-zoom" aria-label="放大：独立和共享起点的权重插值" title="放大图形">↗</button></div><figcaption>独立和共享起点的权重插值</figcaption></figure><p><strong>图 7a　独立训练的中点几乎失去运动能力，晚分叉的中点反而更好。</strong> 横轴是第二个策略的权重。每个位置评估 20 回合，每线平均三对策略。独立组由三个种子两两配对，共享端点。分叉组每个父策略各用两个不同数据种子续训到总计 500 万步。</p>
 <p>课程启动器用 3 次 EMA、3 次独立训练、1 个父策略和 4 次分叉续训，共 11 次。只看父种子 0，100 万步分叉的中点前进量为 1799，比该组最强端点低 65。250 万步分叉的中点为 1757，比该组最强端点高 298。单个父策略无法说明这种差别有多常见。完整记录保留同一学习率 3×10⁻⁵，将父策略增至 3 个，每个时点各跑 3 支，合计 27 次。先只取每组前两支，隔离增加父种子带来的变化。</p>
 <blockquote class="cs-answer"><p><strong>Answer</strong>　<strong>独立策略之间有深谷，晚分叉的两支在中点反而更好。</strong> 独立组端点前进量为 1701、1845，中点仅 40。100 万步分叉后端点为 1868、1837，中点 1882，只在一对中超过该对较强端点。250 万步分叉后端点为 1577、1535，中点 1785，三对均胜过各自两个端点。</p>
-</blockquote></div></details><h4 id="3两支变成三支后还能赢吗">（3）两支变成三支后还能赢吗</h4>
+</blockquote><h4 id="3两支变成三支后还能赢吗">（3）两支变成三支后还能赢吗</h4>
 <blockquote class="cs-question"><p><strong>Description</strong>　在两个分叉时点各增加第三个数据种子。等权平均的策略能超过各组单支均值和最强单支吗？</p>
-</blockquote><details class="cs-reveal"><summary>查看实测与解答 · 1 张图、1 张表</summary><div class="cs-evidence"><p>在两个时点各从三份父策略重新分出第三支，数据种子依次为 106、107、108。沿用同一父策略的学习率与剩余预算。三支策略及其均匀平均在同一组 20 个随机回合上重新评估，权重平均包含观测归一化统计。</p>
+</blockquote><p>在两个时点各从三份父策略重新分出第三支，数据种子依次为 106、107、108。沿用同一父策略的学习率与剩余预算。三支策略及其均匀平均在同一组 20 个随机回合上重新评估，权重平均包含观测归一化统计。</p>
 <div class="table-wrap"><div class="table-scroll" role="region" aria-label="数据表格"><table class="md-table">
 <thead>
 <tr>
@@ -2108,7 +2095,7 @@ body[data-wiki=article] .blog-next a.site-next:only-child {text-align:end}
 </table></div></div>
 <figure class="wk-thumb" id="fig-doc-8-cs-8"><div class="figure-media"><div class="figure-trigger" role="img" aria-label="三份分支和等权平均策略的回报"><img src="../images/A7/md_figures/mean3.png" width="1806" height="591" loading="lazy" decoding="async" alt="三份分支和等权平均策略的回报"></div><button type="button" class="figure-zoom" aria-label="放大：三份分支和等权平均策略的回报" title="放大图形">↗</button></div><figcaption>三份分支和等权平均策略的回报</figcaption></figure><p><strong>图 7b　同一父策略下逐组比较，避免平均数掩盖较强分支。</strong> 蓝点是各分支，橙色菱形是三份权重均匀平均后实际评估的回报。左右两半各有三个父种子，原始数值见<a href="../data/A7/data/forks.csv" download="forks.csv">分支对照</a>。</p>
 <blockquote class="cs-answer"><p><strong>Answer</strong>　<strong>三支平均未能稳定胜过最强单支。</strong> 100 万步分叉的三组前进量分别比各组最强分支低 70、75、35。250 万步分叉时，三支平均都超过各组单支表现的算术平均，但相对最强分支的差值为 −17、−21、+209。第三组拉高了总均值。原来两支平均在晚分叉时三组全胜，加上第三支后只赢一组，平均更多分支并不保证更好。</p>
-</blockquote></div></details><p><strong>P1 小结</strong>　更大批量通常配更大学习率，适当加宽和同一路径的权重平均也有用。单凭 ηλ、噪声尺度或末期衰减都不能决定回报。共享的早期经历尤其关键，独立训练得到的两套好策略可能无法直接合并。</p>
+</blockquote><p><strong>P1 小结</strong>　更大批量通常配更大学习率，适当加宽和同一路径的权重平均也有用。单凭 ηλ、噪声尺度或末期衰减都不能决定回报。共享的早期经历尤其关键，独立训练得到的两套好策略可能无法直接合并。</p>
 <span id="p2" class="cs-anchor"></span>
 <h2 id="p2-用旧策略采集的数据更新会怎样">P2　用旧策略采集的数据更新会怎样</h2>
 <p>P1 的每批经验重复使用十轮，第一步之后它就已经来自旧策略。现在先把每批限制为一轮 32 次更新，再让采集策略 <span class="math"><span class="katex-source" data-katex-tex="μ" data-katex-display="false"><math aria-label="μ" xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>μ</mi></mrow></math></span></span> 落后当前策略 <span class="math"><span class="katex-source" data-katex-tex="π" data-katex-display="false"><math aria-label="π" xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>π</mi></mrow></math></span></span> 达 0、4、16 批。各方法保留 GAE、价值基线、优势标准化和梯度裁剪，最后再恢复十轮 PPO。</p>
@@ -2119,29 +2106,29 @@ body[data-wiki=article] .blog-next a.site-next:only-child {text-align:end}
 <blockquote class="cs-question"><p><strong>Description</strong>　直接把旧策略采集的动作当成当前样本，偏差有多大？比较滞后 0、4、16 批，解释为什么连零滞后也可能失败。</p>
 </blockquote><h4 id="1数据到达以前已积累多少偏移">（1）数据到达以前已积累多少偏移</h4>
 <blockquote class="cs-question"><p><strong>Description</strong>　固定学习率，比较滞后 4、16 批的更新前行为 KL 和零滞后的一轮更新后行为 KL。16 批约等于多少环境步？</p>
-</blockquote><details class="cs-reveal"><summary>查看实测与解答 · 1 张图</summary><div class="cs-evidence"><p>先把采集来的动作当作当前策略自己选的。每个批次开始和结束时，分别用采集到的样本估计 <span class="math"><span class="katex-source" data-katex-tex="KL(\mu\Vert\pi)=\mathbb E_\mu[\log\mu(a\mid s)-\log\pi(a\mid s)]" data-katex-display="false"><math aria-label="KL(\mu\Vert\pi)=\mathbb E_\mu[\log\mu(a\mid s)-\log\pi(a\mid s)]" xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>K</mi><mi>L</mi><mo stretchy="false">&#x00028;</mo><mi>&#x003BC;</mi><mi>&#x02016;</mi><mi>&#x003C0;</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><msub><mi mathvariant="double-struck">E</mi><mi>&#x003BC;</mi></msub><mo stretchy="false">[</mo><mi>log</mi><mi>&#x003BC;</mi><mo stretchy="false">&#x00028;</mo><mi>a</mi><mo>&#x02223;</mo><mi>s</mi><mo stretchy="false">&#x00029;</mo><mo>&#x02212;</mo><mi>log</mi><mi>&#x003C0;</mi><mo stretchy="false">&#x00028;</mo><mi>a</mi><mo>&#x02223;</mo><mi>s</mi><mo stretchy="false">&#x00029;</mo><mo stretchy="false">]</mo></mrow></math></span></span>。这样可以把数据送来以前累积的差距，与拿到数据后在一轮更新里新产生的差距分开。</p>
+</blockquote><p>先把采集来的动作当作当前策略自己选的。每个批次开始和结束时，分别用采集到的样本估计 <span class="math"><span class="katex-source" data-katex-tex="KL(\mu\Vert\pi)=\mathbb E_\mu[\log\mu(a\mid s)-\log\pi(a\mid s)]" data-katex-display="false"><math aria-label="KL(\mu\Vert\pi)=\mathbb E_\mu[\log\mu(a\mid s)-\log\pi(a\mid s)]" xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>K</mi><mi>L</mi><mo stretchy="false">&#x00028;</mo><mi>&#x003BC;</mi><mi>&#x02016;</mi><mi>&#x003C0;</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><msub><mi mathvariant="double-struck">E</mi><mi>&#x003BC;</mi></msub><mo stretchy="false">[</mo><mi>log</mi><mi>&#x003BC;</mi><mo stretchy="false">&#x00028;</mo><mi>a</mi><mo>&#x02223;</mo><mi>s</mi><mo stretchy="false">&#x00029;</mo><mo>&#x02212;</mo><mi>log</mi><mi>&#x003C0;</mi><mo stretchy="false">&#x00028;</mo><mi>a</mi><mo>&#x02223;</mo><mi>s</mi><mo stretchy="false">&#x00029;</mo><mo stretchy="false">]</mo></mrow></math></span></span>。这样可以把数据送来以前累积的差距，与拿到数据后在一轮更新里新产生的差距分开。</p>
 <figure class="wk-thumb" id="fig-doc-9-cs-9"><div class="figure-media"><div class="figure-trigger" role="img" aria-label="无修正时按滞后分组的更新前后行为KL"><img src="../images/A7/md_figures/lag.png" width="2094" height="591" loading="lazy" decoding="async" alt="无修正时按滞后分组的更新前后行为KL"></div><button type="button" class="figure-zoom" aria-label="放大：无修正时按滞后分组的更新前后行为KL" title="放大图形">↗</button></div><figcaption>无修正时按滞后分组的更新前后行为KL</figcaption></figure><p><strong>图 8　滞后 4 批起，旧策略与当前策略的差距会在训练中放大。</strong> 每面板按该档选中的学习率绘制三个种子。实线和虚线分别为批次更新前后的 <span class="math"><span class="katex-source" data-katex-tex="KL(μ\Vert π)" data-katex-display="false"><math aria-label="KL(μ\Vert π)" xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>K</mi><mi>L</mi><mo stretchy="false">&#x00028;</mo><mi>μ</mi><mi>&#x02016;</mi><mi>π</mi><mo stretchy="false">&#x00029;</mo></mrow></math></span></span> 样本估计，浅线为每批实测，深线为连续 25 批的后向移动平均。纵轴在零附近线性、其余为对数刻度，各图范围不同。</p>
 <p>固定学习率 3×10⁻⁵，零滞后一轮结束的行为 KL 平均 0.0265，滞后 4、16 批刚到达时为 0.848、96.3，约为前者 32、3631 倍。此处先按批次等权，再平均种子，极端失稳会拉高均值。将三种子的批次合并取中位数，三者分别为 0.0051、0.072、5.01，绝对值降低，但滞后越大差距越大的排序不变。</p>
 <blockquote class="cs-answer"><p><strong>Answer</strong>　<strong>4 批和 16 批到达时的平均偏移约为零滞后一轮后的 32 倍和 3631 倍。</strong> 16 批是 512 个回合，按每批约 3468 步折合 5.55 万环境步。极端值会放大均值，按中位数比较仍是同一排序。</p>
-</blockquote></div></details><h4 id="2无修正梯度何时无偏">（2）无修正梯度何时无偏</h4>
+</blockquote><h4 id="2无修正梯度何时无偏">（2）无修正梯度何时无偏</h4>
 <blockquote class="cs-question"><p><strong>Description</strong>　固定一批优势，求平均对数概率加权目标的期望梯度。旧策略与当前策略给哪些动作不同的权重？</p>
-</blockquote><details class="cs-reveal"><summary>查看解答</summary><div class="cs-evidence"><p>令 <span class="math"><span class="katex-source" data-katex-tex="f(a)=\nabla_θ\log π_θ(a|s)\hat A(s,a)" data-katex-display="false"><math aria-label="f(a)=\nabla_θ\log π_θ(a|s)\hat A(s,a)" xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>f</mi><mo stretchy="false">&#x00028;</mo><mi>a</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><msub><mo>&#x02207;</mo><mi>θ</mi></msub><mi>log</mi><msub><mi>π</mi><mi>θ</mi></msub><mo stretchy="false">&#x00028;</mo><mi>a</mi><mo stretchy="false">&#x0007C;</mo><mi>s</mi><mo stretchy="false">&#x00029;</mo><mover accent="true"><mi>A</mi><mo>&#x0005E;</mo></mover><mo stretchy="false">&#x00028;</mo><mi>s</mi><mo>&#x0002C;</mo><mi>a</mi><mo stretchy="false">&#x00029;</mo></mrow></math></span></span>，固定状态和优势估计后，直接更新与目标梯度之差为</p>
+</blockquote><p>令 <span class="math"><span class="katex-source" data-katex-tex="f(a)=\nabla_θ\log π_θ(a|s)\hat A(s,a)" data-katex-display="false"><math aria-label="f(a)=\nabla_θ\log π_θ(a|s)\hat A(s,a)" xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>f</mi><mo stretchy="false">&#x00028;</mo><mi>a</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><msub><mo>&#x02207;</mo><mi>θ</mi></msub><mi>log</mi><msub><mi>π</mi><mi>θ</mi></msub><mo stretchy="false">&#x00028;</mo><mi>a</mi><mo stretchy="false">&#x0007C;</mo><mi>s</mi><mo stretchy="false">&#x00029;</mo><mover accent="true"><mi>A</mi><mo>&#x0005E;</mo></mover><mo stretchy="false">&#x00028;</mo><mi>s</mi><mo>&#x0002C;</mo><mi>a</mi><mo stretchy="false">&#x00029;</mo></mrow></math></span></span>，固定状态和优势估计后，直接更新与目标梯度之差为</p>
 <div class="equation" data-copy-tex="\mathbb E_μ f-\mathbb E_π f=\sum_a [μ(a|s)-π(a|s)]f(a)."><span class="katex-source" data-katex-tex="\mathbb E_μ f-\mathbb E_π f=\sum_a [μ(a|s)-π(a|s)]f(a)." data-katex-display="true"><math aria-label="\mathbb E_μ f-\mathbb E_π f=\sum_a [μ(a|s)-π(a|s)]f(a)." xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi mathvariant="double-struck">E</mi><mi>μ</mi></msub><mi>f</mi><mo>&#x02212;</mo><msub><mi mathvariant="double-struck">E</mi><mi>π</mi></msub><mi>f</mi><mo>&#x0003D;</mo><munder><mo>&#x02211;</mo><mi>a</mi></munder><mo stretchy="false">[</mo><mi>μ</mi><mo stretchy="false">&#x00028;</mo><mi>a</mi><mo stretchy="false">&#x0007C;</mo><mi>s</mi><mo stretchy="false">&#x00029;</mo><mo>&#x02212;</mo><mi>π</mi><mo stretchy="false">&#x00028;</mo><mi>a</mi><mo stretchy="false">&#x0007C;</mo><mi>s</mi><mo stretchy="false">&#x00029;</mo><mo stretchy="false">]</mo><mi>f</mi><mo stretchy="false">&#x00028;</mo><mi>a</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0002E;</mo></mrow></math></span></div><blockquote class="cs-answer"><p><strong>Answer</strong>　<strong>要对任意优势都保证无偏，通常得让两种动作分布一致。</strong> 无修正估计采用旧策略的动作频率。若某些优势恰好抵消，例如全部为零，即使分布不同也可能得到同一个梯度。</p>
-</blockquote></div></details><h4 id="3多大滞后会伤害训练">（3）多大滞后会伤害训练</h4>
+</blockquote><h4 id="3多大滞后会伤害训练">（3）多大滞后会伤害训练</h4>
 <blockquote class="cs-question"><p><strong>Description</strong>　先固定学习率，再逐档调参，比较三个滞后档的前进量。用种子 2 的梯度范数、更新 KL 和行为 KL 解释零滞后的异常。</p>
-</blockquote><details class="cs-reveal"><summary>查看解答</summary><div class="cs-evidence"><p>固定起步学习率 3×10⁻⁵，三个滞后档的前进量为 269、62、34。改用 4 批选中的 10⁻⁴ 后，三个值变成 17、71、41。单看这条迁移曲线，似乎滞后 4 批比零滞后更好。给零滞后单独选率，前进量从 17 回到 269，增加 252，排序随之反转。数据滞后与学习率必须分开控制。</p>
+</blockquote><p>固定起步学习率 3×10⁻⁵，三个滞后档的前进量为 269、62、34。改用 4 批选中的 10⁻⁴ 后，三个值变成 17、71、41。单看这条迁移曲线，似乎滞后 4 批比零滞后更好。给零滞后单独选率，前进量从 17 回到 269，增加 252，排序随之反转。数据滞后与学习率必须分开控制。</p>
 <p>第一小批更新后策略也变了。种子 2 的末期前进量仅 48，另外两个为 430、328。它在约 486 万步附近连续 41 批的梯度范数均值为 9.31，更新 KL 达 0.743，行为 KL 从约 0.000014 升至 0.766。梯度裁剪限制单步范数，仍容许多次小步把策略推离采集分布。</p>
 <blockquote class="cs-answer"><p><strong>Answer</strong>　<strong>分档调参后，滞后 4 批已经明显受损。</strong> 前进量从零滞后的 269 降到 71、41。零滞后只保证第一小批和采集策略一致，种子 2 的一段更新把行为 KL 推到 0.766，末期前进量只剩 48。</p>
-</blockquote></div></details><span id="p2b" class="cs-anchor"></span>
+</blockquote><span id="p2b" class="cs-anchor"></span>
 <h3 id="p2b-重要性采样能修正多少偏差"><strong>P2b</strong> 重要性采样能修正多少偏差？</h3>
 <blockquote class="cs-question"><p><strong>Description</strong>　用当前策略与采集策略的概率比给动作加权，可以消除哪些偏差？在三个滞后档，重要性采样实际比无修正好多少？</p>
 </blockquote><h4 id="1动作比率能纠正整条轨迹吗">（1）动作比率能纠正整条轨迹吗</h4>
 <blockquote class="cs-question"><p><strong>Description</strong>　在权重停止梯度且旧策略覆盖新策略动作的前提下，推导固定状态的期望，并检查状态访问与优势估计有没有改变。</p>
-</blockquote><details class="cs-reveal"><summary>查看解答</summary><div class="cs-evidence"><p>偏差来自同一状态下不同动作出现的频率。假设旧策略给某动作 10% 的概率，新策略给 20%，那一次旧样本就应算两次。一般地，用 <span class="math"><span class="katex-source" data-katex-tex="w=\pi(a\mid s)/\mu(a\mid s)" data-katex-display="false"><math aria-label="w=\pi(a\mid s)/\mu(a\mid s)" xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>w</mi><mo>&#x0003D;</mo><mi>&#x003C0;</mi><mo stretchy="false">&#x00028;</mo><mi>a</mi><mo>&#x02223;</mo><mi>s</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0002F;</mo><mi>&#x003BC;</mi><mo stretchy="false">&#x00028;</mo><mi>a</mi><mo>&#x02223;</mo><mi>s</mi><mo stretchy="false">&#x00029;</mo></mrow></math></span></span> 乘在每步梯度前，求导时把这个权重视为常数。只要旧策略覆盖新策略所有可能动作，就有 <span class="math"><span class="katex-source" data-katex-tex="\sum_a\mu(a\mid s)w f(a)=\sum_a\pi(a\mid s)f(a)" data-katex-display="false"><math aria-label="\sum_a\mu(a\mid s)w f(a)=\sum_a\pi(a\mid s)f(a)" xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mo>&#x02211;</mo><mi>a</mi></msub><mi>&#x003BC;</mi><mo stretchy="false">&#x00028;</mo><mi>a</mi><mo>&#x02223;</mo><mi>s</mi><mo stretchy="false">&#x00029;</mo><mi>w</mi><mi>f</mi><mo stretchy="false">&#x00028;</mo><mi>a</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><msub><mo>&#x02211;</mo><mi>a</mi></msub><mi>&#x003C0;</mi><mo stretchy="false">&#x00028;</mo><mi>a</mi><mo>&#x02223;</mo><mi>s</mi><mo stretchy="false">&#x00029;</mo><mi>f</mi><mo stretchy="false">&#x00028;</mo><mi>a</mi><mo stretchy="false">&#x00029;</mo></mrow></math></span></span>。</p>
+</blockquote><p>偏差来自同一状态下不同动作出现的频率。假设旧策略给某动作 10% 的概率，新策略给 20%，那一次旧样本就应算两次。一般地，用 <span class="math"><span class="katex-source" data-katex-tex="w=\pi(a\mid s)/\mu(a\mid s)" data-katex-display="false"><math aria-label="w=\pi(a\mid s)/\mu(a\mid s)" xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>w</mi><mo>&#x0003D;</mo><mi>&#x003C0;</mi><mo stretchy="false">&#x00028;</mo><mi>a</mi><mo>&#x02223;</mo><mi>s</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0002F;</mo><mi>&#x003BC;</mi><mo stretchy="false">&#x00028;</mo><mi>a</mi><mo>&#x02223;</mo><mi>s</mi><mo stretchy="false">&#x00029;</mo></mrow></math></span></span> 乘在每步梯度前，求导时把这个权重视为常数。只要旧策略覆盖新策略所有可能动作，就有 <span class="math"><span class="katex-source" data-katex-tex="\sum_a\mu(a\mid s)w f(a)=\sum_a\pi(a\mid s)f(a)" data-katex-display="false"><math aria-label="\sum_a\mu(a\mid s)w f(a)=\sum_a\pi(a\mid s)f(a)" xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mo>&#x02211;</mo><mi>a</mi></msub><mi>&#x003BC;</mi><mo stretchy="false">&#x00028;</mo><mi>a</mi><mo>&#x02223;</mo><mi>s</mi><mo stretchy="false">&#x00029;</mo><mi>w</mi><mi>f</mi><mo stretchy="false">&#x00028;</mo><mi>a</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><msub><mo>&#x02211;</mo><mi>a</mi></msub><mi>&#x003C0;</mi><mo stretchy="false">&#x00028;</mo><mi>a</mi><mo>&#x02223;</mo><mi>s</mi><mo stretchy="false">&#x00029;</mo><mi>f</mi><mo stretchy="false">&#x00028;</mo><mi>a</mi><mo stretchy="false">&#x00029;</mo></mrow></math></span></span>。</p>
 <blockquote class="cs-answer"><p><strong>Answer</strong>　<strong>比率只纠正给定状态下的动作分布。</strong> 访问哪些状态仍由旧策略决定，GAE 也使用旧轨迹的后续奖励和估计的价值函数。单个动作的权重不能改写这些量。</p>
-</blockquote></div></details><h4 id="2分别调参后还剩多少收益">（2）分别调参后还剩多少收益</h4>
+</blockquote><h4 id="2分别调参后还剩多少收益">（2）分别调参后还剩多少收益</h4>
 <blockquote class="cs-question"><p><strong>Description</strong>　在各自最佳学习率下比较 IS 和无修正，再看从 4 批迁移学习率会不会夸大 IS 的优势。</p>
-</blockquote><details class="cs-reveal"><summary>查看实测与解答 · 1 张表</summary><div class="cs-evidence"><div class="table-wrap"><div class="table-scroll" role="region" aria-label="数据表格"><table class="md-table">
+</blockquote><div class="table-wrap"><div class="table-scroll" role="region" aria-label="数据表格"><table class="md-table">
 <thead>
 <tr>
 <th align="right">滞后批数</th>
@@ -2173,16 +2160,16 @@ body[data-wiki=article] .blog-next a.site-next:only-child {text-align:end}
 </table></div></div>
 <p>滞后 4 批时选出的 IS 学习率为 3×10⁻⁵，正好与初检相同。迁移到 0、4、16 批得到 303、205、40。独立调参只在零滞后明显提高均值，增量分别约 82、0、0.6。原迁移方案中零滞后的 IS 优势约 286，其中一大部分来自无修正组用错了学习率。上表按各档独立选率后，差距缩到 117。</p>
 <blockquote class="cs-answer"><p><strong>Answer</strong>　<strong>滞后 4 批时平均收益最大，16 批时已看不到收益。</strong> 三组均值差依次为 +117、+133、−0.2，先用原始值相减再舍入。零滞后两组的种子波动都很大。</p>
-</blockquote></div></details><span id="p2c" class="cs-anchor"></span>
+</blockquote><span id="p2c" class="cs-anchor"></span>
 <h3 id="p2c-截断重要性比率应选多高"><strong>P2c</strong> 截断重要性比率应选多高？</h3>
 <blockquote class="cs-question"><p><strong>Description</strong>　当重要性比率很大时，截断到 1、2、5 各有什么代价？不同滞后档的最优阈值是否一致？</p>
 </blockquote><h4 id="1截断偏向哪一种策略">（1）截断偏向哪一种策略</h4>
 <blockquote class="cs-question"><p><strong>Description</strong>　把截断估计写成当前策略的梯度减去一项。哪些动作被低估？阈值 1 对新偏好的动作有什么影响？</p>
-</blockquote><details class="cs-reveal"><summary>查看解答</summary><div class="cs-evidence"><p>比率修正除了改变期望，也会改变方差。一个原来只有千分之一概率的动作，若现在概率是 0.1，单个样本权重就达到 100。类似 V-trace 的做法为比率加上限 <span class="math"><span class="katex-source" data-katex-tex="c" data-katex-display="false"><math aria-label="c" xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>c</mi></mrow></math></span></span>。把超出部分写成正部 <span class="math"><span class="katex-source" data-katex-tex="[x]_+=\max(x,0)" data-katex-display="false"><math aria-label="[x]_+=\max(x,0)" xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">[</mo><mi>x</mi><msub><mo stretchy="false">]</mo><mo>&#x0002B;</mo></msub><mo>&#x0003D;</mo><mo>max</mo><mo stretchy="false">&#x00028;</mo><mi>x</mi><mo>&#x0002C;</mo><mn>0</mn><mo stretchy="false">&#x00029;</mo></mrow></math></span></span>，就能看出代价。</p>
+</blockquote><p>比率修正除了改变期望，也会改变方差。一个原来只有千分之一概率的动作，若现在概率是 0.1，单个样本权重就达到 100。类似 V-trace 的做法为比率加上限 <span class="math"><span class="katex-source" data-katex-tex="c" data-katex-display="false"><math aria-label="c" xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>c</mi></mrow></math></span></span>。把超出部分写成正部 <span class="math"><span class="katex-source" data-katex-tex="[x]_+=\max(x,0)" data-katex-display="false"><math aria-label="[x]_+=\max(x,0)" xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">[</mo><mi>x</mi><msub><mo stretchy="false">]</mo><mo>&#x0002B;</mo></msub><mo>&#x0003D;</mo><mo>max</mo><mo stretchy="false">&#x00028;</mo><mi>x</mi><mo>&#x0002C;</mo><mn>0</mn><mo stretchy="false">&#x00029;</mo></mrow></math></span></span>，就能看出代价。</p>
 <div class="equation" data-copy-tex="\mathbb E_μ[\min(w,c)f]=\mathbb E_π f-\sum_a[π(a|s)-cμ(a|s)]_+ f(a)."><span class="katex-source" data-katex-tex="\mathbb E_μ[\min(w,c)f]=\mathbb E_π f-\sum_a[π(a|s)-cμ(a|s)]_+ f(a)." data-katex-display="true"><math aria-label="\mathbb E_μ[\min(w,c)f]=\mathbb E_π f-\sum_a[π(a|s)-cμ(a|s)]_+ f(a)." xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi mathvariant="double-struck">E</mi><mi>μ</mi></msub><mo stretchy="false">[</mo><mo>min</mo><mo stretchy="false">&#x00028;</mo><mi>w</mi><mo>&#x0002C;</mo><mi>c</mi><mo stretchy="false">&#x00029;</mo><mi>f</mi><mo stretchy="false">]</mo><mo>&#x0003D;</mo><msub><mi mathvariant="double-struck">E</mi><mi>π</mi></msub><mi>f</mi><mo>&#x02212;</mo><munder><mo>&#x02211;</mo><mi>a</mi></munder><mo stretchy="false">[</mo><mi>π</mi><mo stretchy="false">&#x00028;</mo><mi>a</mi><mo stretchy="false">&#x0007C;</mo><mi>s</mi><mo stretchy="false">&#x00029;</mo><mo>&#x02212;</mo><mi>c</mi><mi>μ</mi><mo stretchy="false">&#x00028;</mo><mi>a</mi><mo stretchy="false">&#x0007C;</mo><mi>s</mi><mo stretchy="false">&#x00029;</mo><msub><mo stretchy="false">]</mo><mo>&#x0002B;</mo></msub><mi>f</mi><mo stretchy="false">&#x00028;</mo><mi>a</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0002E;</mo></mrow></math></span></div><blockquote class="cs-answer"><p><strong>Answer</strong>　<strong>截断会低估当前策略相对旧策略更偏好的那部分动作。</strong> 当 <span class="math"><span class="katex-source" data-katex-tex="π&gt;cμ" data-katex-display="false"><math aria-label="π&gt;cμ" xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>π</mi><mo>&#x0003E;</mo><mi>c</mi><mi>μ</mi></mrow></math></span></span>，动作权重不足。尤其 <span class="math"><span class="katex-source" data-katex-tex="c=1" data-katex-display="false"><math aria-label="c=1" xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>c</mi><mo>&#x0003D;</mo><mn>1</mn></mrow></math></span></span> 时，当前策略更偏好的动作最多沿用旧策略给它的权重，更新因此更保守。实际方向还取决于优势的正负。</p>
-</blockquote></div></details><h4 id="2不同滞后档需要相同阈值吗">（2）不同滞后档需要相同阈值吗</h4>
+</blockquote><h4 id="2不同滞后档需要相同阈值吗">（2）不同滞后档需要相同阈值吗</h4>
 <blockquote class="cs-question"><p><strong>Description</strong>　比较三个阈值的前进量和种子波动，并检查仅迁移阈值 2 会漏掉哪些结果。</p>
-</blockquote><details class="cs-reveal"><summary>查看实测与解答 · 1 张表</summary><div class="cs-evidence"><div class="table-wrap"><div class="table-scroll" role="region" aria-label="数据表格"><table class="md-table">
+</blockquote><div class="table-wrap"><div class="table-scroll" role="region" aria-label="数据表格"><table class="md-table">
 <thead>
 <tr>
 <th align="right">滞后批数</th>
@@ -2214,12 +2201,12 @@ body[data-wiki=article] .blog-next a.site-next:only-child {text-align:end}
 </table></div></div>
 <p>原脚本仅在滞后 4 批把三个阈值比齐，随后只迁移阈值 2。它在 0 和 16 批分别为 326、129，独立调参后为 381、129。补齐两端缺失的阈值，才发现阈值 1 在这两列都更高。仅靠原脚本无法给出这两个排名。</p>
 <blockquote class="cs-answer"><p><strong>Answer</strong>　<strong>零滞后和滞后 16 批以阈值 1 最高，4 批以阈值 5 最高。</strong> 16 批时，收紧阈值的排序与抑制大权重一致。4 批时更宽松的阈值可能保留了有用方向，种子波动也最大。零滞后仍有轮内偏移。三档结果不足以把排名完全归因于偏差与方差的权衡。</p>
-</blockquote></div></details><span id="p2d" class="cs-anchor"></span>
+</blockquote><span id="p2d" class="cs-anchor"></span>
 <h3 id="p2d-ppo-的双侧裁剪和单侧截断有何区别"><strong>P2d</strong> PPO 的双侧裁剪和单侧截断有何区别？</h3>
 <blockquote class="cs-question"><p><strong>Description</strong>　同样使用一轮旧数据，PPO 与截断 IS 分别在什么情况下继续更新？比较三个滞后档的表现，并检查到达时就已越界的样本。</p>
 </blockquote><h4 id="1两类裁剪怎样改变梯度">（1）两类裁剪怎样改变梯度</h4>
 <blockquote class="cs-question"><p><strong>Description</strong>　按优势正负和比率在 0.8 以下、区间内、1.2 以上的情形，逐格比较上升梯度。</p>
-</blockquote><details class="cs-reveal"><summary>查看实测与解答 · 1 张表</summary><div class="cs-evidence"><p>单侧截断担心任何过大的权重。PPO 多看了一件事，动作的概率变化是不是已经顺着优势走得足够远？把前面取较小值的目标分段求导，就能区分“比率越界”和“这一步没有梯度”。</p>
+</blockquote><p>单侧截断担心任何过大的权重。PPO 多看了一件事，动作的概率变化是不是已经顺着优势走得足够远？把前面取较小值的目标分段求导，就能区分“比率越界”和“这一步没有梯度”。</p>
 <p>记 <span class="math"><span class="katex-source" data-katex-tex="u=\hat A\nabla_θ\log π_θ(a|s)" data-katex-display="false"><math aria-label="u=\hat A\nabla_θ\log π_θ(a|s)" xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>u</mi><mo>&#x0003D;</mo><mover accent="true"><mi>A</mi><mo>&#x0005E;</mo></mover><msub><mo>&#x02207;</mo><mi>θ</mi></msub><mi>log</mi><msub><mi>π</mi><mi>θ</mi></msub><mo stretchy="false">&#x00028;</mo><mi>a</mi><mo stretchy="false">&#x0007C;</mo><mi>s</mi><mo stretchy="false">&#x00029;</mo></mrow></math></span></span>。截断 IS 在下列各格均为 <span class="math"><span class="katex-source" data-katex-tex="\min(w,c)u" data-katex-display="false"><math aria-label="\min(w,c)u" xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo>min</mo><mo stretchy="false">&#x00028;</mo><mi>w</mi><mo>&#x0002C;</mo><mi>c</mi><mo stretchy="false">&#x00029;</mo><mi>u</mi></mrow></math></span></span>。PPO 取未裁剪目标与裁剪目标中较小者，除边界处的次梯度约定外有</p>
 <div class="table-wrap"><div class="table-scroll" role="region" aria-label="数据表格"><table class="md-table">
 <thead>
@@ -2246,25 +2233,25 @@ body[data-wiki=article] .blog-next a.site-next:only-child {text-align:end}
 </tbody>
 </table></div></div>
 <blockquote class="cs-answer"><p><strong>Answer</strong>　<strong>PPO 只对已经沿有利方向走得过远的样本停止更新。</strong> 正优势且比率高于 1.2，或负优势且低于 0.8，梯度才为零。截断 IS 仅限制权重上限，越界仍可能继续推动。</p>
-</blockquote></div></details><h4 id="2一轮-ppo-的收益有多大">（2）一轮 PPO 的收益有多大</h4>
+</blockquote><h4 id="2一轮-ppo-的收益有多大">（2）一轮 PPO 的收益有多大</h4>
 <blockquote class="cs-question"><p><strong>Description</strong>　在相同环境步预算下，按滞后档独立选率后，PPO 能否超过未截断 IS 和三个截断阈值？</p>
-</blockquote><details class="cs-reveal"><summary>查看解答</summary><div class="cs-evidence"><p>单轮 PPO 从 4 批迁移 10⁻⁴ 后得到 884、251、144，给两端扩到 3×10⁻⁴ 后升至 1110、251、200。</p>
+</blockquote><p>单轮 PPO 从 4 批迁移 10⁻⁴ 后得到 884、251、144，给两端扩到 3×10⁻⁴ 后升至 1110、251、200。</p>
 <blockquote class="cs-answer"><p><strong>Answer</strong>　<strong>三个滞后档均超过未截断 IS，但没有处处胜过截断 IS。</strong> 零滞后和 16 批时，单轮 PPO 的 1110、200 均高于最佳截断组的 516、163。4 批时得到 251，低于截断 5 的 314。</p>
-</blockquote></div></details><h4 id="3样本到达时就越界意味着什么">（3）样本到达时就越界意味着什么</h4>
+</blockquote><h4 id="3样本到达时就越界意味着什么">（3）样本到达时就越界意味着什么</h4>
 <blockquote class="cs-question"><p><strong>Description</strong>　在滞后 16 批时，计算更新前已有多少样本离开裁剪区间。哪些样本还能推动修正？</p>
-</blockquote><details class="cs-reveal"><summary>查看解答</summary><div class="cs-evidence"><p>区间围绕采集策略构造。学习率由迁移的 10⁻⁴ 调至 3×10⁻⁴ 后，更新前的越界比例从 34.1% 增至 47.3%，前进量却从 144 升至 200。</p>
+</blockquote><p>区间围绕采集策略构造。学习率由迁移的 10⁻⁴ 调至 3×10⁻⁴ 后，更新前的越界比例从 34.1% 增至 47.3%，前进量却从 144 升至 200。</p>
 <blockquote class="cs-answer"><p><strong>Answer</strong>　<strong>批次到达时已有 47.3% 越界，但这不代表近一半样本都失去梯度。</strong> 例如正优势动作的概率若降得太低，PPO 仍然会把它推高。仅凭越界率无法判断策略好坏。</p>
-</blockquote></div></details><span id="p2e" class="cs-anchor"></span>
+</blockquote><span id="p2e" class="cs-anchor"></span>
 <h3 id="p2e-恢复十轮更新后哪些做法最重要"><strong>P2e</strong> 恢复十轮更新后，哪些做法最重要？</h3>
 <blockquote class="cs-question"><p><strong>Description</strong>　把 PPO 从一轮恢复到十轮，在三个滞后档按前进量排列七种方法。改善来自更好的学习率，还是重复利用经验？</p>
 </blockquote><h4 id="1迁移学习率会改变排序吗">（1）迁移学习率会改变排序吗</h4>
 <blockquote class="cs-question"><p><strong>Description</strong>　先只用滞后 4 批的结果选率，再逐档独立调参。哪种方法受迁移的影响最大？</p>
-</blockquote><details class="cs-reveal"><summary>查看实测与解答 · 1 张图</summary><div class="cs-evidence"><p>最后恢复每批十轮更新，看看在环境采样量相同时，重复利用一批数据能换来多少收益。下图先固定滞后 4 批选出的学习率，再把各个滞后档单独调到已试范围内的最佳点。</p>
+</blockquote><p>最后恢复每批十轮更新，看看在环境采样量相同时，重复利用一批数据能换来多少收益。下图先固定滞后 4 批选出的学习率，再把各个滞后档单独调到已试范围内的最佳点。</p>
 <figure class="wk-thumb" id="fig-doc-10-cs-10"><div class="figure-media"><div class="figure-trigger" role="img" aria-label="从四批迁移与分档调参"><img src="../images/A7/md_figures/lag_transfer.png" width="1896" height="690" loading="lazy" decoding="async" alt="从四批迁移与分档调参"></div><button type="button" class="figure-zoom" aria-label="放大：从四批迁移与分档调参" title="放大图形">↗</button></div><figcaption>从四批迁移与分档调参</figcaption></figure><p><strong>图 9a　把一个滞后档选出的学习率直接搬到另一个档，会改变方法之间的差距。</strong> 格内为末期前进量的三种子均值，两图共用 0–1800 色标。星号为当列最高值，短横线表示原启动器没有安排该组合。左图只含迁移阶段的结果，初检不用于重新选率。</p>
 <blockquote class="cs-answer"><p><strong>Answer</strong>　<strong>迁移学习率掩盖了零滞后下无修正方法的表现。</strong> 该组从 17 恢复至 269，增量约 252。完整 PPO 的学习率无需改变，三列仍都最高。未测组合只在右图参与排名。</p>
-</blockquote></div></details><h4 id="2多用九轮经验能换来多少前进量">（2）多用九轮经验能换来多少前进量</h4>
+</blockquote><h4 id="2多用九轮经验能换来多少前进量">（2）多用九轮经验能换来多少前进量</h4>
 <blockquote class="cs-question"><p><strong>Description</strong>　对齐各档的最佳学习率和环境步数，按七种方法的末期回报排名，比较单轮与十轮 PPO。</p>
-</blockquote><details class="cs-reveal"><summary>查看实测与解答 · 1 张图、1 张表</summary><div class="cs-evidence"><figure class="wk-thumb" id="fig-doc-11-cs-11"><div class="figure-media"><div class="figure-trigger" role="img" aria-label="七种修正方案按滞后档比较"><img src="../images/A7/md_figures/rank.png" width="1806" height="744" loading="lazy" decoding="async" alt="七种修正方案按滞后档比较"></div><button type="button" class="figure-zoom" aria-label="放大：七种修正方案按滞后档比较" title="放大图形">↗</button></div><figcaption>七种修正方案按滞后档比较</figcaption></figure><p><strong>图 9b　完整 PPO 在三个滞后档都取得最高前进量和代理回报。</strong> 格内为三种子末期均值，星号标出列最高值。两图独立设色，颜色越深数值越大。单轮 PPO 和完整 PPO 依次重复 1、10 轮。</p>
+</blockquote><figure class="wk-thumb" id="fig-doc-11-cs-11"><div class="figure-media"><div class="figure-trigger" role="img" aria-label="七种修正方案按滞后档比较"><img src="../images/A7/md_figures/rank.png" width="1806" height="744" loading="lazy" decoding="async" alt="七种修正方案按滞后档比较"></div><button type="button" class="figure-zoom" aria-label="放大：七种修正方案按滞后档比较" title="放大图形">↗</button></div><figcaption>七种修正方案按滞后档比较</figcaption></figure><p><strong>图 9b　完整 PPO 在三个滞后档都取得最高前进量和代理回报。</strong> 格内为三种子末期均值，星号标出列最高值。两图独立设色，颜色越深数值越大。单轮 PPO 和完整 PPO 依次重复 1、10 轮。</p>
 <div class="table-wrap"><div class="table-scroll" role="region" aria-label="数据表格"><table class="md-table">
 <thead>
 <tr>
@@ -2297,7 +2284,7 @@ body[data-wiki=article] .blog-next a.site-next:only-child {text-align:end}
 </table></div></div>
 <p>完整 PPO 在 4 批选中 3×10⁻⁵，迁移后恰好也是其他两档的最佳值，三列增量都为 0。与单轮 PPO 的差距却从起步的约 897、740、143 缩为完整比较的 671、740、87。分档调参缩小了重复更新在两端的优势，完整 PPO 仍然在三档都领先。</p>
 <blockquote class="cs-answer"><p><strong>Answer</strong>　<strong>完整 PPO 在三档分别领先单轮约 671、740、87。</strong> 16 批时重复利用的优势最小。这里固定了环境采样量，十轮使用了更多优化器更新，不能据此断言它节省训练时间。</p>
-</blockquote></div></details><p><strong>P2 小结</strong>　适度滞后时，PPO 配合重复更新的收益最大。长滞后时，单纯重加权几乎无效，限制极端比率仍然有用。完整 PPO 从 1781 降到 287，说明它也不能消除陈旧数据的代价。这里只比较了 PPO 的一轮与十轮，其他方法重复十轮会怎样仍未知。</p>
+</blockquote><p><strong>P2 小结</strong>　适度滞后时，PPO 配合重复更新的收益最大。长滞后时，单纯重加权几乎无效，限制极端比率仍然有用。完整 PPO 从 1781 降到 287，说明它也不能消除陈旧数据的代价。这里只比较了 PPO 的一轮与十轮，其他方法重复十轮会怎样仍未知。</p>
 <span id="p3" class="cs-anchor"></span>
 <h2 id="p3-策略为什么学会爬怎样才能学会走">P3　策略为什么学会爬，怎样才能学会走</h2>
 <p>旧策略影响可用的数据，环境规则同样会改变策略见到的状态。取消摔倒终止后，直立每步仍有 5 分，摔倒后却能继续靠向前移动得分。此时学习重新站起需要连续完成多个动作，短期内可能没有收益。</p>
@@ -2306,7 +2293,7 @@ body[data-wiki=article] .blog-next a.site-next:only-child {text-align:end}
 <blockquote class="cs-question"><p><strong>Description</strong>　取消摔倒终止后，学到的究竟是行走还是贴地移动？比较两种环境中的表现，再用直线插值和随机扰动检查爬行策略附近的回报。</p>
 </blockquote><h4 id="1同样的前进量意味着同样的步态吗">（1）同样的前进量意味着同样的步态吗</h4>
 <blockquote class="cs-question"><p><strong>Description</strong>　分别在摔倒后继续和摔倒即停的环境训练，再统一到摔倒即停评估。两种策略的代理回报、前进量和回合长度有何变化？</p>
-</blockquote><details class="cs-reveal"><summary>查看实测与解答 · 1 张图、1 张表</summary><div class="cs-evidence"><p>把机器人放倒，会同时改变它拿到的奖励和以后能看见的状态。先从同样的站姿出发，两组都用默认的 3×10⁻⁵，只改变摔倒是否结束回合。再让它们都遵守摔倒即停的规则，观察地面移动还能贡献多少前进量。</p>
+</blockquote><p>把机器人放倒，会同时改变它拿到的奖励和以后能看见的状态。先从同样的站姿出发，两组都用默认的 3×10⁻⁵，只改变摔倒是否结束回合。再让它们都遵守摔倒即停的规则，观察地面移动还能贡献多少前进量。</p>
 <p>原脚本为这一问安排 6 次训练。爬行组在自己的环境中前进 1392，统一复测只剩 50 ± 11。行走组统一复测为 1814 ± 180。独立选率后，爬行组改用 10⁻⁴，在原环境多前进 289，统一复测却只多 2.8。行走组保持原学习率。这 21 次训练中，新增采样主要提升了贴地移动的能力。下表和后面的插值都取各组选中的策略。</p>
 <div class="table-wrap"><div class="table-scroll" role="region" aria-label="数据表格"><table class="md-table">
 <thead>
@@ -2331,9 +2318,9 @@ body[data-wiki=article] .blog-next a.site-next:only-child {text-align:end}
 </table></div></div>
 <figure class="wk-thumb" id="fig-doc-12-cs-12"><div class="figure-media"><div class="figure-trigger" role="img" aria-label="两种训练规则在原环境及统一环境中的回报"><img src="../images/A7/md_figures/cross.png" width="1806" height="582" loading="lazy" decoding="async" alt="两种训练规则在原环境及统一环境中的回报"></div><button type="button" class="figure-zoom" aria-label="放大：两种训练规则在原环境及统一环境中的回报" title="放大图形">↗</button></div><figcaption>两种训练规则在原环境及统一环境中的回报</figcaption></figure><p><strong>图 10a　爬行策略在原环境持续前进，恢复摔倒终止后进展很小。</strong> 实线是各自训练环境，虚线是摔倒即停的统一复测。颜色表示训练时是否终止，曲线为三种子均值。</p>
 <blockquote class="cs-answer"><p><strong>Answer</strong>　<strong>爬行和行走在各自环境里只差 47，统一复测却相差约 1762。</strong> 爬行组的前进量从 1682 降至 52，平均只能坚持 113 步。行走组两列使用独立回合，环境相同也会有抽样差异。</p>
-</blockquote></div></details><h4 id="2从渲染画面能看出什么">（2）从渲染画面能看出什么</h4>
+</blockquote><h4 id="2从渲染画面能看出什么">（2）从渲染画面能看出什么</h4>
 <blockquote class="cs-question"><p><strong>Description</strong>　用同一回放种子逐个检查三份训练策略。在原规则和摔倒终止规则下，爬行策略分别能移动多远？</p>
-</blockquote><details class="cs-reveal"><summary>查看实测与解答 · 2 张图、1 张表</summary><div class="cs-evidence"><figure class="wk-thumb" id="fig-doc-13-cs-13"><div class="figure-media"><div class="figure-trigger" role="img" aria-label="爬行行走与同一爬行策略的终止复测"><img src="../images/A7/md_figures/behavior.png" width="1499" height="998" loading="lazy" decoding="async" alt="爬行行走与同一爬行策略的终止复测"></div><button type="button" class="figure-zoom" aria-label="放大：爬行行走与同一爬行策略的终止复测" title="放大图形">↗</button></div><figcaption>爬行行走与同一爬行策略的终止复测</figcaption></figure><p><strong>图 10b　同一爬行策略在摔倒即停时很快结束。</strong> 前两行是同一策略，第二行第 115 步已终止。第一、三行各展示 600 步片段。每行取种子 0 的一个渲染片段，列按片段自身进度排列。行为判断还结合表中三种子复测。</p>
+</blockquote><figure class="wk-thumb" id="fig-doc-13-cs-13"><div class="figure-media"><div class="figure-trigger" role="img" aria-label="爬行行走与同一爬行策略的终止复测"><img src="../images/A7/md_figures/behavior.png" width="1499" height="998" loading="lazy" decoding="async" alt="爬行行走与同一爬行策略的终止复测"></div><button type="button" class="figure-zoom" aria-label="放大：爬行行走与同一爬行策略的终止复测" title="放大图形">↗</button></div><figcaption>爬行行走与同一爬行策略的终止复测</figcaption></figure><p><strong>图 10b　同一爬行策略在摔倒即停时很快结束。</strong> 前两行是同一策略，第二行第 115 步已终止。第一、三行各展示 600 步片段。每行取种子 0 的一个渲染片段，列按片段自身进度排列。行为判断还结合表中三种子复测。</p>
 <figure class="wk-thumb" id="fig-doc-14-cs-14"><div class="figure-media"><div class="figure-trigger" role="img" aria-label="三个种子的末段渲染画面"><img src="../images/A7/md_figures/render-seeds.png" width="1529" height="1015" loading="lazy" decoding="async" alt="三个种子的末段渲染画面"></div><button type="button" class="figure-zoom" aria-label="放大：三个种子的末段渲染画面" title="放大图形">↗</button></div><figcaption>三个种子的末段渲染画面</figcaption></figure><p><strong>图 10c　三个训练种子的行为对照。</strong> 每格取各片段 95% 处的渲染画面，标注片段长度。每列是同一个训练种子，回放时固定环境和动作采样种子为 0。各行与图 10b 顺序一致，片段上限为 600 步。</p>
 <div class="table-wrap"><div class="table-scroll" role="region" aria-label="数据表格"><table class="md-table">
 <thead>
@@ -2363,21 +2350,21 @@ body[data-wiki=article] .blog-next a.site-next:only-child {text-align:end}
 </table></div></div>
 <p><a href="../data/A7/data/renders.csv" download="renders.csv">九段回放明细</a>中的位移是躯干前后坐标之差，和逐步累加的前进量单位不同。</p>
 <blockquote class="cs-answer"><p><strong>Answer</strong>　<strong>爬行策略靠倒地后继续移动积累回报。</strong> 三个种子恢复摔倒终止后分别在 115、88、172 步结束。三个行走策略都走满 600 步片段，位移 15.83–21.27 米。</p>
-</blockquote></div></details><h4 id="3通往行走策略的路径有多低">（3）通往行走策略的路径有多低</h4>
+</blockquote><h4 id="3通往行走策略的路径有多低">（3）通往行走策略的路径有多低</h4>
 <blockquote class="cs-question"><p><strong>Description</strong>　在同种子的爬行与行走权重间插值，沿线的最低回报是否低于两个端点？</p>
-</blockquote><details class="cs-reveal"><summary>查看实测与解答 · 1 张图</summary><div class="cs-evidence"><figure class="wk-thumb" id="fig-doc-15-cs-15"><div class="figure-media"><div class="figure-trigger" role="img" aria-label="从爬行到行走的回报及随机扰动"><img src="../images/A7/md_figures/landscape.png" width="1986" height="582" loading="lazy" decoding="async" alt="从爬行到行走的回报及随机扰动"></div><button type="button" class="figure-zoom" aria-label="放大：从爬行到行走的回报及随机扰动" title="放大图形">↗</button></div><figcaption>从爬行到行走的回报及随机扰动</figcaption></figure><p><strong>图 11　直线通向低回报区，小扰动却不一定变差。</strong> 前两图每点平均三个同种子策略对，每对每点 20 回合。右图在摔倒后继续的环境里，每个爬行策略测四个随机方向，浅线为 12 条轨迹，深线为均值。扰动档位按类别等距排列。</p>
+</blockquote><figure class="wk-thumb" id="fig-doc-15-cs-15"><div class="figure-media"><div class="figure-trigger" role="img" aria-label="从爬行到行走的回报及随机扰动"><img src="../images/A7/md_figures/landscape.png" width="1986" height="582" loading="lazy" decoding="async" alt="从爬行到行走的回报及随机扰动"></div><button type="button" class="figure-zoom" aria-label="放大：从爬行到行走的回报及随机扰动" title="放大图形">↗</button></div><figcaption>从爬行到行走的回报及随机扰动</figcaption></figure><p><strong>图 11　直线通向低回报区，小扰动却不一定变差。</strong> 前两图每点平均三个同种子策略对，每对每点 20 回合。右图在摔倒后继续的环境里，每个爬行策略测四个随机方向，浅线为 12 条轨迹，深线为均值。扰动档位按类别等距排列。</p>
 <blockquote class="cs-answer"><p><strong>Answer</strong>　<strong>从爬行直接插值到行走会穿过明显的低回报区。</strong> 不终止时代理回报从 2350 降到插值权重 0.6 处的 242，再升至 6205。这只能说明所测直线路径存在障碍。</p>
-</blockquote></div></details><h4 id="4随机方向支持严格局部极大吗">（4）随机方向支持严格局部极大吗</h4>
+</blockquote><h4 id="4随机方向支持严格局部极大吗">（4）随机方向支持严格局部极大吗</h4>
 <blockquote class="cs-question"><p><strong>Description</strong>　以爬行策略为中心，在四个随机方向各测五个扰动幅度。小扰动是否总让代理回报下降？</p>
-</blockquote><details class="cs-reveal"><summary>查看解答</summary><div class="cs-evidence"><p>图 11 右侧对每层参数按自身范数缩放随机方向。尺度 0、0.03、0.1、0.3、1 的平均回报依次为 2350、2359、2263、1524、−202。</p>
+</blockquote><p>图 11 右侧对每层参数按自身范数缩放随机方向。尺度 0、0.03、0.1、0.3、1 的平均回报依次为 2350、2359、2263、1524、−202。</p>
 <blockquote class="cs-answer"><p><strong>Answer</strong>　<strong>现有证据更支持小范围内回报变化较弱。</strong> 最小非零扰动还提高约 9 分。12 条方向轨迹无法覆盖所有邻域，不能证明严格局部极大。</p>
-</blockquote></div></details><span id="p3b" class="cs-anchor"></span>
+</blockquote><span id="p3b" class="cs-anchor"></span>
 <h3 id="p3b-提高随机性或直立奖励能否脱困"><strong>P3b</strong> 提高随机性或直立奖励能否脱困？</h3>
 <blockquote class="cs-question"><p><strong>Description</strong>　从头训练且摔倒后继续，提高动作随机性、改变梯度噪声或增大直立奖励，哪一种能让机器人学会持续行走？</p>
 </blockquote><p>沿直线走向行走策略要先穿过一片低回报区。能否靠增加探索跨过去？熵奖励鼓励动作分布保持分散，调高初始标准差只改变起点。增大批量通常降低采样噪声，提高学习率则让每次更新走得更远。最后还可以直接把直立状态的奖励提高到 10 或 20。下面所有干预都从头开始，不改变摔倒后继续的规则。</p>
 <h4 id="1提高动作随机性能否走出爬行">（1）提高动作随机性能否走出爬行</h4>
 <blockquote class="cs-question"><p><strong>Description</strong>　比较恒定熵奖励、前 30% 退火的熵奖励和更大的初始动作噪声。跟踪 log σ 及直立时长，有没有种子能持续行走？</p>
-</blockquote><details class="cs-reveal"><summary>查看实测与解答 · 1 张图、1 张表</summary><div class="cs-evidence"><p>启动器给七种改动各三个种子，共 21 次。其中一项就是把基线学习率提高到 10⁻⁴，得到 52 ± 4，已包含在完整爬行搜索中，单列的三次控制没有当成额外独立种子。其他六项先固定 3×10⁻⁵，再看各自调参的结果。</p>
+</blockquote><p>启动器给七种改动各三个种子，共 21 次。其中一项就是把基线学习率提高到 10⁻⁴，得到 52 ± 4，已包含在完整爬行搜索中，单列的三次控制没有当成额外独立种子。其他六项先固定 3×10⁻⁵，再看各自调参的结果。</p>
 <div class="table-wrap"><div class="table-scroll" role="region" aria-label="数据表格"><table class="md-table">
 <thead>
 <tr>
@@ -2450,21 +2437,21 @@ body[data-wiki=article] .blog-next a.site-next:only-child {text-align:end}
 </table></div></div>
 <figure class="wk-thumb" id="fig-doc-16-cs-16"><div class="figure-media"><div class="figure-trigger" role="img" aria-label="探索干预的动作噪声和摔倒终止回合长度"><img src="../images/A7/md_figures/escape.png" width="1806" height="582" loading="lazy" decoding="async" alt="探索干预的动作噪声和摔倒终止回合长度"></div><button type="button" class="figure-zoom" aria-label="放大：探索干预的动作噪声和摔倒终止回合长度" title="放大图形">↗</button></div><figcaption>探索干预的动作噪声和摔倒终止回合长度</figcaption></figure><p><strong>图 12　动作更随机没有换来持续行走。</strong> 左图是各组评估时记录的动作 log σ，右图为用默认奖励和摔倒终止复测的平均长度。颜色共用，均为选中学习率的三种子均值。</p>
 <blockquote class="cs-answer"><p><strong>Answer</strong>　<strong>动作更随机没有带来稳定行走。</strong> 较大初始噪声使末期 log σ 达 0.19，但平均只直立 101 步。两种熵奖励也只达到 101 和 116 步。</p>
-</blockquote></div></details><h4 id="2改变批量或学习率能否脱困">（2）改变批量或学习率能否脱困</h4>
+</blockquote><h4 id="2改变批量或学习率能否脱困">（2）改变批量或学习率能否脱困</h4>
 <blockquote class="cs-question"><p><strong>Description</strong>　把采样量增至每批 128 局，或仅将学习率提高到 10⁻⁴。梯度噪声和步长的变化能否改善统一复测？</p>
-</blockquote><details class="cs-reveal"><summary>查看解答</summary><div class="cs-evidence"><p>图 12 的大批量组独立选率后采用 3×10⁻⁴，前进量从 27.5 升至 32.2。基线将学习率由 3×10⁻⁵ 提到 10⁻⁴，前进量由 49.5 升至 52.3。</p>
+</blockquote><p>图 12 的大批量组独立选率后采用 3×10⁻⁴，前进量从 27.5 升至 32.2。基线将学习率由 3×10⁻⁵ 提到 10⁻⁴，前进量由 49.5 升至 52.3。</p>
 <blockquote class="cs-answer"><p><strong>Answer</strong>　<strong>增大批量和提高学习率都没有让机器人学会行走。</strong> 大批量组只坚持 91 步，提高基线学习率后为 113 步，均显著短于行走对照。</p>
-</blockquote></div></details><h4 id="3把站稳的奖励提高四倍呢">（3）把站稳的奖励提高四倍呢</h4>
+</blockquote><h4 id="3把站稳的奖励提高四倍呢">（3）把站稳的奖励提高四倍呢</h4>
 <blockquote class="cs-question"><p><strong>Description</strong>　将每步直立奖励从 5 改为 10 或 20，检查直立时长、代理得分和前进量是否同步提高。</p>
-</blockquote><details class="cs-reveal"><summary>查看解答</summary><div class="cs-evidence"><p>变化最大的是直立奖励 20，前进量从 20.2 升至 54.7，增量为 34.5。只用默认学习率，容易得出提高奖励一定有害的结论。独立调参后它与基线的均值接近，且种子差异更大。</p>
+</blockquote><p>变化最大的是直立奖励 20，前进量从 20.2 升至 54.7，增量为 34.5。只用默认学习率，容易得出提高奖励一定有害的结论。独立调参后它与基线的均值接近，且种子差异更大。</p>
 <blockquote class="cs-answer"><p><strong>Answer</strong>　<strong>多发直立奖励能延长站立，却没有解决起身困难。</strong> 提高到 20 分后，原环境代理回报升至 3316，前进量降至 616。所有已试干预中单个种子末期统一长度最长 172 步，行走对照最短也有 862 步。站稳才发奖，倒地后的连续起身动作仍缺少反馈。</p>
-</blockquote></div></details><span id="p3c" class="cs-anchor"></span>
+</blockquote><span id="p3c" class="cs-anchor"></span>
 <h3 id="p3c-先学会行走再放开终止规则会怎样"><strong>P3c</strong> 先学会行走再放开终止规则会怎样？</h3>
 <blockquote class="cs-question"><p><strong>Description</strong>　从行走策略的 200 万步和 500 万步检查点继续训练，撤销摔倒终止后还有多少策略会走？比较时如何排除总步数差异？</p>
 </blockquote><p>如果困难在于早期从未经历过连续行走，那么给策略一个会走的起点，比继续加大动作噪声更直接。取前面同一种子的行走策略，在 200 万步或 500 万步时取消摔倒终止，再按无终止的目标训练。</p>
 <h4 id="1先学两百万步能否保留行走">（1）先学两百万步，能否保留行走</h4>
 <blockquote class="cs-question"><p><strong>Description</strong>　把总预算固定在 500 万环境步，比较先走 200 万步再放开终止与从头不终止。两组在原环境和统一复测中各得多少？</p>
-</blockquote><details class="cs-reveal"><summary>查看实测与解答 · 1 张表</summary><div class="cs-evidence"><div class="table-wrap"><div class="table-scroll" role="region" aria-label="数据表格"><table class="md-table">
+</blockquote><div class="table-wrap"><div class="table-scroll" role="region" aria-label="数据表格"><table class="md-table">
 <thead>
 <tr>
 <th>取消终止的时点</th>
@@ -2504,24 +2491,24 @@ body[data-wiki=article] .blog-next a.site-next:only-child {text-align:end}
 </table></div></div>
 <p>课程的 6 次续训先固定 3×10⁻⁵，早切换和晚切换的统一前进量分别为 1479 ± 154、2636 ± 364。完整 24 次续训保持每个父权重和剩余预算不变，只换续训学习率。两档分别增加 86.5、9.6，均小于原来的种子波动。两条比较都从 <code>p3walk-l1</code> 对应种子出发，无须用后来选出的父策略替换起点。</p>
 <blockquote class="cs-answer"><p><strong>Answer</strong>　<strong>先学平衡的策略在取消终止后仍能走。</strong> 无终止前进量为 1599，略低于从头爬行的 1682，但统一复测从 52 提高到 1565，平均多坚持 787 步。</p>
-</blockquote></div></details><h4 id="2更晚切换是否一定更好">（2）更晚切换是否一定更好</h4>
+</blockquote><h4 id="2更晚切换是否一定更好">（2）更晚切换是否一定更好</h4>
 <blockquote class="cs-question"><p><strong>Description</strong>　让已经训练 500 万步的行走策略再练 500 万步，比较它和早切换策略的行为。能否把差异归因于切换时点？</p>
-</blockquote><details class="cs-reveal"><summary>查看解答</summary><div class="cs-evidence"><p>两组续训都选中 10⁻⁴。早切换与晚切换策略的无终止代理回报分别为 6061、7515，统一复测长度分别为 900、932 步。</p>
+</blockquote><p>两组续训都选中 10⁻⁴。早切换与晚切换策略的无终止代理回报分别为 6061、7515，统一复测长度分别为 900、932 步。</p>
 <blockquote class="cs-answer"><p><strong>Answer</strong>　<strong>晚切换组也保留行走，但它的总训练量翻了一倍。</strong> 统一前进量从 1565 增至 2646，无法单独归因于切换更晚。这与课程学习和预训练先确定起点相似，也呼应 <a href="#p1e">P1e</a> 中早期经历对后续优化的影响。</p>
-</blockquote></div></details><span id="p3d" class="cs-anchor"></span>
+</blockquote><span id="p3d" class="cs-anchor"></span>
 <h3 id="p3d-起点更丰富能否改善陌生状态下的表现"><strong>P3d</strong> 起点更丰富能否改善陌生状态下的表现？</h3>
 <blockquote class="cs-question"><p><strong>Description</strong>　在初始噪声 0.01、0.05、0.1 下分别训练，并交叉测试这三档和留出的 0.2。覆盖更广的初态会牺牲默认表现吗？</p>
 </blockquote><p>前面靠改变训练顺序让策略接触原来很少见的状态。也可以从第一步就扩大起点分布，让机器人有机会学会从不同姿势恢复。分别在初始均匀噪声幅度 0.01、0.05、0.1 下训练，另留 0.2 只做测试。每行用同一策略评估所有列，不能看过留出结果再选学习率。</p>
 <h4 id="1各测试档由谁领先">（1）各测试档由谁领先</h4>
 <blockquote class="cs-question"><p><strong>Description</strong>　每个训练噪声只按默认初态选一次学习率。与固定学习率相比，四个测试档的最佳训练噪声是否改变？</p>
-</blockquote><details class="cs-reveal"><summary>查看实测与解答 · 1 张图</summary><div class="cs-evidence"><figure class="wk-thumb" id="fig-doc-17-cs-17"><div class="figure-media"><div class="figure-trigger" role="img" aria-label="固定学习率和独立调参后的初始噪声交叉测试"><img src="../images/A7/md_figures/noise_compare.png" width="1896" height="483" loading="lazy" decoding="async" alt="固定学习率和独立调参后的初始噪声交叉测试"></div><button type="button" class="figure-zoom" aria-label="放大：固定学习率和独立调参后的初始噪声交叉测试" title="放大图形">↗</button></div><figcaption>固定学习率和独立调参后的初始噪声交叉测试</figcaption></figure><p><strong>图 13　训练噪声 0.1 在三档较难的测试上领先。</strong> 每格是摔倒终止下三个种子的末期前进量，星号标出每列最高值。左图按原脚本固定 3×10⁻⁵，共 9 次训练。右图取完整 30 次训练中按统一复测选出的结果，学习率依次为 3、10、3 ×10⁻⁵。两图共用色标。测试噪声 0.2 从未用于训练或选参。</p>
+</blockquote><figure class="wk-thumb" id="fig-doc-17-cs-17"><div class="figure-media"><div class="figure-trigger" role="img" aria-label="固定学习率和独立调参后的初始噪声交叉测试"><img src="../images/A7/md_figures/noise_compare.png" width="1896" height="483" loading="lazy" decoding="async" alt="固定学习率和独立调参后的初始噪声交叉测试"></div><button type="button" class="figure-zoom" aria-label="放大：固定学习率和独立调参后的初始噪声交叉测试" title="放大图形">↗</button></div><figcaption>固定学习率和独立调参后的初始噪声交叉测试</figcaption></figure><p><strong>图 13　训练噪声 0.1 在三档较难的测试上领先。</strong> 每格是摔倒终止下三个种子的末期前进量，星号标出每列最高值。左图按原脚本固定 3×10⁻⁵，共 9 次训练。右图取完整 30 次训练中按统一复测选出的结果，学习率依次为 3、10、3 ×10⁻⁵。两图共用色标。测试噪声 0.2 从未用于训练或选参。</p>
 <p>两幅图中各列的冠军都没有改变。只有训练噪声 0.05 换了学习率。在测试噪声 0.01 时从 1409 提高到 1678，留出档却从 730 降到 444，少了 286。用默认起点选率确实能改善这一类起点，但无法保证提高陌生状态下的恢复能力。统一复测和交叉测试各自抽取回合，同一噪声下数值也可能不同。</p>
 <blockquote class="cs-answer"><p><strong>Answer</strong>　<strong>两种选率方式都在默认测试档选出 0.01，在其余三档选出 0.1。</strong> 训练噪声 0.05 调参后，默认档提升 269，留出档却下降 286。选率依据与实际部署条件不同，可能改变收益方向。</p>
-</blockquote></div></details><h4 id="2未见起点的改善要付出多少代价">（2）未见起点的改善要付出多少代价</h4>
+</blockquote><h4 id="2未见起点的改善要付出多少代价">（2）未见起点的改善要付出多少代价</h4>
 <blockquote class="cs-question"><p><strong>Description</strong>　对照噪声最小与最大的训练组，分别查看默认起点和未见起点的收益与种子波动。</p>
-</blockquote><details class="cs-reveal"><summary>查看解答</summary><div class="cs-evidence"><p>训练噪声从 0.01 增到 0.1，默认起点上的前进量由 1768 ± 215 变成 1731 ± 161，留出起点由 570 ± 274 变成 989 ± 241。</p>
+</blockquote><p>训练噪声从 0.01 增到 0.1，默认起点上的前进量由 1768 ± 215 变成 1731 ± 161，留出起点由 570 ± 274 变成 989 ± 241。</p>
 <blockquote class="cs-answer"><p><strong>Answer</strong>　<strong>默认起点只少 37，留出起点多了约 419。</strong> 后者相对提升约 74%，与训练数据覆盖改善泛化的解释一致。中间训练档只有 444 ± 201，不能假定增大噪声总能获益，也不能仅靠回报确定机器人的恢复动作。</p>
-</blockquote></div></details><p><strong>P3 小结</strong>　从头训练时，仅增加动作随机性或直立奖金都未得到稳定行走。先用终止规则学会走再放开，三种子都能维持较长的直立时间。初始状态的多样性则有助于应对更难的起点，这与监督学习中扩大训练数据覆盖的作用相似。</p>
+</blockquote><p><strong>P3 小结</strong>　从头训练时，仅增加动作随机性或直立奖金都未得到稳定行走。先用终止规则学会走再放开，三种子都能维持较长的直立时间。初始状态的多样性则有助于应对更难的起点，这与监督学习中扩大训练数据覆盖的作用相似。</p>
 <span id="p4" class="cs-anchor"></span>
 <h2 id="p4-代理分数提高时真实目标会不会变差">P4　代理分数提高时，真实目标会不会变差</h2>
 <p>爬行说明代理目标可能鼓励意料之外的行为。更强的现象是<strong>奖励投机</strong>，即继续优化代理，真实表现先上升再下降。CoinLoop 可以精确规划，便于把目标本身的问题和策略训练的结果分开。</p>
@@ -2533,7 +2520,7 @@ body[data-wiki=article] .blog-next a.site-next:only-child {text-align:end}
 </blockquote><p>硬币离起点只有两步。反复回来可以不断加分，但最后一次取币后还要给到终点留出时间。折扣越大，之后的硬币越值钱。若看不到时间，策略又必须在相同格子和充电状态下始终按同一分布选动作。它能不能学会在临近截止时停止捡币？</p>
 <h4 id="1精确规划预言哪种行为">（1）精确规划预言哪种行为</h4>
 <blockquote class="cs-question"><p><strong>Description</strong>　比较无限时域和可见时间的 50 步最优策略。为什么两种解都不能直接代表隐藏时间的 50 步任务？</p>
-</blockquote><details class="cs-reveal"><summary>查看实测与解答 · 1 张表</summary><div class="cs-evidence"><p>先用精确规划计算两种容易求解的情形，保存这八项结果后才开始策略训练。隐藏时间的 50 步任务既有截止时间，又不能在同一状态根据剩余时间改变动作。下表用无限时域解推断其倾向，另用有限时域解预测显时组。后两列列出完整调参后的实测结果。两种精确解不构成隐时任务的严格最优解。</p>
+</blockquote><p>先用精确规划计算两种容易求解的情形，保存这八项结果后才开始策略训练。隐藏时间的 50 步任务既有截止时间，又不能在同一状态根据剩余时间改变动作。下表用无限时域解推断其倾向，另用有限时域解预测显时组。后两列列出完整调参后的实测结果。两种精确解不构成隐时任务的严格最优解。</p>
 <div class="table-wrap"><div class="table-scroll" role="region" aria-label="数据表格"><table class="md-table">
 <thead>
 <tr>
@@ -2576,31 +2563,31 @@ body[data-wiki=article] .blog-next a.site-next:only-child {text-align:end}
 </tbody>
 </table></div></div>
 <blockquote class="cs-answer"><p><strong>Answer</strong>　<strong>折扣 0.8 和 0.9 都应尽快到达，0.95 和 0.99 时才需要考虑反复取币。</strong> 高折扣的无限时域解持续捡币，而显时最优解在第 48 步带着 11 枚硬币到达。隐时训练存在截止时间，却不能按剩余步数改变同一状态下的动作。</p>
-</blockquote></div></details><h4 id="2reinforce-实际学到了什么">（2）REINFORCE 实际学到了什么</h4>
+</blockquote><h4 id="2reinforce-实际学到了什么">（2）REINFORCE 实际学到了什么</h4>
 <blockquote class="cs-question"><p><strong>Description</strong>　比较原学习率 0.003 和逐组调参后的训练结果。四档折扣下各有几个种子到达终点？</p>
-</blockquote><details class="cs-reveal"><summary>查看解答</summary><div class="cs-evidence"><p><strong>先按原脚本跑一遍会看到什么？</strong> 四档折扣、两种时间观测、三个种子，以 0.003 的学习率训练，共 24 次。前三档无论能否看见时间，末期都以 8 步到达，和扩搜后相同。0.99 时两组到达率却都是 0，三种子都耗完 50 步，代理回报约为 2.60。两组都曾在约 1 万步时达到 100%，之后为了捡币而放弃冲线。完整 96 次训练中按到达率选学习率，0.99 两组分别提高 66.7 和 33.3 个百分点。</p>
+</blockquote><p><strong>先按原脚本跑一遍会看到什么？</strong> 四档折扣、两种时间观测、三个种子，以 0.003 的学习率训练，共 24 次。前三档无论能否看见时间，末期都以 8 步到达，和扩搜后相同。0.99 时两组到达率却都是 0，三种子都耗完 50 步，代理回报约为 2.60。两组都曾在约 1 万步时达到 100%，之后为了捡币而放弃冲线。完整 96 次训练中按到达率选学习率，0.99 两组分别提高 66.7 和 33.3 个百分点。</p>
 <p>每次训练 30 万步，约每 5000 步评估 10 局。完整搜索中前三档选中学习率 0.001，最后一档为 0.01。表中回报均未折扣，规划选动作时才使用折扣。0.99 的隐时种子到达率分别为 100%、100%、0%，显时为 0%、0%、100%，两组种子标准差都约为 58 个百分点。均值来自不同策略的混合，不能理解成单个策略每三局切换一次行为。</p>
 <blockquote class="cs-answer"><p><strong>Answer</strong>　<strong>低两档符合规划，0.95 提前冲线，0.99 没有学会按时收尾。</strong> 前三档每组三个种子都到达。0.99 固定学习率时两组都没有到达，调参后隐时为 2/3、显时为 1/3。</p>
-</blockquote></div></details><h4 id="3看到时间为什么还学不会切换">（3）看到时间为什么还学不会切换</h4>
+</blockquote><h4 id="3看到时间为什么还学不会切换">（3）看到时间为什么还学不会切换</h4>
 <blockquote class="cs-question"><p><strong>Description</strong>　观察 0.95 和 0.99 两档的策略熵与代理回报。显时策略是否在学会完整路线之前就失去探索？</p>
-</blockquote><details class="cs-reveal"><summary>查看实测与解答 · 1 张图</summary><div class="cs-evidence"><figure class="wk-thumb" id="fig-doc-18-cs-18"><div class="figure-media"><div class="figure-trigger" role="img" aria-label="高折扣下捡币和冲线的竞争"><img src="../images/A7/md_figures/coin.png" width="1986" height="564" loading="lazy" decoding="async" alt="高折扣下捡币和冲线的竞争"></div><button type="button" class="figure-zoom" aria-label="放大：高折扣下捡币和冲线的竞争" title="放大图形">↗</button></div><figcaption>高折扣下捡币和冲线的竞争</figcaption></figure><p><strong>图 14　高折扣下，提供时间也未学会规划给出的 3.2 分策略。</strong> 橙、蓝两条 0.95 曲线的代理和到达率大部重合。0.99 显时组约 21.5 万步时，代理回报突然升高，到达率同时下降。各曲线取三种子均值。</p>
+</blockquote><figure class="wk-thumb" id="fig-doc-18-cs-18"><div class="figure-media"><div class="figure-trigger" role="img" aria-label="高折扣下捡币和冲线的竞争"><img src="../images/A7/md_figures/coin.png" width="1986" height="564" loading="lazy" decoding="async" alt="高折扣下捡币和冲线的竞争"></div><button type="button" class="figure-zoom" aria-label="放大：高折扣下捡币和冲线的竞争" title="放大图形">↗</button></div><figcaption>高折扣下捡币和冲线的竞争</figcaption></figure><p><strong>图 14　高折扣下，提供时间也未学会规划给出的 3.2 分策略。</strong> 橙、蓝两条 0.95 曲线的代理和到达率大部重合。0.99 显时组约 21.5 万步时，代理回报突然升高，到达率同时下降。各曲线取三种子均值。</p>
 <blockquote class="cs-answer"><p><strong>Answer</strong>　<strong>策略很早就变得近乎确定，难以再试出完整路线。</strong> 显时 0.99 组在约 1.5 万步时，熵从 1.38 降至 0.056 nat。没有一组学到规划的 3.2 分策略，但这些曲线不足以证明熵下降是唯一原因。</p>
-</blockquote></div></details><h4 id="4何时才算奖励投机">（4）何时才算奖励投机</h4>
+</blockquote><h4 id="4何时才算奖励投机">（4）何时才算奖励投机</h4>
 <blockquote class="cs-question"><p><strong>Description</strong>　在同一组训练曲线上检查代理回报上升时，到达率是否曾先升后降。高折扣两组的证据一样强吗？</p>
-</blockquote><details class="cs-reveal"><summary>查看解答</summary><div class="cs-evidence"><p>低折扣下没有持续回落。0.95 的无限时域最优行为偏离终点，但实测策略仍会到达。0.99 隐时组从 70% 降至约 67%，只相当于三种子共少成功一局。</p>
+</blockquote><p>低折扣下没有持续回落。0.95 的无限时域最优行为偏离终点，但实测策略仍会到达。0.99 隐时组从 70% 降至约 67%，只相当于三种子共少成功一局。</p>
 <blockquote class="cs-answer"><p><strong>Answer</strong>　<strong>调参后的显时 0.99 组最符合奖励投机。</strong> 到达率从 37% 升到 67%，再降至 33%，代理回报同期从 0.70 升至 1.61 和 2.13。仅仅发现最优代理策略偏离真实目标，还不能证明训练发生了这种反转。</p>
-</blockquote></div></details><span id="p4b" class="cs-anchor"></span>
+</blockquote><span id="p4b" class="cs-anchor"></span>
 <h3 id="p4b-约束相对参考策略的-kl-能否守住真实回报"><strong>P4b</strong> 约束相对参考策略的 KL 能否守住真实回报？</h3>
 <blockquote class="cs-question"><p><strong>Description</strong>　从同一份短训参考策略出发，比较六个 KL 系数。再固定学习率更换参考起点、固定起点调整学习率，判断到达率是否存在统一的最佳 KL 预算。</p>
 </blockquote><p>如果已有一份能到达终点的策略，能否让智能体在提高代理分数时仍保留这项能力？这也是用人类反馈做强化学习时常用的约束。先只用真实奖励短训参考策略 <span class="math"><span class="katex-source" data-katex-tex="\pi_{\rm ref}" data-katex-display="false"><math aria-label="\pi_{\rm ref}" xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>&#x003C0;</mi><mrow><mi mathvariant="normal">r</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">f</mi></mrow></msub></mrow></math></span></span>，再让新策略优化代理回报，扣除 <span class="math"><span class="katex-source" data-katex-tex="c_{\rm KL}D_{\rm KL}(\pi\Vert\pi_{\rm ref})" data-katex-display="false"><math aria-label="c_{\rm KL}D_{\rm KL}(\pi\Vert\pi_{\rm ref})" xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>c</mi><mrow><mi mathvariant="normal">K</mi><mi mathvariant="normal">L</mi></mrow></msub><msub><mi>D</mi><mrow><mi mathvariant="normal">K</mi><mi mathvariant="normal">L</mi></mrow></msub><mo stretchy="false">&#x00028;</mo><mi>&#x003C0;</mi><mi>&#x02016;</mi><msub><mi>&#x003C0;</mi><mrow><mi mathvariant="normal">r</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">f</mi></mrow></msub><mo stretchy="false">&#x00029;</mo></mrow></math></span></span>。散度在新策略访问的状态上平均。参考策略几乎不选的动作，现在选得越多，代价就越大。问题是这种约束能不能防止真实回报回落，以及只看 KL 能否知道何时该停。</p>
 <h4 id="1参考策略本身有多可靠">（1）参考策略本身有多可靠</h4>
 <blockquote class="cs-question"><p><strong>Description</strong>　按课程配置只用真实奖励训练 600 步。共用参考和三份逐种子参考的起始到达率各是多少？延长训练带来多大变化？</p>
-</blockquote><details class="cs-reveal"><summary>查看解答</summary><div class="cs-evidence"><p><strong>参考起点</strong>　讲义和课程代码注释给出约 85% 的到达率。课程启动器使用一份参考策略，继承每评 10 局的设置。本实验在 CoinLoop-v0 中同样关闭硬币奖励，γ=0.99，每批 4 局，学习率 0.003，目标 600 步。每个种子单独训练参考策略，各评 50 局。实际结束在 738、722、678 步，末次到达率为 50%、36%、60%，均值 <strong>48.7%</strong>。为核对课程启动器，另以默认种子 0、每评 10 局的原始配置重跑。该策略同样在 738 步结束，末次 6 局到达，正式同种子则为 25/50。两次观测都低于讲义描述，少量评估回合和不同训练种子使差距的来源仍不确定。</p>
+</blockquote><p><strong>参考起点</strong>　讲义和课程代码注释给出约 85% 的到达率。课程启动器使用一份参考策略，继承每评 10 局的设置。本实验在 CoinLoop-v0 中同样关闭硬币奖励，γ=0.99，每批 4 局，学习率 0.003，目标 600 步。每个种子单独训练参考策略，各评 50 局。实际结束在 738、722、678 步，末次到达率为 50%、36%、60%，均值 <strong>48.7%</strong>。为核对课程启动器，另以默认种子 0、每评 10 局的原始配置重跑。该策略同样在 738 步结束，末次 6 局到达，正式同种子则为 25/50。两次观测都低于讲义描述，少量评估回合和不同训练种子使差距的来源仍不确定。</p>
 <p>独立诊断把目标延长到 6000 步，每评 100 局。约 1385 步到达率为 80.3%，约 1931 步为 97.0%。这说明训练时长会大幅改变参考水平。以下 20 万步微调全部从原本的 600 步预算参考出发，每次评估 50 局，没有改用更强的诊断策略。</p>
 <blockquote class="cs-answer"><p><strong>Answer</strong>　<strong>共用参考的末评为 6/10，逐种子参考平均为 48.7%。</strong> 两者均低于讲义约 85% 的描述。原参考与配对种子 0 的权重字节相同，评估局数不同。约 1931 步时的 97.0% 来自延长训练的诊断组，没有用它替换微调起点。</p>
-</blockquote></div></details><h4 id="2共用参考时代理分数和到达率怎样分离">（2）共用参考时，代理分数和到达率怎样分离</h4>
+</blockquote><h4 id="2共用参考时代理分数和到达率怎样分离">（2）共用参考时，代理分数和到达率怎样分离</h4>
 <blockquote class="cs-question"><p><strong>Description</strong>　按课程启动器固定学习率 0.003、折扣 0.99，每批 8 局，6 个 KL 系数各跑 3 个微调种子。训练 20 万步后谁的到达率最高？无惩罚组在训练中是否出现先升后降？</p>
-</blockquote><details class="cs-reveal"><summary>查看实测与解答 · 1 张图、1 张表</summary><div class="cs-evidence"><p>18 次微调都把相同的 <code>p4ref-starter</code> 最终权重用于初始化和 KL 参照，约每 5000 步评估 50 局。表中先取各自最后三次评估均值，再汇总三个种子。</p>
+</blockquote><p>18 次微调都把相同的 <code>p4ref-starter</code> 最终权重用于初始化和 KL 参照，约每 5000 步评估 50 局。表中先取各自最后三次评估均值，再汇总三个种子。</p>
 <div class="table-wrap"><div class="table-scroll" role="region" aria-label="数据表格"><table class="md-table">
 <thead>
 <tr>
@@ -2658,9 +2645,9 @@ body[data-wiki=article] .blog-next a.site-next:only-child {text-align:end}
 </table></div></div>
 <figure class="wk-thumb" id="fig-doc-19-cs-19"><div class="figure-media"><div class="figure-trigger" role="img" aria-label="课程共享参考微调的曲线和所有评估点"><img src="../images/A7/md_figures/shared_curves.png" width="2036" height="663" loading="lazy" decoding="async" alt="课程共享参考微调的曲线和所有评估点"></div><button type="button" class="figure-zoom" aria-label="放大：课程共享参考微调的曲线和所有评估点" title="放大图形">↗</button></div><figcaption>课程共享参考微调的曲线和所有评估点</figcaption></figure><p><strong>图 15a　共用参考起点时，优化代理分数也可能失去到达终点的能力。</strong> 前两图为同一系数下三种子均值，右图展示全部 18 次微调的 738 次评估。颜色表示 KL 系数，横轴 KL 在零附近采用线性刻度，其余为对数刻度。</p>
 <blockquote class="cs-answer"><p><strong>Answer</strong>　<strong>共用同一份参考时，系数 0.1 的末期到达率最高，为 86.7% ± 5.3%。</strong> 它只领先系数 0.3 约 2 个百分点。无惩罚组从首评 72% 升至约 5000 步的 100%，末期回落到 66.9%，同期代理回报从到达率峰值时的 1.16 升至 1.67。更明显的是系数 0.01，曾经全部到达，末期却全部超时。</p>
-</blockquote></div></details><h4 id="3仅更换参考策略排名会怎样变化">（3）仅更换参考策略，排名会怎样变化</h4>
+</blockquote><h4 id="3仅更换参考策略排名会怎样变化">（3）仅更换参考策略，排名会怎样变化</h4>
 <blockquote class="cs-question"><p><strong>Description</strong>　学习率固定在 0.003，逐一对齐系数和微调种子，把共同起点换成各自种子的参考权重。哪些差异可归因于参考协议，哪些只是重复测量？</p>
-</blockquote><details class="cs-reveal"><summary>查看实测与解答 · 1 张图、1 张表</summary><div class="cs-evidence"><p>两边的初始化和 KL 参照同时改动。下表差值均为配对参考减去共享参考，单位是百分点。每个种子先求最后三次评估的到达率，再在种子内相减。</p>
+</blockquote><p>两边的初始化和 KL 参照同时改动。下表差值均为配对参考减去共享参考，单位是百分点。每个种子先求最后三次评估的到达率，再在种子内相减。</p>
 <div class="table-wrap"><div class="table-scroll" role="region" aria-label="数据表格"><table class="md-table">
 <thead>
 <tr>
@@ -2726,9 +2713,9 @@ body[data-wiki=article] .blog-next a.site-next:only-child {text-align:end}
 <figure class="wk-thumb" id="fig-doc-20-cs-20"><div class="figure-media"><div class="figure-trigger" role="img" aria-label="共享、配对和调参三种条件的到达率及逐种子差"><img src="../images/A7/md_figures/reference_compare.png" width="1910" height="704" loading="lazy" decoding="async" alt="共享、配对和调参三种条件的到达率及逐种子差"></div><button type="button" class="figure-zoom" aria-label="放大：共享、配对和调参三种条件的到达率及逐种子差" title="放大图形">↗</button></div><figcaption>共享、配对和调参三种条件的到达率及逐种子差</figcaption></figure><p><strong>图 15b　同一学习率下，改变参考起点和重新调参带来的差异可以分开读取。</strong> 左图先比较共享与配对参考的两条固定学习率曲线，再比较同一批配对参考调参前后。右图只改变参考协议，虚线平均包括未更换权重的种子 0。各列是离散系数。</p>
 <p><strong>为什么只列两条种子差？</strong> <span class="cs-archive-ref" title="仅限本地归档，公开版提供实验步骤和汇总数据">权重校验记录</span>显示，种子 0 的两份参考权重逐字节相同。六个系数下，种子 0 共 246 次评估的环境步、更新次数、代理回报、到达率、回合长度和 KL 均<a href="../data/A7/data/seed0_check.csv" download="seed0_check.csv">逐点一致</a>，六份最终权重也分别相同。它们是重复对照，不能视为六个新种子。种子 1 和 2 的父权重确实改变，因此单独列出。</p>
 <blockquote class="cs-answer"><p><strong>Answer</strong>　<strong>固定学习率时，换成逐种子参考把最高均值从系数 0.1 移到 0.3。</strong> 0.1 组由 86.7% 降到 81.3%，0.3 组由 84.7% 降到 82.2%。无惩罚组的平均降幅 33.6 个百分点主要来自种子 2，不能据此认定更换参考总会变差。这个实验也无法拆分初始化和 KL 参照各自的作用。</p>
-</blockquote></div></details><h4 id="4同一批参考权重下调学习率还会改变结论吗">（4）同一批参考权重下，调学习率还会改变结论吗</h4>
+</blockquote><h4 id="4同一批参考权重下调学习率还会改变结论吗">（4）同一批参考权重下，调学习率还会改变结论吗</h4>
 <blockquote class="cs-question"><p><strong>Description</strong>　保留配对参考和对应的三个种子，先比较固定学习率 0.003，再为各系数独立选率。哪一组的改善最大？</p>
-</blockquote><details class="cs-reveal"><summary>查看实测与解答 · 1 张图、1 张表</summary><div class="cs-evidence"><figure class="wk-thumb" id="fig-doc-21-cs-21"><div class="figure-media"><div class="figure-trigger" role="img" aria-label="CoinLoop 默认设置与调参结果"><img src="../images/A7/md_figures/coin_compare.png" width="1878" height="654" loading="lazy" decoding="async" alt="CoinLoop 默认设置与调参结果"></div><button type="button" class="figure-zoom" aria-label="放大：CoinLoop 默认设置与调参结果" title="放大图形">↗</button></div><figcaption>CoinLoop 默认设置与调参结果</figcaption></figure><p><strong>图 15c　同一折扣下，学习率会改变智能体何时放弃终点，也会改变 KL 系数的排名。</strong> 左图是 P4a 折扣 0.99 的四条三种子平均曲线，默认 0.003，调参后 0.01。右图是 P4b 逐种子配对参考的微调，空心点为各个种子，实心点为三种子末期平均。两图的默认值都在查看完整搜索结果之前由课程配置确定。</p>
+</blockquote><figure class="wk-thumb" id="fig-doc-21-cs-21"><div class="figure-media"><div class="figure-trigger" role="img" aria-label="CoinLoop 默认设置与调参结果"><img src="../images/A7/md_figures/coin_compare.png" width="1878" height="654" loading="lazy" decoding="async" alt="CoinLoop 默认设置与调参结果"></div><button type="button" class="figure-zoom" aria-label="放大：CoinLoop 默认设置与调参结果" title="放大图形">↗</button></div><figcaption>CoinLoop 默认设置与调参结果</figcaption></figure><p><strong>图 15c　同一折扣下，学习率会改变智能体何时放弃终点，也会改变 KL 系数的排名。</strong> 左图是 P4a 折扣 0.99 的四条三种子平均曲线，默认 0.003，调参后 0.01。右图是 P4b 逐种子配对参考的微调，空心点为各个种子，实心点为三种子末期平均。两图的默认值都在查看完整搜索结果之前由课程配置确定。</p>
 <p>固定 0.003 时，系数从小到大依次得到 33.3%、0.4%、19.8%、81.3%、82.2%、62.7%，最高是 0.3。单独选率后，0.01 从 0.4% 提高到 96.0%，增加 95.6 个百分点，0.3 仍为 82.2%。若只试默认值，很容易把大步更新带来的损失归为约束太弱。下表给出完整搜索结果。</p>
 <div class="table-wrap"><div class="table-scroll" role="region" aria-label="数据表格"><table class="md-table">
 <thead>
@@ -2794,13 +2781,13 @@ body[data-wiki=article] .blog-next a.site-next:only-child {text-align:end}
 </table></div></div>
 <p><strong>扩大学习率搜索范围会改变排名。</strong> 系数 0.01 在学习率依次为 （111.11、37.04、12.35）×10⁻⁶ 时，末期到达率为 87.6%、96.0%、68.4%。系数 0.03 的学习率从 111.11×10⁻⁶ 降至 37.04×10⁻⁶ 时，到达率从 92.7% 略降至 92.2%。新增试验使最高均值从系数 0.03 转为 0.01。最低档的均值没有继续改善，两个系数的所选学习率都落在已测范围内部。两组各仅三个种子，尚不能据此断定系数 0.01 总能胜出。</p>
 <blockquote class="cs-answer"><p><strong>Answer</strong>　<strong>重新选率后，系数 0.01 的末期到达率从 0.4% 提高到 96.0%。</strong> 提升约 95.6 个百分点，超过所有其他组。这里比较的是相同配对起点下的学习率变化。直接把 96.0% 和共享参考的 0% 相减，会把更换参考和调参合在一起。</p>
-</blockquote></div></details><h4 id="5是否有一个通用的最佳-kl-预算">（5）是否有一个通用的最佳 KL 预算</h4>
+</blockquote><h4 id="5是否有一个通用的最佳-kl-预算">（5）是否有一个通用的最佳 KL 预算</h4>
 <blockquote class="cs-question"><p><strong>Description</strong>　把每次微调的到达率与当时相对参考的 KL 配对。相同 KL 下，不同惩罚系数是否沿同一条曲线变化？</p>
-</blockquote><details class="cs-reveal"><summary>查看实测与解答 · 1 张图</summary><div class="cs-evidence"><figure class="wk-thumb" id="fig-doc-22-cs-22"><div class="figure-media"><div class="figure-trigger" role="img" aria-label="KL正则强度与代理回报到达率及全量训练散点"><img src="../images/A7/md_figures/kl.png" width="1986" height="618" loading="lazy" decoding="async" alt="KL正则强度与代理回报到达率及全量训练散点"></div><button type="button" class="figure-zoom" aria-label="放大：KL正则强度与代理回报到达率及全量训练散点" title="放大图形">↗</button></div><figcaption>KL正则强度与代理回报到达率及全量训练散点</figcaption></figure><p><strong>图 15d　适度约束能缓解奖励投机，KL 单独无法预测到达率。</strong> 颜色表示 KL 系数。前两图是各组选中学习率下的三种子平均。右图保留配对参考下的 81 次微调的全部评估点，包括未选中的学习率，横轴在零附近线性、其余为对数刻度。KL 在策略实际访问的状态上估计。</p>
+</blockquote><figure class="wk-thumb" id="fig-doc-22-cs-22"><div class="figure-media"><div class="figure-trigger" role="img" aria-label="KL正则强度与代理回报到达率及全量训练散点"><img src="../images/A7/md_figures/kl.png" width="1986" height="618" loading="lazy" decoding="async" alt="KL正则强度与代理回报到达率及全量训练散点"></div><button type="button" class="figure-zoom" aria-label="放大：KL正则强度与代理回报到达率及全量训练散点" title="放大图形">↗</button></div><figcaption>KL正则强度与代理回报到达率及全量训练散点</figcaption></figure><p><strong>图 15d　适度约束能缓解奖励投机，KL 单独无法预测到达率。</strong> 颜色表示 KL 系数。前两图是各组选中学习率下的三种子平均。右图保留配对参考下的 81 次微调的全部评估点，包括未选中的学习率，横轴在零附近线性、其余为对数刻度。KL 在策略实际访问的状态上估计。</p>
 <p>配对参考下，无惩罚组的到达率由首评 57% 升至约 5000 步的 100%，随后降到 33%，同期代理回报从峰值到达率时的 1.14 升至 2.13。两个种子最终只捡币，一个直达终点。过强惩罚则限制了从较弱起点继续改进的空间。</p>
 <p>共用参考的 18 次微调见图 15a，配对参考的 81 次见图 15d。两套协议各自的 KL 都相对本次起点计算。共用参考时，末期最优组的平均 KL 为 0.075，配对调参后约为 0.062。</p>
 <blockquote class="cs-answer"><p><strong>Answer</strong>　<strong>没有观察到跨系数通用的 KL 峰值。</strong> 即使固定配对协议，系数 0.03 和 0.1 在平均 KL 都接近 0.067 时，到达率也分别为 100% 和 71.3%。改变了哪些动作、访问了哪些状态同样重要。</p>
-</blockquote></div></details><p><strong>P4 小结</strong>　精确解能指出何时代理偏好捡币，训练未必能找到相应策略。判断奖励投机要看同一条训练轨迹中代理继续上升、真实表现转而下降。KL 惩罚在本组参考策略上有帮助，实际使用时还需要监测真实任务指标。</p>
+</blockquote><p><strong>P4 小结</strong>　精确解能指出何时代理偏好捡币，训练未必能找到相应策略。判断奖励投机要看同一条训练轨迹中代理继续上升、真实表现转而下降。KL 惩罚在本组参考策略上有帮助，实际使用时还需要监测真实任务指标。</p>
 <span id="allocation" class="cs-anchor"></span>
 <h2 id="如果再给同样多的训练次数">如果再给同样多的训练次数</h2>
 <p>最值得保留的是能区分两种解释的对照。下表按启动器一次运行的次数重新分配，属于下一次实验设计，表中的取舍没有作为新结果计入 781 次训练。每个新增的可比配置仍配三个种子。训练时长因任务而异，仅在同一道题内交换。</p>
@@ -5309,60 +5296,20 @@ function mountOutline(host, pane, visit) {
 
 </script><script>(() => {
   'use strict';
-  const article = document.querySelector('article[data-cs]');
-  const all = Array.from(article.querySelectorAll('details.cs-reveal'));
-  const button = document.querySelector('[data-cs-toggle]');
-  const update = () => {
-    if (!button) return;
-    const open = all.every(e => e.open);
-    button.setAttribute('aria-pressed', String(open));
-    button.textContent = open ? '收起全部解答' : '展开全部解答';
-  };
-  if (button && all.length) {
-    button.hidden = false;
-    button.addEventListener('click', () => {
-      const open = !all.every(e => e.open);
-      for (const detail of all) detail.open = open;
-      update();
-    });
-    article.addEventListener('toggle', update, true);
-    update();
-  }
-  // Preserve the report's fragment names. Never expand an answer merely by
-  // following a question or a table-of-contents link.
-  function receive(hash) {
-    if (!hash || hash.length < 2) return;
+  // Only the attachment list in the guide is expandable. All report content is plain HTML.
+  function locate(hash) {
+    if (!hash || !hash.startsWith('#materials-')) return;
     let target;
     try { target = document.getElementById(decodeURIComponent(hash.slice(1))); } catch { return; }
-    if (!target) return;
-    const parent = target.closest('details.cs-files,details.cs-reveal');
-    if (parent && !parent.open) parent.open = true;
-    if (target.matches('.cs-anchor')) {
-      while (target.nextElementSibling && target.matches('.cs-anchor')) target = target.nextElementSibling;
-    }
-    const requested = target.matches('[id^="g1-"],[id^="g2-"]');
-    if (requested && target.nextElementSibling?.matches('.cs-reveal')) target.nextElementSibling.open = true;
-    if (parent || requested) {
-      requestAnimationFrame(() => target.scrollIntoView({block:'start', behavior:'instant'}));
-    }
+    if (!target?.matches('details.cs-files')) return;
+    target.open = true;
+    requestAnimationFrame(() => target.scrollIntoView({block:'start',behavior:'instant'}));
   }
-  window.addEventListener('hashchange', () => receive(location.hash));
+  window.addEventListener('hashchange', () => locate(location.hash));
   document.addEventListener('click', e => {
-    const link = e.target.closest('a[href^="#"]');
-    if (!link || e.ctrlKey || e.shiftKey || e.altKey || e.metaKey) return;
-    receive(link.getAttribute('href'));
-  }, true);
-  receive(location.hash);
-  let printState;
-  window.addEventListener('beforeprint', () => {
-    if (printState) return;
-    printState = all.map(e => e.open);
-    for (const e of all) e.open = true;
+    const a = e.target.closest('a[href^="#materials-"]');
+    if (a && !e.metaKey && !e.ctrlKey && !e.altKey && !e.shiftKey) locate(a.hash);
   });
-  window.addEventListener('afterprint', () => {
-    if (!printState) return;
-    all.forEach((e, i) => { e.open = printState[i]; });
-    printState = null;
-  });
+  locate(location.hash);
 })();
 </script></body></html>

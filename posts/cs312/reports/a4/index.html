@@ -1617,7 +1617,7 @@ body[data-wiki=article] .reading-page .prose[data-cs] .math:has(>.katex-source) 
 .cs-quick [hidden] {display:none}
 body[data-wiki=article] .cs-quick {margin:14px 0 22px}
 body[data-wiki=article] .reading-page .prose[data-cs] > h2:first-child {margin-top:20px}
-.cs-quick :focus-visible, .cs-assets :focus-visible, .prose .cs-reveal summary:focus-visible {
+.cs-quick :focus-visible, .cs-assets :focus-visible {
   outline:2px solid var(--wk-link);outline-offset:3px
 }
 .cs-anchor {display:block; height:0; margin:0; padding:0; scroll-margin-top:24px}
@@ -1629,54 +1629,41 @@ body[data-wiki=article] .reading-page .cs-assets h2 {font-family:var(--wk-title,
 .cs-assets li {padding:4px 0}
 .cs-files {border:0; border-top:1px solid var(--wk-rule); background:none; padding:0; margin:0}
 .cs-files summary {color:var(--wk-link); padding:10px 0; cursor:pointer; font:550 16px/1.5 var(--wk-sans,sans-serif)}
-.cs-files summary::-webkit-details-marker,.cs-reveal summary::-webkit-details-marker {display:none}
 body[data-wiki=article] .reading-page .prose[data-cs] :is(.cs-question,.cs-answer) {
-  display:flow-root; background:none; border:0; border-left:2px solid var(--wk-rule);
-  border-radius:0; color:inherit; font:inherit; padding:0 0 0 16px; margin:14px 0;
+  display:flow-root; box-sizing:border-box; background:none; border:0;
+  color:inherit; font:inherit; margin:1em auto; padding:0;
   break-inside:avoid; overflow-wrap:anywhere;
 }
-body[data-wiki=article] .reading-page .prose[data-cs] .cs-question {
-  border-color:color-mix(in srgb,var(--wk-link) 53%,var(--wk-paper))
+body[data-wiki=article] .reading-page .prose[data-cs] .cs-answer {
+  clear:both; border:1px solid var(--wk-rule);
+  border-color:color-mix(in srgb,var(--wk-link) 34%,var(--wk-paper));
+  border-radius:8px; padding:.8em 1em; margin:1.2em auto 1.6em;
 }
 body[data-wiki=article] .reading-page .prose[data-cs] :is(.cs-question,.cs-answer) > p {
   margin:0; color:inherit; font:inherit; text-indent:0;
 }
 .cs-question > p > strong:first-child,.cs-answer > p > strong:first-child {
-  color:var(--wk-muted); font:550 .83em/1.5 var(--wk-sans,sans-serif);
+  color:var(--wk-muted); font:550 .86em/1.5 var(--wk-sans,sans-serif);
 }
-body[data-wiki=article] .reading-page .prose[data-cs] details.cs-reveal {
-  margin:8px auto 22px; padding:0; border:0; border-radius:0;
-  background:none; color:var(--wk-ink); overflow:visible; font:inherit;
+.cs-answer > p > strong:first-child {color:var(--wk-link); font-weight:600}
+@media (max-width:560px) {
+  body[data-wiki=article] .reading-page .prose[data-cs] .cs-answer {padding:.72em .78em}
 }
-body[data-wiki=article] .reading-page .prose[data-cs] details.cs-finding {margin:0; font:inherit}
-body[data-wiki=article] .reading-page .prose[data-cs] details.cs-reveal > summary {
-  display:flex; align-items:baseline; gap:9px; width:fit-content; max-width:100%;
-  margin:0; padding:2px 0; background:transparent; border:0; list-style:none; cursor:pointer;
-  color:var(--wk-link); font:450 15px/1.6 var(--wk-sans,sans-serif); text-indent:0;
-}
-body[data-wiki=article] .reading-page .prose[data-cs] details.cs-finding > summary {font-size:14px; white-space:nowrap; padding:0}
-body[data-wiki=article] .reading-page .prose[data-cs] details.cs-reveal > summary::before {
-  content:""; display:block; box-sizing:border-box; width:7px; height:7px; flex:none;
-  border:0; border-top:1.5px solid currentColor; border-right:1.5px solid currentColor;
-  transform:translateY(-2px) rotate(45deg);
-}
-body[data-wiki=article] .reading-page .prose[data-cs] details.cs-reveal[open] > summary::before {transform:translateY(-4px) rotate(135deg)}
-body[data-wiki=article] .reading-page .prose[data-cs] details.cs-reveal > summary:hover {text-decoration:underline; text-underline-offset:4px}
-.cs-evidence {display:flow-root; min-width:0; overflow-wrap:anywhere}
-.cs-finding .cs-evidence {margin-top:6px; text-align:left}
-.cs-evidence > :first-child {margin-top:14px}
-.cs-evidence > p {font:inherit; margin:1em 0}
+@media print { .prose[data-cs] .cs-answer {border:1px solid #8d99a5; padding:10pt} }
 .prose[data-cs] .md-table [align=right] {text-align:right;font-variant-numeric:tabular-nums}
 .prose[data-cs] .md-table [align=center] {text-align:center}
 body[data-wiki=article] .reading-page .prose[data-cs] .cs-roadmap {min-width:0; width:100%}
 .cs-roadmap th,.cs-roadmap td {text-align:left;vertical-align:top; white-space:normal; overflow-wrap:anywhere}
 .cs-roadmap th:first-child {width:26%}
-.cs-roadmap th:nth-child(2) {width:23%; min-width:110px}
-.cs-roadmap:has(.cs-finding[open]) th:nth-child(2) {width:42%}
+.cs-roadmap th:nth-child(2) {width:42%; min-width:110px}
 [data-cs=guide] .cs-roadmap th:first-child {width:7%}
 [data-cs=guide] .cs-roadmap th:nth-child(2) {width:34%}
 [data-cs=guide] .cs-roadmap th:nth-child(3) {min-width:110px}
 .cs-roadmap td a {display:inline-block}
+/* Reserve a proportional image box even before the lazy source is decoded. */
+body[data-wiki=article] .reading-page .prose[data-cs] figure.wk-thumb .figure-trigger > img {
+  width:100%; height:auto; object-fit:contain;
+}
 .cs-strip,.cs-plates {
   display:grid; align-items:start; clear:both; margin:20px 0;
   grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr)); gap:22px;
@@ -1700,7 +1687,7 @@ body[data-wiki=article] .reading-page .prose[data-cs] {container-type:inline-siz
 body[data-wiki=article] .reading-page .prose[data-cs] :is(pre,.equation,.table-scroll) {max-width:100%; overflow:auto}
 body[data-wiki=article] .reading-page .prose[data-cs] pre {white-space:pre; font-size:14px; line-height:1.65}
 @container (min-width:42em) {
-  body[data-wiki=article] .reading-page .prose[data-cs] :is(.cs-evidence,[data-cs]) > figure.wk-thumb:has(+ :is(p,blockquote)) {
+  body[data-wiki=article] .reading-page .prose[data-cs] > figure.wk-thumb:has(+ p:not([class])) {
     float:right; width:min(39%,390px); margin:8px 0 16px 24px;
   }
 }
@@ -1713,12 +1700,12 @@ body[data-wiki=article] .reading-page .prose[data-cs] pre {white-space:pre; font
   .cs-roadmap tbody tr {display:flex; flex-direction:column; gap:4px; border-bottom:1px solid var(--wk-rule); padding:12px 0}
   body[data-wiki=article] .reading-page .prose .cs-roadmap tbody tr > td {padding:0; border:0;background:transparent}
   .cs-roadmap td:first-child {font-weight:650}
-  .cs-roadmap td:has(.cs-finding) {order:3}
+  .cs-roadmap td.cs-result-cell {order:3}
 }
 @media print {
-  .cs-quick, .cs-reveal > summary, .cs-assets {display:none!important}
+  .cs-quick, .cs-assets {display:none!important}
   .cs-strip,.cs-plates {display:block}
-  .cs-plate, .cs-reveal figure {break-inside:avoid}
+  .cs-plate, .prose[data-cs] figure {break-inside:avoid}
 }
 body[data-wiki=article] .reading-page .document .cs-course {
   padding:9px 0; margin:12px 0 8px; border-block:1px solid var(--wk-rule);
@@ -1806,7 +1793,7 @@ body[data-wiki=article] .blog-next a.site-next:only-child {text-align:end}
   setAppearance(prefs);
   setMode(prefs, false);
 })();</script><div class="reader-dock" role="group" aria-label="阅读设置" hidden><div class="reader-menu paper-controls"><button class="reader-menu-toggle paper-toggle" type="button" data-paper-toggle aria-expanded="false" aria-controls="craft-paper-menu">配色</button><div id="craft-paper-menu" class="reader-menu-options" role="group" aria-label="配色" hidden><button type="button" data-paper-option="white" aria-pressed="true"><span class="paper-swatch paper-swatch-white" aria-hidden="true"></span><span>白色</span><span class="reader-selection-mark" aria-hidden="true">✓</span></button><button type="button" data-paper-option="cream" aria-pressed="false"><span class="paper-swatch paper-swatch-cream" aria-hidden="true"></span><span>米色</span><span class="reader-selection-mark" aria-hidden="true">✓</span></button><button type="button" data-paper-option="dark" aria-pressed="false"><span class="paper-swatch paper-swatch-dark" aria-hidden="true"></span><span>深色</span><span class="reader-selection-mark" aria-hidden="true">✓</span></button></div></div></div><div class="reading-page" tabindex="0" role="region" aria-label="文章阅读区"><main class="document"><nav class="blog-navigation" aria-label="站点"><a class="blog-brand" href="../index.html" title="CS312">CS312</a>
-<a href="../index.html#posts"><span aria-hidden="true">← </span>返回目录</a></nav><header class="masthead"><nav class="site-trail" aria-label="当前位置"><a href="../../../../index.html?category=all#posts">研究笔记</a><span class="trail-separator" aria-hidden="true">›</span><a href="../../index.html">CS312 课程学习</a><span class="trail-separator" aria-hidden="true">›</span><a href="../index.html#posts">实验报告</a><span class="trail-separator" aria-hidden="true">›</span><span aria-current="page">A4</span></nav><div class="reading-controls"><p class="eyebrow"><span data-tone="1">模型架构</span></p></div><h1><span class="cs-series">CS312 A4 实验报告<span class="cs-separator">｜</span></span>Transformer 和 RNN 怎样把信号传得更远</h1></header><nav class="cs-quick cs-course" aria-label="关联课程"><a href="../../lect07/index.html" title="架构 1（深度）：信号传播、残差连接与 mHC">第 07 讲</a><a href="../../lect08/index.html" title="架构 1（时间）：LSTM、注意力汇聚与 Gated DeltaNet">第 08 讲</a><a href="../../a4/index.html">A4 作业与测验</a></nav><nav class="cs-quick" aria-label="本篇资料"><button type="button" hidden data-cs-toggle aria-pressed="false">展开全部解答</button><a href="../a4-atlas/index.html">逐模型诊断图册</a><a href="../guide/index.html#materials-a4">实验数据</a></nav><p class="cs-note">公开版附实测数据表，复算命令对应本地实验环境。训练脚本和原始日志未随文发布。</p><article class="prose" data-cs="a4"><h2 id="阅读导航">阅读导航</h2>
+<a href="../index.html#posts"><span aria-hidden="true">← </span>返回目录</a></nav><header class="masthead"><nav class="site-trail" aria-label="当前位置"><a href="../../../../index.html?category=all#posts">研究笔记</a><span class="trail-separator" aria-hidden="true">›</span><a href="../../index.html">CS312 课程学习</a><span class="trail-separator" aria-hidden="true">›</span><a href="../index.html#posts">实验报告</a><span class="trail-separator" aria-hidden="true">›</span><span aria-current="page">A4</span></nav><div class="reading-controls"><p class="eyebrow"><span data-tone="1">模型架构</span></p></div><h1><span class="cs-series">CS312 A4 实验报告<span class="cs-separator">｜</span></span>Transformer 和 RNN 怎样把信号传得更远</h1></header><nav class="cs-quick cs-course" aria-label="关联课程"><a href="../../lect07/index.html" title="架构 1（深度）：信号传播、残差连接与 mHC">第 07 讲</a><a href="../../lect08/index.html" title="架构 1（时间）：LSTM、注意力汇聚与 Gated DeltaNet">第 08 讲</a><a href="../../a4/index.html">A4 作业与测验</a></nav><nav class="cs-quick" aria-label="本篇资料"><a href="../a4-atlas/index.html">逐模型诊断图册</a><a href="../guide/index.html#materials-a4">实验数据</a></nav><p class="cs-note">公开版附实测数据表，复算命令对应本地实验环境。训练脚本和原始日志未随文发布。</p><article class="prose" data-cs="a4"><h2 id="阅读导航">阅读导航</h2>
 <span id="contents" class="cs-anchor"></span>
 <p>同样训练 6.144 亿个 token，沿深度加残差对 d8 最关键，沿时间保留旧状态并学习逐通道写入比例对现代 RNN 最有帮助。<a href="#appendix">实验明细和诊断图</a> · <a href="https://deep-learning-alchemy.github.io/assets/assignments/a4_architecture1.pdf" rel="noreferrer">课程讲义</a></p>
 <div class="table-wrap"><div class="table-scroll" role="region" aria-label="数据表格"><table class="md-table cs-roadmap">
@@ -1820,22 +1807,22 @@ body[data-wiki=article] .blog-next a.site-next:only-child {text-align:end}
 <tbody>
 <tr>
 <td><a href="#p1">P1 Transformer 的深度</a></td>
-<td><details class="cs-reveal cs-finding"><summary>查看发现</summary><div class="cs-evidence"><div>残差门在课程扫描和平台重训中都排第一，损失分别为 2.9096 和 2.9099。补点改变了两项消融的次序。</div></div></details></td>
+<td class="cs-result-cell">残差门在课程扫描和平台重训中都排第一，损失分别为 2.9096 和 2.9099。补点改变了两项消融的次序。</td>
 <td><a href="#p1a">a 默认模型</a> · <a href="#p1b">b 九种改动</a> · <a href="#p1compare">补点比较</a></td>
 </tr>
 <tr>
 <td><a href="#p2">P2 RNN 的深度与时间</a></td>
-<td><details class="cs-reveal cs-finding"><summary>查看发现</summary><div class="cs-evidence"><div>去前归一化在两套实验中都最低。输出门从第 5 升到第 3，领先归一化门仅 0.00009。</div></div></details></td>
+<td class="cs-result-cell">去前归一化在两套实验中都最低。输出门从第 5 升到第 3，领先归一化门仅 0.00009。</td>
 <td><a href="#p2a">a 层数</a> · <a href="#p2b">b 梯度</a> · <a href="#p2c">c 现代架构</a> · <a href="#p2d">d 消融与复验</a> · <a href="#p2e">e 表示</a> · <a href="#p2f">f 上下文</a></td>
 </tr>
 <tr>
 <td><a href="#p3">P3 深度路由</a></td>
-<td><details class="cs-reveal cs-finding"><summary>查看发现</summary><div class="cs-evidence"><div>40 次和 49 次都选出 d8 全路由与 RNN 各半混合。增加高 LR 后，RNN 全路由反超稀疏路由。</div></div></details></td>
+<td class="cs-result-cell">40 次和 49 次都选出 d8 全路由与 RNN 各半混合。增加高 LR 后，RNN 全路由反超稀疏路由。</td>
 <td><a href="#p3budget">40 次对照</a> · <a href="#p3a">a 固定混合</a> · <a href="#p3b">b 全路由</a> · <a href="#p3c">c 分块</a> · <a href="#p3d">d 稀疏</a> · <a href="#p3compare">换一种分配</a></td>
 </tr>
 <tr>
 <td><a href="#p4">P4 时间更新</a></td>
-<td><details class="cs-reveal cs-finding"><summary>查看发现</summary><div class="cs-evidence"><div>39 次里 GRU 最低为 3.1813。扩至 43 次，赢家不变，带重置的标量门在两个种子下都出现低 LR 发散。</div></div></details></td>
+<td class="cs-result-cell">39 次里 GRU 最低为 3.1813。扩至 43 次，赢家不变，带重置的标量门在两个种子下都出现低 LR 发散。</td>
 <td><a href="#p4a">a GRU 消融</a> · <a href="#p4b">b 标量门与复验</a> · <a href="#p4c">c 传播机制</a> · <a href="#p4compare">预算取舍</a></td>
 </tr>
 </tbody>
@@ -1898,17 +1885,17 @@ x_{\ell+1}=a_\ell+\mathrm{MLP}_\ell(N(a_\ell))." xmlns="http://www.w3.org/1998/M
 <h3 id="p1a-默认模型把信号传到了哪里"><strong>P1a</strong> 默认模型把信号传到了哪里？</h3>
 <blockquote class="cs-question"><p><strong>Description</strong>　<a href="https://deep-learning-alchemy.github.io/assets/assignments/a4_architecture1.pdf#page=6" rel="noreferrer">讲义第 6 页</a>给出默认 d8 的五档 LR。哪一档的末次验证损失最低？用相同输入比较初始化、第 100 步和训练结束的激活与两种梯度，再检查各头及整体的注意力分布。因果掩码本身会给早期位置多少优势？</p>
 </blockquote><h4 id="1激活和梯度怎样穿过-16-个分支">（1）激活和梯度怎样穿过 16 个分支</h4>
-<details class="cs-reveal"><summary>查看实测与解答 · 1 张图</summary><div class="cs-evidence"><p>先找验证损失最低的 LR。沿深度分别追踪全序列损失 <span class="math"><span class="katex-source" data-katex-tex="L" data-katex-display="false"><math aria-label="L" xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>L</mi></mrow></math></span></span> 和末目标损失 <span class="math"><span class="katex-source" data-katex-tex="L_T" data-katex-display="false"><math aria-label="L_T" xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>L</mi><mi>T</mi></msub></mrow></math></span></span>，检查底部是否还能收到梯度。</p>
+<p>先找验证损失最低的 LR。沿深度分别追踪全序列损失 <span class="math"><span class="katex-source" data-katex-tex="L" data-katex-display="false"><math aria-label="L" xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>L</mi></mrow></math></span></span> 和末目标损失 <span class="math"><span class="katex-source" data-katex-tex="L_T" data-katex-display="false"><math aria-label="L_T" xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>L</mi><mi>T</mi></msub></mrow></math></span></span>，检查底部是否还能收到梯度。</p>
 <p>LR 0.003 最低，验证损失为 2.9265。 降到 0.0015 或升至 0.006，分别为 2.9478 和 2.9434。相同 LR 的重训结果为 2.9256。</p>
 <figure class="wk-thumb" id="fig-doc-1-cs-1"><div class="figure-media"><div class="figure-trigger" role="img" aria-label="默认 d8 的三阶段深度统计"><img src="../images/A4/md_figures/depth-d8.png" width="1785" height="921" loading="lazy" decoding="async" alt="默认 d8 的三阶段深度统计"></div><button type="button" class="figure-zoom" aria-label="放大：默认 d8 的三阶段深度统计" title="放大图形">↗</button></div><figcaption>默认 d8 的三阶段深度统计</figcaption></figure><p><em>图 1　d8 重训，LR 0.003。上排是各深度激活及两种激活梯度的 RMS，下排是原始分支输出与输入的 RMS 比、相邻表示余弦。除余弦外均为对数轴。</em></p>
 <p>初始时，<span class="math"><span class="katex-source" data-katex-tex="L" data-katex-display="false"><math aria-label="L" xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>L</mi></mrow></math></span></span> 的输入端梯度约为输出端的 3917 倍，第 100 步约 370 倍，最终约 43 倍。最终激活 RMS 从 0.154 增至 23.72，而 <span class="math"><span class="katex-source" data-katex-tex="L_T" data-katex-display="false"><math aria-label="L_T" xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>L</mi><mi>T</mi></msub></mrow></math></span></span> 梯度从输入端的 0.00342 降至输出端的 0.0000859。首分支的更新约为输入的 13.4 倍，末分支只有 0.42 倍，后段相邻表示因此更接近。</p>
 <blockquote class="cs-answer"><p><strong>Answer</strong>　<strong>LR 0.003 最低，底部仍能接收梯度。</strong> 公开损失为 2.9265。重训结束后，输入端的全序列梯度约为输出端的 43 倍，两端的尺度远未相等。</p>
-</blockquote></div></details><h4 id="2当前位置远处和首位置各得到多少注意力">（2）当前位置、远处和首位置各得到多少注意力</h4>
-<details class="cs-reveal"><summary>查看实测与解答 · 1 张图</summary><div class="cs-evidence"><p>让每个查询只在自己的可见前缀上均匀分配注意力，再与模型比较。若首位置只因被更多查询看见而得分高，它的实测质量应接近这条基线。</p>
+</blockquote><h4 id="2当前位置远处和首位置各得到多少注意力">（2）当前位置、远处和首位置各得到多少注意力</h4>
+<p>让每个查询只在自己的可见前缀上均匀分配注意力，再与模型比较。若首位置只因被更多查询看见而得分高，它的实测质量应接近这条基线。</p>
 <figure class="wk-thumb" id="fig-doc-2-cs-2"><div class="figure-media"><div class="figure-trigger" role="img" aria-label="因果均匀对照与逐头首位置权重"><img src="../images/A4/md_figures/attention.png" width="1625" height="697" loading="lazy" decoding="async" alt="因果均匀对照与逐头首位置权重"></div><button type="button" class="figure-zoom" aria-label="放大：因果均匀对照与逐头首位置权重" title="放大图形">↗</button></div><figcaption>因果均匀对照与逐头首位置权重</figcaption></figure><p><em>图 2　训练结束的 d8。左图按查询位置等权统计注意力落在各距离段的比例。右图为每头分给序列首位置的平均质量，层和头从 1 编号。均匀对照对第 q 个查询的每个可见位置分配 1/q。</em></p>
 <p>对于 1023 个位置，均匀注意力给首位置和当前位置的平均质量都约为 0.734%。实测当前位置为 <strong>7.85%</strong>，前 1–8 个位置合计 31.33%，距离超过 128 的位置合计 27.60%。首位置得到 <strong>14.15%</strong>，约为均匀预期的 19 倍，第 6 层第 6 头更达 52.58%。</p>
 <blockquote class="cs-answer"><p><strong>Answer</strong>　<strong>首位置获得的注意力远超因果掩码所能解释的水平。</strong> 全模型均值为 14.15%，约为均匀预期的 19 倍。不同头的集中程度差异很大，单头最高为 52.58%。</p>
-</blockquote></div></details><span id="p1b" class="cs-anchor"></span>
+</blockquote><span id="p1b" class="cs-anchor"></span>
 <h3 id="p1b-哪些改动改善了验证损失"><strong>P1b</strong> 哪些改动改善了验证损失？</h3>
 <blockquote class="cs-question"><p><strong>Description</strong>　九项干预各只改一个组件。比较课程五档 LR 的最低验证损失，记录失败点，必要时外扩。对照深度和注意力诊断，哪些改变有益？哪些现象还不能解释因果关系？</p>
 </blockquote><p>把注意力或 MLP 写成 <span class="math"><span class="katex-source" data-katex-tex="F" data-katex-display="false"><math aria-label="F" xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>F</mi></mrow></math></span></span>，默认更新是 <span class="math"><span class="katex-source" data-katex-tex="x+F(N(x))" data-katex-display="false"><math aria-label="x+F(N(x))" xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>x</mi><mo>&#x0002B;</mo><mi>F</mi><mo stretchy="false">&#x00028;</mo><mi>N</mi><mo stretchy="false">&#x00028;</mo><mi>x</mi><mo stretchy="false">&#x00029;</mo><mo stretchy="false">&#x00029;</mo></mrow></math></span></span>。去残差只留下 <span class="math"><span class="katex-source" data-katex-tex="F(N(x))" data-katex-display="false"><math aria-label="F(N(x))" xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>F</mi><mo stretchy="false">&#x00028;</mo><mi>N</mi><mo stretchy="false">&#x00028;</mo><mi>x</mi><mo stretchy="false">&#x00029;</mo><mo stretchy="false">&#x00029;</mo></mrow></math></span></span>，去前归一化改成 <span class="math"><span class="katex-source" data-katex-tex="x+F(x)" data-katex-display="false"><math aria-label="x+F(x)" xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>x</mi><mo>&#x0002B;</mo><mi>F</mi><mo stretchy="false">&#x00028;</mo><mi>x</mi><mo stretchy="false">&#x00029;</mo></mrow></math></span></span>，后归一化则把整个和送入 <span class="math"><span class="katex-source" data-katex-tex="N" data-katex-display="false"><math aria-label="N" xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>N</mi></mrow></math></span></span>。去前归一化仍保留 QK 归一化和末归一化，去 RoPE 也仍然保留因果掩码。这样可以区分跨层直连、分支输入尺度和位置信息各自的作用。</p>
@@ -1964,35 +1951,35 @@ x_{\ell+1}=a_\ell+\mathrm{MLP}_\ell(N(a_\ell))." xmlns="http://www.w3.org/1998/M
 </table></div></div>
 <p><em>表 1a　诊断固定使用公开最佳 LR 的重训模型，去前归一化采用 0.001。梯度首尾比为输入端除以输出端，注意力质量按头、层、位置和序列平均。九项改动的全部距离桶与单头峰值见图册。</em></p>
 <h4 id="1去掉残差后调-lr-能否补救">（1）去掉残差后，调 LR 能否补救</h4>
-<details class="cs-reveal"><summary>查看解答</summary><div class="cs-evidence"><p>把两类分支的输出直接作为下一步输入，检查五个尝试能否恢复学习。表 1a 同时给出输入端与输出端的梯度比。</p>
+<p>把两类分支的输出直接作为下一步输入，检查五个尝试能否恢复学习。表 1a 同时给出输入端与输出端的梯度比。</p>
 <blockquote class="cs-answer"><p><strong>Answer</strong>　<strong>不能，五档都停在 6.875 附近。</strong> 最低为 6.8746，极差约 0.00011。末端激活 RMS 达 342.65，底部梯度只剩输出端的 1.84 × 10⁻⁸，符合底层难以学习的解释。</p>
-</blockquote></div></details><h4 id="2去掉分支前归一化稳定区在哪里">（2）去掉分支前归一化，稳定区在哪里</h4>
-<details class="cs-reveal"><summary>查看解答</summary><div class="cs-evidence"><p>保留 QK 和末归一化，观察较高 LR 的失败是否能靠降低 LR 避开。</p>
+</blockquote><h4 id="2去掉分支前归一化稳定区在哪里">（2）去掉分支前归一化，稳定区在哪里</h4>
+<p>保留 QK 和末归一化，观察较高 LR 的失败是否能靠降低 LR 避开。</p>
 <blockquote class="cs-answer"><p><strong>Answer</strong>　<strong>降至 0.001 可以完成训练，但仍落后默认模型。</strong> 公开最低 3.0685，高出 0.1420。0.002 和 0.004 均失败，0.001 到首次失败点之间的补测见本题第（10）项。</p>
-</blockquote></div></details><h4 id="3去掉-qk-归一化代价是否依赖-lr">（3）去掉 QK 归一化，代价是否依赖 LR</h4>
-<details class="cs-reveal"><summary>查看解答</summary><div class="cs-evidence"><p>只去掉查询和键的 RMSNorm，保留两处输入归一化。比较 0.003 与 0.006 的变化。</p>
+</blockquote><h4 id="3去掉-qk-归一化代价是否依赖-lr">（3）去掉 QK 归一化，代价是否依赖 LR</h4>
+<p>只去掉查询和键的 RMSNorm，保留两处输入归一化。比较 0.003 与 0.006 的变化。</p>
 <blockquote class="cs-answer"><p><strong>Answer</strong>　<strong>较高 LR 下的代价明显放大。</strong> 0.003 时为 2.9511，比默认最优高 0.0246。升至 0.006 后跳到 3.8267，默认模型同档仅为 2.9434。</p>
-</blockquote></div></details><h4 id="4因果掩码能否替代-rope">（4）因果掩码能否替代 RoPE</h4>
-<details class="cs-reveal"><summary>查看解答</summary><div class="cs-evidence"><p>去掉 Q、K 的旋转后，注意力仍不能向未来看。仅靠这种先后限制能否保持原有损失？</p>
+</blockquote><h4 id="4因果掩码能否替代-rope">（4）因果掩码能否替代 RoPE</h4>
+<p>去掉 Q、K 的旋转后，注意力仍不能向未来看。仅靠这种先后限制能否保持原有损失？</p>
 <blockquote class="cs-answer"><p><strong>Answer</strong>　<strong>保留因果掩码仍不足以弥补位置编码。</strong> 最佳 LR 0.003 的损失为 3.0654，比默认高 0.1389。距离为 1–8 的位置合计获得的平均注意力质量也从 31.33% 降至 27.86%。</p>
-</blockquote></div></details><h4 id="5输出投影前还需要归一化吗">（5）输出投影前还需要归一化吗</h4>
-<details class="cs-reveal"><summary>查看解答</summary><div class="cs-evidence"><p>让词表投影直接读取最终表示。考察最低损失和首位置注意力是否一起变化。</p>
+</blockquote><h4 id="5输出投影前还需要归一化吗">（5）输出投影前还需要归一化吗</h4>
+<p>让词表投影直接读取最终表示。考察最低损失和首位置注意力是否一起变化。</p>
 <blockquote class="cs-answer"><p><strong>Answer</strong>　<strong>保留末归一化更好。</strong> 去掉后最低为 2.9561，损失增加 0.0296。重训模型分给首位置的质量达到 30.25%，约为默认的两倍。</p>
-</blockquote></div></details><h4 id="6把归一化移到残差相加之后">（6）把归一化移到残差相加之后</h4>
-<details class="cs-reveal"><summary>查看解答</summary><div class="cs-evidence"><p>后归一化能让每次相加后的尺度更接近 1。这样的尺度控制能否换来更低损失？</p>
+</blockquote><h4 id="6把归一化移到残差相加之后">（6）把归一化移到残差相加之后</h4>
+<p>后归一化能让每次相加后的尺度更接近 1。这样的尺度控制能否换来更低损失？</p>
 <blockquote class="cs-answer"><p><strong>Answer</strong>　<strong>末端尺度接近 1，预测却更差。</strong> 重训末端 RMS 为 1.039。公开扫描在 0.001 最低，损失 3.1449，比默认高 0.2184。</p>
-</blockquote></div></details><h4 id="7逐通道控制残差写入量">（7）逐通道控制残差写入量</h4>
-<details class="cs-reveal"><summary>查看解答</summary><div class="cs-evidence"><p>分别给注意力、MLP 的更新加门，再比较最低损失和参数量。</p>
+</blockquote><h4 id="7逐通道控制残差写入量">（7）逐通道控制残差写入量</h4>
+<p>分别给注意力、MLP 的更新加门，再比较最低损失和参数量。</p>
 <blockquote class="cs-answer"><p><strong>Answer</strong>　<strong>残差门在十种架构中排第一。</strong> LR 0.003 达到 2.9096，改善 0.0169。参数从约 3461 万增到 3882 万，不能把全部收益归给门控本身。</p>
-</blockquote></div></details><h4 id="8逐头控制注意力输出">（8）逐头控制注意力输出</h4>
-<details class="cs-reveal"><summary>查看解答</summary><div class="cs-evidence"><p>只在输出投影前给各头乘门，首位置的集中现象与损失是否一起减弱？</p>
+</blockquote><h4 id="8逐头控制注意力输出">（8）逐头控制注意力输出</h4>
+<p>只在输出投影前给各头乘门，首位置的集中现象与损失是否一起减弱？</p>
 <blockquote class="cs-answer"><p><strong>Answer</strong>　<strong>注意力门改善了损失，也减轻了首位置集中。</strong> 公开最低为 2.9174，改善 0.0091，参数约 3465 万。首位置质量从 14.15% 降到 3.60%。但去残差时它更低、损失却最高，单靠这一变化不能解释收益。</p>
-</blockquote></div></details><h4 id="9在归一化输入端加门">（9）在归一化输入端加门</h4>
-<details class="cs-reveal"><summary>查看解答</summary><div class="cs-evidence"><p>把门放在分支输入处，观察它能否复现前两种门的优势。</p>
+</blockquote><h4 id="9在归一化输入端加门">（9）在归一化输入端加门</h4>
+<p>把门放在分支输入处，观察它能否复现前两种门的优势。</p>
 <blockquote class="cs-answer"><p><strong>Answer</strong>　<strong>归一化门没有胜过默认模型。</strong> 最低落在公开最小 LR 0.00225，损失 2.9385，仍高 0.0120。该点处在边界，下一项检查继续降低 LR 的效果。</p>
-</blockquote></div></details><h4 id="10两次补点会不会改变架构排序">（10）两次补点会不会改变架构排序</h4>
+</blockquote><h4 id="10两次补点会不会改变架构排序">（10）两次补点会不会改变架构排序</h4>
 <span id="p1compare" class="cs-anchor"></span>
-<details class="cs-reveal"><summary>查看实测与解答 · 1 张表</summary><div class="cs-evidence"><p>给归一化门的最低 LR 减半，再取去前归一化在 0.001 与 0.002 之间的几何中点。其余架构只重训课程最佳配方。</p>
+<p>给归一化门的最低 LR 减半，再取去前归一化在 0.001 与 0.002 之间的几何中点。其余架构只重训课程最佳配方。</p>
 <div class="table-wrap"><div class="table-scroll" role="region" aria-label="数据表格"><table class="md-table">
 <thead>
 <tr>
@@ -2051,7 +2038,7 @@ x_{\ell+1}=a_\ell+\mathrm{MLP}_\ell(N(a_\ell))." xmlns="http://www.w3.org/1998/M
 <p><em>表 1b　列出前四名和互换名次的两种消融。公开名次用 50 次课程记录，平台名次只用 12 次实测。两列均在十种架构内排序。</em></p>
 <p>同一批重训中，去前归一化原比去 RoPE 高 0.0081，补点降低 0.0283 后反而低 0.0202。归一化门继续减半则差 0.0224。</p>
 <blockquote class="cs-answer"><p><strong>Answer</strong>　<strong>赢家没变，去前归一化从第八反超到第七。</strong> 粗网格会把 LR 没选好的代价算进组件损失。只有两次追加机会时，优先填有效点与失败点之间的空隙，再查仍在下降的边界，无需继续试近乎水平的无残差曲线。</p>
-</blockquote></div></details><p><a href="../a4-atlas/index.html#p1">逐模型深度和注意力明细</a> · <a href="#contents">返回目录</a></p>
+</blockquote><p><a href="../a4-atlas/index.html#p1">逐模型深度和注意力明细</a> · <a href="#contents">返回目录</a></p>
 <h2 id="p2-把深度稳定方法移到-rnn-会怎样">P2 把深度稳定方法移到 RNN 会怎样</h2>
 <span id="p2" class="cs-anchor"></span>
 <p>Transformer 能直接看见较早的 token。RNN 每次只能接收上一时刻的状态，因此要分别检查两条路径，一条跨层传递表示，一条跨时间保存历史。</p>
@@ -2061,23 +2048,23 @@ x_{\ell+1}=a_\ell+\mathrm{MLP}_\ell(N(a_\ell))." xmlns="http://www.w3.org/1998/M
 <h3 id="p2a-普通-rnn-加深后是否更好"><strong>P2a</strong> 普通 RNN 加深后是否更好？</h3>
 <blockquote class="cs-question"><p><strong>Description</strong>　<a href="https://deep-learning-alchemy.github.io/assets/assignments/a4_architecture1.pdf#page=7" rel="noreferrer">讲义第 7–8 页</a>提供普通一层和四层 tanh RNN 的学习率扫描。两者各在哪一档达到最低验证损失？多三层能换来更好的预测吗？</p>
 </blockquote><h4 id="1层数参数量与最佳学习率">（1）层数、参数量与最佳学习率</h4>
-<details class="cs-reveal"><summary>查看实测与解答 · 1 张图</summary><div class="cs-evidence"><p>对两种结构分别选最好的完整训练，避免共用一个 LR 偏向其中一方。</p>
+<p>对两种结构分别选最好的完整训练，避免共用一个 LR 偏向其中一方。</p>
 <figure class="wk-thumb" id="fig-doc-4-cs-4"><div class="figure-media"><div class="figure-trigger" role="img" aria-label="RNN 公开五点对照"><img src="../images/A4/md_figures/p2.png" width="1509" height="1077" loading="lazy" decoding="async" alt="RNN 公开五点对照"></div><button type="button" class="figure-zoom" aria-label="放大：RNN 公开五点对照" title="放大图形">↗</button></div><figcaption>RNN 公开五点对照</figcaption></figure><p><em>图 4　课程公开 RNN 末次验证损失。仅普通一层直接用列头，其余均取列头的 1/3。星号为行最低，灰格为未完成，颜色范围 3.47–4.17。</em></p>
 <p>一层用 472 万参数，在 LR 0.003 达到 <strong>4.0326</strong>。四层增至 630 万参数，在 0.001 只到 <strong>4.0809</strong>，且 0.002 和 0.004 都接近 6.875。</p>
 <blockquote class="cs-answer"><p><strong>Answer</strong>　<strong>普通 RNN 增至四层反而差 0.0483。</strong> 最佳 LR 从一层的 0.003 降到四层的 0.001，较大 LR 下更容易停在高损失区。</p>
-</blockquote></div></details><span id="p2b" class="cs-anchor"></span>
+</blockquote><span id="p2b" class="cs-anchor"></span>
 <h3 id="p2b-深度和时间的梯度在哪里衰减"><strong>P2b</strong> 深度和时间的梯度在哪里衰减？</h3>
 <blockquote class="cs-question"><p><strong>Description</strong>　逐层画出隐藏态 RMS、绝对值超过 0.95 的比例和两种损失对状态的梯度，区分饱和、消失、爆炸和相对平衡的情形。信号主要沿深度还是沿时间衰减？</p>
 </blockquote><h4 id="1梯度沿深度回传时是否消失">（1）梯度沿深度回传时是否消失</h4>
-<details class="cs-reveal"><summary>查看解答</summary><div class="cs-evidence"><p>按相同输入比较四层模型两端的全序列梯度，再检查沿时间回传的表现是否相同。</p>
+<p>按相同输入比较四层模型两端的全序列梯度，再检查沿时间回传的表现是否相同。</p>
 <p><a href="../a4-atlas/index.html#p2">一层与四层的逐深度图</a>中，四层输入端和输出端的 <span class="math"><span class="katex-source" data-katex-tex="L" data-katex-display="false"><math aria-label="L" xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>L</mi></mrow></math></span></span> 梯度 RMS 分别为 0.000398 和 0.0000732。</p>
 <blockquote class="cs-answer"><p><strong>Answer</strong>　<strong>在最终检查点，梯度沿深度回到底部时并未整体消失。</strong> 输入端约为输出端的 5.44 倍。全序列各处都有直接监督，不能据此推断时间记忆也正常。</p>
-</blockquote></div></details><h4 id="2末次预测对早期状态还敏感吗">（2）末次预测对早期状态还敏感吗</h4>
-<details class="cs-reveal"><summary>查看实测与解答 · 1 张图</summary><div class="cs-evidence"><p>同一层沿时间比较 <span class="math"><span class="katex-source" data-katex-tex="L" data-katex-display="false"><math aria-label="L" xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>L</mi></mrow></math></span></span> 和 <span class="math"><span class="katex-source" data-katex-tex="L_T" data-katex-display="false"><math aria-label="L_T" xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>L</mi><mi>T</mi></msub></mrow></math></span></span>。同时看隐藏态的尺度和饱和比例，检查高层是否落入 tanh 的低导数区。</p>
+</blockquote><h4 id="2末次预测对早期状态还敏感吗">（2）末次预测对早期状态还敏感吗</h4>
+<p>同一层沿时间比较 <span class="math"><span class="katex-source" data-katex-tex="L" data-katex-display="false"><math aria-label="L" xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>L</mi></mrow></math></span></span> 和 <span class="math"><span class="katex-source" data-katex-tex="L_T" data-katex-display="false"><math aria-label="L_T" xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>L</mi><mi>T</mi></msub></mrow></math></span></span>。同时看隐藏态的尺度和饱和比例，检查高层是否落入 tanh 的低导数区。</p>
 <figure class="wk-thumb" id="fig-doc-5-cs-5"><div class="figure-media"><div class="figure-trigger" role="img" aria-label="普通四层 RNN 时间诊断"><img src="../images/A4/md_figures/time-rnn4.png" width="2105" height="1298" loading="lazy" decoding="async" alt="普通四层 RNN 时间诊断"></div><button type="button" class="figure-zoom" aria-label="放大：普通四层 RNN 时间诊断" title="放大图形">↗</button></div><figcaption>普通四层 RNN 时间诊断</figcaption></figure><p><em>图 5　普通四层 RNN，LR 0.001。每行一个检查点，横轴从早到晚，距末位置加一后取对数。14 个位置取样，梯度为对数轴，精确零不绘制。每条线代表一个循环层。</em></p>
 <p>末次预测向前 32 步，四层模型底层梯度从 0.0865 降到 0.00727，顶层从 0.0799 降到约 <span class="math"><span class="katex-source" data-katex-tex="6.0\times10^{-8}" data-katex-display="false"><math aria-label="6.0\times10^{-8}" xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>6.0</mn><mo>&#x000D7;</mo><msup><mn>10</mn><mrow><mo>&#x02212;</mo><mn>8</mn></mrow></msup></mrow></math></span></span>。一层模型相应从 0.0876 降到 0.00614。四层模型顶层向前 32 步时，<span class="math"><span class="katex-source" data-katex-tex="L" data-katex-display="false"><math aria-label="L" xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>L</mi></mrow></math></span></span> 梯度仍有 <span class="math"><span class="katex-source" data-katex-tex="8.13\times10^{-5}" data-katex-display="false"><math aria-label="8.13\times10^{-5}" xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>8.13</mn><mo>&#x000D7;</mo><msup><mn>10</mn><mrow><mo>&#x02212;</mo><mn>5</mn></mrow></msup></mrow></math></span></span>。在 14 个取样点上，顶层平均饱和率约 55%，底层约 1.3%。</p>
 <blockquote class="cs-answer"><p><strong>Answer</strong>　<strong>四层模型顶层的末目标梯度很快衰减，底层保留得更久。</strong> 沿深度仍有梯度与沿时间衰减可以同时出现。较高饱和率与这种衰减相伴，单次观测不能确定因果。</p>
-</blockquote></div></details><span id="p2c" class="cs-anchor"></span>
+</blockquote><span id="p2c" class="cs-anchor"></span>
 <h3 id="p2c-现代四层-rnn-能改善多少"><strong>P2c</strong> 现代四层 RNN 能改善多少？</h3>
 <blockquote class="cs-question"><p><strong>Description</strong>　在四层循环网络中加入深度残差、分支前 LayerNorm 和交替的 SwiGLU MLP，保持时间上的 tanh 更新，重新比较学习率和诊断。这些改动能否同时改善预测和长程传播？</p>
 </blockquote><p>普通堆叠在同一时刻直接把上一层的隐藏态交给下一层。现代结构把循环输出当作对主流的一次更新，再加一次 MLP 更新。记 <span class="math"><span class="katex-source" data-katex-tex="x_{\ell,t}" data-katex-display="false"><math aria-label="x_{\ell,t}" xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>x</mi><mrow><mi>&#x02113;</mi><mo>&#x0002C;</mo><mi>t</mi></mrow></msub></mrow></math></span></span> 为第 <span class="math"><span class="katex-source" data-katex-tex="\ell" data-katex-display="false"><math aria-label="\ell" xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x02113;</mi></mrow></math></span></span> 层的输入，</p>
@@ -2086,13 +2073,13 @@ x_{\ell+1,t}=a_{\ell,t}+\mathrm{MLP}_\ell(\mathrm{LN}(a_{\ell,t}))."><span class
 x_{\ell+1,t}=a_{\ell,t}+\mathrm{MLP}_\ell(\mathrm{LN}(a_{\ell,t}))." data-katex-display="true"><math aria-label="a_{\ell,t}=x_{\ell,t}+h_t^{(\ell)},\qquad
 x_{\ell+1,t}=a_{\ell,t}+\mathrm{MLP}_\ell(\mathrm{LN}(a_{\ell,t}))." xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>a</mi><mrow><mi>&#x02113;</mi><mo>&#x0002C;</mo><mi>t</mi></mrow></msub><mo>&#x0003D;</mo><msub><mi>x</mi><mrow><mi>&#x02113;</mi><mo>&#x0002C;</mo><mi>t</mi></mrow></msub><mo>&#x0002B;</mo><msubsup><mi>h</mi><mi>t</mi><mrow><mo stretchy="false">&#x00028;</mo><mi>&#x02113;</mi><mo stretchy="false">&#x00029;</mo></mrow></msubsup><mo>&#x0002C;</mo><mspace width="2em" /><msub><mi>x</mi><mrow><mi>&#x02113;</mi><mo>&#x0002B;</mo><mn>1</mn><mo>&#x0002C;</mo><mi>t</mi></mrow></msub><mo>&#x0003D;</mo><msub><mi>a</mi><mrow><mi>&#x02113;</mi><mo>&#x0002C;</mo><mi>t</mi></mrow></msub><mo>&#x0002B;</mo><msub><mrow><mi mathvariant="normal">M</mi><mi mathvariant="normal">L</mi><mi mathvariant="normal">P</mi></mrow><mi>&#x02113;</mi></msub><mo stretchy="false">&#x00028;</mo><mrow><mi mathvariant="normal">L</mi><mi mathvariant="normal">N</mi></mrow><mo stretchy="false">&#x00028;</mo><msub><mi>a</mi><mrow><mi>&#x02113;</mi><mo>&#x0002C;</mo><mi>t</mi></mrow></msub><mo stretchy="false">&#x00029;</mo><mo stretchy="false">&#x00029;</mo><mo>&#x0002E;</mo></mrow></math></span></div><p>其中循环分支改用 <span class="math"><span class="katex-source" data-katex-tex="\mathrm{LN}(x_{\ell,t})" data-katex-display="false"><math aria-label="\mathrm{LN}(x_{\ell,t})" xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mrow><mi mathvariant="normal">L</mi><mi mathvariant="normal">N</mi></mrow><mo stretchy="false">&#x00028;</mo><msub><mi>x</mi><mrow><mi>&#x02113;</mi><mo>&#x0002C;</mo><mi>t</mi></mrow></msub><mo stretchy="false">&#x00029;</mo></mrow></math></span></span> 作输入，传给下一时刻的仍是 <span class="math"><span class="katex-source" data-katex-tex="h_t^{(\ell)}" data-katex-display="false"><math aria-label="h_t^{(\ell)}" xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msubsup><mi>h</mi><mi>t</mi><mrow><mo stretchy="false">&#x00028;</mo><mi>&#x02113;</mi><mo stretchy="false">&#x00029;</mo></mrow></msubsup></mrow></math></span></span>。这样，当前 token 可以沿残差直接到达高层。过去的 token 仍要靠循环状态进入现在。</p>
 <h4 id="1把残差归一化和-mlp-一起移入-rnn">（1）把残差、归一化和 MLP 一起移入 RNN</h4>
-<details class="cs-reveal"><summary>查看解答</summary><div class="cs-evidence"><p>对照图 4 中普通四层与现代四层的五档扫描。把 LR 降到 0.001 或升到 0.004 时，现代模型分别为 3.5234、3.6813。</p>
+<p>对照图 4 中普通四层与现代四层的五档扫描。把 LR 降到 0.001 或升到 0.004 时，现代模型分别为 3.5234、3.6813。</p>
 <blockquote class="cs-answer"><p><strong>Answer</strong>　<strong>现代四层在 LR 0.002 取得 3.5160，比普通四层低 0.5649。</strong> 参数也从约 630 万增至 1732 万。整组改动有效，各组件的贡献还要分开看。</p>
-</blockquote></div></details><h4 id="2更低的损失是否意味着每层都能保留长历史">（2）更低的损失是否意味着每层都能保留长历史</h4>
-<details class="cs-reveal"><summary>查看实测与解答 · 1 张图</summary><div class="cs-evidence"><p>固定最佳 LR，对照图 5 中的四层普通 RNN，检查现代模型的上层梯度。</p>
+</blockquote><h4 id="2更低的损失是否意味着每层都能保留长历史">（2）更低的损失是否意味着每层都能保留长历史</h4>
+<p>固定最佳 LR，对照图 5 中的四层普通 RNN，检查现代模型的上层梯度。</p>
 <figure class="wk-thumb" id="fig-doc-6-cs-6"><div class="figure-media"><div class="figure-trigger" role="img" aria-label="现代 RNN 分层时间诊断"><img src="../images/A4/md_figures/time-rnn.png" width="2105" height="1298" loading="lazy" decoding="async" alt="现代 RNN 分层时间诊断"></div><button type="button" class="figure-zoom" aria-label="放大：现代 RNN 分层时间诊断" title="放大图形">↗</button></div><figcaption>现代 RNN 分层时间诊断</figcaption></figure><p><em>图 6　现代四层 RNN，LR 0.002。与图 5 使用相同验证输入和时间取样。全序列梯度在较早位置仍可直接接收当地目标的监督。</em></p>
 <blockquote class="cs-answer"><p><strong>Answer</strong>　<strong>没有证据表明每一层都学会了长时间记忆。</strong> 顶层末目标梯度向前 8 步就从 0.0332 降到 <span class="math"><span class="katex-source" data-katex-tex="7.19\times10^{-7}" data-katex-display="false"><math aria-label="7.19\times10^{-7}" xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>7.19</mn><mo>&#x000D7;</mo><msup><mn>10</mn><mrow><mo>&#x02212;</mo><mn>7</mn></mrow></msup></mrow></math></span></span>，第 3 层平均饱和率约 67%。</p>
-</blockquote></div></details><span id="p2d" class="cs-anchor"></span>
+</blockquote><span id="p2d" class="cs-anchor"></span>
 <h3 id="p2d-两类模型对同一种改动是否同样敏感"><strong>P2d</strong> 两类模型对同一种改动是否同样敏感？</h3>
 <blockquote class="cs-question"><p><strong>Description</strong>　分别改变现代四层 RNN 的八个深度组件，复查五档 LR、深度和时间诊断。相对于各自调优基线，哪些干预在 RNN 与 d8 上差异最大？输出门只改变写入深度分支的值，沿时间仍传递原始隐藏态。</p>
 </blockquote><div class="table-wrap"><div class="table-scroll" role="region" aria-label="数据表格"><table class="md-table">
@@ -2167,31 +2154,31 @@ x_{\ell+1,t}=a_{\ell,t}+\mathrm{MLP}_\ell(\mathrm{LN}(a_{\ell,t}))." xmlns="http
 <p><em>表 2a　公开各行最小值减去同架构默认最小值，负数更好。RoPE 和末归一化的改动方向相反。RNN 没有 QK 对。</em></p>
 <p>下面的损失来自课程五档扫描。梯度、饱和率来自相同 LR 的<a href="../a4-atlas/index.html#p2">重训诊断</a>，分别用来判断深度传播和时间传播。</p>
 <h4 id="1同时取消两个深度残差">（1）同时取消两个深度残差</h4>
-<details class="cs-reveal"><summary>查看解答</summary><div class="cs-evidence"><p>去掉循环与 MLP 两个分支外的直连，保留跨时间递归。RNN 会像 d8 一样几乎无法学习吗？</p>
+<p>去掉循环与 MLP 两个分支外的直连，保留跨时间递归。RNN 会像 d8 一样几乎无法学习吗？</p>
 <blockquote class="cs-answer"><p><strong>Answer</strong>　<strong>RNN 对深度残差的依赖弱于 d8。</strong> 损失增加 0.0653，远小于 d8 的 3.9481。RNN 的全序列梯度首尾比只从 13.9 变成 13.8，d8 则从 42.9 降到不足千万分之一。</p>
-</blockquote></div></details><h4 id="2去掉两个分支前的-layernorm">（2）去掉两个分支前的 LayerNorm</h4>
-<details class="cs-reveal"><summary>查看解答</summary><div class="cs-evidence"><p>去前归一化后，模型能否承受更高 LR？顶层饱和率能否预测损失排名？</p>
+</blockquote><h4 id="2去掉两个分支前的-layernorm">（2）去掉两个分支前的 LayerNorm</h4>
+<p>去前归一化后，模型能否承受更高 LR？顶层饱和率能否预测损失排名？</p>
 <blockquote class="cs-answer"><p><strong>Answer</strong>　<strong>这一改动让 RNN 排第一，却让 d8 变差。</strong> RNN 最低 3.4822，改善 0.0338，d8 则差 0.1420。RNN 顶层平均饱和率仍高达 99.5%。较低循环层和深度直连也能传递信息，单层饱和率不足以给整网排序。</p>
-</blockquote></div></details><h4 id="3把位置信息加入循环输入">（3）把位置信息加入循环输入</h4>
-<details class="cs-reveal"><summary>查看解答</summary><div class="cs-evidence"><p>没有 Q、K 时，改为用 RoPE 旋转归一化后的循环输入。显式位置是否还能帮忙？</p>
+</blockquote><h4 id="3把位置信息加入循环输入">（3）把位置信息加入循环输入</h4>
+<p>没有 Q、K 时，改为用 RoPE 旋转归一化后的循环输入。显式位置是否还能帮忙？</p>
 <blockquote class="cs-answer"><p><strong>Answer</strong>　<strong>给 RNN 加旋转编码后，损失反而高了 0.0505。</strong> 最低为 3.5664，顶层平均饱和率约 99.9%。d8 去掉 RoPE 也会变差，但两者操作位置和增删方向不同，不能视为同一种消融。</p>
-</blockquote></div></details><h4 id="4在输出头前增加-rmsnorm">（4）在输出头前增加 RMSNorm</h4>
-<details class="cs-reveal"><summary>查看解答</summary><div class="cs-evidence"><p>现代 RNN 默认没有末归一化。增加它能否像在 d8 中那样有益？</p>
+</blockquote><h4 id="4在输出头前增加-rmsnorm">（4）在输出头前增加 RMSNorm</h4>
+<p>现代 RNN 默认没有末归一化。增加它能否像在 d8 中那样有益？</p>
 <blockquote class="cs-answer"><p><strong>Answer</strong>　<strong>没有观察到收益。</strong> RNN 在 0.001 最低为 3.5213，比默认高 0.0053。d8 去掉该层则损失增加 0.0296。</p>
-</blockquote></div></details><h4 id="5把归一化移到相加之后">（5）把归一化移到相加之后</h4>
-<details class="cs-reveal"><summary>查看解答</summary><div class="cs-evidence"><p>循环分支和 MLP 都在相加后归一化，检查 d8 的性能下降是否重现。</p>
+</blockquote><h4 id="5把归一化移到相加之后">（5）把归一化移到相加之后</h4>
+<p>循环分支和 MLP 都在相加后归一化，检查 d8 的性能下降是否重现。</p>
 <blockquote class="cs-answer"><p><strong>Answer</strong>　<strong>RNN 并未重现 d8 的明显退化。</strong> 调优后损失为 3.5124，比基线低 0.0036，d8 则高 0.2184。但 RNN 在 0.002 时已升到 4.2634，对 LR 的选择仍然敏感。</p>
-</blockquote></div></details><h4 id="6分别门控循环分支和-mlp-的写入量">（6）分别门控循环分支和 MLP 的写入量</h4>
-<details class="cs-reveal"><summary>查看解答</summary><div class="cs-evidence"><p>从各分支归一化后的输入生成逐通道门，比较它在两类网络上的收益。</p>
+</blockquote><h4 id="6分别门控循环分支和-mlp-的写入量">（6）分别门控循环分支和 MLP 的写入量</h4>
+<p>从各分支归一化后的输入生成逐通道门，比较它在两类网络上的收益。</p>
 <blockquote class="cs-answer"><p><strong>Answer</strong>　<strong>两类模型都获益，RNN 的改善略大。</strong> RNN 最低为 3.4956，改善 0.0203，d8 改善 0.0169。重训 RNN 的顶层平均饱和率从 52.8% 降到 17.2%。</p>
-</blockquote></div></details><h4 id="7将循环输出分成八组控制">（7）将循环输出分成八组控制</h4>
-<details class="cs-reveal"><summary>查看解答</summary><div class="cs-evidence"><p>每组通道共享一个输出门，MLP 和传向下一时刻的状态不变。它能否复制逐头注意力门的收益？</p>
+</blockquote><h4 id="7将循环输出分成八组控制">（7）将循环输出分成八组控制</h4>
+<p>每组通道共享一个输出门，MLP 和传向下一时刻的状态不变。它能否复制逐头注意力门的收益？</p>
 <blockquote class="cs-answer"><p><strong>Answer</strong>　<strong>有小幅改善，但幅度小于 d8 的注意力门。</strong> RNN 最低 3.5125，降低 0.0035，d8 降低 0.0091。门控只作用在深度路径，不能把变化归因于直接改变了递归公式。</p>
-</blockquote></div></details><h4 id="8门控两个归一化层的输出">（8）门控两个归一化层的输出</h4>
-<details class="cs-reveal"><summary>查看解答</summary><div class="cs-evidence"><p>在两个分支输入各加一个独立的通道门，检查在 d8 上落后的方案是否也不适合 RNN。</p>
+</blockquote><h4 id="8门控两个归一化层的输出">（8）门控两个归一化层的输出</h4>
+<p>在两个分支输入各加一个独立的通道门，检查在 d8 上落后的方案是否也不适合 RNN。</p>
 <blockquote class="cs-answer"><p><strong>Answer</strong>　<strong>归一化门在两种架构上的效果相反。</strong> RNN 最低为 3.5059，降低 0.0101，d8 则升高 0.0120。</p>
-</blockquote></div></details><h4 id="9重训和一次边界补点能否支持原排名">（9）重训和一次边界补点能否支持原排名</h4>
-<details class="cs-reveal"><summary>查看实测与解答 · 1 张表</summary><div class="cs-evidence"><p>去前归一化在公开 0.004 失败。平台重训 0.002 得到 3.4801，在两者的几何中点 0.002828 得到 3.4855。再比较其余近邻名次。</p>
+</blockquote><h4 id="9重训和一次边界补点能否支持原排名">（9）重训和一次边界补点能否支持原排名</h4>
+<p>去前归一化在公开 0.004 失败。平台重训 0.002 得到 3.4801，在两者的几何中点 0.002828 得到 3.4855。再比较其余近邻名次。</p>
 <div class="table-wrap"><div class="table-scroll" role="region" aria-label="数据表格"><table class="md-table">
 <thead>
 <tr>
@@ -2237,12 +2224,12 @@ x_{\ell+1,t}=a_{\ell,t}+\mathrm{MLP}_\ell(\mathrm{LN}(a_{\ell,t}))." xmlns="http
 <p><em>表 2b　两列各在 11 种架构内排名。表中五种模型在平台取得最低值的 LR 与课程最佳 LR 相同。</em></p>
 <p>公开五档中，去前归一化领先残差门 0.0135，平台上领先 0.0081。唯一的扩搜点 0.002828 比去前归一化的 0.002 差 0.0055，并没有造成换位。输出门在课程记录里比归一化门差 0.00664，重训后仅领先 <strong>0.000085</strong>。</p>
 <blockquote class="cs-answer"><p><strong>Answer</strong>　<strong>前两名稳定，输出门则从第五升至第三。</strong> 输出门和归一化门的名次互换来自重训差异，不能归因于唯一的边界补点。若目标改成分清这两种门，单独加跑其中一种缺少配对。可把 12 次中的 2 次安排为同一新种子下的两种门，代价是放弃边界补点和一个架构的重训诊断。为保留题目要求的全部诊断，本次仍覆盖了 11 种架构。</p>
-</blockquote></div></details><p>这也留下另一个问题。即使两条路径的尺度相近，经过一层或一个时间步后，模型是否仍在表达不同的信息？下面固定表现稳定的两个默认模型，先比较表示，再直接删去部分历史测量预测代价。</p>
+</blockquote><p>这也留下另一个问题。即使两条路径的尺度相近，经过一层或一个时间步后，模型是否仍在表达不同的信息？下面固定表现稳定的两个默认模型，先比较表示，再直接删去部分历史测量预测代价。</p>
 <span id="p2e" class="cs-anchor"></span>
 <h3 id="p2e-表示相似能否作为删层依据"><strong>P2e</strong> 表示相似能否作为删层依据？</h3>
 <blockquote class="cs-question"><p><strong>Description</strong>　选表现有竞争力的两类模型，比较层间和序列位置间的激活尺度与余弦相似度。高余弦能证明某个分支或位置可以删除吗？</p>
 </blockquote><h4 id="1层间和位置间的相似度">（1）层间和位置间的相似度</h4>
-<details class="cs-reveal"><summary>查看实测与解答 · 1 张表</summary><div class="cs-evidence"><p>对两个默认模型在相邻深度和间隔 1、8、32、128 个位置上分别计算余弦。哪类表示随距离拉开仍更相似？</p>
+<p>对两个默认模型在相邻深度和间隔 1、8、32、128 个位置上分别计算余弦。哪类表示随距离拉开仍更相似？</p>
 <div class="table-wrap"><div class="table-scroll" role="region" aria-label="数据表格"><table class="md-table">
 <thead>
 <tr>
@@ -2278,28 +2265,28 @@ x_{\ell+1,t}=a_{\ell,t}+\mathrm{MLP}_\ell(\mathrm{LN}(a_{\ell,t}))." xmlns="http
 </table></div></div>
 <p><em>表 2c　两种默认模型都用公开最佳 LR 重训。层间余弦测深度主流，位置间余弦先在同一原始分支输出上跨位置求均值，再等权平均分支和序列。</em></p>
 <blockquote class="cs-answer"><p><strong>Answer</strong>　<strong>d8 在四个间隔上都更相似。</strong> 间隔从 1 拉到 128 时，d8 从 0.438 降至 0.305，RNN 从 0.308 降至 0.195。两者末段相邻深度余弦都很高。</p>
-</blockquote></div></details><h4 id="2位置尺度和方向是否传递同一个信息">（2）位置尺度和方向是否传递同一个信息</h4>
-<details class="cs-reveal"><summary>查看实测与解答 · 1 张图</summary><div class="cs-evidence"><p>用同一批 128 条序列对照两类网络的分支输入，观察首位置的尺度是否具有相同特征。</p>
+</blockquote><h4 id="2位置尺度和方向是否传递同一个信息">（2）位置尺度和方向是否传递同一个信息</h4>
+<p>用同一批 128 条序列对照两类网络的分支输入，观察首位置的尺度是否具有相同特征。</p>
 <figure class="wk-thumb" id="fig-doc-7-cs-7"><div class="figure-media"><div class="figure-trigger" role="img" aria-label="d8 和现代 RNN 在各输入位置上的主流激活尺度"><img src="../images/A4/md_figures/positions.png" width="1784" height="946" loading="lazy" decoding="async" alt="d8 和现代 RNN 在各输入位置上的主流激活尺度"></div><button type="button" class="figure-zoom" aria-label="放大：d8 和现代 RNN 在各输入位置上的主流激活尺度" title="放大图形">↗</button></div><figcaption>d8 和现代 RNN 在各输入位置上的主流激活尺度</figcaption></figure><p><em>图 6b　同一批 128 条序列，在每个位置对样本和隐藏通道求 RMS。中间深度对应 d8 第 8 个、RNN 第 4 个分支之后，输出头前取最终归一化之前的主流。横轴取对数以展开前几个位置，各面板的纵轴范围不同。</em></p>
 <p>训练结束后，d8 输出头前首位置的 RMS 为 94.70，其余 1022 个位置的中位数为 23.49，相差 4.03 倍。现代 RNN 对应为 0.534 和 1.696，首位置只有其余位置中位数的 32%。这种差异在第 100 步还不明显，当时两者首位置都低于其余位置的中位数。</p>
 <p>d8 在中间深度的首位置 RMS 已达 96.98，第二个位置只有 8.19。结合 <a href="#p1a">P1a 的首位置注意力</a>，可以确认同一位置既吸引较多注意力，也有异常大的激活。两项观测不能判定哪一项导致另一项。现代 RNN 的第 1、512、1023 个位置上，顶层循环状态 RMS 分别为 0.893、0.895、0.894，而输出头前主流为 0.534、1.707、1.706。仅看循环状态会漏掉深度分支造成的尺度差异。</p>
 <blockquote class="cs-answer"><p><strong>Answer</strong>　<strong>首位置的激活幅度在两类模型中恰好相反。</strong> 相对其余位置的中位数，d8 为 4.03 倍，现代 RNN 约为 0.32 倍。</p>
-</blockquote></div></details><h4 id="3能否按余弦相似度删层或删-token">（3）能否按余弦相似度删层或删 token</h4>
-<details class="cs-reveal"><summary>查看解答</summary><div class="cs-evidence"><p>若相邻深度的方向几乎不变，跳过其中一个分支是否就能维持原有预测？</p>
+</blockquote><h4 id="3能否按余弦相似度删层或删-token">（3）能否按余弦相似度删层或删 token</h4>
+<p>若相邻深度的方向几乎不变，跳过其中一个分支是否就能维持原有预测？</p>
 <blockquote class="cs-answer"><p><strong>Answer</strong>　<strong>仅靠高余弦不能判断可以删除。</strong> d8 末端余弦虽达 0.938，但余弦忽略模长，较小的方向差也可能对应少数关键词的 logit 变化。要判定可删性，需要实际跳过某层或屏蔽某位置，固定目标对照损失和输出分布。</p>
-</blockquote></div></details><span id="p2f" class="cs-anchor"></span>
+</blockquote><span id="p2f" class="cs-anchor"></span>
 <h3 id="p2f-模型实际利用了多长的历史"><strong>P2f</strong> 模型实际利用了多长的历史？</h3>
 <blockquote class="cs-question"><p><strong>Description</strong>　对同一末目标逐步缩短前缀，RNN 从零状态重新开始，Transformer 保留原位置。把是否另加原首 token 作为独立对照，再与末目标梯度的传播距离比较。两类模型分别从多长的历史中获益？</p>
 </blockquote><h4 id="1恢复原首-token-后远端历史还有多大收益">（1）恢复原首 token 后，远端历史还有多大收益</h4>
-<details class="cs-reveal"><summary>查看实测与解答 · 1 张图</summary><div class="cs-evidence"><p>固定末目标，按最近输入数 K 比较损失增量。恢复原首 token 可以减少序列起始条件变化的干扰。</p>
+<p>固定末目标，按最近输入数 K 比较损失增量。恢复原首 token 可以减少序列起始条件变化的干扰。</p>
 <figure class="wk-thumb" id="fig-doc-8-cs-8"><div class="figure-media"><div class="figure-trigger" role="img" aria-label="两种模型的配对前缀截断试验"><img src="../images/A4/md_figures/context.png" width="1625" height="617" loading="lazy" decoding="async" alt="两种模型的配对前缀截断试验"></div><button type="button" class="figure-zoom" aria-label="放大：两种模型的配对前缀截断试验" title="放大图形">↗</button></div><figcaption>两种模型的配对前缀截断试验</figcaption></figure><p><em>图 7　128 条序列，纵轴为截短后末目标损失减去同条完整上下文损失，误差线为配对均值的一个标准误。两列的纵轴尺度不同。保留首 token 时，除最近 K 个输入外另加原首 token，完整上下文不重复添加。</em></p>
 <p>保留首 token 时，最近 16 个输入让 d8 和 RNN 分别增加 <strong>0.441 ± 0.087、0.154 ± 0.049</strong>。保留 64 个时分别为 0.236 ± 0.075、0.003 ± 0.015。d8 到 128 个仍有 0.144 ± 0.050 的代价。</p>
 <blockquote class="cs-answer"><p><strong>Answer</strong>　<strong>d8 在更长的上下文上仍有可测收益。</strong> 只保留最近 64 个输入时，RNN 比全长高 0.003 ± 0.015，d8 高 0.236 ± 0.075。这个差距只针对所测的末目标。</p>
-</blockquote></div></details><h4 id="2首位置的影响和梯度可达距离">（2）首位置的影响和梯度可达距离</h4>
-<details class="cs-reveal"><summary>查看解答</summary><div class="cs-evidence"><p>不恢复原首 token 时，损失会怎样变化？较远位置的非零梯度是否能直接预测删前缀的代价？</p>
+</blockquote><h4 id="2首位置的影响和梯度可达距离">（2）首位置的影响和梯度可达距离</h4>
+<p>不恢复原首 token 时，损失会怎样变化？较远位置的非零梯度是否能直接预测删前缀的代价？</p>
 <p>不恢复首 token，RNN 的损失增量在 26–57 间大幅波动，保留 512 个仍达 51.12 ± 10.11。恢复首 token 后该点接近零。</p>
 <blockquote class="cs-answer"><p><strong>Answer</strong>　<strong>首位置和重置条件会强烈影响结果，梯度可达也不等于实际依赖。</strong> RNN 底层向前 128 步仍有约 0.00081 的梯度。梯度测局部微扰，截断却同时更换许多输入和初始条件，不能把未恢复首 token 时的全部代价归因于丢失长程记忆。</p>
-</blockquote></div></details><p>深度残差和 MLP 组合让四层 RNN 的预测更准。上层循环状态仍容易饱和，前缀对照也显示它利用较远历史的收益有限。接下来先固定时间公式，单独改变跨层信息如何汇合。</p>
+</blockquote><p>深度残差和 MLP 组合让四层 RNN 的预测更准。上层循环状态仍容易饱和，前缀对照也显示它利用较远历史的收益有限。接下来先固定时间公式，单独改变跨层信息如何汇合。</p>
 <p><a href="../a4-atlas/index.html#p2">逐模型时间和深度图</a> · <a href="#contents">返回目录</a></p>
 <h2 id="p3-跨层传递时应保留哪些分支">P3 跨层传递时应保留哪些分支</h2>
 <span id="p3" class="cs-anchor"></span>
@@ -2314,11 +2301,11 @@ r_j=\sum_{i&lt;j}\alpha_{ji}u_i,\qquad u_j=F_j(N_j(r_j))." xmlns="http://www.w3.
 <blockquote class="cs-question"><p><strong>Description</strong>　<a href="https://deep-learning-alchemy.github.io/assets/assignments/a4_architecture1.pdf#page=9" rel="noreferrer">讲义第 9 页</a>要求两种骨干都训练各半混合、EMA 0.1 与 0.9、等权路由，分别调 2–3 档 LR。与加法相比，哪些方案能保留有效信号？用三阶段深度统计解释，并比较约 40 次预算和全量结果。</p>
 </blockquote><h4 id="140-次预算能否选对两种骨干的赢家">（1）40 次预算能否选对两种骨干的赢家</h4>
 <span id="p3budget" class="cs-anchor"></span>
-<details class="cs-reveal"><summary>查看实测与解答 · 1 张图</summary><div class="cs-evidence"><p><a href="https://deep-learning-alchemy.github.io/assets/assignments/a4_architecture1.pdf#page=9" rel="noreferrer">原题</a>要求两种骨干都训练，每种新方案调 2–3 档 LR。8 种方案乘以 2 种骨干，全部试三档需要 48 次。若按课程建议只用 40 次，先让每组都试原网格的较低档和中间档。保留中间档便于和原配方对照，先试较低档则遵循原 LR 顺序，也让可能不稳定的新路由有一个较温和的起点。余下 8 次按题目顺序给 P3a 的四种固定规则各补两种骨干的最高档，先检查后面用来解释学习路由的对照是否充分调优。</p>
+<p><a href="https://deep-learning-alchemy.github.io/assets/assignments/a4_architecture1.pdf#page=9" rel="noreferrer">原题</a>要求两种骨干都训练，每种新方案调 2–3 档 LR。8 种方案乘以 2 种骨干，全部试三档需要 48 次。若按课程建议只用 40 次，先让每组都试原网格的较低档和中间档。保留中间档便于和原配方对照，先试较低档则遵循原 LR 顺序，也让可能不稳定的新路由有一个较温和的起点。余下 8 次按题目顺序给 P3a 的四种固定规则各补两种骨干的最高档，先检查后面用来解释学习路由的对照是否充分调优。</p>
 <figure class="wk-thumb" id="fig-doc-9-cs-9"><div class="figure-media"><div class="figure-trigger" role="img" aria-label="两种骨干在 40 次训练内的路由比较"><img src="../images/A4/md_figures/p3-budget.png" width="1895" height="913" loading="lazy" decoding="async" alt="两种骨干在 40 次训练内的路由比较"></div><button type="button" class="figure-zoom" aria-label="放大：两种骨干在 40 次训练内的路由比较" title="放大图形">↗</button></div><figcaption>两种骨干在 40 次训练内的路由比较</figcaption></figure><p><em>图 8a　事后按预设网格取 40 次，每侧 20 次。星号是每行预算内最低的验证损失，灰色横线表示这轮不取该档。d8 分块 2 的实际 LR 为列头的三倍。两侧色标分别为 2.89–3.03 和 3.49–3.65，超出范围的值保留数字。</em></p>
 <p>d8 全路由在 0.003 得到 2.8984，比同 LR 加法低 0.0272，但只领先分块 2 约 0.0015。RNN 各半混合在 0.001 得到 3.5003，比调优加法低 0.0174，领先 EMA 0.9 约 0.0062。此时 RNN 稀疏路由排在全路由前面。两者都在各自已试的最高档达到最低损失，暂时无法判断继续增加 LR 后谁会占优。</p>
 <blockquote class="cs-answer"><p><strong>Answer</strong>　<strong>可以选出赢家，但部分路由的相对排名尚未确定。</strong> d8 全路由为 2.8984，RNN 各半混合为 3.5003。两组结果均来自预算回放，未按训练完成时间截取。</p>
-</blockquote></div></details><p>全量分析再纳入剩下 8 个高档点和 d8 全路由的 1 次外扩，共 49 次。固定混合的结果没有改变。后文的三阶段诊断取全量选点，其中两种骨干的全路由图都来自 40 次预算回放未选的 LR。</p>
+</blockquote><p>全量分析再纳入剩下 8 个高档点和 d8 全路由的 1 次外扩，共 49 次。固定混合的结果没有改变。后文的三阶段诊断取全量选点，其中两种骨干的全路由图都来自 40 次预算回放未选的 LR。</p>
 <p>用 <span class="math"><span class="katex-source" data-katex-tex="f_j=F_j(N_j(x_j))" data-katex-display="false"><math aria-label="f_j=F_j(N_j(x_j))" xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>f</mi><mi>j</mi></msub><mo>&#x0003D;</mo><msub><mi>F</mi><mi>j</mi></msub><mo stretchy="false">&#x00028;</mo><msub><mi>N</mi><mi>j</mi></msub><mo stretchy="false">&#x00028;</mo><msub><mi>x</mi><mi>j</mi></msub><mo stretchy="false">&#x00029;</mo><mo stretchy="false">&#x00029;</mo></mrow></math></span></span> 表示本步更新。加法为 <span class="math"><span class="katex-source" data-katex-tex="x_{j+1}=x_j+f_j" data-katex-display="false"><math aria-label="x_{j+1}=x_j+f_j" xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>x</mi><mrow><mi>j</mi><mo>&#x0002B;</mo><mn>1</mn></mrow></msub><mo>&#x0003D;</mo><msub><mi>x</mi><mi>j</mi></msub><mo>&#x0002B;</mo><msub><mi>f</mi><mi>j</mi></msub></mrow></math></span></span>，EMA 改为 <span class="math"><span class="katex-source" data-katex-tex="\beta x_j+f_j" data-katex-display="false"><math aria-label="\beta x_j+f_j" xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003B2;</mi><msub><mi>x</mi><mi>j</mi></msub><mo>&#x0002B;</mo><msub><mi>f</mi><mi>j</mi></msub></mrow></math></span></span>，其中 <span class="math"><span class="katex-source" data-katex-tex="\beta" data-katex-display="false"><math aria-label="\beta" xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003B2;</mi></mrow></math></span></span> 只衰减旧表示。各半混合的第一步仍用加法，随后改成 <span class="math"><span class="katex-source" data-katex-tex="(x_j+x_{j-1})/2+f_j" data-katex-display="false"><math aria-label="(x_j+x_{j-1})/2+f_j" xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x00028;</mo><msub><mi>x</mi><mi>j</mi></msub><mo>&#x0002B;</mo><msub><mi>x</mi><mrow><mi>j</mi><mo>&#x02212;</mo><mn>1</mn></mrow></msub><mo stretchy="false">&#x00029;</mo><mo>&#x0002F;</mo><mn>2</mn><mo>&#x0002B;</mo><msub><mi>f</mi><mi>j</mi></msub></mrow></math></span></span>。等权路由则直接在上式中令 <span class="math"><span class="katex-source" data-katex-tex="\alpha_{ji}=1/j" data-katex-display="false"><math aria-label="\alpha_{ji}=1/j" xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>&#x003B1;</mi><mrow><mi>j</mi><mi>i</mi></mrow></msub><mo>&#x0003D;</mo><mn>1</mn><mo>&#x0002F;</mo><mi>j</mi></mrow></math></span></span>。例如第三个分支要读取嵌入和两个分支输出，等权时各占三分之一。各半混合读取的是两个已经累积过更新的主流状态，因此并不等价。</p>
 <figure class="wk-thumb" id="fig-doc-10-cs-10"><div class="figure-media"><div class="figure-trigger" role="img" aria-label="d8 深度路由学习率扫描"><img src="../images/A4/md_figures/p3-d8.png" width="1509" height="847" loading="lazy" decoding="async" alt="d8 深度路由学习率扫描"></div><button type="button" class="figure-zoom" aria-label="放大：d8 深度路由学习率扫描" title="放大图形">↗</button></div><figcaption>d8 深度路由学习率扫描</figcaption></figure><p><em>图 8b　d8 的原网格 24 次训练。分块 2 的实际 LR 为 0.0045、0.009、0.018，其余用 0.0015、0.003、0.006。星号标行最低，颜色范围 2.89–3.03。另一次全路由 0.012 的实测见 P3b。</em></p>
 <figure class="wk-thumb" id="fig-doc-11-cs-11"><div class="figure-media"><div class="figure-trigger" role="img" aria-label="现代 RNN 深度路由学习率扫描"><img src="../images/A4/md_figures/p3-rnn.png" width="1509" height="847" loading="lazy" decoding="async" alt="现代 RNN 深度路由学习率扫描"></div><button type="button" class="figure-zoom" aria-label="放大：现代 RNN 深度路由学习率扫描" title="放大图形">↗</button></div><figcaption>现代 RNN 深度路由学习率扫描</figcaption></figure><p><em>图 9　现代 RNN 的 24 次训练，LR 为 0.0005、0.001、0.002，星号标行最低，颜色范围 3.49–3.65。两张图的颜色不可直接比较。</em></p>
@@ -2372,36 +2359,36 @@ r_j=\sum_{i&lt;j}\alpha_{ji}u_i,\qquad u_j=F_j(N_j(r_j))." xmlns="http://www.w3.
 </table></div></div>
 <p><em>表 3　每行各选本架构最低损失的 LR。末端是输出头之前的深度主流，尺度依赖混合规则。固定方案没有新增路由参数。</em></p>
 <h4 id="2把前两次主流状态各取一半">（2）把前两次主流状态各取一半</h4>
-<details class="cs-reveal"><summary>查看解答</summary><div class="cs-evidence"><p>在两个骨干上分别比较各半混合和直接相加。末分支还能对继承的表示做多大更新？</p>
+<p>在两个骨干上分别比较各半混合和直接相加。末分支还能对继承的表示做多大更新？</p>
 <blockquote class="cs-answer"><p><strong>Answer</strong>　<strong>各半混合改善了现代 RNN，未改善 d8。</strong> RNN 从 3.5178 降到 3.5003，末分支与输入的 RMS 比为 0.785，末段相邻余弦为 0.781。d8 则从 2.9256 升到 2.9345。</p>
-</blockquote></div></details><h4 id="3把旧表示压到十分之一">（3）把旧表示压到十分之一</h4>
-<details class="cs-reveal"><summary>查看解答</summary><div class="cs-evidence"><p>EMA 0.1 给新分支保留全部权重，只保留旧表示的一成。旧通路是否还能把梯度送到底部？</p>
+</blockquote><h4 id="3把旧表示压到十分之一">（3）把旧表示压到十分之一</h4>
+<p>EMA 0.1 给新分支保留全部权重，只保留旧表示的一成。旧通路是否还能把梯度送到底部？</p>
 <p>EMA 0.1 的 d8 把旧表示一再压低，训练后末分支却达到输入 RMS 的 30 倍，<span class="math"><span class="katex-source" data-katex-tex="L" data-katex-display="false"><math aria-label="L" xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>L</mi></mrow></math></span></span> 梯度在输入端只有 <span class="math"><span class="katex-source" data-katex-tex="3.95\times10^{-14}" data-katex-display="false"><math aria-label="3.95\times10^{-14}" xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>3.95</mn><mo>&#x000D7;</mo><msup><mn>10</mn><mrow><mo>&#x02212;</mo><mn>14</mn></mrow></msup></mrow></math></span></span>，输出端为 <span class="math"><span class="katex-source" data-katex-tex="1.95\times10^{-9}" data-katex-display="false"><math aria-label="1.95\times10^{-9}" xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>1.95</mn><mo>&#x000D7;</mo><msup><mn>10</mn><mrow><mo>&#x02212;</mo><mn>9</mn></mrow></msup></mrow></math></span></span>。反向信号到达底部时已经极弱。</p>
 <blockquote class="cs-answer"><p><strong>Answer</strong>　<strong>d8 的底部梯度几乎消失，RNN 的退化较轻。</strong> d8 最低仍为 6.8746，RNN 为 3.5741。两者都没有从强衰减中受益。</p>
-</blockquote></div></details><h4 id="4保留九成旧表示能否恢复学习">（4）保留九成旧表示能否恢复学习</h4>
-<details class="cs-reveal"><summary>查看解答</summary><div class="cs-evidence"><p>只把衰减系数从 0.1 换到 0.9，损失能否进一步低于加法？</p>
+</blockquote><h4 id="4保留九成旧表示能否恢复学习">（4）保留九成旧表示能否恢复学习</h4>
+<p>只把衰减系数从 0.1 换到 0.9，损失能否进一步低于加法？</p>
 <blockquote class="cs-answer"><p><strong>Answer</strong>　<strong>减弱衰减救回了 d8 的训练，但只有 RNN 胜过加法。</strong> d8 恢复到 2.9484，仍高 0.0227。RNN 达到 3.5065，低 0.0113。</p>
-</blockquote></div></details><h4 id="5所有历史来源等权混合">（5）所有历史来源等权混合</h4>
-<details class="cs-reveal"><summary>查看解答</summary><div class="cs-evidence"><p>若每个来源都可直接读取，是否还需要区分权重？对照表 3 的末端 RMS 和损失。</p>
+</blockquote><h4 id="5所有历史来源等权混合">（5）所有历史来源等权混合</h4>
+<p>若每个来源都可直接读取，是否还需要区分权重？对照表 3 的末端 RMS 和损失。</p>
 <blockquote class="cs-answer"><p><strong>Answer</strong>　<strong>等权读取没有胜过加法，末端幅度也不能单独预测损失。</strong> d8 的末端 RMS 从 23.72 降到 1.40，损失却只高 0.0021。RNN 高 0.0500。这支持一种待检验的解释。模型需要稳定访问旧表示，但未必需要给所有历史来源同样的权重。</p>
-</blockquote></div></details><span id="p3b" class="cs-anchor"></span>
+</blockquote><span id="p3b" class="cs-anchor"></span>
 <h3 id="p3b-让分支学习读取历史能否胜过等权和加法"><strong>P3b</strong> 让分支学习读取历史，能否胜过等权和加法？</h3>
 <blockquote class="cs-question"><p><strong>Description</strong>　用零初始化的查询给此前每个归一化来源打分，softmax 后加权求和原始值。输出头之前再路由一次。比较两种骨干的损失、逐层统计及路由权重。模型更偏好最近的更新，还是也会读取中间分支？</p>
 </blockquote><h4 id="1预算内和扩搜后的损失">（1）预算内和扩搜后的损失</h4>
-<details class="cs-reveal"><summary>查看解答</summary><div class="cs-evidence"><p>零初始化查询使初始路由等权。训练出不同权重后，能否同时胜过等权和加法？</p>
+<p>零初始化查询使初始路由等权。训练出不同权重后，能否同时胜过等权和加法？</p>
 <p>40 次预算回放中，d8 从等权的 2.9277 降到 2.8984，RNN 从 3.5677 降到 3.5530。补齐高档后，两个全路由的最低损失又分别降了 0.0013 和 0.0107。RNN 的改善更大，却仍未赶上直接加法。因此还要检查模型到底选择了哪些来源。</p>
 <blockquote class="cs-answer"><p><strong>Answer</strong>　<strong>学习权重在两类骨干上都优于等权，但只在 d8 上胜过加法。</strong> 全量中 d8 为 2.8972，比加法低 0.0285。RNN 为 3.5424，比同 LR 加法高 0.0246。</p>
-</blockquote></div></details><h4 id="2d8-如何选择较早的来源">（2）d8 如何选择较早的来源</h4>
-<details class="cs-reveal"><summary>查看实测与解答 · 1 张图</summary><div class="cs-evidence"><p>沿三阶段跟踪输出头对第 9 个分支的读取量，它会始终偏向最近分支吗？</p>
+</blockquote><h4 id="2d8-如何选择较早的来源">（2）d8 如何选择较早的来源</h4>
+<p>沿三阶段跟踪输出头对第 9 个分支的读取量，它会始终偏向最近分支吗？</p>
 <figure class="wk-thumb" id="fig-doc-12-cs-12"><div class="figure-media"><div class="figure-trigger" role="img" aria-label="两类模型的跨深度路由矩阵"><img src="../images/A4/md_figures/routing.png" width="1522" height="730" loading="lazy" decoding="async" alt="两类模型的跨深度路由矩阵"></div><button type="button" class="figure-zoom" aria-label="放大：两类模型的跨深度路由矩阵" title="放大图形">↗</button></div><figcaption>两类模型的跨深度路由矩阵</figcaption></figure><p><em>图 10　训练结束时的全路由权重，按验证序列和位置平均。每行只在可用来源内归一化，白色表示尚不可用，超过 0.4 的权重同色。d8 用 LR 0.006，RNN 用 0.002。</em></p>
 <p>d8 输出头对第 9 个分支的权重从初始的 5.88% 降到第 100 步的 0.19%，最后升至 20.30%。刚开始几乎不被读取的分支，到训练结束时反而得到最高权重。</p>
 <p>d8 在与加法相同的 LR 0.003 下达到 2.8984，比加法低 0.0272。将 LR 从原网格上沿 0.006 再翻倍至 0.012，损失反升到 2.9556，高出 0.0584，因而仍选 0.006。输入端与输出端的 <span class="math"><span class="katex-source" data-katex-tex="L" data-katex-display="false"><math aria-label="L" xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>L</mi></mrow></math></span></span> 梯度比从 42.9 降到 1.87。</p>
 <blockquote class="cs-answer"><p><strong>Answer</strong>　<strong>输出头会直接读取中间结果，给它的权重甚至超过最新分支。</strong> 最终第 9 个分支得到 20.3%，超过第 15 个分支的 13.9% 和最新分支的 11.4%。</p>
-</blockquote></div></details><h4 id="3rnn-的梯度首尾比缩小是否足够">（3）RNN 的梯度首尾比缩小是否足够</h4>
-<details class="cs-reveal"><summary>查看解答</summary><div class="cs-evidence"><p>比较图 10 右侧的来源分布和加法基线。两种骨干是不是只要梯度尺度更均衡就会改进？</p>
+</blockquote><h4 id="3rnn-的梯度首尾比缩小是否足够">（3）RNN 的梯度首尾比缩小是否足够</h4>
+<p>比较图 10 右侧的来源分布和加法基线。两种骨干是不是只要梯度尺度更均衡就会改进？</p>
 <p>末次路由给第 6 和第 8 个分支 15.7% 和 17.3%，其余各项均低于 13%。<span class="math"><span class="katex-source" data-katex-tex="L" data-katex-display="false"><math aria-label="L" xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>L</mi></mrow></math></span></span> 梯度首尾比由 13.9 降到 10.9。</p>
 <blockquote class="cs-answer"><p><strong>Answer</strong>　<strong>RNN 梯度的首尾比缩小了，损失却没有改善。</strong> 全路由分别给 d8、RNN 增加 17,408、9,216 个参数。在 RNN 上，梯度尺度更接近仍不足以保证预测更准。</p>
-</blockquote></div></details><span id="p3c" class="cs-anchor"></span>
+</blockquote><span id="p3c" class="cs-anchor"></span>
 <h3 id="p3c-分块是否保留了全路由的好处"><strong>P3c</strong> 分块是否保留了全路由的好处？</h3>
 <blockquote class="cs-question"><p><strong>Description</strong>　每 2 或 4 个分支组成一块。保留嵌入、已完成块的输出和及当前非空块的部分和，比较分块与全路由，检验固定混合给出的解释。块长为 2 和 4 时，各自保留了哪些收益？</p>
 </blockquote><p>例如第 6 个分支在块长 2 时，看到的是 <span class="math"><span class="katex-source" data-katex-tex="u_0" data-katex-display="false"><math aria-label="u_0" xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>u</mi><mn>0</mn></msub></mrow></math></span></span>、<span class="math"><span class="katex-source" data-katex-tex="u_1+u_2" data-katex-display="false"><math aria-label="u_1+u_2" xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>u</mi><mn>1</mn></msub><mo>&#x0002B;</mo><msub><mi>u</mi><mn>2</mn></msub></mrow></math></span></span>、<span class="math"><span class="katex-source" data-katex-tex="u_3+u_4" data-katex-display="false"><math aria-label="u_3+u_4" xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>u</mi><mn>3</mn></msub><mo>&#x0002B;</mo><msub><mi>u</mi><mn>4</mn></msub></mrow></math></span></span> 和尚未成块的 <span class="math"><span class="katex-source" data-katex-tex="u_5" data-katex-display="false"><math aria-label="u_5" xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>u</mi><mn>5</mn></msub></mrow></math></span></span>。全路由看到六个独立来源。分块减少了可单独选择的来源，也让同块的更新先累加。两种变化同时发生，所以只能检验这套组合是否保留收益。</p>
@@ -2434,17 +2421,17 @@ r_j=\sum_{i&lt;j}\alpha_{ji}u_i,\qquad u_j=F_j(N_j(r_j))." xmlns="http://www.w3.
 </table></div></div>
 <p><em>表 4a　每种路由先扫三档 LR，d8 全路由另补 0.012。块数减少会提高均匀分配下的单块份额，不能直接把最新块占比上升解读为模型更偏好近层。</em></p>
 <h4 id="1分块-2-能否保留单独选择各来源的好处">（1）分块 2 能否保留单独选择各来源的好处</h4>
-<details class="cs-reveal"><summary>查看解答</summary><div class="cs-evidence"><p>每对相邻分支先求和，观察 d8 与 RNN 相对全路由的损失变化。</p>
+<p>每对相邻分支先求和，观察 d8 与 RNN 相对全路由的损失变化。</p>
 <blockquote class="cs-answer"><p><strong>Answer</strong>　<strong>分块 2 接近 d8 全路由，在 RNN 上更优。</strong> d8 只高 0.0028，但两者的 LR 网格没有交集。RNN 从 3.5424 降至 3.5178，与加法也非常接近。</p>
-</blockquote></div></details><h4 id="2扩大到四个分支一块是否更好">（2）扩大到四个分支一块是否更好</h4>
-<details class="cs-reveal"><summary>查看解答</summary><div class="cs-evidence"><p>把块长翻倍，并在两种骨干内部固定共同 LR。能否用同一种粒度解释两者？</p>
+</blockquote><h4 id="2扩大到四个分支一块是否更好">（2）扩大到四个分支一块是否更好</h4>
+<p>把块长翻倍，并在两种骨干内部固定共同 LR。能否用同一种粒度解释两者？</p>
 <p>分块 4 在 d8 的 0.006 下落后全路由 0.0151。RNN 在共同 LR 0.001 下，全路由、分块 2 和 4 依次为 3.5530、3.5178、3.5129。</p>
 <blockquote class="cs-answer"><p><strong>Answer</strong>　<strong>d8 更受益于细粒度选择，RNN 更受益于块内累加。</strong> 分块 4 在 RNN 上达到 3.5129。可选来源越多并不一定越好，块数变化也会改变均匀基线下每块的份额。</p>
-</blockquote></div></details><span id="p3d" class="cs-anchor"></span>
+</blockquote><span id="p3d" class="cs-anchor"></span>
 <h3 id="p3d-用稀疏的多尺度来源能否进一步改进"><strong>P3d</strong> 用稀疏的多尺度来源能否进一步改进？</h3>
 <blockquote class="cs-question"><p><strong>Description</strong>　提出新方案并在两种骨干各试三档 LR。结合深度诊断，与调优加法及此前最佳方案比较。稀疏读取能否在保持历史覆盖的同时进一步降低损失？</p>
 </blockquote><h4 id="1只取距离成倍增加的历史来源">（1）只取距离成倍增加的历史来源</h4>
-<details class="cs-reveal"><summary>查看实测与解答 · 1 张表</summary><div class="cs-evidence"><p>将近层和远层同时纳入，但只对选中的少数来源等权求和。稀疏路由能否超过课程基线和已试的最优方案？</p>
+<p>将近层和远层同时纳入，但只对选中的少数来源等权求和。稀疏路由能否超过课程基线和已试的最优方案？</p>
 <p>采用固定稀疏路由。第 <span class="math"><span class="katex-source" data-katex-tex="j" data-katex-display="false"><math aria-label="j" xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>j</mi></mrow></math></span></span> 步保留嵌入和距离为 <span class="math"><span class="katex-source" data-katex-tex="1,2,4,8,\ldots" data-katex-display="false"><math aria-label="1,2,4,8,\ldots" xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>1</mn><mo>&#x0002C;</mo><mn>2</mn><mo>&#x0002C;</mo><mn>4</mn><mo>&#x0002C;</mo><mn>8</mn><mo>&#x0002C;</mo><mi>&#x02026;</mi></mrow></math></span></span> 的有效分支，去重后等权平均，输出头也这样读取。它同时保留近层和远层，避免维护每一个来源的可学习分数。全路由会读取中间结果，为这种设计提供了可检验的动机。现有记录不能确认该设计是在读完这些诊断后才确定的。</p>
 <div class="table-wrap"><div class="table-scroll" role="region" aria-label="数据表格"><table class="md-table">
 <thead>
@@ -2478,9 +2465,9 @@ r_j=\sum_{i&lt;j}\alpha_{ji}u_i,\qquad u_j=F_j(N_j(r_j))." xmlns="http://www.w3.
 </table></div></div>
 <p>与课程调优值 2.9265、3.5160 相比也分别高 0.0826、0.0345。RNN 末分支与输入的 RMS 比达到 11.8。相邻步骤读取的集合变化很大，可能削弱连续性。这里没有独立控制来源间距和权重，无法判定哪一项主导。</p>
 <blockquote class="cs-answer"><p><strong>Answer</strong>　<strong>稀疏方案在两种骨干上都未胜出。</strong> 相对重训加法，d8 和现代 RNN 分别高 0.0835 和 0.0327。相对本题最优点，还分别差 0.1120 和 0.0501。</p>
-</blockquote></div></details><h4 id="2补上最高档后稀疏方案与全路由谁领先">（2）补上最高档后，稀疏方案与全路由谁领先</h4>
+</blockquote><h4 id="2补上最高档后稀疏方案与全路由谁领先">（2）补上最高档后，稀疏方案与全路由谁领先</h4>
 <span id="p3compare" class="cs-anchor"></span>
-<details class="cs-reveal"><summary>查看实测与解答 · 1 张表</summary><div class="cs-evidence"><p>从 40 次预算回放扩到 49 次，比较重新选点后的八种规则排名。再把同一笔 40 次预算的最后 8 个名额转给后四种规则。</p>
+<p>从 40 次预算回放扩到 49 次，比较重新选点后的八种规则排名。再把同一笔 40 次预算的最后 8 个名额转给后四种规则。</p>
 <div class="table-wrap"><div class="table-scroll" role="region" aria-label="数据表格"><table class="md-table">
 <thead>
 <tr>
@@ -2538,11 +2525,11 @@ r_j=\sum_{i&lt;j}\alpha_{ji}u_i,\qquad u_j=F_j(N_j(r_j))." xmlns="http://www.w3.
 </table></div></div>
 <p><em>表 4b　每种骨干只在八种新规则中排名，未把复用的加法计入。两种 40 次方案共用前 32 个点，分别把其余 8 次给前四行或后四行。表中列出选点受分配影响的五组及发生名次变化的稀疏对照。</em></p>
 <blockquote class="cs-answer"><p><strong>Answer</strong>　<strong>RNN 全路由反超了稀疏方案。</strong> 16 组中只有 3 组换了最佳 LR。RNN 全路由原比稀疏方案差 0.0026，补上 0.002 后反而好 0.0080。若只看 40 次预算回放，很容易把调参不足误读成稀疏读取的优势。</p>
-</blockquote></div></details><h4 id="3同样的-40-次还能怎样分配">（3）同样的 40 次还能怎样分配</h4>
-<details class="cs-reveal"><summary>查看解答</summary><div class="cs-evidence"><p>如果研究重点是新路由而非固定规则，表 4b 的第二种分配能保住哪些结论？</p>
+</blockquote><h4 id="3同样的-40-次还能怎样分配">（3）同样的 40 次还能怎样分配</h4>
+<p>如果研究重点是新路由而非固定规则，表 4b 的第二种分配能保住哪些结论？</p>
 <p>改用表中第二种分配后， RNN 的 EMA 0.9 和等权分别错过 0.00028、0.00350 的改善。</p>
 <blockquote class="cs-answer"><p><strong>Answer</strong>　<strong>优先给全路由、两种分块和稀疏方案补最高档，可以复现全部名次。</strong> 两种分配都没有解决 d8 分块 2 与全路由缺少共同 LR 的问题。若重点改成验证两者仅 0.0028 的差距，可把一个分块 2 的高档点移到 0.006，与全路由直接对照。该点尚未实测。</p>
-</blockquote></div></details><p>d8 适合学习跨层选择，现代 RNN 在这批实验中用简单的各半混合就达到最低损失。调整深度路径仍没消除 RNN 的时间瓶颈，下一题把深度结构固定，改为研究每个 token 到来时如何更新记忆。</p>
+</blockquote><p>d8 适合学习跨层选择，现代 RNN 在这批实验中用简单的各半混合就达到最低损失。调整深度路径仍没消除 RNN 的时间瓶颈，下一题把深度结构固定，改为研究每个 token 到来时如何更新记忆。</p>
 <p><a href="../a4-atlas/index.html#p3">两种骨干的三阶段深度图</a> · <a href="#contents">返回目录</a></p>
 <h2 id="p4-旧状态保留多少才有用">P4 旧状态保留多少才有用</h2>
 <span id="p4" class="cs-anchor"></span>
@@ -2557,26 +2544,26 @@ z_t=\sigma(W_zx_t+U_zh_{t-1}+b_z)." xmlns="http://www.w3.org/1998/Math/MathML" d
 <h3 id="p4a-重置门更新门和旧态直连各有多重要"><strong>P4a</strong> 重置门、更新门和旧态直连各有多重要？</h3>
 <blockquote class="cs-question"><p><strong>Description</strong>　<a href="https://deep-learning-alchemy.github.io/assets/assignments/a4_architecture1.pdf#page=10" rel="noreferrer">讲义第 10 页</a>要求在现代四层 RNN 里调优 GRU。只改时间更新，在相同三档 LR 下分别检验重置门、固定写入比例及旧态直连，结合检查点分析，哪种改动最影响预测和时间传播？</p>
 </blockquote><h4 id="1去掉重置门候选读取全部旧状态">（1）去掉重置门，候选读取全部旧状态</h4>
-<details class="cs-reveal"><summary>查看实测与解答 · 1 张图</summary><div class="cs-evidence"><p>保留逐通道更新门，把候选值里的重置门固定为 1。让旧状态全部进入候选，能否和完整 GRU 一样好？</p>
+<p>保留逐通道更新门，把候选值里的重置门固定为 1。让旧状态全部进入候选，能否和完整 GRU 一样好？</p>
 <figure class="wk-thumb" id="fig-doc-13-cs-13"><div class="figure-media"><div class="figure-trigger" role="img" aria-label="13 种时间更新的三档扫描"><img src="../images/A4/md_figures/p4.png" width="1509" height="1231" loading="lazy" decoding="async" alt="13 种时间更新的三档扫描"></div><button type="button" class="figure-zoom" aria-label="放大：13 种时间更新的三档扫描" title="放大图形">↗</button></div><figcaption>13 种时间更新的三档扫描</figcaption></figure><p><em>图 11　预算内 39 次尝试，37 次完成。每行星号为最低完整损失。标注“无重置”的行直接使用旧态计算候选，固定数值是写入比例。灰格为梯度范数非有限，颜色范围 3.18–3.59。固定 1 与只门控候选各三次均在训练完成后补测诊断。</em></p>
 <blockquote class="cs-answer"><p><strong>Answer</strong>　<strong>保留重置门更好。</strong> 同在 LR 0.006 达到各自最低点，完整 GRU 为 3.1813，去重置门为 3.2803，高出 0.0989。</p>
-</blockquote></div></details><h4 id="2把更新门固定为四种写入比例">（2）把更新门固定为四种写入比例</h4>
-<details class="cs-reveal"><summary>查看解答</summary><div class="cs-evidence"><p>保留重置门，分别固定 0.25、0.50、0.75 和 1。比较每行最好的完整训练，检查写入比例是否必须由输入决定。</p>
+</blockquote><h4 id="2把更新门固定为四种写入比例">（2）把更新门固定为四种写入比例</h4>
+<p>保留重置门，分别固定 0.25、0.50、0.75 和 1。比较每行最好的完整训练，检查写入比例是否必须由输入决定。</p>
 <p>四档的最低损失依次为 3.3759、3.3878、3.4054、3.4119。取消重置并固定为 1 就得到普通 tanh，本题三档中最低为 3.5135。</p>
 <blockquote class="cs-answer"><p><strong>Answer</strong>　<strong>最好的固定比例是 0.25，仍比完整 GRU 高 0.1946。</strong> 减小写入量在这组固定值中有帮助，学习逐通道写入比例带来的收益更大。</p>
-</blockquote></div></details><h4 id="3去掉旧态直连仍让门控制候选">（3）去掉旧态直连，仍让门控制候选</h4>
-<details class="cs-reveal"><summary>查看解答</summary><div class="cs-evidence"><p>固定 1 会同时取消旧态直连和可学习的写入比例。若只取消前者，保留两扇门，能否恢复收益？</p>
+</blockquote><h4 id="3去掉旧态直连仍让门控制候选">（3）去掉旧态直连，仍让门控制候选</h4>
+<p>固定 1 会同时取消旧态直连和可学习的写入比例。若只取消前者，保留两扇门，能否恢复收益？</p>
 <p>为拆开这两个因素，另保留两扇门，只令 <span class="math"><span class="katex-source" data-katex-tex="h_t=z_t\odot\tilde h_t" data-katex-display="false"><math aria-label="h_t=z_t\odot\tilde h_t" xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>h</mi><mi>t</mi></msub><mo>&#x0003D;</mo><msub><mi>z</mi><mi>t</mi></msub><mo>&#x02299;</mo><msub><mover><mi>h</mi><mo stretchy="false">&#x0007E;</mo></mover><mi>t</mi></msub></mrow></math></span></span>。这个与 GRU 参数量相同的变体最低 <strong>3.4159</strong>。在共同 LR 0.003 下，完整 GRU 为 3.1896，固定 1 为 3.4119，只门控候选为 3.4159。</p>
 <blockquote class="cs-answer"><p><strong>Answer</strong>　<strong>仅给候选乘门无法补偿旧态直连的损失。</strong> 在共同 LR 0.003 下，两种无直连配置相差约 0.0040，均明显落后于完整 GRU。</p>
-</blockquote></div></details><h4 id="4完整-gru-的最佳-lr-是否还在网格之外">（4）完整 GRU 的最佳 LR 是否还在网格之外</h4>
-<details class="cs-reveal"><summary>查看解答</summary><div class="cs-evidence"><p>0.006 是预算内最高档。把它翻倍，核对损失和顶层写入行为是否同步改善。</p>
+</blockquote><h4 id="4完整-gru-的最佳-lr-是否还在网格之外">（4）完整 GRU 的最佳 LR 是否还在网格之外</h4>
+<p>0.006 是预算内最高档。把它翻倍，核对损失和顶层写入行为是否同步改善。</p>
 <p>把 LR 再增至 0.012，损失升至 <strong>3.4517</strong>，比 0.006 高 0.2703。<a href="../a4-atlas/index.html#train-gru">两档的诊断</a>显示，顶层平均写入比例从 0.184 升到 0.735，顶层平均饱和率从 2.6% 升到 73.5%。尽管向前 128 步的末目标梯度仍有 0.0369，预测已明显变差。</p>
 <blockquote class="cs-answer"><p><strong>Answer</strong>　<strong>0.012 的损失比 0.006 高 0.2703，原最佳点不变。</strong> 即使向前 128 步的梯度仍有 0.0369，也不能据此认定模型保留了有用信息。</p>
-</blockquote></div></details><span id="p4b" class="cs-anchor"></span>
+</blockquote><span id="p4b" class="cs-anchor"></span>
 <h3 id="p4b-每个-token-只学一个写入比例行不行"><strong>P4b</strong> 每个 token 只学一个写入比例行不行？</h3>
 <blockquote class="cs-question"><p><strong>Description</strong>　自行实现只携带一个隐藏态的更新公式，调 2–3 档 LR。和课程 tanh、重训 tanh 及完整 GRU 比较，也考察增加的参数和不稳定配置。减少门参数后，能保留多少预测收益？</p>
 </blockquote><h4 id="1让所有通道共用一个标量门">（1）让所有通道共用一个标量门</h4>
-<details class="cs-reveal"><summary>查看实测与解答 · 1 张表</summary><div class="cs-evidence"><p>将更新门从每通道一个值压缩为每个 token 一个值。分别保留和去掉重置门，性能与参数量如何变化？</p>
+<p>将更新门从每通道一个值压缩为每个 token 一个值。分别保留和去掉重置门，性能与参数量如何变化？</p>
 <p>将更新门改为 <span class="math"><span class="katex-source" data-katex-tex="z_t=\sigma(w_x^\top x_t+w_h^\top h_{t-1}+b)" data-katex-display="false"><math aria-label="z_t=\sigma(w_x^\top x_t+w_h^\top h_{t-1}+b)" xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>z</mi><mi>t</mi></msub><mo>&#x0003D;</mo><mi>&#x003C3;</mi><mo stretchy="false">&#x00028;</mo><msubsup><mi>w</mi><mi>x</mi><mo>&#x022A4;</mo></msubsup><msub><mi>x</mi><mi>t</mi></msub><mo>&#x0002B;</mo><msubsup><mi>w</mi><mi>h</mi><mo>&#x022A4;</mo></msubsup><msub><mi>h</mi><mrow><mi>t</mi><mo>&#x02212;</mo><mn>1</mn></mrow></msub><mo>&#x0002B;</mo><mi>b</mi><mo stretchy="false">&#x00029;</mo></mrow></math></span></span>，同一 token 的所有通道共用这个标量。分别有、无逐通道重置门，其他计算与上式一致。</p>
 <div class="table-wrap"><div class="table-scroll" role="region" aria-label="数据表格"><table class="md-table">
 <thead>
@@ -2621,11 +2608,11 @@ z_t=\sigma(W_zx_t+U_zh_{t-1}+b_z)." xmlns="http://www.w3.org/1998/Math/MathML" d
 </table></div></div>
 <p><em>表 5a　tanh 取课程最佳 LR 的平台重训。另一个无重置固定 1 的三档扫描见图 11。标量门每层多两个 512 维向量及两个偏置，四层共 4104 个参数。</em></p>
 <blockquote class="cs-answer"><p><strong>Answer</strong>　<strong>标量门只增加 4104 个参数就能改善现代 tanh 基线，但仍落后于逐通道门。</strong> 只用标量门比课程 tanh 的 3.5160 低 0.1546，加上重置门后低 0.2188，仍比 GRU 高 0.1158。</p>
-</blockquote></div></details><h4 id="2仅标量门继续减小-lr-是否有益">（2）仅标量门继续减小 LR 是否有益</h4>
-<details class="cs-reveal"><summary>查看解答</summary><div class="cs-evidence"><p>仅标量门在原网格 0.0015 处最低，高档 0.006 已发散。把最小 LR 再减半，检查下界。</p>
+</blockquote><h4 id="2仅标量门继续减小-lr-是否有益">（2）仅标量门继续减小 LR 是否有益</h4>
+<p>仅标量门在原网格 0.0015 处最低，高档 0.006 已发散。把最小 LR 再减半，检查下界。</p>
 <blockquote class="cs-answer"><p><strong>Answer</strong>　<strong>继续减半没有改善。</strong> 0.00075 的验证损失为 3.4126，比原最低点 3.3614 高 0.0513。</p>
-</blockquote></div></details><h4 id="3较低-lr-的发散能否在另一个种子上复现">（3）较低 LR 的发散能否在另一个种子上复现</h4>
-<details class="cs-reveal"><summary>查看实测与解答 · 1 张表</summary><div class="cs-evidence"><p>带重置的标量门在 0.0015 发散。保持数据顺序和其余配方不变，用种子 43 重做 0.0015 和 0.003，与种子 42 成对比较。</p>
+</blockquote><h4 id="3较低-lr-的发散能否在另一个种子上复现">（3）较低 LR 的发散能否在另一个种子上复现</h4>
+<p>带重置的标量门在 0.0015 发散。保持数据顺序和其余配方不变，用种子 43 重做 0.0015 和 0.003，与种子 42 成对比较。</p>
 <div class="table-wrap"><div class="table-scroll" role="region" aria-label="数据表格"><table class="md-table">
 <thead>
 <tr>
@@ -2662,35 +2649,35 @@ z_t=\sigma(W_zx_t+U_zh_{t-1}+b_z)." xmlns="http://www.w3.org/1998/Math/MathML" d
 </table></div></div>
 <p><em>表 5b　<span class="cs-archive-ref" title="仅限本地归档，公开版提供实验步骤和汇总数据">发散记录及异常信息</span>。有效更新数按训练损失日志计，等于最后一条零基更新编号加一。三次均已通过第 100 步，均无末次验证损失。最后一个有效 batch 的损失不参与模型排名。</em></p>
 <blockquote class="cs-answer"><p><strong>Answer</strong>　<strong>两个种子都在 0.0015 发散，在 0.003 完成。</strong> 较低 LR 下分别有 5601 和 2963 次有效更新。0.003 的验证损失分别为 3.2971 和 3.2858，后者低 0.0113。种子 43 只作复验，这两对结果不能推出提高 LR 一般会更稳定。</p>
-</blockquote></div></details><h4 id="4预算不变时要复验稳定性还是扩搜边界">（4）预算不变时，要复验稳定性还是扩搜边界</h4>
+</blockquote><h4 id="4预算不变时要复验稳定性还是扩搜边界">（4）预算不变时，要复验稳定性还是扩搜边界</h4>
 <span id="p4compare" class="cs-anchor"></span>
-<details class="cs-reveal"><summary>查看解答</summary><div class="cs-evidence"><p>比较原 39 次与全部 43 次，哪些新证据改变了模型选择？能否把复验放回 39 次里？</p>
+<p>比较原 39 次与全部 43 次，哪些新证据改变了模型选择？能否把复验放回 39 次里？</p>
 <p>如果仍只给 39 次而更关心稳定性，可以把固定写入比例 0.75、保留和移除重置门的两个最高 LR 名额交给种子 43 的配对复验。这样两个 0.75 对照仍各有两档可比，也保留了 0.5 和 1 的完整扫描。回看实测，这两个省去的点分别为 3.4970、3.6906，都未赢过各自较低档。这种分配能保留本题赢家并检验低 LR 发散，但会失去 GRU 上界和仅标量门下界的实测证据。</p>
 <blockquote class="cs-answer"><p><strong>Answer</strong>　<strong>新增实验改变了对稳定性的判断，未改变种子 42 的任何一项最佳配置。</strong> 13 种更新中前三名仍是完整 GRU、去重置门和重置门加标量门。重置门加标量门的低 LR 发散已有两次证据，仅标量门在 0.006 的发散仍只观察到一次。</p>
-</blockquote></div></details><span id="p4c" class="cs-anchor"></span>
+</blockquote><span id="p4c" class="cs-anchor"></span>
 <h3 id="p4c-更好的更新怎样改变时间传播"><strong>P4c</strong> 更好的更新怎样改变时间传播？</h3>
 <blockquote class="cs-question"><p><strong>Description</strong>　结合检查点上的梯度、隐藏态和门值解释性能差异，并指出下一步可以检验的改进方向。哪些观测能说明模型真正利用了更早的输入？</p>
 </blockquote><p>两扇门能否让状态保留更久，还需要区分两个问题。第一，末目标的梯度能否沿时间回传？第二，真正移除较早输入后，预测有没有损失？前者用 39 次网格中已有的检查点回答，后者在同一 GRU 权重上补做截断，不再新增训练。</p>
 <h4 id="1写入速度与远端梯度怎样随训练改变">（1）写入速度与远端梯度怎样随训练改变</h4>
-<details class="cs-reveal"><summary>查看实测与解答 · 1 张图</summary><div class="cs-evidence"><p>从初始化到第 100 步再到最终，顶层更新门如何变化？沿时间回传的末目标梯度能保留多久？</p>
+<p>从初始化到第 100 步再到最终，顶层更新门如何变化？沿时间回传的末目标梯度能保留多久？</p>
 <figure class="wk-thumb" id="fig-doc-14-cs-14"><div class="figure-media"><div class="figure-trigger" role="img" aria-label="末目标梯度与隐藏态饱和率"><img src="../images/A4/md_figures/gates.png" width="1625" height="649" loading="lazy" decoding="async" alt="末目标梯度与隐藏态饱和率"></div><button type="button" class="figure-zoom" aria-label="放大：末目标梯度与隐藏态饱和率" title="放大图形">↗</button></div><figcaption>末目标梯度与隐藏态饱和率</figcaption></figure><p><em>图 12　各结构最低损失配置的最终探针。左图是顶层隐藏态对末目标的梯度 RMS，零值不显示。右图取 14 个位置的饱和比例均值，数值越高表示越多通道的绝对值超过 0.95。</em></p>
 <p>完整 GRU 的顶层在初始化时平均写入 50.2%，向前 128 步的末目标梯度只有 2.50 × 10⁻¹⁷。第 100 步时写入比例降至 19.3%，该梯度已升到 0.0152。较长距离的反向信号是在训练中逐渐出现的。</p>
 <p>GRU 从底层到顶层的平均写入比例为 <strong>0.722、0.533、0.271、0.184</strong>。顶层在末位置的梯度为 0.0603，向前 128 步仍有 0.0307。现代 tanh 顶层只向前 8 步已不足 <span class="math"><span class="katex-source" data-katex-tex="10^{-6}" data-katex-display="false"><math aria-label="10^{-6}" xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mn>10</mn><mrow><mo>&#x02212;</mo><mn>6</mn></mrow></msup></mrow></math></span></span>。</p>
 <blockquote class="cs-answer"><p><strong>Answer</strong>　<strong>GRU 顶层逐渐减少写入，远端梯度也逐渐增强。</strong> 顶层平均写入比例从 50.2% 降到 18.4%，最终向前 128 步的梯度仍为 0.0307。两者同时出现，还不能单凭相关性认定机制。</p>
-</blockquote></div></details><h4 id="2低饱和或大梯度是否足以保证准确预测">（2）低饱和或大梯度是否足以保证准确预测</h4>
-<details class="cs-reveal"><summary>查看解答</summary><div class="cs-evidence"><p>比较去重置门、只门控候选和重置门加标量门三个反例。</p>
+</blockquote><h4 id="2低饱和或大梯度是否足以保证准确预测">（2）低饱和或大梯度是否足以保证准确预测</h4>
+<p>比较去重置门、只门控候选和重置门加标量门三个反例。</p>
 <p>GRU 顶层平均饱和率为 2.6%，去掉重置门升到 79.5%，但后者向前 128 步的梯度仍有 0.0276。只门控候选的顶层平均饱和率仅 0.28%，但向前 128 步的梯度只剩 0.000411。保留直连的重置加标量门则有 0.0353，甚至略高于完整 GRU，验证损失仍更差。</p>
 <blockquote class="cs-answer"><p><strong>Answer</strong>　<strong>单看饱和率或梯度都不足以预测损失。</strong> 旧态直连有助于反传，逐通道门还可以让不同通道选择不同的写入速度。这种解释需要进一步用分组门检验。</p>
-</blockquote></div></details><h4 id="3删除远处的输入后gru-的损失会增加吗">（3）删除远处的输入后，GRU 的损失会增加吗</h4>
-<details class="cs-reveal"><summary>查看实测与解答 · 1 张图</summary><div class="cs-evidence"><p>沿用 <a href="#p2f">P2f</a> 的 128 个末目标和七档前缀长度，对 LR 0.006 的完整 GRU 做相同截断。每次从零状态重新开始，另设一组恢复原首 token，比较同一目标相对完整上下文的损失增量。</p>
+</blockquote><h4 id="3删除远处的输入后gru-的损失会增加吗">（3）删除远处的输入后，GRU 的损失会增加吗</h4>
+<p>沿用 <a href="#p2f">P2f</a> 的 128 个末目标和七档前缀长度，对 LR 0.006 的完整 GRU 做相同截断。每次从零状态重新开始，另设一组恢复原首 token，比较同一目标相对完整上下文的损失增量。</p>
 <figure class="wk-thumb" id="fig-doc-15-cs-15"><div class="figure-media"><div class="figure-trigger" role="img" aria-label="GRU 和现代 tanh 对前缀截断的反应"><img src="../images/A4/md_figures/gru-context.png" width="1657" height="665" loading="lazy" decoding="async" alt="GRU 和现代 tanh 对前缀截断的反应"></div><button type="button" class="figure-zoom" aria-label="放大：GRU 和现代 tanh 对前缀截断的反应" title="放大图形">↗</button></div><figcaption>GRU 和现代 tanh 对前缀截断的反应</figcaption></figure><p><em>图 13　左图在恢复首 token 后对照现代 tanh 与 GRU，右图只改变 GRU 是否恢复首 token。误差线表示各模型在 128 个目标上的配对均值加减一个标准误。</em></p>
 <p>恢复首 token 后，只留最近 64 个输入时，GRU 的损失增量为 <strong>0.064 ± 0.034</strong>，现代 tanh 为 0.003 ± 0.015。保留 128 个时，GRU 仍有 <strong>0.045 ± 0.019</strong>，现代 tanh 为 −0.003 ± 0.003。到 256 个时，GRU 的增量降至 0.018 ± 0.014。</p>
 <blockquote class="cs-answer"><p><strong>Answer</strong>　<strong>恢复首 token 后，GRU 仍会利用较远的历史。</strong> 只留 128 个输入时，GRU 损失增加 0.045 ± 0.019，现代 tanh 为 −0.003 ± 0.003。样本量有限，无法指定固定的记忆长度。</p>
-</blockquote></div></details><h4 id="4首位置对照与下一步改进">（4）首位置对照与下一步改进</h4>
-<details class="cs-reveal"><summary>查看解答</summary><div class="cs-evidence"><p>取消首 token 恢复，检查 GRU 是否也有现代 tanh 那样巨大的起始条件效应。</p>
+</blockquote><h4 id="4首位置对照与下一步改进">（4）首位置对照与下一步改进</h4>
+<p>取消首 token 恢复，检查 GRU 是否也有现代 tanh 那样巨大的起始条件效应。</p>
 <p>不恢复首 token 时，GRU 在 16 个输入上的增量为 0.339 ± 0.065，补回后降至 0.223 ± 0.059。保留 512 个时两者分别为 0.002 和 0.004。现代 tanh 在不恢复首 token 时出现的巨大损失增量没有出现在 GRU 上。图中的误差线按各模型分别计算，未检验模型间差值的显著性。</p>
 <blockquote class="cs-answer"><p><strong>Answer</strong>　<strong>GRU 没有重现现代 tanh 对首位置的极端敏感。</strong> 这组结果支持保留旧态直连和可学习的逐通道写入。可以进一步测试按通道分组的门，在一个标量与 512 个独立值之间比较参数成本和稳定性。</p>
-</blockquote></div></details><p><a href="../a4-atlas/index.html#p4">所有循环更新的诊断</a> · <a href="#contents">返回目录</a></p>
+</blockquote><p><a href="../a4-atlas/index.html#p4">所有循环更新的诊断</a> · <a href="#contents">返回目录</a></p>
 <h2 id="附录-实验明细与复算">附录 实验明细与复算</h2>
 <span id="appendix" class="cs-anchor"></span>
 <p><a href="#contents">返回目录</a> · <a href="../data/A4/data/runs.csv" download="runs.csv">课程与平台记录</a> · <span class="cs-archive-ref" title="仅限本地归档，公开版提供实验步骤和汇总数据">三阶段诊断数据</span> · <a href="../a4-atlas/index.html">逐模型图册</a> · <span class="cs-archive-ref" title="仅限本地归档，公开版提供实验步骤和汇总数据">绘图脚本</span></p>
@@ -5135,60 +5122,20 @@ function mountOutline(host, pane, visit) {
 
 </script><script>(() => {
   'use strict';
-  const article = document.querySelector('article[data-cs]');
-  const all = Array.from(article.querySelectorAll('details.cs-reveal'));
-  const button = document.querySelector('[data-cs-toggle]');
-  const update = () => {
-    if (!button) return;
-    const open = all.every(e => e.open);
-    button.setAttribute('aria-pressed', String(open));
-    button.textContent = open ? '收起全部解答' : '展开全部解答';
-  };
-  if (button && all.length) {
-    button.hidden = false;
-    button.addEventListener('click', () => {
-      const open = !all.every(e => e.open);
-      for (const detail of all) detail.open = open;
-      update();
-    });
-    article.addEventListener('toggle', update, true);
-    update();
-  }
-  // Preserve the report's fragment names. Never expand an answer merely by
-  // following a question or a table-of-contents link.
-  function receive(hash) {
-    if (!hash || hash.length < 2) return;
+  // Only the attachment list in the guide is expandable. All report content is plain HTML.
+  function locate(hash) {
+    if (!hash || !hash.startsWith('#materials-')) return;
     let target;
     try { target = document.getElementById(decodeURIComponent(hash.slice(1))); } catch { return; }
-    if (!target) return;
-    const parent = target.closest('details.cs-files,details.cs-reveal');
-    if (parent && !parent.open) parent.open = true;
-    if (target.matches('.cs-anchor')) {
-      while (target.nextElementSibling && target.matches('.cs-anchor')) target = target.nextElementSibling;
-    }
-    const requested = target.matches('[id^="g1-"],[id^="g2-"]');
-    if (requested && target.nextElementSibling?.matches('.cs-reveal')) target.nextElementSibling.open = true;
-    if (parent || requested) {
-      requestAnimationFrame(() => target.scrollIntoView({block:'start', behavior:'instant'}));
-    }
+    if (!target?.matches('details.cs-files')) return;
+    target.open = true;
+    requestAnimationFrame(() => target.scrollIntoView({block:'start',behavior:'instant'}));
   }
-  window.addEventListener('hashchange', () => receive(location.hash));
+  window.addEventListener('hashchange', () => locate(location.hash));
   document.addEventListener('click', e => {
-    const link = e.target.closest('a[href^="#"]');
-    if (!link || e.ctrlKey || e.shiftKey || e.altKey || e.metaKey) return;
-    receive(link.getAttribute('href'));
-  }, true);
-  receive(location.hash);
-  let printState;
-  window.addEventListener('beforeprint', () => {
-    if (printState) return;
-    printState = all.map(e => e.open);
-    for (const e of all) e.open = true;
+    const a = e.target.closest('a[href^="#materials-"]');
+    if (a && !e.metaKey && !e.ctrlKey && !e.altKey && !e.shiftKey) locate(a.hash);
   });
-  window.addEventListener('afterprint', () => {
-    if (!printState) return;
-    all.forEach((e, i) => { e.open = printState[i]; });
-    printState = null;
-  });
+  locate(location.hash);
 })();
 </script></body></html>

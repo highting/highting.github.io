@@ -1617,7 +1617,7 @@ body[data-wiki=article] .reading-page .prose[data-cs] .math:has(>.katex-source) 
 .cs-quick [hidden] {display:none}
 body[data-wiki=article] .cs-quick {margin:14px 0 22px}
 body[data-wiki=article] .reading-page .prose[data-cs] > h2:first-child {margin-top:20px}
-.cs-quick :focus-visible, .cs-assets :focus-visible, .prose .cs-reveal summary:focus-visible {
+.cs-quick :focus-visible, .cs-assets :focus-visible {
   outline:2px solid var(--wk-link);outline-offset:3px
 }
 .cs-anchor {display:block; height:0; margin:0; padding:0; scroll-margin-top:24px}
@@ -1629,54 +1629,41 @@ body[data-wiki=article] .reading-page .cs-assets h2 {font-family:var(--wk-title,
 .cs-assets li {padding:4px 0}
 .cs-files {border:0; border-top:1px solid var(--wk-rule); background:none; padding:0; margin:0}
 .cs-files summary {color:var(--wk-link); padding:10px 0; cursor:pointer; font:550 16px/1.5 var(--wk-sans,sans-serif)}
-.cs-files summary::-webkit-details-marker,.cs-reveal summary::-webkit-details-marker {display:none}
 body[data-wiki=article] .reading-page .prose[data-cs] :is(.cs-question,.cs-answer) {
-  display:flow-root; background:none; border:0; border-left:2px solid var(--wk-rule);
-  border-radius:0; color:inherit; font:inherit; padding:0 0 0 16px; margin:14px 0;
+  display:flow-root; box-sizing:border-box; background:none; border:0;
+  color:inherit; font:inherit; margin:1em auto; padding:0;
   break-inside:avoid; overflow-wrap:anywhere;
 }
-body[data-wiki=article] .reading-page .prose[data-cs] .cs-question {
-  border-color:color-mix(in srgb,var(--wk-link) 53%,var(--wk-paper))
+body[data-wiki=article] .reading-page .prose[data-cs] .cs-answer {
+  clear:both; border:1px solid var(--wk-rule);
+  border-color:color-mix(in srgb,var(--wk-link) 34%,var(--wk-paper));
+  border-radius:8px; padding:.8em 1em; margin:1.2em auto 1.6em;
 }
 body[data-wiki=article] .reading-page .prose[data-cs] :is(.cs-question,.cs-answer) > p {
   margin:0; color:inherit; font:inherit; text-indent:0;
 }
 .cs-question > p > strong:first-child,.cs-answer > p > strong:first-child {
-  color:var(--wk-muted); font:550 .83em/1.5 var(--wk-sans,sans-serif);
+  color:var(--wk-muted); font:550 .86em/1.5 var(--wk-sans,sans-serif);
 }
-body[data-wiki=article] .reading-page .prose[data-cs] details.cs-reveal {
-  margin:8px auto 22px; padding:0; border:0; border-radius:0;
-  background:none; color:var(--wk-ink); overflow:visible; font:inherit;
+.cs-answer > p > strong:first-child {color:var(--wk-link); font-weight:600}
+@media (max-width:560px) {
+  body[data-wiki=article] .reading-page .prose[data-cs] .cs-answer {padding:.72em .78em}
 }
-body[data-wiki=article] .reading-page .prose[data-cs] details.cs-finding {margin:0; font:inherit}
-body[data-wiki=article] .reading-page .prose[data-cs] details.cs-reveal > summary {
-  display:flex; align-items:baseline; gap:9px; width:fit-content; max-width:100%;
-  margin:0; padding:2px 0; background:transparent; border:0; list-style:none; cursor:pointer;
-  color:var(--wk-link); font:450 15px/1.6 var(--wk-sans,sans-serif); text-indent:0;
-}
-body[data-wiki=article] .reading-page .prose[data-cs] details.cs-finding > summary {font-size:14px; white-space:nowrap; padding:0}
-body[data-wiki=article] .reading-page .prose[data-cs] details.cs-reveal > summary::before {
-  content:""; display:block; box-sizing:border-box; width:7px; height:7px; flex:none;
-  border:0; border-top:1.5px solid currentColor; border-right:1.5px solid currentColor;
-  transform:translateY(-2px) rotate(45deg);
-}
-body[data-wiki=article] .reading-page .prose[data-cs] details.cs-reveal[open] > summary::before {transform:translateY(-4px) rotate(135deg)}
-body[data-wiki=article] .reading-page .prose[data-cs] details.cs-reveal > summary:hover {text-decoration:underline; text-underline-offset:4px}
-.cs-evidence {display:flow-root; min-width:0; overflow-wrap:anywhere}
-.cs-finding .cs-evidence {margin-top:6px; text-align:left}
-.cs-evidence > :first-child {margin-top:14px}
-.cs-evidence > p {font:inherit; margin:1em 0}
+@media print { .prose[data-cs] .cs-answer {border:1px solid #8d99a5; padding:10pt} }
 .prose[data-cs] .md-table [align=right] {text-align:right;font-variant-numeric:tabular-nums}
 .prose[data-cs] .md-table [align=center] {text-align:center}
 body[data-wiki=article] .reading-page .prose[data-cs] .cs-roadmap {min-width:0; width:100%}
 .cs-roadmap th,.cs-roadmap td {text-align:left;vertical-align:top; white-space:normal; overflow-wrap:anywhere}
 .cs-roadmap th:first-child {width:26%}
-.cs-roadmap th:nth-child(2) {width:23%; min-width:110px}
-.cs-roadmap:has(.cs-finding[open]) th:nth-child(2) {width:42%}
+.cs-roadmap th:nth-child(2) {width:42%; min-width:110px}
 [data-cs=guide] .cs-roadmap th:first-child {width:7%}
 [data-cs=guide] .cs-roadmap th:nth-child(2) {width:34%}
 [data-cs=guide] .cs-roadmap th:nth-child(3) {min-width:110px}
 .cs-roadmap td a {display:inline-block}
+/* Reserve a proportional image box even before the lazy source is decoded. */
+body[data-wiki=article] .reading-page .prose[data-cs] figure.wk-thumb .figure-trigger > img {
+  width:100%; height:auto; object-fit:contain;
+}
 .cs-strip,.cs-plates {
   display:grid; align-items:start; clear:both; margin:20px 0;
   grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr)); gap:22px;
@@ -1700,7 +1687,7 @@ body[data-wiki=article] .reading-page .prose[data-cs] {container-type:inline-siz
 body[data-wiki=article] .reading-page .prose[data-cs] :is(pre,.equation,.table-scroll) {max-width:100%; overflow:auto}
 body[data-wiki=article] .reading-page .prose[data-cs] pre {white-space:pre; font-size:14px; line-height:1.65}
 @container (min-width:42em) {
-  body[data-wiki=article] .reading-page .prose[data-cs] :is(.cs-evidence,[data-cs]) > figure.wk-thumb:has(+ :is(p,blockquote)) {
+  body[data-wiki=article] .reading-page .prose[data-cs] > figure.wk-thumb:has(+ p:not([class])) {
     float:right; width:min(39%,390px); margin:8px 0 16px 24px;
   }
 }
@@ -1713,12 +1700,12 @@ body[data-wiki=article] .reading-page .prose[data-cs] pre {white-space:pre; font
   .cs-roadmap tbody tr {display:flex; flex-direction:column; gap:4px; border-bottom:1px solid var(--wk-rule); padding:12px 0}
   body[data-wiki=article] .reading-page .prose .cs-roadmap tbody tr > td {padding:0; border:0;background:transparent}
   .cs-roadmap td:first-child {font-weight:650}
-  .cs-roadmap td:has(.cs-finding) {order:3}
+  .cs-roadmap td.cs-result-cell {order:3}
 }
 @media print {
-  .cs-quick, .cs-reveal > summary, .cs-assets {display:none!important}
+  .cs-quick, .cs-assets {display:none!important}
   .cs-strip,.cs-plates {display:block}
-  .cs-plate, .cs-reveal figure {break-inside:avoid}
+  .cs-plate, .prose[data-cs] figure {break-inside:avoid}
 }
 body[data-wiki=article] .reading-page .document .cs-course {
   padding:9px 0; margin:12px 0 8px; border-block:1px solid var(--wk-rule);
@@ -1806,7 +1793,7 @@ body[data-wiki=article] .blog-next a.site-next:only-child {text-align:end}
   setAppearance(prefs);
   setMode(prefs, false);
 })();</script><div class="reader-dock" role="group" aria-label="阅读设置" hidden><div class="reader-menu paper-controls"><button class="reader-menu-toggle paper-toggle" type="button" data-paper-toggle aria-expanded="false" aria-controls="craft-paper-menu">配色</button><div id="craft-paper-menu" class="reader-menu-options" role="group" aria-label="配色" hidden><button type="button" data-paper-option="white" aria-pressed="true"><span class="paper-swatch paper-swatch-white" aria-hidden="true"></span><span>白色</span><span class="reader-selection-mark" aria-hidden="true">✓</span></button><button type="button" data-paper-option="cream" aria-pressed="false"><span class="paper-swatch paper-swatch-cream" aria-hidden="true"></span><span>米色</span><span class="reader-selection-mark" aria-hidden="true">✓</span></button><button type="button" data-paper-option="dark" aria-pressed="false"><span class="paper-swatch paper-swatch-dark" aria-hidden="true"></span><span>深色</span><span class="reader-selection-mark" aria-hidden="true">✓</span></button></div></div></div><div class="reading-page" tabindex="0" role="region" aria-label="文章阅读区"><main class="document"><nav class="blog-navigation" aria-label="站点"><a class="blog-brand" href="../index.html" title="CS312">CS312</a>
-<a href="../index.html#posts"><span aria-hidden="true">← </span>返回目录</a></nav><header class="masthead"><nav class="site-trail" aria-label="当前位置"><a href="../../../../index.html?category=all#posts">研究笔记</a><span class="trail-separator" aria-hidden="true">›</span><a href="../../index.html">CS312 课程学习</a><span class="trail-separator" aria-hidden="true">›</span><a href="../index.html#posts">实验报告</a><span class="trail-separator" aria-hidden="true">›</span><span aria-current="page">A2</span></nav><div class="reading-controls"><p class="eyebrow"><span data-tone="0">调参与优化</span></p></div><h1><span class="cs-series">CS312 A2 实验报告<span class="cs-separator">｜</span></span>小规模训练能预测大规模训练的超参数吗</h1></header><nav class="cs-quick cs-course" aria-label="关联课程"><a href="../../lect03/index.html" title="优化器解剖：噪声二次模型、范数漂移与 Hyperball">第 03 讲</a><a href="../../lect04/index.html" title="缩放极限与特征学习：NTK、μP 与 Muon">第 04 讲</a><a href="../../a2/index.html">A2 作业与测验</a></nav><nav class="cs-quick" aria-label="本篇资料"><button type="button" hidden data-cs-toggle aria-pressed="false">展开全部解答</button><a href="../a2-derivation/index.html">宽度缩放推导</a><a href="../a2-nqm/index.html">噪声二次模型</a><a href="../a2-curves/index.html">训练与验证曲线</a><a href="../guide/index.html#materials-a2">实验数据</a></nav><p class="cs-note">公开版附实测数据表，复算命令对应本地实验环境。训练脚本和原始日志未随文发布。</p><article class="prose" data-cs="a2"><p><strong>小规模实验能缩小调参范围，但要用目标规模的验证损失检验预测。</strong> 用不超过 614.4M 个 token 的三档预算外推到 2.4576B，预测学习率（LR）比目标拟合值高 51%。另一组实验用四档预算预测权重衰减（WD），在同一目标预算下，与 WD 网格最佳的损失差不到 0.001。</p>
+<a href="../index.html#posts"><span aria-hidden="true">← </span>返回目录</a></nav><header class="masthead"><nav class="site-trail" aria-label="当前位置"><a href="../../../../index.html?category=all#posts">研究笔记</a><span class="trail-separator" aria-hidden="true">›</span><a href="../../index.html">CS312 课程学习</a><span class="trail-separator" aria-hidden="true">›</span><a href="../index.html#posts">实验报告</a><span class="trail-separator" aria-hidden="true">›</span><span aria-current="page">A2</span></nav><div class="reading-controls"><p class="eyebrow"><span data-tone="0">调参与优化</span></p></div><h1><span class="cs-series">CS312 A2 实验报告<span class="cs-separator">｜</span></span>小规模训练能预测大规模训练的超参数吗</h1></header><nav class="cs-quick cs-course" aria-label="关联课程"><a href="../../lect03/index.html" title="优化器解剖：噪声二次模型、范数漂移与 Hyperball">第 03 讲</a><a href="../../lect04/index.html" title="缩放极限与特征学习：NTK、μP 与 Muon">第 04 讲</a><a href="../../a2/index.html">A2 作业与测验</a></nav><nav class="cs-quick" aria-label="本篇资料"><a href="../a2-derivation/index.html">宽度缩放推导</a><a href="../a2-nqm/index.html">噪声二次模型</a><a href="../a2-curves/index.html">训练与验证曲线</a><a href="../guide/index.html#materials-a2">实验数据</a></nav><p class="cs-note">公开版附实测数据表，复算命令对应本地实验环境。训练脚本和原始日志未随文发布。</p><article class="prose" data-cs="a2"><p><strong>小规模实验能缩小调参范围，但要用目标规模的验证损失检验预测。</strong> 用不超过 614.4M 个 token 的三档预算外推到 2.4576B，预测学习率（LR）比目标拟合值高 51%。另一组实验用四档预算预测权重衰减（WD），在同一目标预算下，与 WD 网格最佳的损失差不到 0.001。</p>
 <h2 id="阅读导航">阅读导航</h2>
 <p><a href="#%E9%99%84%E5%BD%95-%E5%AE%9E%E9%AA%8C%E6%98%8E%E7%BB%86%E4%B8%8E%E5%9B%BA%E5%AE%9A%E8%BE%93%E5%85%A5%E8%AF%8A%E6%96%AD">实验明细与固定输入诊断</a> · <a href="../a2-derivation/index.html">完整推导</a> · <a href="../a2-curves/index.html">分题训练与验证曲线</a> · <a href="#%E9%80%89%E5%81%9A%E8%8C%83%E5%9B%B4">选做范围</a></p>
 <div class="table-wrap"><div class="table-scroll" role="region" aria-label="数据表格"><table class="md-table cs-roadmap">
@@ -1820,42 +1807,42 @@ body[data-wiki=article] .blog-next a.site-next:only-child {text-align:end}
 <tbody>
 <tr>
 <td><a href="#p1-%E7%9F%AD%E8%AE%AD%E7%BB%83%E7%9A%84%E5%AD%A6%E4%B9%A0%E7%8E%87%E8%83%BD%E7%94%A8%E5%A4%9A%E4%B9%85">P1 短训练的学习率能用多久</a></td>
-<td><details class="cs-reveal cs-finding"><summary>查看发现</summary><div class="cs-evidence"><div>用前三档预算预测，预算翻倍时 LR 偏低 2%，增至四倍时偏高 51%。</div></div></details></td>
+<td class="cs-result-cell">用前三档预算预测，预算翻倍时 LR 偏低 2%，增至四倍时偏高 51%。</td>
 <td><a href="#p1a-%E5%B0%8F%E9%A2%84%E7%AE%97%E6%8B%9F%E5%90%88">a 小预算拟合</a> · <a href="#p1b-%E5%A4%A7%E9%A2%84%E7%AE%97%E6%A3%80%E9%AA%8C">b 大预算检验</a> · <a href="#p1c-%E4%B8%A4%E7%A7%8D%E5%A4%96%E6%8E%A8%E8%A7%84%E5%88%99">c 两种外推规则</a> · <a href="#p1d-hyperball">d Hyperball</a> · <a href="#p1e-%E4%BD%99%E5%BC%A6%E8%A1%B0%E5%87%8F">e 余弦衰减</a></td>
 </tr>
 <tr>
 <td><a href="#p2-%E5%AD%A6%E4%B9%A0%E7%8E%87%E5%92%8C%E6%9D%83%E9%87%8D%E8%A1%B0%E5%87%8F%E6%80%8E%E6%A0%B7%E4%B8%80%E8%B5%B7%E8%B0%83">P2 学习率和权重衰减怎样一起调</a></td>
-<td><details class="cs-reveal cs-finding"><summary>查看发现</summary><div class="cs-evidence"><div>联合调参的收益随预算增大而缩小，验证损失降幅从 0.045 减至 0.002。</div></div></details></td>
+<td class="cs-result-cell">联合调参的收益随预算增大而缩小，验证损失降幅从 0.045 减至 0.002。</td>
 <td><a href="#p2a-%E8%81%94%E5%90%88%E6%90%9C%E7%B4%A2">a 联合搜索</a> · <a href="#p2b-%E4%B9%98%E7%A7%AF%E8%A7%84%E5%BE%8B">b 乘积规律</a> · <a href="#p2c-%E9%A2%84%E6%B5%8B%E6%9D%83%E9%87%8D%E8%A1%B0%E5%87%8F">c 预测权重衰减</a></td>
 </tr>
 <tr>
 <td><a href="#p31">P3.1 二次模型中的批量大小</a></td>
-<td><details class="cs-reveal cs-finding"><summary>查看发现</summary><div class="cs-evidence"><div>低噪声下，三种优化器的最优 LR 都近似随批量线性增加。高噪声下，两种自适应方法的指数接近 0.5。</div></div></details></td>
+<td class="cs-result-cell">低噪声下，三种优化器的最优 LR 都近似随批量线性增加。高噪声下，两种自适应方法的指数接近 0.5。</td>
 <td><a href="#p31a">a SGD</a> · <a href="#p31b">b 自适应更新</a> · <a href="#p31c">c 噪声与曲率</a> · <a href="#p31d">d 动量</a></td>
 </tr>
 <tr>
 <td><a href="#p32">P3.2 语言模型中的批量大小</a></td>
-<td><details class="cs-reveal cs-finding"><summary>查看发现</summary><div class="cs-evidence"><div>批量为 256 时，固定 LR 预测 WD 得到 2.973，固定 WD 预测 LR 得到 3.077。</div></div></details></td>
+<td class="cs-result-cell">批量为 256 时，固定 LR 预测 WD 得到 2.973，固定 WD 预测 LR 得到 3.077。</td>
 <td><a href="#p32a">a 学习率扫描</a> · <a href="#p32b">b 两种预测</a> · <a href="#p32c">c 去掉动量</a> · <a href="#p32d">d 预测与实测</a></td>
 </tr>
 <tr>
 <td><a href="#p40">P4.0 从对齐假设推导 μP</a></td>
-<td><details class="cs-reveal cs-finding"><summary>查看发现</summary><div class="cs-evidence"><div>更新与输入越对齐，网络变宽时，隐藏层 LR 就需要降得越快。</div></div></details></td>
+<td class="cs-result-cell">更新与输入越对齐，网络变宽时，隐藏层 LR 就需要降得越快。</td>
 <td><a href="#p40a">a 指数约束</a> · <a href="#p40b">b 四种组合</a></td>
 </tr>
 <tr>
 <td><a href="#p41">P4.1 五次更新能看出什么</a></td>
-<td><details class="cs-reveal cs-finding"><summary>查看发现</summary><div class="cs-evidence"><div>宽度从 640 增至 5120，μP 的最佳采样 LR 都是 0.002。深度实验扩大搜索范围后，千层的最低实测损失由 CompleteP 取得。</div></div></details></td>
+<td class="cs-result-cell">宽度从 640 增至 5120，μP 的最佳采样 LR 都是 0.002。深度实验扩大搜索范围后，千层的最低实测损失由 CompleteP 取得。</td>
 <td><a href="#p41a">a 宽度迁移</a> · <a href="#p41b">b 宽度诊断</a> · <a href="#p41c">c 深度迁移</a> · <a href="#p41d">d 深度诊断</a></td>
 </tr>
 <tr>
 <td><a href="#p42">P4.2 训练更久后还能沿用学习率吗</a></td>
-<td><details class="cs-reveal cs-finding"><summary>查看发现</summary><div class="cs-evidence"><div>宽度 1024 时，AdamW 基线用预测 LR 比直接迁移低 0.125。换用 Muon，基线直接迁移最好，μP 则从预测中获益。</div></div></details></td>
+<td class="cs-result-cell">宽度 1024 时，AdamW 基线用预测 LR 比直接迁移低 0.125。换用 Muon，基线直接迁移最好，μP 则从预测中获益。</td>
 <td><a href="#p42a">a 对齐变化</a> · <a href="#p42b">b 迁移与调优</a> · <a href="#p42c">c 留出宽度</a> · <a href="#p42d">d 改变深度</a> · <a href="#p42e">e 稳定性</a> · <a href="#p42f">f Muon</a></td>
 </tr>
 <tr>
 <td><a href="#p5-%E8%87%AA%E6%8B%9F%E9%A2%84%E6%B5%8B%E9%A2%98">P5 自拟预测题</a></td>
-<td><details class="cs-reveal cs-finding"><summary>查看发现</summary><div class="cs-evidence"><div>Kaiming 的最佳 LR 贴着网格下界。减半后，验证损失和输出幅度会同时下降吗？</div></div></details></td>
+<td class="cs-result-cell">Kaiming 的最佳 LR 贴着网格下界。减半后，验证损失和输出幅度会同时下降吗？</td>
 <td><a href="#p5a-%E5%87%8F%E5%B0%8F%E6%AD%A5%E9%95%BF%E7%9A%84%E4%B8%A4%E7%A7%8D%E5%BD%B1%E5%93%8D">a 先预测</a> · <a href="#p5b-%E5%AE%9E%E6%B5%8B%E4%B8%8E%E5%A4%8D%E7%AE%97">b 核对答案</a></td>
 </tr>
 </tbody>
@@ -1897,20 +1884,20 @@ W_{t+1}&amp;=(1-\eta_t\lambda)W_t-\eta_t U_t .
 <h3 id="p1a-三个小预算都选中-0003最优-lr-就不变吗"><strong>P1a</strong> 三个小预算都选中 0.003，最优 LR 就不变吗？</h3>
 <blockquote class="cs-question"><p><strong>Description</strong>　在 153.6M、307.2M 和 614.4M 个 token 下，用同样三档峰值 LR 拟合损失曲线，再估计最优 LR 随预算变化的幂律。离散最优和拟合最优给出的趋势是否一致？</p>
 </blockquote><h4 id="1三条曲线的谷底在哪里">（1）三条曲线的谷底在哪里？</h4>
-<details class="cs-reveal"><summary>查看实测与解答 · 1 张图</summary><div class="cs-evidence"><p>记训练 token 数为 <span class="math"><span class="katex-source" data-katex-tex="D" data-katex-display="false"><math aria-label="D" xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>D</mi></mrow></math></span></span>，令 <span class="math"><span class="katex-source" data-katex-tex="x=\log\eta" data-katex-display="false"><math aria-label="x=\log\eta" xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>x</mi><mo>&#x0003D;</mo><mi>log</mi><mi>&#x003B7;</mi></mrow></math></span></span>。先对每个预算拟合 <span class="math"><span class="katex-source" data-katex-tex="\widehat L_D(x)=a_Dx^2+b_Dx+c_D" data-katex-display="false"><math aria-label="\widehat L_D(x)=a_Dx^2+b_Dx+c_D" xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mover><mi>L</mi><mo>&#x0005E;</mo></mover><mi>D</mi></msub><mo stretchy="false">&#x00028;</mo><mi>x</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><msub><mi>a</mi><mi>D</mi></msub><msup><mi>x</mi><mn>2</mn></msup><mo>&#x0002B;</mo><msub><mi>b</mi><mi>D</mi></msub><mi>x</mi><mo>&#x0002B;</mo><msub><mi>c</mi><mi>D</mi></msub></mrow></math></span></span>。若曲线向上开口且谷底位于采样区间内，取 <span class="math"><span class="katex-source" data-katex-tex="\eta^*(D)=\exp[-b_D/(2a_D)]" data-katex-display="false"><math aria-label="\eta^*(D)=\exp[-b_D/(2a_D)]" xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mi>&#x003B7;</mi><mo>&#x0002A;</mo></msup><mo stretchy="false">&#x00028;</mo><mi>D</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mi>exp</mi><mo stretchy="false">[</mo><mo>&#x02212;</mo><msub><mi>b</mi><mi>D</mi></msub><mo>&#x0002F;</mo><mo stretchy="false">&#x00028;</mo><mn>2</mn><msub><mi>a</mi><mi>D</mi></msub><mo stretchy="false">&#x00029;</mo><mo stretchy="false">]</mo></mrow></math></span></span>。再拟合 <span class="math"><span class="katex-source" data-katex-tex="\log\eta^*=\log C+p\log D" data-katex-display="false"><math aria-label="\log\eta^*=\log C+p\log D" xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>log</mi><msup><mi>&#x003B7;</mi><mo>&#x0002A;</mo></msup><mo>&#x0003D;</mo><mi>log</mi><mi>C</mi><mo>&#x0002B;</mo><mi>p</mi><mi>log</mi><mi>D</mi></mrow></math></span></span>。这样预算翻倍就对应 LR 乘以 <span class="math"><span class="katex-source" data-katex-tex="2^p" data-katex-display="false"><math aria-label="2^p" xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mn>2</mn><mi>p</mi></msup></mrow></math></span></span>。P1a 和 P1b 各用课程给出的 9 个点，先用前三档定规则，再用后三档检验。</p>
+<p>记训练 token 数为 <span class="math"><span class="katex-source" data-katex-tex="D" data-katex-display="false"><math aria-label="D" xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>D</mi></mrow></math></span></span>，令 <span class="math"><span class="katex-source" data-katex-tex="x=\log\eta" data-katex-display="false"><math aria-label="x=\log\eta" xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>x</mi><mo>&#x0003D;</mo><mi>log</mi><mi>&#x003B7;</mi></mrow></math></span></span>。先对每个预算拟合 <span class="math"><span class="katex-source" data-katex-tex="\widehat L_D(x)=a_Dx^2+b_Dx+c_D" data-katex-display="false"><math aria-label="\widehat L_D(x)=a_Dx^2+b_Dx+c_D" xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mover><mi>L</mi><mo>&#x0005E;</mo></mover><mi>D</mi></msub><mo stretchy="false">&#x00028;</mo><mi>x</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><msub><mi>a</mi><mi>D</mi></msub><msup><mi>x</mi><mn>2</mn></msup><mo>&#x0002B;</mo><msub><mi>b</mi><mi>D</mi></msub><mi>x</mi><mo>&#x0002B;</mo><msub><mi>c</mi><mi>D</mi></msub></mrow></math></span></span>。若曲线向上开口且谷底位于采样区间内，取 <span class="math"><span class="katex-source" data-katex-tex="\eta^*(D)=\exp[-b_D/(2a_D)]" data-katex-display="false"><math aria-label="\eta^*(D)=\exp[-b_D/(2a_D)]" xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mi>&#x003B7;</mi><mo>&#x0002A;</mo></msup><mo stretchy="false">&#x00028;</mo><mi>D</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mi>exp</mi><mo stretchy="false">[</mo><mo>&#x02212;</mo><msub><mi>b</mi><mi>D</mi></msub><mo>&#x0002F;</mo><mo stretchy="false">&#x00028;</mo><mn>2</mn><msub><mi>a</mi><mi>D</mi></msub><mo stretchy="false">&#x00029;</mo><mo stretchy="false">]</mo></mrow></math></span></span>。再拟合 <span class="math"><span class="katex-source" data-katex-tex="\log\eta^*=\log C+p\log D" data-katex-display="false"><math aria-label="\log\eta^*=\log C+p\log D" xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>log</mi><msup><mi>&#x003B7;</mi><mo>&#x0002A;</mo></msup><mo>&#x0003D;</mo><mi>log</mi><mi>C</mi><mo>&#x0002B;</mo><mi>p</mi><mi>log</mi><mi>D</mi></mrow></math></span></span>。这样预算翻倍就对应 LR 乘以 <span class="math"><span class="katex-source" data-katex-tex="2^p" data-katex-display="false"><math aria-label="2^p" xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mn>2</mn><mi>p</mi></msup></mrow></math></span></span>。P1a 和 P1b 各用课程给出的 9 个点，先用前三档定规则，再用后三档检验。</p>
 <figure class="wk-thumb" id="fig-doc-1-cs-1"><div class="figure-media"><div class="figure-trigger" role="img" aria-label="六档预算下的实测损失与拟合最低点"><img src="../images/A2/md_figures/p1a.png" width="2317" height="1207" loading="lazy" decoding="async" alt="六档预算下的实测损失与拟合最低点"></div><button type="button" class="figure-zoom" aria-label="放大：六档预算下的实测损失与拟合最低点" title="放大图形">↗</button></div><figcaption>六档预算下的实测损失与拟合最低点</figcaption></figure><p>图中的圆点是实测验证损失，星号是拟合最低点。先看前三档，三组都在 LR 0.003 取到最低实测损失，星号却逐步右移。</p>
 <blockquote class="cs-answer"><p><strong>Answer</strong>　<strong>同一个采样点可以掩盖谷底的移动。</strong> 把 0.0015 和 0.006 两侧的损失也用上，拟合最低点依次为 0.002378、0.002979、0.003192。</p>
-</blockquote></div></details><h4 id="2预算翻倍峰值-lr-应调多少">（2）预算翻倍，峰值 LR 应调多少？</h4>
-<details class="cs-reveal"><summary>查看解答</summary><div class="cs-evidence"><p>把三档预算和拟合 LR 分别取对数后做线性回归，斜率为 0.213，R² 为 0.914。比例因子为 <span class="math"><span class="katex-source" data-katex-tex="2^{0.213}\approx1.16" data-katex-display="false"><math aria-label="2^{0.213}\approx1.16" xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mn>2</mn><mrow><mn>0.213</mn></mrow></msup><mo>&#x02248;</mo><mn>1.16</mn></mrow></math></span></span>。</p>
+</blockquote><h4 id="2预算翻倍峰值-lr-应调多少">（2）预算翻倍，峰值 LR 应调多少？</h4>
+<p>把三档预算和拟合 LR 分别取对数后做线性回归，斜率为 0.213，R² 为 0.914。比例因子为 <span class="math"><span class="katex-source" data-katex-tex="2^{0.213}\approx1.16" data-katex-display="false"><math aria-label="2^{0.213}\approx1.16" xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mn>2</mn><mrow><mn>0.213</mn></mrow></msup><mo>&#x02248;</mo><mn>1.16</mn></mrow></math></span></span>。</p>
 <blockquote class="cs-answer"><p><strong>Answer</strong>　<strong>在 153.6M 至 614.4M 之间，预算每翻倍，拟合最优 LR 平均增加约 16%。</strong> 三个来源点只覆盖两次翻倍，还需要留出预算检验。</p>
-</blockquote></div></details><span id="p1b-大预算检验" class="cs-anchor"></span>
+</blockquote><span id="p1b-大预算检验" class="cs-anchor"></span>
 <h3 id="p1b-小预算上的上升趋势能延续到哪里"><strong>P1b</strong> 小预算上的上升趋势能延续到哪里？</h3>
 <blockquote class="cs-question"><p><strong>Description</strong>　只用 P1a 的结果，先预测 1.2288B、1.8432B、2.4576B 的最优 LR，再查看给定曲线。外推越远，误差是否越偏向同一侧？</p>
 </blockquote><h4 id="1不看后三档幂律会给出什么预测">（1）不看后三档，幂律会给出什么预测？</h4>
-<details class="cs-reveal"><summary>查看解答</summary><div class="cs-evidence"><p><span class="cs-archive-ref" title="仅限本地归档，公开版提供实验步骤和汇总数据">事前预测</span>固定了 P1a 的正指数。即便到了原最大预算的四倍，规则仍会继续提高步长。</p>
+<p><span class="cs-archive-ref" title="仅限本地归档，公开版提供实验步骤和汇总数据">事前预测</span>固定了 P1a 的正指数。即便到了原最大预算的四倍，规则仍会继续提高步长。</p>
 <blockquote class="cs-answer"><p><strong>Answer</strong>　<strong>预测 LR 随预算单调上升。</strong> 三档分别为 0.003796、0.004138、0.004399。</p>
-</blockquote></div></details><h4 id="2揭开目标曲线后偏差从哪里开始扩大">（2）揭开目标曲线后，偏差从哪里开始扩大？</h4>
-<details class="cs-reveal"><summary>查看实测与解答 · 1 张图、1 张表</summary><div class="cs-evidence"><figure class="wk-thumb" id="fig-doc-2-cs-2"><div class="figure-media"><div class="figure-trigger" role="img" aria-label="同一条小预算幂律随外推距离增加逐渐高估学习率"><img src="../images/A2/md_figures/p1b.png" width="2047" height="727" loading="lazy" decoding="async" alt="同一条小预算幂律随外推距离增加逐渐高估学习率"></div><button type="button" class="figure-zoom" aria-label="放大：同一条小预算幂律随外推距离增加逐渐高估学习率" title="放大图形">↗</button></div><figcaption>同一条小预算幂律随外推距离增加逐渐高估学习率</figcaption></figure><div class="table-wrap"><div class="table-scroll" role="region" aria-label="数据表格"><table class="md-table">
+</blockquote><h4 id="2揭开目标曲线后偏差从哪里开始扩大">（2）揭开目标曲线后，偏差从哪里开始扩大？</h4>
+<figure class="wk-thumb" id="fig-doc-2-cs-2"><div class="figure-media"><div class="figure-trigger" role="img" aria-label="同一条小预算幂律随外推距离增加逐渐高估学习率"><img src="../images/A2/md_figures/p1b.png" width="2047" height="727" loading="lazy" decoding="async" alt="同一条小预算幂律随外推距离增加逐渐高估学习率"></div><button type="button" class="figure-zoom" aria-label="放大：同一条小预算幂律随外推距离增加逐渐高估学习率" title="放大图形">↗</button></div><figcaption>同一条小预算幂律随外推距离增加逐渐高估学习率</figcaption></figure><div class="table-wrap"><div class="table-scroll" role="region" aria-label="数据表格"><table class="md-table">
 <thead>
 <tr>
 <th>预算</th>
@@ -1942,20 +1929,20 @@ W_{t+1}&amp;=(1-\eta_t\lambda)W_t-\eta_t U_t .
 </table></div></div>
 <p>将预测与<span class="cs-archive-ref" title="仅限本地归档，公开版提供实验步骤和汇总数据">课程数据的拟合最低点</span>逐档相减，再除以目标拟合值。第一档误差很小，随后预测和目标朝相反方向移动。</p>
 <blockquote class="cs-answer"><p><strong>Answer</strong>　<strong>拟合最优 LR 只升到 1.2288B，之后开始下降。</strong> 预算增至来源上限的四倍时高估了 51.4%。这里量的是 LR 偏差，尚未给出使用预测值的损失代价。</p>
-</blockquote></div></details><span id="p1c-两种外推规则" class="cs-anchor"></span>
+</blockquote><span id="p1c-两种外推规则" class="cs-anchor"></span>
 <h3 id="p1c-预测-49152b-时该用全部六档还是最近三档"><strong>P1c</strong> 预测 4.9152B 时该用全部六档还是最近三档？</h3>
 <blockquote class="cs-question"><p><strong>Description</strong>　分别用全部六档和最后三档拟合幂律。先说明看好哪条规则，再用两条预测和三个目标网格点各训练 75,000 步，比较实测损失及目标曲线的最低点。</p>
 </blockquote><h4 id="1加入更早的预算能否减少预测偏差">（1）加入更早的预算，能否减少预测偏差？</h4>
-<details class="cs-reveal"><summary>查看解答</summary><div class="cs-evidence"><p>六档拟合的指数是 0.099，预测 LR 为 0.00372850。最近三档的指数为 −0.409，预测 LR 为 0.00222637。前者平均了方向相反的两段趋势，后者更容易受单点波动影响。</p>
+<p>六档拟合的指数是 0.099，预测 LR 为 0.00372850。最近三档的指数为 −0.409，预测 LR 为 0.00222637。前者平均了方向相反的两段趋势，后者更容易受单点波动影响。</p>
 <blockquote class="cs-answer"><p><strong>Answer</strong>　<strong>训练前更看好最近三档。</strong> 离目标更近的观测都在下降。少用三点会增加波动，但能避免早期上升阶段把斜率拉回正值。</p>
-</blockquote></div></details><h4 id="2两条预测与目标网格相比能省多少损失">（2）两条预测与目标网格相比能省多少损失？</h4>
-<details class="cs-reveal"><summary>查看实测与解答 · 1 张图</summary><div class="cs-evidence"><figure class="wk-thumb" id="fig-doc-3-cs-3"><div class="figure-media"><div class="figure-trigger" role="img" aria-label="两个预测点与三个独立网格点的目标损失"><img src="../images/A2/md_figures/p1c.png" width="2047" height="727" loading="lazy" decoding="async" alt="两个预测点与三个独立网格点的目标损失"></div><button type="button" class="figure-zoom" aria-label="放大：两个预测点与三个独立网格点的目标损失" title="放大图形">↗</button></div><figcaption>两个预测点与三个独立网格点的目标损失</figcaption></figure><p><span class="cs-archive-ref" title="仅限本地归档，公开版提供实验步骤和汇总数据">封存预测</span>中的两组实测损失分别为 2.716（最近三档）和 2.720（六档）。网格 LR 0.0015、0.003、0.006 对应 2.717、2.717、2.728，前两者相差不到 0.001，前者略低。仅用三点网格拟合，最低点在 0.002109，靠近最近三档的预测。</p>
+</blockquote><h4 id="2两条预测与目标网格相比能省多少损失">（2）两条预测与目标网格相比能省多少损失？</h4>
+<figure class="wk-thumb" id="fig-doc-3-cs-3"><div class="figure-media"><div class="figure-trigger" role="img" aria-label="两个预测点与三个独立网格点的目标损失"><img src="../images/A2/md_figures/p1c.png" width="2047" height="727" loading="lazy" decoding="async" alt="两个预测点与三个独立网格点的目标损失"></div><button type="button" class="figure-zoom" aria-label="放大：两个预测点与三个独立网格点的目标损失" title="放大图形">↗</button></div><figcaption>两个预测点与三个独立网格点的目标损失</figcaption></figure><p><span class="cs-archive-ref" title="仅限本地归档，公开版提供实验步骤和汇总数据">封存预测</span>中的两组实测损失分别为 2.716（最近三档）和 2.720（六档）。网格 LR 0.0015、0.003、0.006 对应 2.717、2.717、2.728，前两者相差不到 0.001，前者略低。仅用三点网格拟合，最低点在 0.002109，靠近最近三档的预测。</p>
 <blockquote class="cs-answer"><p><strong>Answer</strong>　<strong>最近三档胜出，但相对网格最佳的改善不到 0.001。</strong> 相对网格最佳，最近三档和全部六档的损失差分别为 −0.376 和 +2.949（均以 10⁻³ 计）。加入更早的数据让这次预测偏高。</p>
-</blockquote></div></details><span id="p1d-hyperball" class="cs-anchor"></span>
+</blockquote><span id="p1d-hyperball" class="cs-anchor"></span>
 <h3 id="p1d-hyperball-的最优-lr-比-adamw-更容易预测吗"><strong>P1d</strong> Hyperball 的最优 LR 比 AdamW 更容易预测吗？</h3>
 <blockquote class="cs-question"><p><strong>Description</strong>　AdamW 的最优 LR 随预算先升后降。换成控制权重与更新范数的 Hyperball，趋势会更规律吗？用相同的三个小预算预测下一档，并与 AdamW 在相同外推距离上的误差比较。</p>
 </blockquote><h4 id="1固定矩阵范数后源预算上的趋势如何改变">（1）固定矩阵范数后，源预算上的趋势如何改变？</h4>
-<details class="cs-reveal"><summary>查看实测与解答 · 1 张图</summary><div class="cs-evidence"><p>Hyperball 把矩阵更新拆成两步。先让提议步长等于当前矩阵范数的 <span class="math"><span class="katex-source" data-katex-tex="\eta_t" data-katex-display="false"><math aria-label="\eta_t" xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>&#x003B7;</mi><mi>t</mi></msub></mrow></math></span></span> 倍，再把新矩阵投回原来的半径。记 <span class="math"><span class="katex-source" data-katex-tex="\|A\|_F=\sqrt{\sum_{ij}A_{ij}^2}" data-katex-display="false"><math aria-label="\|A\|_F=\sqrt{\sum_{ij}A_{ij}^2}" xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo fence="false" stretchy="false">&#x02016;</mo><mi>A</mi><msub><mo fence="false" stretchy="false">&#x02016;</mo><mi>F</mi></msub><mo>&#x0003D;</mo><msqrt><mrow><msub><mo>&#x02211;</mo><mrow><mi>i</mi><mi>j</mi></mrow></msub><msubsup><mi>A</mi><mrow><mi>i</mi><mi>j</mi></mrow><mn>2</mn></msubsup></mrow></msqrt></mrow></math></span></span>，当分母非零时，</p>
+<p>Hyperball 把矩阵更新拆成两步。先让提议步长等于当前矩阵范数的 <span class="math"><span class="katex-source" data-katex-tex="\eta_t" data-katex-display="false"><math aria-label="\eta_t" xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>&#x003B7;</mi><mi>t</mi></msub></mrow></math></span></span> 倍，再把新矩阵投回原来的半径。记 <span class="math"><span class="katex-source" data-katex-tex="\|A\|_F=\sqrt{\sum_{ij}A_{ij}^2}" data-katex-display="false"><math aria-label="\|A\|_F=\sqrt{\sum_{ij}A_{ij}^2}" xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo fence="false" stretchy="false">&#x02016;</mo><mi>A</mi><msub><mo fence="false" stretchy="false">&#x02016;</mo><mi>F</mi></msub><mo>&#x0003D;</mo><msqrt><mrow><msub><mo>&#x02211;</mo><mrow><mi>i</mi><mi>j</mi></mrow></msub><msubsup><mi>A</mi><mrow><mi>i</mi><mi>j</mi></mrow><mn>2</mn></msubsup></mrow></msqrt></mrow></math></span></span>，当分母非零时，</p>
 <div class="equation" data-copy-tex="\widetilde W_{t+1}=W_t-\eta_t\frac{\|W_t\|_F}{\|U_t\|_F}U_t,
 \qquad
 W_{t+1}=\frac{\|W_t\|_F}{\|\widetilde W_{t+1}\|_F}\widetilde W_{t+1}."><span class="katex-source" data-katex-tex="\widetilde W_{t+1}=W_t-\eta_t\frac{\|W_t\|_F}{\|U_t\|_F}U_t,
@@ -1965,19 +1952,19 @@ W_{t+1}=\frac{\|W_t\|_F}{\|\widetilde W_{t+1}\|_F}\widetilde W_{t+1}." data-kate
 W_{t+1}=\frac{\|W_t\|_F}{\|\widetilde W_{t+1}\|_F}\widetilde W_{t+1}." xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mover><mi>W</mi><mo>&#x0007E;</mo></mover><mrow><mi>t</mi><mo>&#x0002B;</mo><mn>1</mn></mrow></msub><mo>&#x0003D;</mo><msub><mi>W</mi><mi>t</mi></msub><mo>&#x02212;</mo><msub><mi>&#x003B7;</mi><mi>t</mi></msub><mfrac><mrow><mo fence="false" stretchy="false">&#x02016;</mo><msub><mi>W</mi><mi>t</mi></msub><msub><mo fence="false" stretchy="false">&#x02016;</mo><mi>F</mi></msub></mrow><mrow><mo fence="false" stretchy="false">&#x02016;</mo><msub><mi>U</mi><mi>t</mi></msub><msub><mo fence="false" stretchy="false">&#x02016;</mo><mi>F</mi></msub></mrow></mfrac><msub><mi>U</mi><mi>t</mi></msub><mo>&#x0002C;</mo><mspace width="2em" /><msub><mi>W</mi><mrow><mi>t</mi><mo>&#x0002B;</mo><mn>1</mn></mrow></msub><mo>&#x0003D;</mo><mfrac><mrow><mo fence="false" stretchy="false">&#x02016;</mo><msub><mi>W</mi><mi>t</mi></msub><msub><mo fence="false" stretchy="false">&#x02016;</mo><mi>F</mi></msub></mrow><mrow><mo fence="false" stretchy="false">&#x02016;</mo><msub><mover><mi>W</mi><mo>&#x0007E;</mo></mover><mrow><mi>t</mi><mo>&#x0002B;</mo><mn>1</mn></mrow></msub><msub><mo fence="false" stretchy="false">&#x02016;</mo><mi>F</mi></msub></mrow></mfrac><msub><mover><mi>W</mi><mo>&#x0007E;</mo></mover><mrow><mi>t</mi><mo>&#x0002B;</mo><mn>1</mn></mrow></msub><mo>&#x0002E;</mo></mrow></math></span></div><p>矩阵范数由投影控制，因此关闭 WD。嵌入、归一化和偏置仍用普通 Adam。这样检验的是控制权重尺度能否让跨预算的步长变化更易预测。</p>
 <figure class="wk-thumb" id="fig-doc-4-cs-4"><div class="figure-media"><div class="figure-trigger" role="img" aria-label="Hyperball 的预算趋势与目标实测"><img src="../images/A2/md_figures/p1d.png" width="2047" height="727" loading="lazy" decoding="async" alt="Hyperball 的预算趋势与目标实测"></div><button type="button" class="figure-zoom" aria-label="放大：Hyperball 的预算趋势与目标实测" title="放大图形">↗</button></div><figcaption>Hyperball 的预算趋势与目标实测</figcaption></figure><p>左图圆点表示实测验证损失，星号表示拟合最低点。每档有八个课程采样点，取最低点附近三点拟合。Hyperball 的最优 LR 从 0.013686 降到 0.012917、0.012099，指数为 −0.089。辅助 Adam 参数的 LR 按主 LR 乘 0.000656/0.00630。两种优化器的更新尺度不同，直接比较 LR 数值没有意义。</p>
 <blockquote class="cs-answer"><p><strong>Answer</strong>　<strong>Hyperball（AdamH）的拟合最优 LR 随预算下降。</strong> 指数 −0.089 与 AdamW 的 0.213 方向相反。</p>
-</blockquote></div></details><h4 id="2用一次外推检验哪种优化器的误差更小">（2）用一次外推检验，哪种优化器的误差更小？</h4>
-<details class="cs-reveal"><summary>查看解答</summary><div class="cs-evidence"><p>在 1.2288B 上先固定预测 LR 0.01139065，再与三个邻点比较。目标 LR 0.008、0.010、0.015 的损失依次为 2.832、2.828、2.835，三点拟合最优为 0.010471。预测点实测 2.829，比网格最佳高 0.001。</p>
+</blockquote><h4 id="2用一次外推检验哪种优化器的误差更小">（2）用一次外推检验，哪种优化器的误差更小？</h4>
+<p>在 1.2288B 上先固定预测 LR 0.01139065，再与三个邻点比较。目标 LR 0.008、0.010、0.015 的损失依次为 2.832、2.828、2.835，三点拟合最优为 0.010471。预测点实测 2.829，比网格最佳高 0.001。</p>
 <blockquote class="cs-answer"><p><strong>Answer</strong>　<strong>这次 Hyperball 的预测误差更大。</strong> 预测 LR 比拟合值高约 8.8%，同预算 AdamW 的偏差只有 2.1%。三个源预算只能检验两次相邻变化，单次外推不足以判断长期规律。</p>
-</blockquote></div></details><span id="p1e-余弦衰减" class="cs-anchor"></span>
+</blockquote><span id="p1e-余弦衰减" class="cs-anchor"></span>
 <h3 id="p1e-换成余弦衰减后能直接沿用峰值-lr-吗"><strong>P1e</strong> 换成余弦衰减后能直接沿用峰值 LR 吗？</h3>
 <blockquote class="cs-question"><p><strong>Description</strong>　选做题。对照相同三个小预算的线性和余弦衰减曲线，分别判断最优 LR 的变化方向与峰值本身能否迁移。</p>
 </blockquote><h4 id="1两种调度的最优-lr-朝同一方向移动吗">（1）两种调度的最优 LR 朝同一方向移动吗？</h4>
-<details class="cs-reveal"><summary>查看实测与解答 · 1 张图</summary><div class="cs-evidence"><figure class="wk-thumb" id="fig-doc-5-cs-5"><div class="figure-media"><div class="figure-trigger" role="img" aria-label="线性与余弦衰减的课程曲线"><img src="../images/A2/md_figures/p1e.png" width="2377" height="727" loading="lazy" decoding="async" alt="线性与余弦衰减的课程曲线"></div><button type="button" class="figure-zoom" aria-label="放大：线性与余弦衰减的课程曲线" title="放大图形">↗</button></div><figcaption>线性与余弦衰减的课程曲线</figcaption></figure><p><span class="cs-archive-ref" title="仅限本地归档，公开版提供实验步骤和汇总数据">课程余弦曲线</span>的拟合最优 LR 依次为 0.002256、0.002534、0.003191。</p>
+<figure class="wk-thumb" id="fig-doc-5-cs-5"><div class="figure-media"><div class="figure-trigger" role="img" aria-label="线性与余弦衰减的课程曲线"><img src="../images/A2/md_figures/p1e.png" width="2377" height="727" loading="lazy" decoding="async" alt="线性与余弦衰减的课程曲线"></div><button type="button" class="figure-zoom" aria-label="放大：线性与余弦衰减的课程曲线" title="放大图形">↗</button></div><figcaption>线性与余弦衰减的课程曲线</figcaption></figure><p><span class="cs-archive-ref" title="仅限本地归档，公开版提供实验步骤和汇总数据">课程余弦曲线</span>的拟合最优 LR 依次为 0.002256、0.002534、0.003191。</p>
 <blockquote class="cs-answer"><p><strong>Answer</strong>　<strong>两者在 153.6M 到 614.4M 之间都随预算增加。</strong> 观测范围内的趋势可以迁移。</p>
-</blockquote></div></details><h4 id="2趋势相同是否意味着每档峰值都相同">（2）趋势相同是否意味着每档峰值都相同？</h4>
-<details class="cs-reveal"><summary>查看解答</summary><div class="cs-evidence"><p>相同峰值对应不同的逐步更新轨迹。把两套调度的拟合最低点逐档比较，中间一档的差距最大。</p>
+</blockquote><h4 id="2趋势相同是否意味着每档峰值都相同">（2）趋势相同是否意味着每档峰值都相同？</h4>
+<p>相同峰值对应不同的逐步更新轨迹。把两套调度的拟合最低点逐档比较，中间一档的差距最大。</p>
 <blockquote class="cs-answer"><p><strong>Answer</strong>　<strong>峰值不宜直接照搬。</strong> 307.2M 时余弦衰减的拟合最优 LR 比线性低约 15%，614.4M 时几乎重合。这里只比较课程已有数据，未另做大预算余弦验证。</p>
-</blockquote></div></details><p><strong>P1 的实验取舍。</strong> P1c 的两条预测和三个对照各消耗 4.9152B 个 token，P1d 另外四次各用 1.2288B，共 29.4912B。其余分析来自给定曲线。后续没有在这两个目标上加点，因此两种口径下都由最近三档的预测胜出，但它相对目标网格只赢了 0.000376。五个大预算点足以比较两种外推规则，无法同时估计种子噪声。若下次更关心这点微弱优势能否复现，可以保留两条预测、中心 LR 和左邻点，把最右侧一个位置换成预先指定的复测。代价是失去右侧曲率信息，还需要配对复测才能可靠估计差值波动。</p>
+</blockquote><p><strong>P1 的实验取舍。</strong> P1c 的两条预测和三个对照各消耗 4.9152B 个 token，P1d 另外四次各用 1.2288B，共 29.4912B。其余分析来自给定曲线。后续没有在这两个目标上加点，因此两种口径下都由最近三档的预测胜出，但它相对目标网格只赢了 0.000376。五个大预算点足以比较两种外推规则，无法同时估计种子噪声。若下次更关心这点微弱优势能否复现，可以保留两条预测、中心 LR 和左邻点，把最右侧一个位置换成预先指定的复测。代价是失去右侧曲率信息，还需要配对复测才能可靠估计差值波动。</p>
 <h2 id="p2-学习率和权重衰减怎样一起调">P2 学习率和权重衰减怎样一起调</h2>
 <p>P1 改变 LR 时，AdamW 每步对旧权重的收缩也随之改变。训练越久，收缩又会累积越多次。要判断 P1 的转折是否依赖固定的 WD，先让两者一起变化，再寻找可以跨预算预测的量。</p>
 <p><a href="../a2-curves/index.html#p2">P2 各组训练与验证曲线</a></p>
@@ -1985,7 +1972,7 @@ W_{t+1}=\frac{\|W_t\|_F}{\|\widetilde W_{t+1}\|_F}\widetilde W_{t+1}." xmlns="ht
 <h3 id="p2a-联合调节-lr-和-wd-会改变最优步长吗"><strong>P2a</strong> 联合调节 LR 和 WD 会改变最优步长吗？</h3>
 <blockquote class="cs-question"><p><strong>Description</strong>　在四档预算上分别估计二维损失曲面的最低点，并与固定 WD 为 0.1 的结果对照。与 P1 固定 WD 的结果相比，最优 LR 的走势是否改变？多调一个超参数，在哪一档预算收益最大？</p>
 </blockquote><h4 id="1如何从九个采样点定位每档预算的谷底">（1）如何从九个采样点定位每档预算的谷底？</h4>
-<details class="cs-reveal"><summary>查看实测与解答 · 1 张图、1 张表</summary><div class="cs-evidence"><p>只扫一条 LR 曲线，看到的是固定 WD 时的切片。现在让 <span class="math"><span class="katex-source" data-katex-tex="x=\log\eta,\ y=\log\lambda" data-katex-display="false"><math aria-label="x=\log\eta,\ y=\log\lambda" xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>x</mi><mo>&#x0003D;</mo><mi>log</mi><mi>&#x003B7;</mi><mo>&#x0002C;</mo><mtext>&#x000A0;</mtext><mi>y</mi><mo>&#x0003D;</mo><mi>log</mi><mi>&#x003BB;</mi></mrow></math></span></span>，把两个方向合在同一张图上。每档预算用九个课程测量拟合</p>
+<p>只扫一条 LR 曲线，看到的是固定 WD 时的切片。现在让 <span class="math"><span class="katex-source" data-katex-tex="x=\log\eta,\ y=\log\lambda" data-katex-display="false"><math aria-label="x=\log\eta,\ y=\log\lambda" xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>x</mi><mo>&#x0003D;</mo><mi>log</mi><mi>&#x003B7;</mi><mo>&#x0002C;</mo><mtext>&#x000A0;</mtext><mi>y</mi><mo>&#x0003D;</mo><mi>log</mi><mi>&#x003BB;</mi></mrow></math></span></span>，把两个方向合在同一张图上。每档预算用九个课程测量拟合</p>
 <div class="equation" data-copy-tex="\widehat L(x,y)=a+bx+cy+dx^2+exy+fy^2."><span class="katex-source" data-katex-tex="\widehat L(x,y)=a+bx+cy+dx^2+exy+fy^2." data-katex-display="true"><math aria-label="\widehat L(x,y)=a+bx+cy+dx^2+exy+fy^2." xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mover><mi>L</mi><mo>&#x0005E;</mo></mover><mo stretchy="false">&#x00028;</mo><mi>x</mi><mo>&#x0002C;</mo><mi>y</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mi>a</mi><mo>&#x0002B;</mo><mi>b</mi><mi>x</mi><mo>&#x0002B;</mo><mi>c</mi><mi>y</mi><mo>&#x0002B;</mo><mi>d</mi><msup><mi>x</mi><mn>2</mn></msup><mo>&#x0002B;</mo><mi>e</mi><mi>x</mi><mi>y</mi><mo>&#x0002B;</mo><mi>f</mi><msup><mi>y</mi><mn>2</mn></msup><mo>&#x0002E;</mo></mrow></math></span></div><p>交叉项 <span class="math"><span class="katex-source" data-katex-tex="exy" data-katex-display="false"><math aria-label="exy" xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>e</mi><mi>x</mi><mi>y</mi></mrow></math></span></span> 允许一个方向的最优值依赖另一个方向。令两个偏导为零，就得到 <span class="math"><span class="katex-source" data-katex-tex="2dx+ey=-b" data-katex-display="false"><math aria-label="2dx+ey=-b" xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>2</mn><mi>d</mi><mi>x</mi><mo>&#x0002B;</mo><mi>e</mi><mi>y</mi><mo>&#x0003D;</mo><mo>&#x02212;</mo><mi>b</mi></mrow></math></span></span> 和 <span class="math"><span class="katex-source" data-katex-tex="ex+2fy=-c" data-katex-display="false"><math aria-label="ex+2fy=-c" xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>e</mi><mi>x</mi><mo>&#x0002B;</mo><mn>2</mn><mi>f</mi><mi>y</mi><mo>&#x0003D;</mo><mo>&#x02212;</mo><mi>c</mi></mrow></math></span></span>。还要检查 <span class="math"><span class="katex-source" data-katex-tex="d&gt;0" data-katex-display="false"><math aria-label="d&gt;0" xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>d</mi><mo>&#x0003E;</mo><mn>0</mn></mrow></math></span></span>、<span class="math"><span class="katex-source" data-katex-tex="4df-e^2&gt;0" data-katex-display="false"><math aria-label="4df-e^2&gt;0" xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>4</mn><mi>d</mi><mi>f</mi><mo>&#x02212;</mo><msup><mi>e</mi><mn>2</mn></msup><mo>&#x0003E;</mo><mn>0</mn></mrow></math></span></span>，并确认解在实测范围内，才把它当作曲面谷底。</p>
 <div class="table-wrap"><div class="table-scroll" role="region" aria-label="数据表格"><table class="md-table">
 <thead>
@@ -2016,36 +2003,36 @@ W_{t+1}=\frac{\|W_t\|_F}{\|\widetilde W_{t+1}\|_F}\widetilde W_{t+1}." xmlns="ht
 <figure class="wk-thumb" id="fig-doc-6-cs-6"><div class="figure-media"><div class="figure-trigger" role="img" aria-label="各预算联合搜索的实测点、拟合曲面及等乘积线"><img src="../images/A2/md_figures/p2a.png" width="2007" height="1467" loading="lazy" decoding="async" alt="各预算联合搜索的实测点、拟合曲面及等乘积线"></div><button type="button" class="figure-zoom" aria-label="放大：各预算联合搜索的实测点、拟合曲面及等乘积线" title="放大图形">↗</button></div><figcaption>各预算联合搜索的实测点、拟合曲面及等乘积线</figcaption></figure><p>图中数字是九组配置的实测验证损失，星号是拟合最低点，橙色虚线经过星号且保持 LR × WD 不变。在 log LR 和 log WD 上拟合含交叉项的二次曲面，四个最低点都在网格内部，曲面在两个主方向都向上弯。相比之下，P1 固定 WD 为 0.1 时，前四档最优 LR 连续上升。</p>
 <p><a href="#p2a-%E8%81%94%E5%90%88%E6%90%9C%E7%B4%A2%E6%98%8E%E7%BB%86">四档预算的搜索明细</a></p>
 <blockquote class="cs-answer"><p><strong>Answer</strong>　<strong>联合调参后，最优 WD 随预算增大而下降，最优 LR 先降后升。</strong> 四个最低点都在实测区域内，不能再沿用 P1 固定 WD 时连续上升的判断。</p>
-</blockquote></div></details><h4 id="2联合搜索能在哪个预算上带来最大改善">（2）联合搜索能在哪个预算上带来最大改善？</h4>
-<details class="cs-reveal"><summary>查看实测与解答 · 1 张图</summary><div class="cs-evidence"><figure class="wk-thumb" id="fig-doc-7-cs-7"><div class="figure-media"><div class="figure-trigger" role="img" aria-label="放开 WD 的收益随预算增加而缩小"><img src="../images/A2/md_figures/p2_gain.png" width="2047" height="727" loading="lazy" decoding="async" alt="放开 WD 的收益随预算增加而缩小"></div><button type="button" class="figure-zoom" aria-label="放大：放开 WD 的收益随预算增加而缩小" title="放大图形">↗</button></div><figcaption>放开 WD 的收益随预算增加而缩小</figcaption></figure><p>在同一预算下，把 P1 固定 WD 的最佳实测损失减去联合网格的最佳实测损失。两条曲线在短预算处相距最远。</p>
+</blockquote><h4 id="2联合搜索能在哪个预算上带来最大改善">（2）联合搜索能在哪个预算上带来最大改善？</h4>
+<figure class="wk-thumb" id="fig-doc-7-cs-7"><div class="figure-media"><div class="figure-trigger" role="img" aria-label="放开 WD 的收益随预算增加而缩小"><img src="../images/A2/md_figures/p2_gain.png" width="2047" height="727" loading="lazy" decoding="async" alt="放开 WD 的收益随预算增加而缩小"></div><button type="button" class="figure-zoom" aria-label="放大：放开 WD 的收益随预算增加而缩小" title="放大图形">↗</button></div><figcaption>放开 WD 的收益随预算增加而缩小</figcaption></figure><p>在同一预算下，把 P1 固定 WD 的最佳实测损失减去联合网格的最佳实测损失。两条曲线在短预算处相距最远。</p>
 <blockquote class="cs-answer"><p><strong>Answer</strong>　<strong>短训练最值得多调一个 WD。</strong> 从 153.6M 到 1.2288B，损失降幅依次为 0.045、0.028、0.008、0.002。</p>
-</blockquote></div></details><span id="p2b-乘积规律" class="cs-anchor"></span>
+</blockquote><span id="p2b-乘积规律" class="cs-anchor"></span>
 <h3 id="p2b-保持-lr-与-wd-的乘积能否稳定损失"><strong>P2b</strong> 保持 LR 与 WD 的乘积能否稳定损失？</h3>
 <blockquote class="cs-question"><p><strong>Description</strong>　沿着经过拟合最低点的等乘积线，把 LR 翻倍、WD 减半，损失会保持不变吗？再比较 LR、WD 和两者乘积各自对预算的幂律拟合，检验局部补偿能否变成跨预算规律。</p>
 </blockquote><h4 id="1沿等乘积线移动两个参数能完全补偿吗">（1）沿等乘积线移动，两个参数能完全补偿吗？</h4>
-<details class="cs-reveal"><summary>查看解答</summary><div class="cs-evidence"><p>AdamW 每步把旧权重乘以 1 − 当步 LR × WD。P2a 中的橙色虚线穿过低损失区，也会越过多条等高线。</p>
+<p>AdamW 每步把旧权重乘以 1 − 当步 LR × WD。P2a 中的橙色虚线穿过低损失区，也会越过多条等高线。</p>
 <blockquote class="cs-answer"><p><strong>Answer</strong>　<strong>相同乘积只能局部补偿。</strong> 它保留了旧权重的当步收缩比例，梯度更新幅度仍会改变。跨预算时更新次数也变了。</p>
-</blockquote></div></details><h4 id="2lrwd-和乘积哪个最接近幂律">（2）LR、WD 和乘积，哪个最接近幂律？</h4>
-<details class="cs-reveal"><summary>查看实测与解答 · 1 张图</summary><div class="cs-evidence"><figure class="wk-thumb" id="fig-doc-8-cs-8"><div class="figure-media"><div class="figure-trigger" role="img" aria-label="四档预算上 LR、WD 和乘积的幂律拟合"><img src="../images/A2/md_figures/p2b.png" width="2437" height="727" loading="lazy" decoding="async" alt="四档预算上 LR、WD 和乘积的幂律拟合"></div><button type="button" class="figure-zoom" aria-label="放大：四档预算上 LR、WD 和乘积的幂律拟合" title="放大图形">↗</button></div><figcaption>四档预算上 LR、WD 和乘积的幂律拟合</figcaption></figure><p>LR、WD 和乘积的幂律指数分别为 0.223、−0.816、−0.593，R² 分别为 0.678、0.994、0.967。</p>
+</blockquote><h4 id="2lrwd-和乘积哪个最接近幂律">（2）LR、WD 和乘积，哪个最接近幂律？</h4>
+<figure class="wk-thumb" id="fig-doc-8-cs-8"><div class="figure-media"><div class="figure-trigger" role="img" aria-label="四档预算上 LR、WD 和乘积的幂律拟合"><img src="../images/A2/md_figures/p2b.png" width="2437" height="727" loading="lazy" decoding="async" alt="四档预算上 LR、WD 和乘积的幂律拟合"></div><button type="button" class="figure-zoom" aria-label="放大：四档预算上 LR、WD 和乘积的幂律拟合" title="放大图形">↗</button></div><figcaption>四档预算上 LR、WD 和乘积的幂律拟合</figcaption></figure><p>LR、WD 和乘积的幂律指数分别为 0.223、−0.816、−0.593，R² 分别为 0.678、0.994、0.967。</p>
 <blockquote class="cs-answer"><p><strong>Answer</strong>　<strong>在四档已知预算上，WD 最符合幂律，乘积次之。</strong> 单看 LR 的拟合最弱，沿等乘积线做近似仍有价值。</p>
-</blockquote></div></details><span id="p2c-预测权重衰减" class="cs-anchor"></span>
+</blockquote><span id="p2c-预测权重衰减" class="cs-anchor"></span>
 <h3 id="p2c-固定峰值-lr-后能靠预测-wd-迁移到大预算吗"><strong>P2c</strong> 固定峰值 LR 后，能靠预测 WD 迁移到大预算吗？</h3>
 <blockquote class="cs-question"><p><strong>Description</strong>　如果大预算训练只能固定使用峰值 LR 0.003，能否通过预测乘积来选 WD？既要和直接照搬小预算配方比较，也要和目标预算上重新调 WD 的结果比较。</p>
 </blockquote><h4 id="1从四档源预算推算目标-wd-应是多少">（1）从四档源预算推算，目标 WD 应是多少？</h4>
-<details class="cs-reveal"><summary>查看解答</summary><div class="cs-evidence"><p>只用 153.6M、307.2M、614.4M 和 1.2288B 拟合乘积幂律，留出 2.4576B。将外推的乘积除以 0.003，训练中仍按原计划线性衰减。</p>
+<p>只用 153.6M、307.2M、614.4M 和 1.2288B 拟合乘积幂律，留出 2.4576B。将外推的乘积除以 0.003，训练中仍按原计划线性衰减。</p>
 <blockquote class="cs-answer"><p><strong>Answer</strong>　<strong>预测的 WD 为 0.092736。</strong> 固定的是峰值 LR，训练过程中每一步的 LR 仍会变化。</p>
-</blockquote></div></details><h4 id="2比直接照搬短预算配方好多少">（2）比直接照搬短预算配方好多少？</h4>
-<details class="cs-reveal"><summary>查看实测与解答 · 1 张图</summary><div class="cs-evidence"><figure class="wk-thumb" id="fig-doc-9-cs-9"><div class="figure-media"><div class="figure-trigger" role="img" aria-label="乘积预测与两类基线的实测损失"><img src="../images/A2/md_figures/p2c.png" width="2047" height="727" loading="lazy" decoding="async" alt="乘积预测与两类基线的实测损失"></div><button type="button" class="figure-zoom" aria-label="放大：乘积预测与两类基线的实测损失" title="放大图形">↗</button></div><figcaption>乘积预测与两类基线的实测损失</figcaption></figure><p>短预算最佳采样配方为 LR 0.0015、WD 1.6。将它和预测配方都训练到 2.4576B，验证损失分别为 2.853 和 2.768。</p>
+</blockquote><h4 id="2比直接照搬短预算配方好多少">（2）比直接照搬短预算配方好多少？</h4>
+<figure class="wk-thumb" id="fig-doc-9-cs-9"><div class="figure-media"><div class="figure-trigger" role="img" aria-label="乘积预测与两类基线的实测损失"><img src="../images/A2/md_figures/p2c.png" width="2047" height="727" loading="lazy" decoding="async" alt="乘积预测与两类基线的实测损失"></div><button type="button" class="figure-zoom" aria-label="放大：乘积预测与两类基线的实测损失" title="放大图形">↗</button></div><figcaption>乘积预测与两类基线的实测损失</figcaption></figure><p>短预算最佳采样配方为 LR 0.0015、WD 1.6。将它和预测配方都训练到 2.4576B，验证损失分别为 2.853 和 2.768。</p>
 <blockquote class="cs-answer"><p><strong>Answer</strong>　<strong>预测配方比原样迁移低约 0.085。</strong> 短训练偏好的强衰减在这个长预算上代价很大。</p>
-</blockquote></div></details><h4 id="3与目标预算上重调-wd-相比还差多少">（3）与目标预算上重调 WD 相比还差多少？</h4>
-<details class="cs-reveal"><summary>查看解答</summary><div class="cs-evidence"><p>在 LR 0.003 下，WD 0.05、0.1、0.2 分别得到 2.774、2.768、2.773。</p>
+</blockquote><h4 id="3与目标预算上重调-wd-相比还差多少">（3）与目标预算上重调 WD 相比还差多少？</h4>
+<p>在 LR 0.003 下，WD 0.05、0.1、0.2 分别得到 2.774、2.768、2.773。</p>
 <p><strong>四个新点的取舍。</strong> 目标上共有五个可比较的配方，默认 WD 0.1 的结果已经在 P1b 中给出。四次新训练分别检验乘积预测、小预算最优配方及 WD 0.05、0.2，后续没有再补同预算的点。它们足以排除照搬短训练配方，却不能说明在目标上联合调节 LR、WD 会得到什么。若主要关心两个方向能否互相补偿，可以把一档固定 LR 的邻点换成等乘积线上另一组 LR 与 WD，并明确放弃一侧的 WD 曲率估计。</p>
 <blockquote class="cs-answer"><p><strong>Answer</strong>　<strong>乘积规则选对了 WD 的量级。</strong> 它比网格最低点 0.1 仅低 0.331 × 10⁻³，不能据此断言比默认值更好。</p>
-</blockquote></div></details><h3 id="课程例题-能把权重衰减攒起来做吗"><strong>课程例题</strong> 能把权重衰减攒起来做吗？</h3>
+</blockquote><h3 id="课程例题-能把权重衰减攒起来做吗"><strong>课程例题</strong> 能把权重衰减攒起来做吗？</h3>
 <blockquote class="cs-question"><p><strong>Description</strong>　在 153.6M 个 token、峰值 LR 0.0015、WD 0.4 下，固定数据顺序，分别用初始化种子 42–44。普通 AdamW 每步先将权重乘以 <span class="math"><span class="katex-source" data-katex-tex="1-\eta_t\lambda" data-katex-display="false"><math aria-label="1-\eta_t\lambda" xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>1</mn><mo>&#x02212;</mo><msub><mi>&#x003B7;</mi><mi>t</mi></msub><mi>&#x003BB;</mi></mrow></math></span></span>。若只在每两步或四步的最后一次更新收缩，令这一回的保留率为 <span class="math"><span class="katex-source" data-katex-tex="\prod_{j=t-k+1}^{t}(1-\eta_j\lambda)" data-katex-display="false"><math aria-label="\prod_{j=t-k+1}^{t}(1-\eta_j\lambda)" xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msubsup><mo>&#x0220F;</mo><mrow><mi>j</mi><mo>&#x0003D;</mo><mi>t</mi><mo>&#x02212;</mo><mi>k</mi><mo>&#x0002B;</mo><mn>1</mn></mrow><mrow><mi>t</mi></mrow></msubsup><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x02212;</mo><msub><mi>&#x003B7;</mi><mi>j</mi></msub><mi>&#x003BB;</mi><mo stretchy="false">&#x00029;</mo></mrow></math></span></span>，原有权重经过整块后的保留率相同。这里的 <span class="math"><span class="katex-source" data-katex-tex="\eta_t" data-katex-display="false"><math aria-label="\eta_t" xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>&#x003B7;</mi><mi>t</mi></msub></mrow></math></span></span> 必须取优化器更新前的实际值，预热首步为零。将两种延迟方式的平均损失分别四舍五入到百分位，结果会变吗？</p>
-</blockquote><details class="cs-reveal"><summary>查看解答</summary><div class="cs-evidence"><p>为什么损失不一定相同？两步中第一步加进去的更新，在普通方案里只经历第二步的收缩，在延迟方案里却经历整块的收缩。中间权重不同，下一步梯度也会变。</p>
+</blockquote><p>为什么损失不一定相同？两步中第一步加进去的更新，在普通方案里只经历第二步的收缩，在延迟方案里却经历整块的收缩。中间权重不同，下一步梯度也会变。</p>
 <blockquote class="cs-answer"><p><strong>Answer</strong>　<strong>每两步或每四步衰减一次，均值都约为 3.21。</strong> <a href="https://deep-learning-alchemy.github.io/assets/assignments/a2_hyperparameter_scaling.pdf#page=24" rel="noreferrer">课程答案</a>给出的逐步基准约为 3.209。累计收缩近似解释了终点，不能唯一决定轨迹。例题不计入本次训练。</p>
-</blockquote></div></details><h2 id="p31-二次模型中的批量大小">P3.1 二次模型中的批量大小</h2>
+</blockquote><h2 id="p31-二次模型中的批量大小">P3.1 二次模型中的批量大小</h2>
 <span id="p31" class="cs-anchor"></span>
 <p>前两题增加数据时，更新次数也跟着增加。现在反过来，保持数据总量不变，用更大的批量减少更新次数。每次估计的梯度更准了，却少了修正参数的机会。先在曲率和噪声都已知的噪声二次模型（NQM）上分开观察这两个影响，使用恒定 LR，关闭 WD。</p>
 <p>设 <span class="math"><span class="katex-source" data-katex-tex="w=(w_1,w_2)^\top" data-katex-display="false"><math aria-label="w=(w_1,w_2)^\top" xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>w</mi><mo>&#x0003D;</mo><mo stretchy="false">&#x00028;</mo><msub><mi>w</mi><mn>1</mn></msub><mo>&#x0002C;</mo><msub><mi>w</mi><mn>2</mn></msub><msup><mo stretchy="false">&#x00029;</mo><mo>&#x022A4;</mo></msup></mrow></math></span></span>，<span class="math"><span class="katex-source" data-katex-tex="H=\operatorname{diag}(1,10)" data-katex-display="false"><math aria-label="H=\operatorname{diag}(1,10)" xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>H</mi><mo>&#x0003D;</mo><mo>diag</mo><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x0002C;</mo><mn>10</mn><mo stretchy="false">&#x00029;</mo></mrow></math></span></span>。在这个碗形曲面上，第二个方向比第一个方向陡十倍。把每批样本的差异写成独立高斯噪声，</p>
@@ -2064,17 +2051,17 @@ L_N(B,\eta)=\mathbb E[f(w_{N/B})]." xmlns="http://www.w3.org/1998/Math/MathML" d
 <h3 id="p31a-sgd-的步长能随批量一直翻倍吗"><strong>P3.1a</strong> SGD 的步长能随批量一直翻倍吗？</h3>
 <blockquote class="cs-question"><p><strong>Description</strong>　用 B=1 至 64 的七档结果拟合 SGD 的最优 LR，先预测 B=256，再把扫描延伸到 512。每次把批量翻倍，步长也能一直翻倍吗？</p>
 </blockquote><h4 id="1小批量的近线性关系从哪里来">（1）小批量的近线性关系从哪里来？</h4>
-<details class="cs-reveal"><summary>查看实测与解答 · 1 张图</summary><div class="cs-evidence"><p>SGD 直接做 <span class="math"><span class="katex-source" data-katex-tex="w_{t+1}=w_t-\eta g_t" data-katex-display="false"><math aria-label="w_{t+1}=w_t-\eta g_t" xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>w</mi><mrow><mi>t</mi><mo>&#x0002B;</mo><mn>1</mn></mrow></msub><mo>&#x0003D;</mo><msub><mi>w</mi><mi>t</mi></msub><mo>&#x02212;</mo><mi>&#x003B7;</mi><msub><mi>g</mi><mi>t</mi></msub></mrow></math></span></span>。忽略噪声时，曲率为 <span class="math"><span class="katex-source" data-katex-tex="h" data-katex-display="false"><math aria-label="h" xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>h</mi></mrow></math></span></span> 的坐标经过 <span class="math"><span class="katex-source" data-katex-tex="N/B" data-katex-display="false"><math aria-label="N/B" xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>N</mi><mo>&#x0002F;</mo><mi>B</mi></mrow></math></span></span> 次更新会乘以 <span class="math"><span class="katex-source" data-katex-tex="(1-\eta h)^{N/B}" data-katex-display="false"><math aria-label="(1-\eta h)^{N/B}" xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x02212;</mo><mi>&#x003B7;</mi><mi>h</mi><msup><mo stretchy="false">&#x00029;</mo><mrow><mi>N</mi><mo>&#x0002F;</mo><mi>B</mi></mrow></msup></mrow></math></span></span>。当 <span class="math"><span class="katex-source" data-katex-tex="\eta h" data-katex-display="false"><math aria-label="\eta h" xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003B7;</mi><mi>h</mi></mrow></math></span></span> 很小时，这个因子约为 <span class="math"><span class="katex-source" data-katex-tex="\exp(-\eta hN/B)" data-katex-display="false"><math aria-label="\exp(-\eta hN/B)" xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>exp</mi><mo stretchy="false">&#x00028;</mo><mo>&#x02212;</mo><mi>&#x003B7;</mi><mi>h</mi><mi>N</mi><mo>&#x0002F;</mo><mi>B</mi><mo stretchy="false">&#x00029;</mo></mrow></math></span></span>。因而把 <span class="math"><span class="katex-source" data-katex-tex="B" data-katex-display="false"><math aria-label="B" xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>B</mi></mrow></math></span></span> 和 <span class="math"><span class="katex-source" data-katex-tex="\eta" data-katex-display="false"><math aria-label="\eta" xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003B7;</mi></mrow></math></span></span> 同时翻倍，能近似保留确定性收敛进度。只要陡峭方向的 <span class="math"><span class="katex-source" data-katex-tex="|1-10\eta|" data-katex-display="false"><math aria-label="|1-10\eta|" xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x0007C;</mo><mn>1</mn><mo>&#x02212;</mo><mn>10</mn><mi>&#x003B7;</mi><mo stretchy="false">&#x0007C;</mo></mrow></math></span></span> 达到 1，这个近似就失去了稳定收敛的前提。</p>
+<p>SGD 直接做 <span class="math"><span class="katex-source" data-katex-tex="w_{t+1}=w_t-\eta g_t" data-katex-display="false"><math aria-label="w_{t+1}=w_t-\eta g_t" xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>w</mi><mrow><mi>t</mi><mo>&#x0002B;</mo><mn>1</mn></mrow></msub><mo>&#x0003D;</mo><msub><mi>w</mi><mi>t</mi></msub><mo>&#x02212;</mo><mi>&#x003B7;</mi><msub><mi>g</mi><mi>t</mi></msub></mrow></math></span></span>。忽略噪声时，曲率为 <span class="math"><span class="katex-source" data-katex-tex="h" data-katex-display="false"><math aria-label="h" xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>h</mi></mrow></math></span></span> 的坐标经过 <span class="math"><span class="katex-source" data-katex-tex="N/B" data-katex-display="false"><math aria-label="N/B" xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>N</mi><mo>&#x0002F;</mo><mi>B</mi></mrow></math></span></span> 次更新会乘以 <span class="math"><span class="katex-source" data-katex-tex="(1-\eta h)^{N/B}" data-katex-display="false"><math aria-label="(1-\eta h)^{N/B}" xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x02212;</mo><mi>&#x003B7;</mi><mi>h</mi><msup><mo stretchy="false">&#x00029;</mo><mrow><mi>N</mi><mo>&#x0002F;</mo><mi>B</mi></mrow></msup></mrow></math></span></span>。当 <span class="math"><span class="katex-source" data-katex-tex="\eta h" data-katex-display="false"><math aria-label="\eta h" xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003B7;</mi><mi>h</mi></mrow></math></span></span> 很小时，这个因子约为 <span class="math"><span class="katex-source" data-katex-tex="\exp(-\eta hN/B)" data-katex-display="false"><math aria-label="\exp(-\eta hN/B)" xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>exp</mi><mo stretchy="false">&#x00028;</mo><mo>&#x02212;</mo><mi>&#x003B7;</mi><mi>h</mi><mi>N</mi><mo>&#x0002F;</mo><mi>B</mi><mo stretchy="false">&#x00029;</mo></mrow></math></span></span>。因而把 <span class="math"><span class="katex-source" data-katex-tex="B" data-katex-display="false"><math aria-label="B" xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>B</mi></mrow></math></span></span> 和 <span class="math"><span class="katex-source" data-katex-tex="\eta" data-katex-display="false"><math aria-label="\eta" xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003B7;</mi></mrow></math></span></span> 同时翻倍，能近似保留确定性收敛进度。只要陡峭方向的 <span class="math"><span class="katex-source" data-katex-tex="|1-10\eta|" data-katex-display="false"><math aria-label="|1-10\eta|" xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo stretchy="false">&#x0007C;</mo><mn>1</mn><mo>&#x02212;</mo><mn>10</mn><mi>&#x003B7;</mi><mo stretchy="false">&#x0007C;</mo></mrow></math></span></span> 达到 1，这个近似就失去了稳定收敛的前提。</p>
 <figure class="wk-thumb" id="fig-doc-10-cs-10"><div class="figure-media"><div class="figure-trigger" role="img" aria-label="三种优化器的小批量拟合及外推表现"><img src="../images/A2/md_figures/p31a.png" width="2047" height="727" loading="lazy" decoding="async" alt="三种优化器的小批量拟合及外推表现"></div><button type="button" class="figure-zoom" aria-label="放大：三种优化器的小批量拟合及外推表现" title="放大图形">↗</button></div><figcaption>三种优化器的小批量拟合及外推表现</figcaption></figure><blockquote class="cs-answer"><p><strong>Answer</strong>　<strong>B 从 1 增至 64 时，最优 LR 近似线性增加。</strong> 七档拟合指数为 0.979。B=128 时预测 0.07553，粗网格最佳为 0.06080，偏差已经可见。</p>
-</blockquote></div></details><h4 id="2把批量推到-256-和-512预测在哪一步失效">（2）把批量推到 256 和 512，预测在哪一步失效？</h4>
-<details class="cs-reveal"><summary>查看解答</summary><div class="cs-evidence"><p>B=256 时预测 LR 为 0.14884，<span class="cs-archive-ref" title="仅限本地归档，公开版提供实验步骤和汇总数据">事后局部精扫</span>最佳为 0.126，预测损失比精扫最低值高约 28%。</p>
+</blockquote><h4 id="2把批量推到-256-和-512预测在哪一步失效">（2）把批量推到 256 和 512，预测在哪一步失效？</h4>
+<p>B=256 时预测 LR 为 0.14884，<span class="cs-archive-ref" title="仅限本地归档，公开版提供实验步骤和汇总数据">事后局部精扫</span>最佳为 0.126，预测损失比精扫最低值高约 28%。</p>
 <p>这些模拟都在 CPU 上完成，不计入 GPU 训练次数。加密模拟网格仍然改变了一个重要判断。原粗网格让 B=256 和 512 的 SGD 最低点落在同一档，像是步长已经饱和。只在 0.100 至 0.190 间把间隔缩到 0.001，最低点就分成 0.126 和 0.174。后者比前者高约 38%，但仍低于 0.2 的稳定上限。事后加密能检查网格分辨率，不能回头修改事前预测。</p>
 <blockquote class="cs-answer"><p><strong>Answer</strong>　<strong>到 B=512，按原幂律外推会失稳。</strong> 精扫最佳为 0.174，预测值 0.29328 超过陡峭方向的稳定上限 2/10，噪声减小并不会消除这个限制。</p>
-</blockquote></div></details><span id="p31b" class="cs-anchor"></span>
+</blockquote><span id="p31b" class="cs-anchor"></span>
 <h3 id="p31b-相同的拟合指数能保证相同的迁移精度吗"><strong>P3.1b</strong> 相同的拟合指数能保证相同的迁移精度吗？</h3>
 <blockquote class="cs-question"><p><strong>Description</strong>　换成 RMSProp 和 Adam 后分别重调 LR。比较小批量拟合指数和 B=256 的实际损失，判断相似的指数能否带来相似的预测精度，并据此预测语言模型的表现。</p>
 </blockquote><h4 id="1rmsprop-和-adam-在-b256-多付出多少损失">（1）RMSProp 和 Adam 在 B=256 多付出多少损失？</h4>
-<details class="cs-reveal"><summary>查看实测与解答 · 1 张表</summary><div class="cs-evidence"><p>两者的二阶动量均为 0.95，一阶动量分别为 0 和 0.9。下表统一对照 B=256 的原始粗网格，避免只替一种方法换用精扫结果。</p>
+<p>两者的二阶动量均为 0.95，一阶动量分别为 0 和 0.9。下表统一对照 B=256 的原始粗网格，避免只替一种方法换用精扫结果。</p>
 <div class="table-wrap"><div class="table-scroll" role="region" aria-label="数据表格"><table class="md-table">
 <thead>
 <tr>
@@ -2119,33 +2106,33 @@ L_N(B,\eta)=\mathbb E[f(w_{N/B})]." xmlns="http://www.w3.org/1998/Math/MathML" d
 </table></div></div>
 <p>两者在小批量上都拟合出指数 0.960，在目标上却一个把步长估高，另一个把步长估低。</p>
 <blockquote class="cs-answer"><p><strong>Answer</strong>　<strong>相同指数并不保证相同精度。</strong> RMSProp 比调好的粗网格多损失 3.325 × 10⁻³，约为 Adam 的 1.573 × 10⁻³ 的两倍。</p>
-</blockquote></div></details><h4 id="2语言模型应该沿用多大的缩放指数">（2）语言模型应该沿用多大的缩放指数？</h4>
-<details class="cs-reveal"><summary>查看解答</summary><div class="cs-evidence"><p><span class="cs-archive-ref" title="仅限本地归档，公开版提供实验步骤和汇总数据">语言模型事前预测</span>只保留方向。曲率决定了稳定上限，语言模型的曲率和噪声却会随训练状态变化。</p>
+</blockquote><h4 id="2语言模型应该沿用多大的缩放指数">（2）语言模型应该沿用多大的缩放指数？</h4>
+<p><span class="cs-archive-ref" title="仅限本地归档，公开版提供实验步骤和汇总数据">语言模型事前预测</span>只保留方向。曲率决定了稳定上限，语言模型的曲率和噪声却会随训练状态变化。</p>
 <blockquote class="cs-answer"><p><strong>Answer</strong>　<strong>小批量时预计最优 LR 上升，大批量时可能趋缓。</strong> 没有依据把模拟的 0.960 当作语言模型在全范围内的指数。</p>
-</blockquote></div></details><span id="p31c" class="cs-anchor"></span>
+</blockquote><span id="p31c" class="cs-anchor"></span>
 <h3 id="p31c-噪声强度和曲率会怎样改变缩放规律"><strong>P3.1c</strong> 噪声强度和曲率会怎样改变缩放规律？</h3>
 <blockquote class="cs-question"><p><strong>Description</strong>　把梯度噪声标准差依次设为 1、10、100、300，再把二维问题换成一维二次函数。哪些变化能用信号与噪声在梯度二阶矩中的占比解释？哪些判断依赖曲率设定？</p>
 </blockquote><h4 id="1只提高噪声最优-lr-还会线性增长吗">（1）只提高噪声，最优 LR 还会线性增长吗？</h4>
-<details class="cs-reveal"><summary>查看实测与解答 · 1 张图</summary><div class="cs-evidence"><figure class="wk-thumb" id="fig-doc-11-cs-11"><div class="figure-media"><div class="figure-trigger" role="img" aria-label="各噪声水平和曲率模型下的指数及目标误差"><img src="../images/A2/md_figures/p31c.png" width="2047" height="727" loading="lazy" decoding="async" alt="各噪声水平和曲率模型下的指数及目标误差"></div><button type="button" class="figure-zoom" aria-label="放大：各噪声水平和曲率模型下的指数及目标误差" title="放大图形">↗</button></div><figcaption>各噪声水平和曲率模型下的指数及目标误差</figcaption></figure><p>二阶矩同时跟踪梯度信号的平方和噪声方差。噪声主导时，批量对归一化分母的影响也更大。</p>
+<figure class="wk-thumb" id="fig-doc-11-cs-11"><div class="figure-media"><div class="figure-trigger" role="img" aria-label="各噪声水平和曲率模型下的指数及目标误差"><img src="../images/A2/md_figures/p31c.png" width="2047" height="727" loading="lazy" decoding="async" alt="各噪声水平和曲率模型下的指数及目标误差"></div><button type="button" class="figure-zoom" aria-label="放大：各噪声水平和曲率模型下的指数及目标误差" title="放大图形">↗</button></div><figcaption>各噪声水平和曲率模型下的指数及目标误差</figcaption></figure><p>二阶矩同时跟踪梯度信号的平方和噪声方差。噪声主导时，批量对归一化分母的影响也更大。</p>
 <blockquote class="cs-answer"><p><strong>Answer</strong>　<strong>近线性增长依赖低噪声。</strong> 把噪声标准差从 1 提高到 10，二维 RMSProp 和 Adam 的指数分别降到 0.597 和 0.519。</p>
-</blockquote></div></details><h4 id="2换成一维二次函数哪些结论仍成立">（2）换成一维二次函数，哪些结论仍成立？</h4>
-<details class="cs-reveal"><summary>查看解答</summary><div class="cs-evidence"><p>标量对照的曲率为 1，初始方差为 2。再把噪声标准差推至 100、300，比较图中两类曲率对应的指数。</p>
+</blockquote><h4 id="2换成一维二次函数哪些结论仍成立">（2）换成一维二次函数，哪些结论仍成立？</h4>
+<p>标量对照的曲率为 1，初始方差为 2。再把噪声标准差推至 100、300，比较图中两类曲率对应的指数。</p>
 <blockquote class="cs-answer"><p><strong>Answer</strong>　<strong>高噪声下接近平方根增长的趋势仍在。</strong> 各组指数大致落在 0.42 到 0.60。标量对照还改变了初始化分布，不能把具体差值都归于曲率。</p>
-</blockquote></div></details><span id="p31d" class="cs-anchor"></span>
+</blockquote><span id="p31d" class="cs-anchor"></span>
 <h3 id="p31d-重调-lr-后大批量还能从动量中获益更多吗"><strong>P3.1d</strong> 重调 LR 后，大批量还能从动量中获益更多吗？</h3>
 <blockquote class="cs-question"><p><strong>Description</strong>　在 B=16 和 256 上，为每个一阶动量分别寻找最佳 LR，再和无动量的最佳曲线比较。动量能否让大批量在有限步数内更快接近最低点，并保住早期优势？</p>
 </blockquote><h4 id="1给-sgd-加入动量哪一档批量的损失降低了">（1）给 SGD 加入动量，哪一档批量的损失降低了？</h4>
-<details class="cs-reveal"><summary>查看实测与解答 · 1 张图</summary><div class="cs-evidence"><p>动量 SGD 从 <span class="math"><span class="katex-source" data-katex-tex="s_0=0" data-katex-display="false"><math aria-label="s_0=0" xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>s</mi><mn>0</mn></msub><mo>&#x0003D;</mo><mn>0</mn></mrow></math></span></span> 开始，按 <span class="math"><span class="katex-source" data-katex-tex="s_{t+1}=\mu s_t+g_t" data-katex-display="false"><math aria-label="s_{t+1}=\mu s_t+g_t" xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>s</mi><mrow><mi>t</mi><mo>&#x0002B;</mo><mn>1</mn></mrow></msub><mo>&#x0003D;</mo><mi>&#x003BC;</mi><msub><mi>s</mi><mi>t</mi></msub><mo>&#x0002B;</mo><msub><mi>g</mi><mi>t</mi></msub></mrow></math></span></span>、<span class="math"><span class="katex-source" data-katex-tex="w_{t+1}=w_t-\eta s_{t+1}" data-katex-display="false"><math aria-label="w_{t+1}=w_t-\eta s_{t+1}" xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>w</mi><mrow><mi>t</mi><mo>&#x0002B;</mo><mn>1</mn></mrow></msub><mo>&#x0003D;</mo><msub><mi>w</mi><mi>t</mi></msub><mo>&#x02212;</mo><mi>&#x003B7;</mi><msub><mi>s</mi><mrow><mi>t</mi><mo>&#x0002B;</mo><mn>1</mn></mrow></msub></mrow></math></span></span> 迭代。在近似恒定的梯度上，累计项接近 <span class="math"><span class="katex-source" data-katex-tex="g/(1-\mu)" data-katex-display="false"><math aria-label="g/(1-\mu)" xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>g</mi><mo>&#x0002F;</mo><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x02212;</mo><mi>&#x003BC;</mi><mo stretchy="false">&#x00029;</mo></mrow></math></span></span>，因此只固定 LR 比较会把步长放大也算成动量的收益。这里给 <span class="math"><span class="katex-source" data-katex-tex="\mu=0,0.9" data-katex-display="false"><math aria-label="\mu=0,0.9" xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003BC;</mi><mo>&#x0003D;</mo><mn>0</mn><mo>&#x0002C;</mo><mn>0.9</mn></mrow></math></span></span> 分别调 LR。Adam 保持 <span class="math"><span class="katex-source" data-katex-tex="\beta_2=0.95" data-katex-display="false"><math aria-label="\beta_2=0.95" xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>&#x003B2;</mi><mn>2</mn></msub><mo>&#x0003D;</mo><mn>0.95</mn></mrow></math></span></span>，同时搜索 <span class="math"><span class="katex-source" data-katex-tex="\beta_1" data-katex-display="false"><math aria-label="\beta_1" xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>&#x003B2;</mi><mn>1</mn></msub></mrow></math></span></span> 和 LR。</p>
+<p>动量 SGD 从 <span class="math"><span class="katex-source" data-katex-tex="s_0=0" data-katex-display="false"><math aria-label="s_0=0" xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>s</mi><mn>0</mn></msub><mo>&#x0003D;</mo><mn>0</mn></mrow></math></span></span> 开始，按 <span class="math"><span class="katex-source" data-katex-tex="s_{t+1}=\mu s_t+g_t" data-katex-display="false"><math aria-label="s_{t+1}=\mu s_t+g_t" xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>s</mi><mrow><mi>t</mi><mo>&#x0002B;</mo><mn>1</mn></mrow></msub><mo>&#x0003D;</mo><mi>&#x003BC;</mi><msub><mi>s</mi><mi>t</mi></msub><mo>&#x0002B;</mo><msub><mi>g</mi><mi>t</mi></msub></mrow></math></span></span>、<span class="math"><span class="katex-source" data-katex-tex="w_{t+1}=w_t-\eta s_{t+1}" data-katex-display="false"><math aria-label="w_{t+1}=w_t-\eta s_{t+1}" xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>w</mi><mrow><mi>t</mi><mo>&#x0002B;</mo><mn>1</mn></mrow></msub><mo>&#x0003D;</mo><msub><mi>w</mi><mi>t</mi></msub><mo>&#x02212;</mo><mi>&#x003B7;</mi><msub><mi>s</mi><mrow><mi>t</mi><mo>&#x0002B;</mo><mn>1</mn></mrow></msub></mrow></math></span></span> 迭代。在近似恒定的梯度上，累计项接近 <span class="math"><span class="katex-source" data-katex-tex="g/(1-\mu)" data-katex-display="false"><math aria-label="g/(1-\mu)" xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>g</mi><mo>&#x0002F;</mo><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x02212;</mo><mi>&#x003BC;</mi><mo stretchy="false">&#x00029;</mo></mrow></math></span></span>，因此只固定 LR 比较会把步长放大也算成动量的收益。这里给 <span class="math"><span class="katex-source" data-katex-tex="\mu=0,0.9" data-katex-display="false"><math aria-label="\mu=0,0.9" xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003BC;</mi><mo>&#x0003D;</mo><mn>0</mn><mo>&#x0002C;</mo><mn>0.9</mn></mrow></math></span></span> 分别调 LR。Adam 保持 <span class="math"><span class="katex-source" data-katex-tex="\beta_2=0.95" data-katex-display="false"><math aria-label="\beta_2=0.95" xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>&#x003B2;</mi><mn>2</mn></msub><mo>&#x0003D;</mo><mn>0.95</mn></mrow></math></span></span>，同时搜索 <span class="math"><span class="katex-source" data-katex-tex="\beta_1" data-katex-display="false"><math aria-label="\beta_1" xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>&#x003B2;</mi><mn>1</mn></msub></mrow></math></span></span> 和 LR。</p>
 <figure class="wk-thumb" id="fig-doc-12-cs-12"><div class="figure-media"><div class="figure-trigger" role="img" aria-label="重新调学习率后动量的收益与学习曲线"><img src="../images/A2/md_figures/p31d.png" width="2047" height="1347" loading="lazy" decoding="async" alt="重新调学习率后动量的收益与学习曲线"></div><button type="button" class="figure-zoom" aria-label="放大：重新调学习率后动量的收益与学习曲线" title="放大图形">↗</button></div><figcaption>重新调学习率后动量的收益与学习曲线</figcaption></figure><p>在<span class="cs-archive-ref" title="仅限本地归档，公开版提供实验步骤和汇总数据">动量扫描</span>的基础上做<span class="cs-archive-ref" title="仅限本地归档，公开版提供实验步骤和汇总数据">局部精扫</span>，对照各自调好 LR 的终点。</p>
 <blockquote class="cs-answer"><p><strong>Answer</strong>　<strong>SGD 只在较小批量上受益。</strong> 动量从 0 加到 0.9，B=16 的损失从 0.351 降至 0.317，B=256 却从 0.580 升至 1.368。</p>
-</blockquote></div></details><h4 id="2adam-的最佳动量和曲线优势是否也随批量改变">（2）Adam 的最佳动量和曲线优势是否也随批量改变？</h4>
-<details class="cs-reveal"><summary>查看解答</summary><div class="cs-evidence"><p>看下排曲线，B=256 时 Adam 加动量后前段下降较快，中段被无动量组追上，终点几乎重合。只看前段会高估最终收益。</p>
+</blockquote><h4 id="2adam-的最佳动量和曲线优势是否也随批量改变">（2）Adam 的最佳动量和曲线优势是否也随批量改变？</h4>
+<p>看下排曲线，B=256 时 Adam 加动量后前段下降较快，中段被无动量组追上，终点几乎重合。只看前段会高估最终收益。</p>
 <p>B=16 有 512 次更新，B=256 总共只有 32 次更新。动量较大时，早期梯度在结束前仍可能占据较高权重。</p>
 <blockquote class="cs-answer"><p><strong>Answer</strong>　<strong>Adam 两档都受益，但大批量没有更明显的相对优势。</strong> B=16 时一阶动量 0.95 最好，损失从 1.029 降到 0.910。B=256 时 0.9 最好，从 15.614 降到 15.408。</p>
-</blockquote></div></details><h4 id="3能把动量收益的排序直接迁移到语言模型吗">（3）能把动量收益的排序直接迁移到语言模型吗？</h4>
-<details class="cs-reveal"><summary>查看解答</summary><div class="cs-evidence"><p>刚才的模拟给每个动量单独调了 LR。语言模型还会改变每步 LR，并且每次更新都可能影响权重衰减的累计效果。</p>
+</blockquote><h4 id="3能把动量收益的排序直接迁移到语言模型吗">（3）能把动量收益的排序直接迁移到语言模型吗？</h4>
+<p>刚才的模拟给每个动量单独调了 LR。语言模型还会改变每步 LR，并且每次更新都可能影响权重衰减的累计效果。</p>
 <blockquote class="cs-answer"><p><strong>Answer</strong>　<strong>动量值得保留，收益排序需要重新检验。</strong> 小批量时可以尝试提高 LR，但不宜把接近 1 的指数直接用到大批量。</p>
-</blockquote></div></details><h2 id="p32-语言模型中的批量大小">P3.2 语言模型中的批量大小</h2>
+</blockquote><h2 id="p32-语言模型中的批量大小">P3.2 语言模型中的批量大小</h2>
 <span id="p32" class="cs-anchor"></span>
 <p>二次模型给出了步长的变化方向，却没有包含 AdamW 的权重衰减。语言模型把批量翻倍时，更新次数和施加衰减的次数都会减半。下面用同一批数据检验两种补偿办法，同时检查动量的作用。</p>
 <p><a href="../a2-curves/index.html#p3">P3.2 各组训练与验证曲线</a></p>
@@ -2155,16 +2142,16 @@ L_N(B,\eta)=\mathbb E[f(w_{N/B})]." xmlns="http://www.w3.org/1998/Math/MathML" d
 <h3 id="p32a-固定-wd-时批量越大就能训得越好吗"><strong>P3.2a</strong> 固定 WD 时，批量越大就能训得越好吗？</h3>
 <blockquote class="cs-question"><p><strong>Description</strong>　固定 WD 为 0.1、训练量为 614.4M 个 token，比较 B=8、16、32、64 的拟合最优 LR 和最低实测验证损失。</p>
 </blockquote><h4 id="1扩大批量会把最低点推向更高的-lr-吗">（1）扩大批量会把最低点推向更高的 LR 吗？</h4>
-<details class="cs-reveal"><summary>查看实测与解答 · 1 张图</summary><div class="cs-evidence"><figure class="wk-thumb" id="fig-doc-13-cs-13"><div class="figure-media"><div class="figure-trigger" role="img" aria-label="四档来源 batch 的 LR 扫描和最优点"><img src="../images/A2/md_figures/p32a.png" width="2557" height="787" loading="lazy" decoding="async" alt="四档来源 batch 的 LR 扫描和最优点"></div><button type="button" class="figure-zoom" aria-label="放大：四档来源 batch 的 LR 扫描和最优点" title="放大图形">↗</button></div><figcaption>四档来源 batch 的 LR 扫描和最优点</figcaption></figure><p>沿横轴看各条曲线的最低点。B=8 的最低点碰到下界，真实谷底仍可能在左侧。</p>
+<figure class="wk-thumb" id="fig-doc-13-cs-13"><div class="figure-media"><div class="figure-trigger" role="img" aria-label="四档来源 batch 的 LR 扫描和最优点"><img src="../images/A2/md_figures/p32a.png" width="2557" height="787" loading="lazy" decoding="async" alt="四档来源 batch 的 LR 扫描和最优点"></div><button type="button" class="figure-zoom" aria-label="放大：四档来源 batch 的 LR 扫描和最优点" title="放大图形">↗</button></div><figcaption>四档来源 batch 的 LR 扫描和最优点</figcaption></figure><p>沿横轴看各条曲线的最低点。B=8 的最低点碰到下界，真实谷底仍可能在左侧。</p>
 <blockquote class="cs-answer"><p><strong>Answer</strong>　<strong>最优 LR 总体上升，但不逐档递增。</strong> 四档依次为 0.0015、0.001641、0.003232、0.003192。</p>
-</blockquote></div></details><h4 id="2沿每条曲线选最低点哪个批量最好">（2）沿每条曲线选最低点，哪个批量最好？</h4>
-<details class="cs-reveal"><summary>查看解答</summary><div class="cs-evidence"><p>四档最佳采样损失依次为 2.936、2.922、2.919、2.926。B 从 32 增至 64 时更新次数减半。</p>
+</blockquote><h4 id="2沿每条曲线选最低点哪个批量最好">（2）沿每条曲线选最低点，哪个批量最好？</h4>
+<p>四档最佳采样损失依次为 2.936、2.922、2.919、2.926。B 从 32 增至 64 时更新次数减半。</p>
 <blockquote class="cs-answer"><p><strong>Answer</strong>　<strong>B=32 取得最低损失 2.919。</strong> 再把批量翻倍，降低梯度噪声的收益没能抵消更新次数等条件的变化。</p>
-</blockquote></div></details><span id="p32b" class="cs-anchor"></span>
+</blockquote><span id="p32b" class="cs-anchor"></span>
 <h3 id="p32b-扩大批量时预测-lr-还是预测-wd-更有效"><strong>P3.2b</strong> 扩大批量时，预测 LR 还是预测 WD 更有效？</h3>
 <blockquote class="cs-question"><p><strong>Description</strong>　如果要把批量从 64 增至 128 或 256，保持 WD、调高 LR 与保持 LR、调高 WD，哪种方法更接近目标批量下的最佳实测结果？</p>
 </blockquote><h4 id="1不拟合曲线只按固定倍数放大哪条规则更好">（1）不拟合曲线，只按固定倍数放大，哪条规则更好？</h4>
-<details class="cs-reveal"><summary>查看实测与解答 · 1 张表</summary><div class="cs-evidence"><p>在看拟合结果前，先从原网格抽出一个简单对照。以课程给出的 B=64、LR 0.0015、WD 0.1 为起点，把批量变为四倍。如果 LR 按平方根增长，就应翻倍。如果想用 WD 补回少掉的四分之三的衰减次数，就把 WD 乘四。这两条规则只依赖批量比，不需要从目标损失反推参数。</p>
+<p>在看拟合结果前，先从原网格抽出一个简单对照。以课程给出的 B=64、LR 0.0015、WD 0.1 为起点，把批量变为四倍。如果 LR 按平方根增长，就应翻倍。如果想用 WD 补回少掉的四分之三的衰减次数，就把 WD 乘四。这两条规则只依赖批量比，不需要从目标损失反推参数。</p>
 <div class="table-wrap"><div class="table-scroll" role="region" aria-label="数据表格"><table class="md-table">
 <thead>
 <tr>
@@ -2200,8 +2187,8 @@ L_N(B,\eta)=\mathbb E[f(w_{N/B})]." xmlns="http://www.w3.org/1998/Math/MathML" d
 </tbody>
 </table></div></div>
 <blockquote class="cs-answer"><p><strong>Answer</strong>　<strong>在这三个点中，只把 LR 翻倍最好。</strong> 它比只把 WD 乘四低 0.002840。这个比较尚未使用源网格拟合出的步长或衰减。</p>
-</blockquote></div></details><h4 id="2固定-wd-为-01外推最优-lr-的代价有多大">（2）固定 WD 为 0.1，外推最优 LR 的代价有多大？</h4>
-<details class="cs-reveal"><summary>查看实测与解答 · 1 张表</summary><div class="cs-evidence"><p>在 B=8、16、32、64 扫描 LR 0.0015、0.003、0.006，按各档最优值拟合。两条规则的系数均在目标实验前<span class="cs-archive-ref" title="仅限本地归档，公开版提供实验步骤和汇总数据">冻结</span>。下表基线取两个扫描方向合并去重后的六点网格，不含预测点。</p>
+</blockquote><h4 id="2固定-wd-为-01外推最优-lr-的代价有多大">（2）固定 WD 为 0.1，外推最优 LR 的代价有多大？</h4>
+<p>在 B=8、16、32、64 扫描 LR 0.0015、0.003、0.006，按各档最优值拟合。两条规则的系数均在目标实验前<span class="cs-archive-ref" title="仅限本地归档，公开版提供实验步骤和汇总数据">冻结</span>。下表基线取两个扫描方向合并去重后的六点网格，不含预测点。</p>
 <div class="table-wrap"><div class="table-scroll" role="region" aria-label="数据表格"><table class="md-table">
 <thead>
 <tr>
@@ -2239,24 +2226,24 @@ L_N(B,\eta)=\mathbb E[f(w_{N/B})]." xmlns="http://www.w3.org/1998/Math/MathML" d
 </tbody>
 </table></div></div>
 <blockquote class="cs-answer"><p><strong>Answer</strong>　<strong>按指数 0.425 外推 LR，两档都没有超过网格最佳。</strong> B=128 和 256 的损失分别为 2.952 和 3.077，较各自的网格最低点高 0.004 和 0.063。</p>
-</blockquote></div></details><h4 id="3固定峰值-lr-为-00015改为外推-wd-会怎样">（3）固定峰值 LR 为 0.0015，改为外推 WD 会怎样？</h4>
-<details class="cs-reveal"><summary>查看实测与解答 · 1 张图</summary><div class="cs-evidence"><figure class="wk-thumb" id="fig-doc-14-cs-14"><div class="figure-media"><div class="figure-trigger" role="img" aria-label="固定学习率的 WD 扫描与两种预测的目标表现"><img src="../images/A2/md_figures/p32b.png" width="2557" height="787" loading="lazy" decoding="async" alt="固定学习率的 WD 扫描与两种预测的目标表现"></div><button type="button" class="figure-zoom" aria-label="放大：固定学习率的 WD 扫描与两种预测的目标表现" title="放大图形">↗</button></div><figcaption>固定学习率的 WD 扫描与两种预测的目标表现</figcaption></figure><p>固定 LR 后，在相同四档批量扫描 WD 0.05、0.1、0.2、0.4，拟合指数为 0.872。预测 WD 都越过了上界 0.4。B=256 的 WD 约为 1.362，损失 2.972711。若把 WD 限在原上界 0.4，就会漏掉这一点。</p>
+</blockquote><h4 id="3固定峰值-lr-为-00015改为外推-wd-会怎样">（3）固定峰值 LR 为 0.0015，改为外推 WD 会怎样？</h4>
+<figure class="wk-thumb" id="fig-doc-14-cs-14"><div class="figure-media"><div class="figure-trigger" role="img" aria-label="固定学习率的 WD 扫描与两种预测的目标表现"><img src="../images/A2/md_figures/p32b.png" width="2557" height="787" loading="lazy" decoding="async" alt="固定学习率的 WD 扫描与两种预测的目标表现"></div><button type="button" class="figure-zoom" aria-label="放大：固定学习率的 WD 扫描与两种预测的目标表现" title="放大图形">↗</button></div><figcaption>固定学习率的 WD 扫描与两种预测的目标表现</figcaption></figure><p>固定 LR 后，在相同四档批量扫描 WD 0.05、0.1、0.2、0.4，拟合指数为 0.872。预测 WD 都越过了上界 0.4。B=256 的 WD 约为 1.362，损失 2.972711。若把 WD 限在原上界 0.4，就会漏掉这一点。</p>
 <blockquote class="cs-answer"><p><strong>Answer</strong>　<strong>在两档目标批量下，外推 WD 的配方都更好。</strong> B=128 和 256 分别得到 2.935、2.973。B=256 时比固定倍数对照中的最佳值低 0.042040。两条拟合规则的固定参数不同，胜负反映整套配方，不能归因于单个超参数。</p>
-</blockquote></div></details><span id="p32c" class="cs-anchor"></span>
+</blockquote><span id="p32c" class="cs-anchor"></span>
 <h3 id="p32c-去掉一阶动量后哪一档批量损失更大"><strong>P3.2c</strong> 去掉一阶动量后，哪一档批量损失更大？</h3>
 <blockquote class="cs-question"><p><strong>Description</strong>　对小、大批量各自保留已测最佳 LR 和 WD，只改变一阶动量。再给无动量组补测两个 LR，检查损失增加是否只是沿用了不合适的步长。</p>
 </blockquote><h4 id="1保留各自调好的-lr-和-wd去掉动量有多大代价">（1）保留各自调好的 LR 和 WD，去掉动量有多大代价？</h4>
-<details class="cs-reveal"><summary>查看实测与解答 · 1 张图</summary><div class="cs-evidence"><figure class="wk-thumb" id="fig-doc-15-cs-15"><div class="figure-media"><div class="figure-trigger" role="img" aria-label="两个 batch 下的一阶动量消融"><img src="../images/A2/md_figures/p32c.png" width="2047" height="727" loading="lazy" decoding="async" alt="两个 batch 下的一阶动量消融"></div><button type="button" class="figure-zoom" aria-label="放大：两个 batch 下的一阶动量消融" title="放大图形">↗</button></div><figcaption>两个 batch 下的一阶动量消融</figcaption></figure><p>两组 LR 均为 0.0015，B=8 用 WD 0.05，B=256 用 WD 1.36193188。保持二阶动量 0.95，把一阶动量从 0.9 改为 0。</p>
+<figure class="wk-thumb" id="fig-doc-15-cs-15"><div class="figure-media"><div class="figure-trigger" role="img" aria-label="两个 batch 下的一阶动量消融"><img src="../images/A2/md_figures/p32c.png" width="2047" height="727" loading="lazy" decoding="async" alt="两个 batch 下的一阶动量消融"></div><button type="button" class="figure-zoom" aria-label="放大：两个 batch 下的一阶动量消融" title="放大图形">↗</button></div><figcaption>两个 batch 下的一阶动量消融</figcaption></figure><p>两组 LR 均为 0.0015，B=8 用 WD 0.05，B=256 用 WD 1.36193188。保持二阶动量 0.95，把一阶动量从 0.9 改为 0。</p>
 <blockquote class="cs-answer"><p><strong>Answer</strong>　<strong>B=256 的损失增幅约是 B=8 的五倍。</strong> 验证损失分别增加 0.208 和 0.042。两组 WD 不同，无法单独估计批量的因果效应。</p>
-</blockquote></div></details><h4 id="2无动量组把-lr-减半或翻倍能追回差距吗">（2）无动量组把 LR 减半或翻倍能追回差距吗？</h4>
-<details class="cs-reveal"><summary>查看解答</summary><div class="cs-evidence"><p><a href="#p32c-extra">动量扫描与无动量补测</a></p>
+</blockquote><h4 id="2无动量组把-lr-减半或翻倍能追回差距吗">（2）无动量组把 LR 减半或翻倍能追回差距吗？</h4>
+<p><a href="#p32c-extra">动量扫描与无动量补测</a></p>
 <p>补测沿用每档原有的 WD，只改变无动量组的步长。B=8 的两端为 2.979 和 2.984，B=256 为 3.200 和 3.260。</p>
 <blockquote class="cs-answer"><p><strong>Answer</strong>　<strong>这两档局部调整均未改善无动量结果。</strong> 这项检查只覆盖原 LR 的一半和两倍，不能当作完整的重新调参。</p>
-</blockquote></div></details><span id="p32d" class="cs-anchor"></span>
+</blockquote><span id="p32d" class="cs-anchor"></span>
 <h3 id="p32d-噪声二次模型能解释语言模型的哪些结果"><strong>P3.2d</strong> 噪声二次模型能解释语言模型的哪些结果？</h3>
 <blockquote class="cs-question"><p><strong>Description</strong>　逐项核对步长、权重衰减和动量。哪些预测与实测不符，哪些效应在原模型中根本没有对应变量？要解释差异，最先应补进什么机制？</p>
 </blockquote><h4 id="1哪些现象符合预期哪些超出了模型范围">（1）哪些现象符合预期，哪些超出了模型范围？</h4>
-<details class="cs-reveal"><summary>查看实测与解答 · 1 张表</summary><div class="cs-evidence"><p>下表把二次模型的预测和语言模型的实测结果逐项对照。</p>
+<p>下表把二次模型的预测和语言模型的实测结果逐项对照。</p>
 <div class="table-wrap"><div class="table-scroll" role="region" aria-label="数据表格"><table class="md-table">
 <thead>
 <tr>
@@ -2284,17 +2271,17 @@ L_N(B,\eta)=\mathbb E[f(w_{N/B})]." xmlns="http://www.w3.org/1998/Math/MathML" d
 </tbody>
 </table></div></div>
 <blockquote class="cs-answer"><p><strong>Answer</strong>　<strong>小批量下 LR 的变化方向相符，动量收益的排序却不同。</strong> 模拟没有 WD，不能把未建模的作用记为预测失败。</p>
-</blockquote></div></details><h4 id="2怎样区分调参方法累计衰减与模型假设的影响">（2）怎样区分调参方法、累计衰减与模型假设的影响？</h4>
-<details class="cs-reveal"><summary>查看解答</summary><div class="cs-evidence"><p>可以先给模拟加入同样的逐步衰减和解耦 WD，再分别固定、重调 LR 比较动量。这样能检验差异有多少来自调参方法和累计收缩。当前模拟还缺少训练过程中不断变化的曲率与噪声。</p>
+</blockquote><h4 id="2怎样区分调参方法累计衰减与模型假设的影响">（2）怎样区分调参方法、累计衰减与模型假设的影响？</h4>
+<p>可以先给模拟加入同样的逐步衰减和解耦 WD，再分别固定、重调 LR 比较动量。这样能检验差异有多少来自调参方法和累计收缩。当前模拟还缺少训练过程中不断变化的曲率与噪声。</p>
 <blockquote class="cs-answer"><p><strong>Answer</strong>　<strong>先在两类实验中统一调度、WD 和重调 LR 的方式。</strong> 如果动量收益的排序仍不一致，再检验训练中曲率与噪声的变化。</p>
-</blockquote></div></details><h4 id="3若保持实验次数不变网格最该往哪里扩">（3）若保持实验次数不变，网格最该往哪里扩？</h4>
-<details class="cs-reveal"><summary>查看解答</summary><div class="cs-evidence"><p>后续宽深实验没有补做这 47 次训练的批量对照，增加其他模型的测量也不能补上 B=8 左侧的 LR 或 B=256 右侧的 WD。B=256 时，外推 WD 1.362 的损失比外推 LR 方案低约 0.105，却已远超原扫描上界 0.4。知道它胜出，仍不知道最优 WD 在它哪一侧。</p>
+</blockquote><h4 id="3若保持实验次数不变网格最该往哪里扩">（3）若保持实验次数不变，网格最该往哪里扩？</h4>
+<p>后续宽深实验没有补做这 47 次训练的批量对照，增加其他模型的测量也不能补上 B=8 左侧的 LR 或 B=256 右侧的 WD。B=256 时，外推 WD 1.362 的损失比外推 LR 方案低约 0.105，却已远超原扫描上界 0.4。知道它胜出，仍不知道最优 WD 在它哪一侧。</p>
 <blockquote class="cs-answer"><p><strong>Answer</strong>　<strong>应优先补齐预测 WD 两侧的对照。</strong> 每档保留两条预测、默认点和小批量迁移点，把 WD 0.05、0.2 两个位置换成预测值的一半和两倍。这样能测局部斜率，但会失去原固定网格的两格。</p>
-</blockquote></div></details><h3 id="课程例题-训练过半把批量翻倍应该同时调高-lr-或-wd-吗"><strong>课程例题</strong> 训练过半把批量翻倍，应该同时调高 LR 或 WD 吗？</h3>
+</blockquote><h3 id="课程例题-训练过半把批量翻倍应该同时调高-lr-或-wd-吗"><strong>课程例题</strong> 训练过半把批量翻倍，应该同时调高 LR 或 WD 吗？</h3>
 <blockquote class="cs-question"><p><strong>Description</strong>　对 d8 固定 614.4M 个 token，峰值 LR 0.0015、WD 1.6。前半先用 4687 批 64 条和一批 32 条，后半改为 2343 批 128 条和一批 96 条。各步按实际批量取均值，保持 Adam 的历史矩不变。学习率按更新前已读的 token 数计算，开头 1% 预热，切换时不重启。比较后半程的五种策略，预测哪一种在三个种子上的平均损失最低。</p>
-</blockquote><details class="cs-reveal"><summary>查看解答</summary><div class="cs-evidence"><p>后半段可选维持原配方、把 LR 乘 <span class="math"><span class="katex-source" data-katex-tex="\sqrt 2" data-katex-display="false"><math aria-label="\sqrt 2" xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msqrt><mn>2</mn></msqrt></mrow></math></span></span> 或 2、把 WD 乘 <span class="math"><span class="katex-source" data-katex-tex="\sqrt 2" data-katex-display="false"><math aria-label="\sqrt 2" xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msqrt><mn>2</mn></msqrt></mrow></math></span></span> 或 2。若只计衰减次数，翻倍 WD 很有吸引力。可是这一刻模型已经经历了半程训练，和从第一步就使用大批量的 P3.2b 不同。</p>
+</blockquote><p>后半段可选维持原配方、把 LR 乘 <span class="math"><span class="katex-source" data-katex-tex="\sqrt 2" data-katex-display="false"><math aria-label="\sqrt 2" xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msqrt><mn>2</mn></msqrt></mrow></math></span></span> 或 2、把 WD 乘 <span class="math"><span class="katex-source" data-katex-tex="\sqrt 2" data-katex-display="false"><math aria-label="\sqrt 2" xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msqrt><mn>2</mn></msqrt></mrow></math></span></span> 或 2。若只计衰减次数，翻倍 WD 很有吸引力。可是这一刻模型已经经历了半程训练，和从第一步就使用大批量的 P3.2b 不同。</p>
 <blockquote class="cs-answer"><p><strong>Answer</strong>　<strong>维持原设置最好。</strong> <a href="https://deep-learning-alchemy.github.io/assets/assignments/a2_hyperparameter_scaling.pdf#page=24" rel="noreferrer">原题答案</a>给出的种子 42–44 均值为 2.93867，次优的 LR 乘 <span class="math"><span class="katex-source" data-katex-tex="\sqrt 2" data-katex-display="false"><math aria-label="\sqrt 2" xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msqrt><mn>2</mn></msqrt></mrow></math></span></span> 为 2.94538。前者低 0.00671，不能把全程换批量的结论直接套到中途切换。</p>
-</blockquote></div></details><h2 id="p40-从对齐假设推导-μp">P4.0 从对齐假设推导 μP</h2>
+</blockquote><h2 id="p40-从对齐假设推导-μp">P4.0 从对齐假设推导 μP</h2>
 <span id="p40" class="cs-anchor"></span>
 <p>前面几题都在预测怎样改 LR。改变模型宽度时还有另一种选择，即让不同层采用不同的初始化和步长倍率，尽量保留基础 LR。最大更新参数化（μP）的出发点是让网络变宽后，特征和输出仍能发生有限且可观的变化。</p>
 <p>把一个线性层的输入维度记为 <span class="math"><span class="katex-source" data-katex-tex="n" data-katex-display="false"><math aria-label="n" xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>n</mi></mrow></math></span></span>，输出维度记为 <span class="math"><span class="katex-source" data-katex-tex="p" data-katex-display="false"><math aria-label="p" xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>p</mi></mrow></math></span></span>，令 <span class="math"><span class="katex-source" data-katex-tex="W\in\mathbb R^{p\times n}" data-katex-display="false"><math aria-label="W\in\mathbb R^{p\times n}" xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>W</mi><mo>&#x02208;</mo><msup><mi mathvariant="double-struck">R</mi><mrow><mi>p</mi><mo>&#x000D7;</mo><mi>n</mi></mrow></msup></mrow></math></span></span>。用三个指数分别控制前向倍率、初始化标准差和学习率，</p>
@@ -2308,14 +2295,14 @@ L_N(B,\eta)=\mathbb E[f(w_{N/B})]." xmlns="http://www.w3.org/1998/Math/MathML" d
 <h3 id="p40a-两种对齐假设分别约束哪些缩放指数"><strong>P4.0a</strong> 两种对齐假设分别约束哪些缩放指数？</h3>
 <blockquote class="cs-question"><p><strong>Description</strong>　把一层写成 <span class="math"><span class="katex-source" data-katex-tex="z=n^{-a}Wx" data-katex-display="false"><math aria-label="z=n^{-a}Wx" xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>z</mi><mo>&#x0003D;</mo><msup><mi>n</mi><mrow><mo>&#x02212;</mo><mi>a</mi></mrow></msup><mi>W</mi><mi>x</mi></mrow></math></span></span>。一次更新会同时改变权重和输入特征，因此输出变化包含 <span class="math"><span class="katex-source" data-katex-tex="n^{-a}(\Delta W x_0+W_0\Delta x+\Delta W\Delta x)" data-katex-display="false"><math aria-label="n^{-a}(\Delta W x_0+W_0\Delta x+\Delta W\Delta x)" xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mi>n</mi><mrow><mo>&#x02212;</mo><mi>a</mi></mrow></msup><mo stretchy="false">&#x00028;</mo><mi>&#x00394;</mi><mi>W</mi><msub><mi>x</mi><mn>0</mn></msub><mo>&#x0002B;</mo><msub><mi>W</mi><mn>0</mn></msub><mi>&#x00394;</mi><mi>x</mi><mo>&#x0002B;</mo><mi>&#x00394;</mi><mi>W</mi><mi>&#x00394;</mi><mi>x</mi><mo stretchy="false">&#x00029;</mo></mrow></math></span></span> 三项。分别假设更新与输入、初始读出与特征变化无对齐或完全对齐，怎样选择各层的缩放指数？</p>
 </blockquote><h4 id="1无对齐和完全对齐分别给出什么指数">（1）无对齐和完全对齐分别给出什么指数？</h4>
-<details class="cs-reveal"><summary>查看解答</summary><div class="cs-evidence"><p>设 <span class="math"><span class="katex-source" data-katex-tex="\Delta W=-\eta n^{-c}U" data-katex-display="false"><math aria-label="\Delta W=-\eta n^{-c}U" xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x00394;</mi><mi>W</mi><mo>&#x0003D;</mo><mo>&#x02212;</mo><mi>&#x003B7;</mi><msup><mi>n</mi><mrow><mo>&#x02212;</mo><mi>c</mi></mrow></msup><mi>U</mi></mrow></math></span></span>，Adam 方向满足 <span class="math"><span class="katex-source" data-katex-tex="\|U\|=\Theta(1)" data-katex-display="false"><math aria-label="\|U\|=\Theta(1)" xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo fence="false" stretchy="false">&#x02016;</mo><mi>U</mi><mo fence="false" stretchy="false">&#x02016;</mo><mo>&#x0003D;</mo><mi>&#x00398;</mi><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo stretchy="false">&#x00029;</mo></mrow></math></span></span>。把初始读出矩阵转置记为 <span class="math"><span class="katex-source" data-katex-tex="V_0\in\mathbb R^{n\times q}" data-katex-display="false"><math aria-label="V_0\in\mathbb R^{n\times q}" xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>V</mi><mn>0</mn></msub><mo>&#x02208;</mo><msup><mi mathvariant="double-struck">R</mi><mrow><mi>n</mi><mo>&#x000D7;</mo><mi>q</mi></mrow></msup></mrow></math></span></span>，类别数 <span class="math"><span class="katex-source" data-katex-tex="q" data-katex-display="false"><math aria-label="q" xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>q</mi></mrow></math></span></span> 固定。用两个比值分别衡量矩阵与输入相乘时，各项是互相抵消还是同向累加，</p>
+<p>设 <span class="math"><span class="katex-source" data-katex-tex="\Delta W=-\eta n^{-c}U" data-katex-display="false"><math aria-label="\Delta W=-\eta n^{-c}U" xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x00394;</mi><mi>W</mi><mo>&#x0003D;</mo><mo>&#x02212;</mo><mi>&#x003B7;</mi><msup><mi>n</mi><mrow><mo>&#x02212;</mo><mi>c</mi></mrow></msup><mi>U</mi></mrow></math></span></span>，Adam 方向满足 <span class="math"><span class="katex-source" data-katex-tex="\|U\|=\Theta(1)" data-katex-display="false"><math aria-label="\|U\|=\Theta(1)" xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo fence="false" stretchy="false">&#x02016;</mo><mi>U</mi><mo fence="false" stretchy="false">&#x02016;</mo><mo>&#x0003D;</mo><mi>&#x00398;</mi><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo stretchy="false">&#x00029;</mo></mrow></math></span></span>。把初始读出矩阵转置记为 <span class="math"><span class="katex-source" data-katex-tex="V_0\in\mathbb R^{n\times q}" data-katex-display="false"><math aria-label="V_0\in\mathbb R^{n\times q}" xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>V</mi><mn>0</mn></msub><mo>&#x02208;</mo><msup><mi mathvariant="double-struck">R</mi><mrow><mi>n</mi><mo>&#x000D7;</mo><mi>q</mi></mrow></msup></mrow></math></span></span>，类别数 <span class="math"><span class="katex-source" data-katex-tex="q" data-katex-display="false"><math aria-label="q" xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>q</mi></mrow></math></span></span> 固定。用两个比值分别衡量矩阵与输入相乘时，各项是互相抵消还是同向累加，</p>
 <div class="equation" data-copy-tex="R(U,x_0)=\frac{\|Ux_0\|}{\|U\|\|x_0\|}=\Theta(n^\alpha),\qquad
 S(V_0,\Delta x)=\frac{\|V_0^\top\Delta x\|}{\|V_0\|\|\Delta x\|}=\Theta(n^\omega)."><span class="katex-source" data-katex-tex="R(U,x_0)=\frac{\|Ux_0\|}{\|U\|\|x_0\|}=\Theta(n^\alpha),\qquad
 S(V_0,\Delta x)=\frac{\|V_0^\top\Delta x\|}{\|V_0\|\|\Delta x\|}=\Theta(n^\omega)." data-katex-display="true"><math aria-label="R(U,x_0)=\frac{\|Ux_0\|}{\|U\|\|x_0\|}=\Theta(n^\alpha),\qquad
 S(V_0,\Delta x)=\frac{\|V_0^\top\Delta x\|}{\|V_0\|\|\Delta x\|}=\Theta(n^\omega)." xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>R</mi><mo stretchy="false">&#x00028;</mo><mi>U</mi><mo>&#x0002C;</mo><msub><mi>x</mi><mn>0</mn></msub><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mfrac><mrow><mo fence="false" stretchy="false">&#x02016;</mo><mi>U</mi><msub><mi>x</mi><mn>0</mn></msub><mo fence="false" stretchy="false">&#x02016;</mo></mrow><mrow><mo fence="false" stretchy="false">&#x02016;</mo><mi>U</mi><mo fence="false" stretchy="false">&#x02016;</mo><mo fence="false" stretchy="false">&#x02016;</mo><msub><mi>x</mi><mn>0</mn></msub><mo fence="false" stretchy="false">&#x02016;</mo></mrow></mfrac><mo>&#x0003D;</mo><mi>&#x00398;</mi><mo stretchy="false">&#x00028;</mo><msup><mi>n</mi><mi>&#x003B1;</mi></msup><mo stretchy="false">&#x00029;</mo><mo>&#x0002C;</mo><mspace width="2em" /><mi>S</mi><mo stretchy="false">&#x00028;</mo><msub><mi>V</mi><mn>0</mn></msub><mo>&#x0002C;</mo><mi>&#x00394;</mi><mi>x</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mfrac><mrow><mo fence="false" stretchy="false">&#x02016;</mo><msubsup><mi>V</mi><mn>0</mn><mo>&#x022A4;</mo></msubsup><mi>&#x00394;</mi><mi>x</mi><mo fence="false" stretchy="false">&#x02016;</mo></mrow><mrow><mo fence="false" stretchy="false">&#x02016;</mo><msub><mi>V</mi><mn>0</mn></msub><mo fence="false" stretchy="false">&#x02016;</mo><mo fence="false" stretchy="false">&#x02016;</mo><mi>&#x00394;</mi><mi>x</mi><mo fence="false" stretchy="false">&#x02016;</mo></mrow></mfrac><mo>&#x0003D;</mo><mi>&#x00398;</mi><mo stretchy="false">&#x00028;</mo><msup><mi>n</mi><mi>&#x003C9;</mi></msup><mo stretchy="false">&#x00029;</mo><mo>&#x0002E;</mo></mrow></math></span></div><p>独立、中心化的随机项相加时，方差随 <span class="math"><span class="katex-source" data-katex-tex="n" data-katex-display="false"><math aria-label="n" xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>n</mi></mrow></math></span></span> 增长，RMS 随 <span class="math"><span class="katex-source" data-katex-tex="\sqrt n" data-katex-display="false"><math aria-label="\sqrt n" xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msqrt><mi>n</mi></msqrt></mrow></math></span></span> 增长，对应指数 <span class="math"><span class="katex-source" data-katex-tex="1/2" data-katex-display="false"><math aria-label="1/2" xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>1</mn><mo>&#x0002F;</mo><mn>2</mn></mrow></math></span></span>。另一个极端是单样本 SGD。若输出梯度为 <span class="math"><span class="katex-source" data-katex-tex="\delta" data-katex-display="false"><math aria-label="\delta" xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003B4;</mi></mrow></math></span></span>，更新与 <span class="math"><span class="katex-source" data-katex-tex="\delta x_0^\top" data-katex-display="false"><math aria-label="\delta x_0^\top" xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003B4;</mi><msubsup><mi>x</mi><mn>0</mn><mo>&#x022A4;</mo></msubsup></mrow></math></span></span> 成比例，作用在 <span class="math"><span class="katex-source" data-katex-tex="x_0" data-katex-display="false"><math aria-label="x_0" xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>x</mi><mn>0</mn></msub></mrow></math></span></span> 上就会出现 <span class="math"><span class="katex-source" data-katex-tex="\|x_0\|_2^2" data-katex-display="false"><math aria-label="\|x_0\|_2^2" xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo fence="false" stretchy="false">&#x02016;</mo><msub><mi>x</mi><mn>0</mn></msub><msubsup><mo fence="false" stretchy="false">&#x02016;</mo><mn>2</mn><mn>2</mn></msubsup></mrow></math></span></span>，此时 <span class="math"><span class="katex-source" data-katex-tex="R=n" data-katex-display="false"><math aria-label="R=n" xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>R</mi><mo>&#x0003D;</mo><mi>n</mi></mrow></math></span></span>，指数为 1。类似地，若 <span class="math"><span class="katex-source" data-katex-tex="V_0" data-katex-display="false"><math aria-label="V_0" xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>V</mi><mn>0</mn></msub></mrow></math></span></span> 的各列与 <span class="math"><span class="katex-source" data-katex-tex="\Delta x" data-katex-display="false"><math aria-label="\Delta x" xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x00394;</mi><mi>x</mi></mrow></math></span></span> 成比例，<span class="math"><span class="katex-source" data-katex-tex="S=n" data-katex-display="false"><math aria-label="S=n" xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>S</mi><mo>&#x0003D;</mo><mi>n</mi></mrow></math></span></span>。第一个比值含更新方向，第二个用的是固定的初始读出，两个假设可以分开选。</p>
 <blockquote class="cs-answer"><p><strong>Answer</strong>　<strong>随机求和对应 1/2，同向累加对应 1。</strong> 更新与输入的对齐和初始读出与特征变化的对齐不必相同。</p>
-</blockquote></div></details><h4 id="2怎样让权重更新和特征变化同时保持常数量级">（2）怎样让权重更新和特征变化同时保持常数量级？</h4>
-<details class="cs-reveal"><summary>查看实测与解答 · 1 张表</summary><div class="cs-evidence"><p>将 <span class="math"><span class="katex-source" data-katex-tex="R" data-katex-display="false"><math aria-label="R" xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>R</mi></mrow></math></span></span> 代入第一项，得到 <span class="math"><span class="katex-source" data-katex-tex="\|n^{-a}\Delta W x_0\|=\Theta(\eta n^{\alpha-a-c})" data-katex-display="false"><math aria-label="\|n^{-a}\Delta W x_0\|=\Theta(\eta n^{\alpha-a-c})" xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo fence="false" stretchy="false">&#x02016;</mo><msup><mi>n</mi><mrow><mo>&#x02212;</mo><mi>a</mi></mrow></msup><mi>&#x00394;</mi><mi>W</mi><msub><mi>x</mi><mn>0</mn></msub><mo fence="false" stretchy="false">&#x02016;</mo><mo>&#x0003D;</mo><mi>&#x00398;</mi><mo stretchy="false">&#x00028;</mo><mi>&#x003B7;</mi><msup><mi>n</mi><mrow><mi>&#x003B1;</mi><mo>&#x02212;</mo><mi>a</mi><mo>&#x02212;</mo><mi>c</mi></mrow></msup><mo stretchy="false">&#x00029;</mo></mrow></math></span></span>，故隐藏和读出都满足 <span class="math"><span class="katex-source" data-katex-tex="a+c=\alpha" data-katex-display="false"><math aria-label="a+c=\alpha" xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>a</mi><mo>&#x0002B;</mo><mi>c</mi><mo>&#x0003D;</mo><mi>&#x003B1;</mi></mrow></math></span></span>。对第二项，隐藏矩阵的两边都随宽度增长，高斯矩阵的算子范数界给出 <span class="math"><span class="katex-source" data-katex-tex="\|n^{-a}W_0\Delta x\|=O(n^{1/2-a-b})" data-katex-display="false"><math aria-label="\|n^{-a}W_0\Delta x\|=O(n^{1/2-a-b})" xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo fence="false" stretchy="false">&#x02016;</mo><msup><mi>n</mi><mrow><mo>&#x02212;</mo><mi>a</mi></mrow></msup><msub><mi>W</mi><mn>0</mn></msub><mi>&#x00394;</mi><mi>x</mi><mo fence="false" stretchy="false">&#x02016;</mo><mo>&#x0003D;</mo><mi>O</mi><mo stretchy="false">&#x00028;</mo><msup><mi>n</mi><mrow><mn>1</mn><mo>&#x0002F;</mo><mn>2</mn><mo>&#x02212;</mo><mi>a</mi><mo>&#x02212;</mo><mi>b</mi></mrow></msup><mo stretchy="false">&#x00029;</mo></mrow></math></span></span>，初始化条件已经够用。读出的输出维度固定，初始读出对特征变化的响应为 <span class="math"><span class="katex-source" data-katex-tex="\Theta(n^{\omega-a-b})" data-katex-display="false"><math aria-label="\Theta(n^{\omega-a-b})" xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x00398;</mi><mo stretchy="false">&#x00028;</mo><msup><mi>n</mi><mrow><mi>&#x003C9;</mi><mo>&#x02212;</mo><mi>a</mi><mo>&#x02212;</mo><mi>b</mi></mrow></msup><mo stretchy="false">&#x00029;</mo></mrow></math></span></span>，要它既不爆炸也不消失，就需 <span class="math"><span class="katex-source" data-katex-tex="a+b=\omega" data-katex-display="false"><math aria-label="a+b=\omega" xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>a</mi><mo>&#x0002B;</mo><mi>b</mi><mo>&#x0003D;</mo><mi>&#x003C9;</mi></mrow></math></span></span>。外部输入维度固定时，没有求和带来的宽度因子。</p>
+</blockquote><h4 id="2怎样让权重更新和特征变化同时保持常数量级">（2）怎样让权重更新和特征变化同时保持常数量级？</h4>
+<p>将 <span class="math"><span class="katex-source" data-katex-tex="R" data-katex-display="false"><math aria-label="R" xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>R</mi></mrow></math></span></span> 代入第一项，得到 <span class="math"><span class="katex-source" data-katex-tex="\|n^{-a}\Delta W x_0\|=\Theta(\eta n^{\alpha-a-c})" data-katex-display="false"><math aria-label="\|n^{-a}\Delta W x_0\|=\Theta(\eta n^{\alpha-a-c})" xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo fence="false" stretchy="false">&#x02016;</mo><msup><mi>n</mi><mrow><mo>&#x02212;</mo><mi>a</mi></mrow></msup><mi>&#x00394;</mi><mi>W</mi><msub><mi>x</mi><mn>0</mn></msub><mo fence="false" stretchy="false">&#x02016;</mo><mo>&#x0003D;</mo><mi>&#x00398;</mi><mo stretchy="false">&#x00028;</mo><mi>&#x003B7;</mi><msup><mi>n</mi><mrow><mi>&#x003B1;</mi><mo>&#x02212;</mo><mi>a</mi><mo>&#x02212;</mo><mi>c</mi></mrow></msup><mo stretchy="false">&#x00029;</mo></mrow></math></span></span>，故隐藏和读出都满足 <span class="math"><span class="katex-source" data-katex-tex="a+c=\alpha" data-katex-display="false"><math aria-label="a+c=\alpha" xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>a</mi><mo>&#x0002B;</mo><mi>c</mi><mo>&#x0003D;</mo><mi>&#x003B1;</mi></mrow></math></span></span>。对第二项，隐藏矩阵的两边都随宽度增长，高斯矩阵的算子范数界给出 <span class="math"><span class="katex-source" data-katex-tex="\|n^{-a}W_0\Delta x\|=O(n^{1/2-a-b})" data-katex-display="false"><math aria-label="\|n^{-a}W_0\Delta x\|=O(n^{1/2-a-b})" xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo fence="false" stretchy="false">&#x02016;</mo><msup><mi>n</mi><mrow><mo>&#x02212;</mo><mi>a</mi></mrow></msup><msub><mi>W</mi><mn>0</mn></msub><mi>&#x00394;</mi><mi>x</mi><mo fence="false" stretchy="false">&#x02016;</mo><mo>&#x0003D;</mo><mi>O</mi><mo stretchy="false">&#x00028;</mo><msup><mi>n</mi><mrow><mn>1</mn><mo>&#x0002F;</mo><mn>2</mn><mo>&#x02212;</mo><mi>a</mi><mo>&#x02212;</mo><mi>b</mi></mrow></msup><mo stretchy="false">&#x00029;</mo></mrow></math></span></span>，初始化条件已经够用。读出的输出维度固定，初始读出对特征变化的响应为 <span class="math"><span class="katex-source" data-katex-tex="\Theta(n^{\omega-a-b})" data-katex-display="false"><math aria-label="\Theta(n^{\omega-a-b})" xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x00398;</mi><mo stretchy="false">&#x00028;</mo><msup><mi>n</mi><mrow><mi>&#x003C9;</mi><mo>&#x02212;</mo><mi>a</mi><mo>&#x02212;</mo><mi>b</mi></mrow></msup><mo stretchy="false">&#x00029;</mo></mrow></math></span></span>，要它既不爆炸也不消失，就需 <span class="math"><span class="katex-source" data-katex-tex="a+b=\omega" data-katex-display="false"><math aria-label="a+b=\omega" xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>a</mi><mo>&#x0002B;</mo><mi>b</mi><mo>&#x0003D;</mo><mi>&#x003C9;</mi></mrow></math></span></span>。外部输入维度固定时，没有求和带来的宽度因子。</p>
 <p>取输入和隐藏层 <span class="math"><span class="katex-source" data-katex-tex="a=0" data-katex-display="false"><math aria-label="a=0" xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>a</mi><mo>&#x0003D;</mo><mn>0</mn></mrow></math></span></span>，读出层 <span class="math"><span class="katex-source" data-katex-tex="c=0" data-katex-display="false"><math aria-label="c=0" xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>c</mi><mo>&#x0003D;</mo><mn>0</mn></mrow></math></span></span>，就得到四种结果。</p>
 <div class="table-wrap"><div class="table-scroll" role="region" aria-label="数据表格"><table class="md-table">
 <thead>
@@ -2354,11 +2341,11 @@ S(V_0,\Delta x)=\frac{\|V_0^\top\Delta x\|}{\|V_0\|\|\Delta x\|}=\Theta(n^\omega
 </tbody>
 </table></div></div>
 <blockquote class="cs-answer"><p><strong>Answer</strong>　<strong>隐藏层需要 <span class="math"><span class="katex-source" data-katex-tex="a+b=1/2" data-katex-display="false"><math aria-label="a+b=1/2" xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>a</mi><mo>&#x0002B;</mo><mi>b</mi><mo>&#x0003D;</mo><mn>1</mn><mo>&#x0002F;</mo><mn>2</mn></mrow></math></span></span>，隐藏和读出的直接更新都需要 <span class="math"><span class="katex-source" data-katex-tex="a+c=\alpha" data-katex-display="false"><math aria-label="a+c=\alpha" xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>a</mi><mo>&#x0002B;</mo><mi>c</mi><mo>&#x0003D;</mo><mi>&#x003B1;</mi></mrow></math></span></span>。</strong> 初始读出对特征变化的响应还要求 <span class="math"><span class="katex-source" data-katex-tex="a+b=\omega" data-katex-display="false"><math aria-label="a+b=\omega" xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>a</mi><mo>&#x0002B;</mo><mi>b</mi><mo>&#x0003D;</mo><mi>&#x003C9;</mi></mrow></math></span></span>。固定输入维度的输入层取三个指数均为零。</p>
-</blockquote></div></details><span id="p40b" class="cs-anchor"></span>
+</blockquote><span id="p40b" class="cs-anchor"></span>
 <h3 id="p40b-哪一组倍率能恢复标准-μp"><strong>P4.0b</strong> 哪一组倍率能恢复标准 μP？</h3>
 <blockquote class="cs-question"><p><strong>Description</strong>　用相对宽度 <span class="math"><span class="katex-source" data-katex-tex="m=n/n_0" data-katex-display="false"><math aria-label="m=n/n_0" xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>m</mi><mo>&#x0003D;</mo><mi>n</mi><mo>&#x0002F;</mo><msub><mi>n</mi><mn>0</mn></msub></mrow></math></span></span> 写出四种组合的层间倍率，检查交互项的有界性，并指出哪一行恢复标准 μP。</p>
 </blockquote><h4 id="1改变两个对齐假设学习率和方差各怎样变">（1）改变两个对齐假设，学习率和方差各怎样变？</h4>
-<details class="cs-reveal"><summary>查看实测与解答 · 1 张表</summary><div class="cs-evidence"><p>设 m 为宽度相对参考宽度 n₀ 的倍数。隐藏权重方差始终为实际输入维度的倒数。表中读出方差以 1/n₀ 为单位，读出 LR 和输入层 LR 保持参考值。</p>
+<p>设 m 为宽度相对参考宽度 n₀ 的倍数。隐藏权重方差始终为实际输入维度的倒数。表中读出方差以 1/n₀ 为单位，读出 LR 和输入层 LR 保持参考值。</p>
 <div class="table-wrap"><div class="table-scroll" role="region" aria-label="数据表格"><table class="md-table">
 <thead>
 <tr>
@@ -2402,11 +2389,11 @@ S(V_0,\Delta x)=\frac{\|V_0^\top\Delta x\|}{\|V_0\|\|\Delta x\|}=\Theta(n^\omega
 </table></div></div>
 <p>若宽度增到四倍，更新完全对齐时隐藏层步长缩至四分之一，无对齐时只需缩至一半。</p>
 <blockquote class="cs-answer"><p><strong>Answer</strong>　<strong>两种对齐都取 1 时恢复标准 μP。</strong> 更新对齐决定隐藏 LR 和读出前向倍率，读出对齐还会改变原始读出方差。</p>
-</blockquote></div></details><h4 id="2仅凭初始化能保证交互项有界吗">（2）仅凭初始化能保证交互项有界吗？</h4>
-<details class="cs-reveal"><summary>查看解答</summary><div class="cs-evidence"><p>只要更新矩阵对特征变化的作用至多按 n 的 α 次幂增长，交互项中的宽度因子就是 n 的 α−a−c 次幂，等于 1。这个条件需要单独检查，不能从初始化推出。</p>
+</blockquote><h4 id="2仅凭初始化能保证交互项有界吗">（2）仅凭初始化能保证交互项有界吗？</h4>
+<p>只要更新矩阵对特征变化的作用至多按 n 的 α 次幂增长，交互项中的宽度因子就是 n 的 α−a−c 次幂，等于 1。这个条件需要单独检查，不能从初始化推出。</p>
 <p>这道推导不占用 GPU 训练次数。数据再多也不会改写上述条件推导，实验能检验的是哪种对齐更接近实际。若早期 <span class="math"><span class="katex-source" data-katex-tex="\alpha" data-katex-display="false"><math aria-label="\alpha" xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003B1;</mi></mrow></math></span></span> 接近 1 而 <span class="math"><span class="katex-source" data-katex-tex="\omega" data-katex-display="false"><math aria-label="\omega" xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003C9;</mi></mrow></math></span></span> 接近 1/2，第三行会比最后一行更贴近这两个统计量，但仍需实际训练才能判断它能否改善损失。</p>
 <blockquote class="cs-answer"><p><strong>Answer</strong>　<strong>不能，必须另设更新对特征变化的对齐上界。</strong> 当 <span class="math"><span class="katex-source" data-katex-tex="R(U,\Delta x)=O(n^\alpha)" data-katex-display="false"><math aria-label="R(U,\Delta x)=O(n^\alpha)" xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>R</mi><mo stretchy="false">&#x00028;</mo><mi>U</mi><mo>&#x0002C;</mo><mi>&#x00394;</mi><mi>x</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mi>O</mi><mo stretchy="false">&#x00028;</mo><msup><mi>n</mi><mi>&#x003B1;</mi></msup><mo stretchy="false">&#x00029;</mo></mrow></math></span></span> 时，交互项按 <span class="math"><span class="katex-source" data-katex-tex="n^{\alpha-a-c}" data-katex-display="false"><math aria-label="n^{\alpha-a-c}" xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mi>n</mi><mrow><mi>&#x003B1;</mi><mo>&#x02212;</mo><mi>a</mi><mo>&#x02212;</mo><mi>c</mi></mrow></msup></mrow></math></span></span> 缩放，指数为零。</p>
-</blockquote></div></details><h2 id="p41-五次更新能看出什么">P4.1 五次更新能看出什么</h2>
+</blockquote><h2 id="p41-五次更新能看出什么">P4.1 五次更新能看出什么</h2>
 <span id="p41" class="cs-anchor"></span>
 <p>P4.0 的推导针对固定的更新次数。先把训练限制在五步，就能用相同的数据比较跨度很大的宽度与深度。除了验证损失，还要直接检查推导所依赖的特征变化和对齐假设。</p>
 <p><a href="../a2-curves/index.html#p4">P4 各组训练与验证曲线</a> · <span class="cs-archive-ref" title="仅限本地归档，公开版提供实验步骤和汇总数据">固定输入诊断</span></p>
@@ -2416,12 +2403,12 @@ S(V_0,\Delta x)=\frac{\|V_0^\top\Delta x\|}{\|V_0\|\|\Delta x\|}=\Theta(n^\omega
 <h3 id="p41a-五步训练中哪种参数化更容易跨宽度沿用-lr"><strong>P4.1a</strong> 五步训练中，哪种参数化更容易跨宽度沿用 LR？</h3>
 <blockquote class="cs-question"><p><strong>Description</strong>　固定两层，用宽度 640、2560、5120 比较 Kaiming 和标准 μP。分别检查基础 LR 的迁移和调好 LR 后的验证损失。</p>
 </blockquote><h4 id="1原五点网格能否定位三档宽度的最优-lr">（1）原五点网格能否定位三档宽度的最优 LR？</h4>
-<details class="cs-reveal"><summary>查看解答</summary><div class="cs-evidence"><p>训练前预计 μP 更容易沿用 LR，但不预设调优后谁的损失更低。固定两层，宽度取 640、2560、5120。</p>
+<p>训练前预计 μP 更容易沿用 LR，但不预设调优后谁的损失更低。固定两层，宽度取 640、2560、5120。</p>
 <p>两种方案都把嵌入方差设为 1、隐藏矩阵方差设为 <span class="math"><span class="katex-source" data-katex-tex="1/k" data-katex-display="false"><math aria-label="1/k" xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>1</mn><mo>&#x0002F;</mo><mi>k</mi></mrow></math></span></span>、归一化增益设为 1。Kaiming 的读出方差为 <span class="math"><span class="katex-source" data-katex-tex="1/n" data-katex-display="false"><math aria-label="1/n" xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>1</mn><mo>&#x0002F;</mo><mi>n</mi></mrow></math></span></span>，所有参数用同一 LR。μP 的读出方差为 <span class="math"><span class="katex-source" data-katex-tex="1/512" data-katex-display="false"><math aria-label="1/512" xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>1</mn><mo>&#x0002F;</mo><mn>512</mn></mrow></math></span></span>，读出前向倍率与隐藏矩阵 LR 倍率均为 <span class="math"><span class="katex-source" data-katex-tex="512/n" data-katex-display="false"><math aria-label="512/n" xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>512</mn><mo>&#x0002F;</mo><mi>n</mi></mrow></math></span></span>，嵌入、归一化和读出继续使用基础 LR。</p>
 <p><strong>按题面建议先做 30 次。</strong> 三档宽度各有两种参数化，每种从 0.00025 到 0.004 按两倍间隔取五点。μP 的三档最佳值均为 0.002。Kaiming 在宽度 640 选 0.001，在后两档都选下界 0.00025，损失分别为 7.246 和 8.029。此时只能说步长要减小，无法判定两档最优值相等。于是只给触边的曲线向左补点，直到看到损失回升。</p>
 <blockquote class="cs-answer"><p><strong>Answer</strong>　<strong>μP 三档都选中 0.002，Kaiming 的两档大宽度却触及下界。</strong> 此时只能确认 Kaiming 需要更小的步长，不能认定 0.00025 就是两档共同的最优值。</p>
-</blockquote></div></details><h4 id="2补齐较低步长后哪种方案同时赢得迁移和损失">（2）补齐较低步长后，哪种方案同时赢得迁移和损失？</h4>
-<details class="cs-reveal"><summary>查看实测与解答 · 1 张图、1 张表</summary><div class="cs-evidence"><figure class="wk-thumb" id="fig-doc-16-cs-16"><div class="figure-media"><div class="figure-trigger" role="img" aria-label="三档宽度的完整学习率扫描、拟合最低点和最佳实测损失"><img src="../images/A2/supplement/p41_width_grid.png" width="2080" height="1248" loading="lazy" decoding="async" alt="三档宽度的完整学习率扫描、拟合最低点和最佳实测损失"></div><button type="button" class="figure-zoom" aria-label="放大：三档宽度的完整学习率扫描、拟合最低点和最佳实测损失" title="放大图形">↗</button></div><figcaption>三档宽度的完整学习率扫描、拟合最低点和最佳实测损失</figcaption></figure><p>上排展示每个实测点，下排将拟合位置、拟合损失和最佳实测损失分开。μP 的拟合 LR 只从 0.001632 降到 0.001545，在三档宽度上也都取得更低的五步损失。</p>
+</blockquote><h4 id="2补齐较低步长后哪种方案同时赢得迁移和损失">（2）补齐较低步长后，哪种方案同时赢得迁移和损失？</h4>
+<figure class="wk-thumb" id="fig-doc-16-cs-16"><div class="figure-media"><div class="figure-trigger" role="img" aria-label="三档宽度的完整学习率扫描、拟合最低点和最佳实测损失"><img src="../images/A2/supplement/p41_width_grid.png" width="2080" height="1248" loading="lazy" decoding="async" alt="三档宽度的完整学习率扫描、拟合最低点和最佳实测损失"></div><button type="button" class="figure-zoom" aria-label="放大：三档宽度的完整学习率扫描、拟合最低点和最佳实测损失" title="放大图形">↗</button></div><figcaption>三档宽度的完整学习率扫描、拟合最低点和最佳实测损失</figcaption></figure><p>上排展示每个实测点，下排将拟合位置、拟合损失和最佳实测损失分开。μP 的拟合 LR 只从 0.001632 降到 0.001545，在三档宽度上也都取得更低的五步损失。</p>
 <div class="table-wrap"><div class="table-scroll" role="region" aria-label="数据表格"><table class="md-table">
 <thead>
 <tr>
@@ -2458,37 +2445,37 @@ S(V_0,\Delta x)=\frac{\|V_0^\top\Delta x\|}{\|V_0\|\|\Delta x\|}=\Theta(n^\omega
 </table></div></div>
 <p><a href="../images/A2/md_figures/p41_sweep_width.png">原五点网格</a>的下界 0.00025 高估了 Kaiming 的代价。宽度 5120 的最低损失从 8.029 降到 7.198，与 μP 的差距缩小了 0.832。继续减半到 0.00003125，损失又升至 7.377。宽度 2560 也在低于最佳点的一档回升至 7.415。两档的最低实测点现在都有左右邻点，仍不能把五步优势外推到长训练。<a href="../data/A2/supplement/p41_width.csv" download="p41_width.csv">拟合和探针明细</a> · <a href="../data/A2/supplement/width-2560-kaiming-extra/result.json" download="result.json" title="下载实测摘要，省略原始运行记录">宽度 2560 的低 LR</a> · <a href="../data/A2/supplement/width-5120-kaiming-extra/result.json" download="result.json" title="下载实测摘要，省略原始运行记录">宽度 5120 的低 LR</a></p>
 <blockquote class="cs-answer"><p><strong>Answer</strong>　<strong>μP 仍然在两项比较中领先。</strong> 宽度从 640 增至 5120，Kaiming 的最佳采样 LR 从 0.001 降至 0.0000625，而 μP 可沿用 0.002。最宽一档的五步损失仍低 0.695。</p>
-</blockquote></div></details><span id="p41b" class="cs-anchor"></span>
+</blockquote><span id="p41b" class="cs-anchor"></span>
 <h3 id="p41b-固定输入下变宽后哪些特征和更新会放大"><strong>P4.1b</strong> 固定输入下，变宽后哪些特征和更新会放大？</h3>
 <blockquote class="cs-question"><p><strong>Description</strong>　在每组最佳采样 LR 下，固定输入，跟踪五次更新中的输出、末层特征和各类矩阵。更新对齐指数 α 按矩阵实际输入维度计算，ω 只看初始读出对特征变化的响应。两者分别更接近随机求和的 1/2，还是同向累加的 1？</p>
 </blockquote><h4 id="1同样调好-lr最宽模型的输出和特征是否一起放大">（1）同样调好 LR，最宽模型的输出和特征是否一起放大？</h4>
-<details class="cs-reveal"><summary>查看实测与解答 · 1 张图</summary><div class="cs-evidence"><figure class="wk-thumb" id="fig-doc-17-cs-17"><div class="figure-media"><div class="figure-trigger" role="img" aria-label="各宽度最佳采样点从初始到第五步的输出、移动与对齐"><img src="../images/A2/supplement/p41_width_probes.png" width="2080" height="1520" loading="lazy" decoding="async" alt="各宽度最佳采样点从初始到第五步的输出、移动与对齐"></div><button type="button" class="figure-zoom" aria-label="放大：各宽度最佳采样点从初始到第五步的输出、移动与对齐" title="放大图形">↗</button></div><figcaption>各宽度最佳采样点从初始到第五步的输出、移动与对齐</figcaption></figure><p>取每组最佳采样点，μP 在三档宽度的第 5 步 logit 均方根（RMS）依次为 1.399、1.122、1.099，Kaiming 为 1.252、1.077、1.087。原网格后两档 Kaiming 都用 0.00025，输出 RMS 分别为 1.160、1.288。补齐低 LR 后，原来随宽度增加的幅度差从 0.127 缩至约 0.011。只拿原网格的边界点作诊断，会夸大宽度的影响。</p>
+<figure class="wk-thumb" id="fig-doc-17-cs-17"><div class="figure-media"><div class="figure-trigger" role="img" aria-label="各宽度最佳采样点从初始到第五步的输出、移动与对齐"><img src="../images/A2/supplement/p41_width_probes.png" width="2080" height="1520" loading="lazy" decoding="async" alt="各宽度最佳采样点从初始到第五步的输出、移动与对齐"></div><button type="button" class="figure-zoom" aria-label="放大：各宽度最佳采样点从初始到第五步的输出、移动与对齐" title="放大图形">↗</button></div><figcaption>各宽度最佳采样点从初始到第五步的输出、移动与对齐</figcaption></figure><p>取每组最佳采样点，μP 在三档宽度的第 5 步 logit 均方根（RMS）依次为 1.399、1.122、1.099，Kaiming 为 1.252、1.077、1.087。原网格后两档 Kaiming 都用 0.00025，输出 RMS 分别为 1.160、1.288。补齐低 LR 后，原来随宽度增加的幅度差从 0.127 缩至约 0.011。只拿原网格的边界点作诊断，会夸大宽度的影响。</p>
 <p>最后归一化层的相对移动量取特征相对初始化的差值 RMS 除以初始 RMS。μP 从 0.997 降到 0.848，最宽两档接近。六组的初始读出与特征变化对齐指数 ω 均在 0.504 到 0.525 之间，更接近无对齐假设的 1/2。</p>
 <p>以宽度 5120 为例，第 5 步从第一块输入、第二块输入到末层归一化输出，μP 的相对移动量为 0.007、0.565、0.848，Kaiming 为 0.00025、0.272、0.551。两者的末层输出幅度接近，但 μP 的隐藏特征移动得更远。</p>
 <blockquote class="cs-answer"><p><strong>Answer</strong>　<strong>输出幅度接近，隐藏特征的移动量却不同。</strong> 宽度 5120 的末层相对移动量为 μP 0.848、Kaiming 0.551。仅比较输出 RMS 会错过这一差异。</p>
-</blockquote></div></details><h4 id="2更新方向和初始读出分别支持哪种对齐假设">（2）更新方向和初始读出分别支持哪种对齐假设？</h4>
-<details class="cs-reveal"><summary>查看实测与解答 · 1 张图</summary><div class="cs-evidence"><figure class="wk-thumb" id="fig-doc-18-cs-18"><div class="figure-media"><div class="figure-trigger" role="img" aria-label="两层网络的每个矩阵在五次更新中的对齐"><img src="../images/A2/md_figures/p41_layers.png" width="2040" height="2363" loading="lazy" decoding="async" alt="两层网络的每个矩阵在五次更新中的对齐"></div><button type="button" class="figure-zoom" aria-label="放大：两层网络的每个矩阵在五次更新中的对齐" title="放大图形">↗</button></div><figcaption>两层网络的每个矩阵在五次更新中的对齐</figcaption></figure><p>横轴为更新步。每个投影的上、下两行依次对应第一、第二个块，最下方是读出。Q、K、V、O 分别表示查询、键、值和注意力输出，Gate、Up、Down 是前馈网络的三个投影。颜色越深，实际更新与更新前输入越对齐。</p>
+</blockquote><h4 id="2更新方向和初始读出分别支持哪种对齐假设">（2）更新方向和初始读出分别支持哪种对齐假设？</h4>
+<figure class="wk-thumb" id="fig-doc-18-cs-18"><div class="figure-media"><div class="figure-trigger" role="img" aria-label="两层网络的每个矩阵在五次更新中的对齐"><img src="../images/A2/md_figures/p41_layers.png" width="2040" height="2363" loading="lazy" decoding="async" alt="两层网络的每个矩阵在五次更新中的对齐"></div><button type="button" class="figure-zoom" aria-label="放大：两层网络的每个矩阵在五次更新中的对齐" title="放大图形">↗</button></div><figcaption>两层网络的每个矩阵在五次更新中的对齐</figcaption></figure><p>横轴为更新步。每个投影的上、下两行依次对应第一、第二个块，最下方是读出。Q、K、V、O 分别表示查询、键、值和注意力输出，Gate、Up、Down 是前馈网络的三个投影。颜色越深，实际更新与更新前输入越对齐。</p>
 <p>六组末层归一化输出的 RMS 都在 0.994 到 1.000 之间。宽度从 640 增至 5120 时，μP 的查询矩阵更新对齐指数从 0.681 升到 0.744，注意力输出矩阵从 0.871 升到 0.895，读出从 0.907 升到 0.916。读出更新更接近完全对齐，而初始读出对特征变化的响应接近无对齐。不同矩阵无法用同一个极端假设准确描述。</p>
 <blockquote class="cs-answer"><p><strong>Answer</strong>　<strong>读出更新更接近完全对齐，初始读出与特征变化更接近无对齐。</strong> μP 读出更新 α 在 0.907 至 0.916 附近，而六组 ω 仅为 0.504 至 0.525。</p>
-</blockquote></div></details><h4 id="3网络越深每一类投影都会更对齐吗">（3）网络越深，每一类投影都会更对齐吗？</h4>
-<details class="cs-reveal"><summary>查看解答</summary><div class="cs-evidence"><p>第 5 步，宽度 640 的 μP 从第一块到第二块，Q 的 α 从 0.646 升至 0.715，O 从 0.838 升至 0.904。宽度 5120 时两块的 O 仍有差异（0.877、0.913）。但宽度 2560 的 Kaiming 中，第二块 Q 的 α 反而略低于第一块（0.704 对 0.707）。</p>
+</blockquote><h4 id="3网络越深每一类投影都会更对齐吗">（3）网络越深，每一类投影都会更对齐吗？</h4>
+<p>第 5 步，宽度 640 的 μP 从第一块到第二块，Q 的 α 从 0.646 升至 0.715，O 从 0.838 升至 0.904。宽度 5120 时两块的 O 仍有差异（0.877、0.913）。但宽度 2560 的 Kaiming 中，第二块 Q 的 α 反而略低于第一块（0.704 对 0.707）。</p>
 <p><a href="#p41b-extra">原五点网格的对齐及特征轨迹</a> · <span class="cs-archive-ref" title="仅限本地归档，公开版提供实验步骤和汇总数据">原网格逐矩阵记录</span> · <a href="../data/A2/supplement/width-2560-kaiming/result.json" download="result.json" title="下载实测摘要，省略原始运行记录">2560 最佳点</a> · <a href="../data/A2/supplement/width-5120-kaiming-extra/result.json" download="result.json" title="下载实测摘要，省略原始运行记录">5120 最佳点</a></p>
 <blockquote class="cs-answer"><p><strong>Answer</strong>　<strong>不能把越深越对齐当作通则。</strong> 同样两个块，注意力输出投影可以增强，查询投影也可能略微减弱。</p>
-</blockquote></div></details><span id="p41c" class="cs-anchor"></span>
+</blockquote><span id="p41c" class="cs-anchor"></span>
 <h3 id="p41c-调整残差倍率和块内-lr能让深网络更容易调参吗"><strong>P4.1c</strong> 调整残差倍率和块内 LR，能让深网络更容易调参吗？</h3>
 <blockquote class="cs-question"><p><strong>Description</strong>　网络增深后，每层的残差都会加到主干上。把层数从 2 增至 100 和 1000 时，缩小残差分支、同时调整块内 LR，能否让最优基础 LR 更稳定，或让损失更低？</p>
 </blockquote><h4 id="1原来的-21-次五步实验足以比较迁移能力吗">（1）原来的 21 次五步实验足以比较迁移能力吗？</h4>
-<details class="cs-reveal"><summary>查看解答</summary><div class="cs-evidence"><p>固定宽度 64，以两层为共同起点。相对深度 r=L/2。标准 μP 保持残差分支倍率为 1，Depth-μP 把分支和块内 LR 都乘以 1/√r，CompleteP 把分支乘以 1/r，块内 LR 保持不变。事前预计后两者更容易沿用 LR。</p>
+<p>固定宽度 64，以两层为共同起点。相对深度 r=L/2。标准 μP 保持残差分支倍率为 1，Depth-μP 把分支和块内 LR 都乘以 1/√r，CompleteP 把分支乘以 1/r，块内 LR 保持不变。事前预计后两者更容易沿用 LR。</p>
 <p>块内归一化也使用对应的 LR 倍率。三种方案的块内 Adam 稳定项分别为 <span class="math"><span class="katex-source" data-katex-tex="10^{-8}" data-katex-display="false"><math aria-label="10^{-8}" xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mn>10</mn><mrow><mo>&#x02212;</mo><mn>8</mn></mrow></msup></mrow></math></span></span>、<span class="math"><span class="katex-source" data-katex-tex="10^{-8}/\sqrt r" data-katex-display="false"><math aria-label="10^{-8}/\sqrt r" xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mn>10</mn><mrow><mo>&#x02212;</mo><mn>8</mn></mrow></msup><mo>&#x0002F;</mo><msqrt><mi>r</mi></msqrt></mrow></math></span></span>、<span class="math"><span class="katex-source" data-katex-tex="10^{-8}/r" data-katex-display="false"><math aria-label="10^{-8}/r" xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mn>10</mn><mrow><mo>&#x02212;</mo><mn>8</mn></mrow></msup><mo>&#x0002F;</mo><mi>r</mi></mrow></math></span></span>。嵌入、读出和最终归一化不随深度改变。只有分支计算使用 BF16 自动混合精度，参数、梯度、Adam 状态和残差加法保留 FP32。</p>
 <p>两层时三种规则完全重合，因此原先是 7 个独立配置各测 0.0005、0.001、0.002，合计 21 点，少于原题建议的约 25 点。</p>
 <blockquote class="cs-answer"><p><strong>Answer</strong>　<strong>不能，七组配置都在 0.002 的上界取到最低损失。</strong> 标准 μP 在两档深模型上暂时领先，但三个步长可能全部偏小。</p>
-</blockquote></div></details><h4 id="2若只剩五次训练先检查哪条边界">（2）若只剩五次训练，先检查哪条边界？</h4>
+</blockquote><h4 id="2若只剩五次训练先检查哪条边界">（2）若只剩五次训练，先检查哪条边界？</h4>
 <span id="five-more" class="cs-anchor"></span>
-<details class="cs-reveal"><summary>查看实测与解答 · 1 张图</summary><div class="cs-evidence"><p>原设计距课程建议的 166 次还有五个位置。下面做一个事后选点示例，只依据原网格的触边方向和模型尺寸选配置。给宽度 2560、5120 的 Kaiming 各把下界减半，另把三次留给最深的 1000 层，让三种规则同时把上界从 0.002 翻倍到 0.004。两种方向都只走一个相邻点，没有用扩展后的最低损失倒选 LR。</p>
+<p>原设计距课程建议的 166 次还有五个位置。下面做一个事后选点示例，只依据原网格的触边方向和模型尺寸选配置。给宽度 2560、5120 的 Kaiming 各把下界减半，另把三次留给最深的 1000 层，让三种规则同时把上界从 0.002 翻倍到 0.004。两种方向都只走一个相邻点，没有用扩展后的最低损失倒选 LR。</p>
 <figure class="wk-thumb" id="fig-doc-19-cs-19"><div class="figure-media"><div class="figure-trigger" role="img" aria-label="从原设计到增加五个边界点，再到全部测量。左图为两档 Kaiming，右图为千层三种方案"><img src="../images/A2/budget/boundary.png" width="2135" height="805" loading="lazy" decoding="async" alt="从原设计到增加五个边界点，再到全部测量。左图为两档 Kaiming，右图为千层三种方案"></div><button type="button" class="figure-zoom" aria-label="放大：从原设计到增加五个边界点，再到全部测量。左图为两档 Kaiming，右图为千层三种方案" title="放大图形">↗</button></div><figcaption>从原设计到增加五个边界点，再到全部测量。左图为两档 Kaiming，右图为千层三种方案</figcaption></figure><p>左图显示，两档 Kaiming 在更低的 LR 下都改善。宽度 5120 的损失先从 8.029 降至 7.481，全量继续降至 7.198。右图显示，千层标准 μP 原来以 8.044 领先 CompleteP 约 0.201。仅把上界翻倍，标准 μP、Depth-μP、CompleteP 就分别达到 7.761、7.749、7.733，CompleteP 反超约 0.028。 三条深度曲线都仍在下降，百层也尚未加点。<a href="../data/A2/budget/boundary.csv" download="boundary.csv">五个边界的逐项复算</a></p>
 <blockquote class="cs-answer"><p><strong>Answer</strong>　<strong>给两档 Kaiming 各减半一次 LR，再给三种千层方案各翻倍一次 LR，就能发现排序反转。</strong> 这五点足以推翻原来的千层排名，仍不足以定位最优步长。</p>
-</blockquote></div></details><h4 id="3扩到七个-lr-后哪种深度规则的实测损失最低">（3）扩到七个 LR 后，哪种深度规则的实测损失最低？</h4>
-<details class="cs-reveal"><summary>查看实测与解答 · 1 张图、1 张表</summary><div class="cs-evidence"><figure class="wk-thumb" id="fig-doc-20-cs-20"><div class="figure-media"><div class="figure-trigger" role="img" aria-label="从两层到千层，七点扫描和各组拟合及实测最低损失"><img src="../images/A2/supplement/p41_depth_grid.png" width="2080" height="1248" loading="lazy" decoding="async" alt="从两层到千层，七点扫描和各组拟合及实测最低损失"></div><button type="button" class="figure-zoom" aria-label="放大：从两层到千层，七点扫描和各组拟合及实测最低损失" title="放大图形">↗</button></div><figcaption>从两层到千层，七点扫描和各组拟合及实测最低损失</figcaption></figure><p>七个独立配置在 0.008 到 0.016 之间都继续改善，到 0.032 都回升。下表取各组第五步的验证损失，两层时三种规则共用同一个结果。</p>
+</blockquote><h4 id="3扩到七个-lr-后哪种深度规则的实测损失最低">（3）扩到七个 LR 后，哪种深度规则的实测损失最低？</h4>
+<figure class="wk-thumb" id="fig-doc-20-cs-20"><div class="figure-media"><div class="figure-trigger" role="img" aria-label="从两层到千层，七点扫描和各组拟合及实测最低损失"><img src="../images/A2/supplement/p41_depth_grid.png" width="2080" height="1248" loading="lazy" decoding="async" alt="从两层到千层，七点扫描和各组拟合及实测最低损失"></div><button type="button" class="figure-zoom" aria-label="放大：从两层到千层，七点扫描和各组拟合及实测最低损失" title="放大图形">↗</button></div><figcaption>从两层到千层，七点扫描和各组拟合及实测最低损失</figcaption></figure><p>七个独立配置在 0.008 到 0.016 之间都继续改善，到 0.032 都回升。下表取各组第五步的验证损失，两层时三种规则共用同一个结果。</p>
 <div class="table-wrap"><div class="table-scroll" role="region" aria-label="数据表格"><table class="md-table">
 <thead>
 <tr>
@@ -2569,21 +2556,21 @@ S(V_0,\Delta x)=\frac{\|V_0^\top\Delta x\|}{\|V_0\|\|\Delta x\|}=\Theta(n^\omega
 </table></div></div>
 <p>若只看<a href="../images/A2/md_figures/p41_sweep_depth.png">原网格</a>，所有组都在上界 0.002 取到最低损失，标准 μP 在两档深模型上都领先。继续增大步长后，100 层是 Depth-μP 最低，1000 层是 CompleteP 最低，分别比标准 μP 低 0.182 和 0.248。两种深度修正比原网格显示的更能利用较大的 LR。</p>
 <blockquote class="cs-answer"><p><strong>Answer</strong>　<strong>上界扩至 0.032 后，三种方案都能沿用 0.016，最低损失却由不同方案取得。</strong> 100 层以 Depth-μP 的 6.844 最低，1000 层以 CompleteP 的 6.773 最低。</p>
-</blockquote></div></details><h4 id="4连续拟合能否给出相同的排序">（4）连续拟合能否给出相同的排序？</h4>
-<details class="cs-reveal"><summary>查看解答</summary><div class="cs-evidence"><p>从<a href="../data/A2/supplement/p41_depth.csv" download="p41_depth.csv">局部拟合</a>看，标准 μP 的 LR 跨深度变化最小，事前对两种修正迁移更稳的预测没有得到支持。千层时 Depth-μP 与 CompleteP 的拟合最低损失分别为 6.766 和 6.768，与采样点排序相反。两条曲线都只有三个邻点参与拟合，未在连续最低点复测，不能据此给二者排出稳定的优劣。100 层额外搜索原定只在 0.032 比 0.016 低至少 0.01 时再测 0.064，此条件未触发。0.01 仅用于限制实验预算。</p>
+</blockquote><h4 id="4连续拟合能否给出相同的排序">（4）连续拟合能否给出相同的排序？</h4>
+<p>从<a href="../data/A2/supplement/p41_depth.csv" download="p41_depth.csv">局部拟合</a>看，标准 μP 的 LR 跨深度变化最小，事前对两种修正迁移更稳的预测没有得到支持。千层时 Depth-μP 与 CompleteP 的拟合最低损失分别为 6.766 和 6.768，与采样点排序相反。两条曲线都只有三个邻点参与拟合，未在连续最低点复测，不能据此给二者排出稳定的优劣。100 层额外搜索原定只在 0.032 比 0.016 低至少 0.01 时再测 0.064，此条件未触发。0.01 仅用于限制实验预算。</p>
 <blockquote class="cs-answer"><p><strong>Answer</strong>　<strong>拟合与采样的千层排序并不一致。</strong> 标准 μP 的拟合 LR 跨深度移动最小。两种修正的拟合最低损失只差 0.002，不能据此推断稳定优劣。</p>
-</blockquote></div></details><span id="p41d" class="cs-anchor"></span>
+</blockquote><span id="p41d" class="cs-anchor"></span>
 <h3 id="p41d-归一化后的幅度相近能证明残差流稳定吗"><strong>P4.1d</strong> 归一化后的幅度相近，能证明残差流稳定吗？</h3>
 <blockquote class="cs-question"><p><strong>Description</strong>　在各组最佳采样 LR 下，比较两层、百层和千层的归一化前残差、未缩放分支、归一化特征移动与读出对齐。深度修正是否在控制幅度的同时保留特征学习？</p>
 </blockquote><h4 id="1末层输出相近时归一化前的残差可能差多远">（1）末层输出相近时，归一化前的残差可能差多远？</h4>
-<details class="cs-reveal"><summary>查看实测与解答 · 1 张图</summary><div class="cs-evidence"><figure class="wk-thumb" id="fig-doc-21-cs-21"><div class="figure-media"><div class="figure-trigger" role="img" aria-label="在最佳采样学习率 0.016 下，各深度的输出、末层移动、读出对齐和归一化前残差"><img src="../images/A2/supplement/p41_depth_probes.png" width="2080" height="1920" loading="lazy" decoding="async" alt="在最佳采样学习率 0.016 下，各深度的输出、末层移动、读出对齐和归一化前残差"></div><button type="button" class="figure-zoom" aria-label="放大：在最佳采样学习率 0.016 下，各深度的输出、末层移动、读出对齐和归一化前残差" title="放大图形">↗</button></div><figcaption>在最佳采样学习率 0.016 下，各深度的输出、末层移动、读出对齐和归一化前残差</figcaption></figure><p>在 1000 层、LR 0.016 时，标准 μP、Depth-μP、CompleteP 的第 5 步 logit RMS 分别为 1.795、1.656、1.557。末层相对移动量分别为 1.124、1.169、1.225，三组 ω 都接近 0.5。两种修正都让末层发生了与初始特征同量级的变化。</p>
+<figure class="wk-thumb" id="fig-doc-21-cs-21"><div class="figure-media"><div class="figure-trigger" role="img" aria-label="在最佳采样学习率 0.016 下，各深度的输出、末层移动、读出对齐和归一化前残差"><img src="../images/A2/supplement/p41_depth_probes.png" width="2080" height="1920" loading="lazy" decoding="async" alt="在最佳采样学习率 0.016 下，各深度的输出、末层移动、读出对齐和归一化前残差"></div><button type="button" class="figure-zoom" aria-label="放大：在最佳采样学习率 0.016 下，各深度的输出、末层移动、读出对齐和归一化前残差" title="放大图形">↗</button></div><figcaption>在最佳采样学习率 0.016 下，各深度的输出、末层移动、读出对齐和归一化前残差</figcaption></figure><p>在 1000 层、LR 0.016 时，标准 μP、Depth-μP、CompleteP 的第 5 步 logit RMS 分别为 1.795、1.656、1.557。末层相对移动量分别为 1.124、1.169、1.225，三组 ω 都接近 0.5。两种修正都让末层发生了与初始特征同量级的变化。</p>
 <p>从 100 层到 1000 层，标准 μP 的末层归一化前 RMS 从 622.6 增至 5268.9，归一化后却从 0.972 变为 0.967。千层时，Depth-μP 和 CompleteP 的归一化前 RMS 分别只有 5.049 和 5.764。此时三组末块未缩放的注意力分支 RMS 分别为 2.766、0.863、2.267。标准 μP 与 CompleteP 在单个未缩放分支上的幅度接近，累积后的残差却相差约 914 倍。</p>
 <blockquote class="cs-answer"><p><strong>Answer</strong>　<strong>相近的归一化输出会掩盖显著的残差增长。</strong> 千层标准 μP 的归一化前 RMS 达到 5268.9，两种深度修正只有 5.049 和 5.764。</p>
-</blockquote></div></details><h4 id="2残差缩小后中部和末层特征还能移动吗">（2）残差缩小后，中部和末层特征还能移动吗？</h4>
-<details class="cs-reveal"><summary>查看实测与解答 · 1 张图</summary><div class="cs-evidence"><figure class="wk-thumb" id="fig-doc-22-cs-22"><div class="figure-media"><div class="figure-trigger" role="img" aria-label="末块未缩放的注意力和前馈分支 RMS，以及中间块输入的相对移动量"><img src="../images/A2/supplement/p41_depth_branch.png" width="2080" height="1520" loading="lazy" decoding="async" alt="末块未缩放的注意力和前馈分支 RMS，以及中间块输入的相对移动量"></div><button type="button" class="figure-zoom" aria-label="放大：末块未缩放的注意力和前馈分支 RMS，以及中间块输入的相对移动量" title="放大图形">↗</button></div><figcaption>末块未缩放的注意力和前馈分支 RMS，以及中间块输入的相对移动量</figcaption></figure><p>千层中部的相对移动量依次为 1.260、0.810 和 0.795。两种修正都减小了中部移动，末层移动却略大于标准 μP，五步损失也更低。回看 <a href="../images/A2/md_figures/p41_probe_depth.png">LR 0.002 的原始诊断</a>，三种方案的末层移动量分别为 1.257、0.797、0.577，CompleteP 还不到标准 μP 的一半。换到调优后的步长，这个差距就消失了。判断深度修正是否抑制学习，需要先检查所用步长是否合适。五步内的残差控制和损失优势仍不能保证长期效果。</p>
+</blockquote><h4 id="2残差缩小后中部和末层特征还能移动吗">（2）残差缩小后，中部和末层特征还能移动吗？</h4>
+<figure class="wk-thumb" id="fig-doc-22-cs-22"><div class="figure-media"><div class="figure-trigger" role="img" aria-label="末块未缩放的注意力和前馈分支 RMS，以及中间块输入的相对移动量"><img src="../images/A2/supplement/p41_depth_branch.png" width="2080" height="1520" loading="lazy" decoding="async" alt="末块未缩放的注意力和前馈分支 RMS，以及中间块输入的相对移动量"></div><button type="button" class="figure-zoom" aria-label="放大：末块未缩放的注意力和前馈分支 RMS，以及中间块输入的相对移动量" title="放大图形">↗</button></div><figcaption>末块未缩放的注意力和前馈分支 RMS，以及中间块输入的相对移动量</figcaption></figure><p>千层中部的相对移动量依次为 1.260、0.810 和 0.795。两种修正都减小了中部移动，末层移动却略大于标准 μP，五步损失也更低。回看 <a href="../images/A2/md_figures/p41_probe_depth.png">LR 0.002 的原始诊断</a>，三种方案的末层移动量分别为 1.257、0.797、0.577，CompleteP 还不到标准 μP 的一半。换到调优后的步长，这个差距就消失了。判断深度修正是否抑制学习，需要先检查所用步长是否合适。五步内的残差控制和损失优势仍不能保证长期效果。</p>
 <p><a href="../images/A2/md_figures/p41_steps_depth.png">原 LR 0.002 的逐步轨迹</a> · <a href="../images/A2/md_figures/p41_residual.png">原残差和分支曲线</a> · <span class="cs-archive-ref" title="仅限本地归档，公开版提供实验步骤和汇总数据">扩展网格与诊断复算</span></p>
 <blockquote class="cs-answer"><p><strong>Answer</strong>　<strong>两种深度修正减小了中部移动，但保留了末层变化。</strong> LR 0.016 下末层相对移动量均超过 1，五步损失也更低。这个结论依赖步长和训练长度。</p>
-</blockquote></div></details><h2 id="p42-训练更久后还能沿用学习率吗">P4.2 训练更久后还能沿用学习率吗</h2>
+</blockquote><h2 id="p42-训练更久后还能沿用学习率吗">P4.2 训练更久后还能沿用学习率吗</h2>
 <span id="p42" class="cs-anchor"></span>
 <p>五步实验放大了初始化附近的差异。把训练延长到 153.6M 个 token，并恢复常用配方后，模型会经历预热、衰减和梯度裁剪。此时再检验两个问题，参考 LR 能否直接沿用，早期的对齐模式能否持续到训练结束。</p>
 <p>每组更新 2344 次，最后一批 48 条序列。恢复默认预热、WD 和梯度裁剪。宽度 512、深度 8 的参考曲线来自 P1a，直接迁移取其最佳采样 LR 0.003。长训练的拟合使用各组全部网格点，排除单独的预测点，二次曲线最低点限制在网格内，非凸时取最佳采样点。</p>
@@ -2592,7 +2579,7 @@ S(V_0,\Delta x)=\frac{\|V_0^\top\Delta x\|}{\|V_0\|\|\Delta x\|}=\Theta(n^\omega
 <h3 id="p42a-参考-lr-迁移后两种对齐会一起增强吗"><strong>P4.2a</strong> 参考 LR 迁移后，两种对齐会一起增强吗？</h3>
 <blockquote class="cs-question"><p><strong>Description</strong>　把宽度 512 的参考 LR 0.003 用到 128、256。比较基线与 μP 的实际分层步长，并跟踪前五步到训练结束时的更新对齐、当前读出和初始读出对齐。</p>
 </blockquote><h4 id="1固定基础-lr-后各层真正使用的步长相同吗">（1）固定基础 LR 后，各层真正使用的步长相同吗？</h4>
-<details class="cs-reveal"><summary>查看实测与解答 · 1 张表</summary><div class="cs-evidence"><p>事前预计 μP 比课程基线更适合直接迁移到宽度 128、256。这里的基线采用课程长训练的初始化，和五步测试中的 Kaiming 有区别。</p>
+<p>事前预计 μP 比课程基线更适合直接迁移到宽度 128、256。这里的基线采用课程长训练的初始化，和五步测试中的 Kaiming 有区别。</p>
 <p>两种方案在参考宽度 512 处一致。设宽度为 <span class="math"><span class="katex-source" data-katex-tex="n" data-katex-display="false"><math aria-label="n" xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>n</mi></mrow></math></span></span>，<span class="math"><span class="katex-source" data-katex-tex="m=n/512" data-katex-display="false"><math aria-label="m=n/512" xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>m</mi><mo>&#x0003D;</mo><mi>n</mi><mo>&#x0002F;</mo><mn>512</mn></mrow></math></span></span>，<span class="math"><span class="katex-source" data-katex-tex="G" data-katex-display="false"><math aria-label="G" xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>G</mi></mrow></math></span></span> 为同一组截断标准高斯样本。下表说明为什么把基础 LR 固定为 0.003 后，隐藏层的实际峰值 LR 仍可能不同。</p>
 <div class="table-wrap"><div class="table-scroll" role="region" aria-label="数据表格"><table class="md-table">
 <thead>
@@ -2626,21 +2613,21 @@ S(V_0,\Delta x)=\frac{\|V_0^\top\Delta x\|}{\|V_0\|\|\Delta x\|}=\Theta(n^\omega
 </tbody>
 </table></div></div>
 <blockquote class="cs-answer"><p><strong>Answer</strong>　<strong>只有参考宽度处两套设置相同。</strong> 基础 LR 为 0.003 时，μP 在宽度 128 和 256 的隐藏矩阵峰值分别为 0.012 和 0.006，基线始终为 0.003。</p>
-</blockquote></div></details><h4 id="2当前读出与初始读出对特征的响应怎样变化">（2）当前读出与初始读出对特征的响应怎样变化？</h4>
-<details class="cs-reveal"><summary>查看实测与解答 · 1 张图</summary><div class="cs-evidence"><figure class="wk-thumb" id="fig-doc-23-cs-23"><div class="figure-media"><div class="figure-trigger" role="img" aria-label="固定学习率下当前读出对齐与初始读出对特征变化的对齐"><img src="../images/A2/md_figures/p42_alignment.png" width="2087" height="1307" loading="lazy" decoding="async" alt="固定学习率下当前读出对齐与初始读出对特征变化的对齐"></div><button type="button" class="figure-zoom" aria-label="放大：固定学习率下当前读出对齐与初始读出对特征变化的对齐" title="放大图形">↗</button></div><figcaption>固定学习率下当前读出对齐与初始读出对特征变化的对齐</figcaption></figure><p>LR 0.003 下，宽度 128、256、1024 的六组当前读出对齐指数在第 5 步为 0.485 到 0.507，到末步升至 0.639 到 0.682。同期初始读出与特征变化的 ω 从 0.498 到 0.501 的范围变为 0.499 到 0.503。宽度 512 的课程参考点在末步分别为 0.666 和 0.501。变化为零时 ω 无定义，图中不补零。</p>
+</blockquote><h4 id="2当前读出与初始读出对特征的响应怎样变化">（2）当前读出与初始读出对特征的响应怎样变化？</h4>
+<figure class="wk-thumb" id="fig-doc-23-cs-23"><div class="figure-media"><div class="figure-trigger" role="img" aria-label="固定学习率下当前读出对齐与初始读出对特征变化的对齐"><img src="../images/A2/md_figures/p42_alignment.png" width="2087" height="1307" loading="lazy" decoding="async" alt="固定学习率下当前读出对齐与初始读出对特征变化的对齐"></div><button type="button" class="figure-zoom" aria-label="放大：固定学习率下当前读出对齐与初始读出对特征变化的对齐" title="放大图形">↗</button></div><figcaption>固定学习率下当前读出对齐与初始读出对特征变化的对齐</figcaption></figure><p>LR 0.003 下，宽度 128、256、1024 的六组当前读出对齐指数在第 5 步为 0.485 到 0.507，到末步升至 0.639 到 0.682。同期初始读出与特征变化的 ω 从 0.498 到 0.501 的范围变为 0.499 到 0.503。宽度 512 的课程参考点在末步分别为 0.666 和 0.501。变化为零时 ω 无定义，图中不补零。</p>
 <blockquote class="cs-answer"><p><strong>Answer</strong>　<strong>当前读出与特征的对齐逐渐增强，初始读出与特征变化的 ω 仍接近 1/2。</strong> 两项统计量使用不同的权重和输入，因此可以同时出现。</p>
-</blockquote></div></details><h4 id="3只看第五步和末步会漏掉更新对齐的什么变化">（3）只看第五步和末步，会漏掉更新对齐的什么变化？</h4>
-<details class="cs-reveal"><summary>查看实测与解答 · 3 张图</summary><div class="cs-evidence"><figure class="wk-thumb" id="fig-doc-24-cs-24"><div class="figure-media"><div class="figure-trigger" role="img" aria-label="各宽度和矩阵类型在已记录步骤上的更新对齐"><img src="../images/A2/md_figures/p42_alpha.png" width="2467" height="1427" loading="lazy" decoding="async" alt="各宽度和矩阵类型在已记录步骤上的更新对齐"></div><button type="button" class="figure-zoom" aria-label="放大：各宽度和矩阵类型在已记录步骤上的更新对齐" title="放大图形">↗</button></div><figcaption>各宽度和矩阵类型在已记录步骤上的更新对齐</figcaption></figure><p>图中每格为同类矩阵在有效层上的 α 中位数。首次更新没有有效值，N/A 不计作零。</p>
+</blockquote><h4 id="3只看第五步和末步会漏掉更新对齐的什么变化">（3）只看第五步和末步，会漏掉更新对齐的什么变化？</h4>
+<figure class="wk-thumb" id="fig-doc-24-cs-24"><div class="figure-media"><div class="figure-trigger" role="img" aria-label="各宽度和矩阵类型在已记录步骤上的更新对齐"><img src="../images/A2/md_figures/p42_alpha.png" width="2467" height="1427" loading="lazy" decoding="async" alt="各宽度和矩阵类型在已记录步骤上的更新对齐"></div><button type="button" class="figure-zoom" aria-label="放大：各宽度和矩阵类型在已记录步骤上的更新对齐" title="放大图形">↗</button></div><figcaption>各宽度和矩阵类型在已记录步骤上的更新对齐</figcaption></figure><p>图中每格为同类矩阵在有效层上的 α 中位数。首次更新没有有效值，N/A 不计作零。</p>
 <p>以宽度 1024 的 μP 为例，第 5 步查询、注意力输出、前馈下投影和读出的 α 分别为 0.919、0.928、0.883、0.958，末步降至 0.651、0.630、0.548、0.647。早期更接近完全对齐，末期多数落在两种极端之间。宽度 128 和 256 也出现下降。</p>
 <p>下图补上<span class="cs-archive-ref" title="仅限本地归档，公开版提供实验步骤和汇总数据">课程参考实验</span>的 29 个检查点。每一列代表一个检查点，列间距不代表训练时长。每种投影从上到下为第 1 至 8 个块，最后一行为读出。第一步实际更新为零，α 无定义。</p>
 <figure class="wk-thumb" id="fig-doc-25-cs-25"><div class="figure-media"><div class="figure-trigger" role="img" aria-label="宽度 512 的八个块和读出在 29 个检查点上的更新对齐"><img src="../images/A2/md_figures/p42_reference_layers.png" width="2040" height="867" loading="lazy" decoding="async" alt="宽度 512 的八个块和读出在 29 个检查点上的更新对齐"></div><button type="button" class="figure-zoom" aria-label="放大：宽度 512 的八个块和读出在 29 个检查点上的更新对齐" title="放大图形">↗</button></div><figcaption>宽度 512 的八个块和读出在 29 个检查点上的更新对齐</figcaption></figure><p>宽度 512 的读出 α 从第 5 步的 0.951 升至第 10 步的 0.975，再降至第 104 步的 0.765 和末步的 0.630。不同矩阵减弱的速度不同。第 104 步，注意力输出和前馈下投影的跨层中位数分别为 0.785 和 0.690，到末步分别为 0.629 和 0.546。</p>
 <figure class="wk-thumb" id="fig-doc-26-cs-26"><div class="figure-media"><div class="figure-trigger" role="img" aria-label="基线和 μP 在宽度 128、256 及留出宽度 1024 上的逐矩阵更新对齐"><img src="../images/A2/md_figures/p42_layers.png" width="2040" height="2363" loading="lazy" decoding="async" alt="基线和 μP 在宽度 128、256 及留出宽度 1024 上的逐矩阵更新对齐"></div><button type="button" class="figure-zoom" aria-label="放大：基线和 μP 在宽度 128、256 及留出宽度 1024 上的逐矩阵更新对齐" title="放大图形">↗</button></div><figcaption>基线和 μP 在宽度 128、256 及留出宽度 1024 上的逐矩阵更新对齐</figcaption></figure><p>在另外六组<span class="cs-archive-ref" title="仅限本地归档，公开版提供实验步骤和汇总数据">长训练记录</span>中，读出 α 的采样峰值都出现在第 8 至 17 步，介于 0.969 和 0.983 之间，到末步仅为 0.599 至 0.647。早期读出更新接近完全对齐，后期明显减弱。同期 ω 一直接近 1/2。两者能同时成立，因为更新后的权重变化可以适应输入，初始读出本身却固定不变。峰值指已记录检查点中的最大值，无法据此精确定位相邻检查点间的峰值。<span class="cs-archive-ref" title="仅限本地归档，公开版提供实验步骤和汇总数据">图表复算脚本</span></p>
 <blockquote class="cs-answer"><p><strong>Answer</strong>　<strong>第五步之后还有一次短暂增强，随后对齐才减弱。</strong> 六组读出 α 的采样峰值出现在第 8 至 17 步。检查点之间的确切峰值未知。</p>
-</blockquote></div></details><span id="p42b" class="cs-anchor"></span>
+</blockquote><span id="p42b" class="cs-anchor"></span>
 <h3 id="p42b-直接迁移更准确的方案调优后也一定更好吗"><strong>P4.2b</strong> 直接迁移更准确的方案，调优后也一定更好吗？</h3>
 <blockquote class="cs-question"><p><strong>Description</strong>　在宽度 128、256 上，先比较 LR 0.003 与各自网格最佳值的损失差，再比较各自调优后的最低损失。结果和五步测试是否一致？</p>
 </blockquote><h4 id="1哪种方案能直接沿用宽度-512-的-lr">（1）哪种方案能直接沿用宽度 512 的 LR？</h4>
-<details class="cs-reveal"><summary>查看实测与解答 · 1 张图、1 张表</summary><div class="cs-evidence"><figure class="wk-thumb" id="fig-doc-27-cs-27"><div class="figure-media"><div class="figure-trigger" role="img" aria-label="不同宽度下直接迁移与重新调参的结果"><img src="../images/A2/md_figures/p42_width.png" width="2527" height="767" loading="lazy" decoding="async" alt="不同宽度下直接迁移与重新调参的结果"></div><button type="button" class="figure-zoom" aria-label="放大：不同宽度下直接迁移与重新调参的结果" title="放大图形">↗</button></div><figcaption>不同宽度下直接迁移与重新调参的结果</figcaption></figure><div class="table-wrap"><div class="table-scroll" role="region" aria-label="数据表格"><table class="md-table">
+<figure class="wk-thumb" id="fig-doc-27-cs-27"><div class="figure-media"><div class="figure-trigger" role="img" aria-label="不同宽度下直接迁移与重新调参的结果"><img src="../images/A2/md_figures/p42_width.png" width="2527" height="767" loading="lazy" decoding="async" alt="不同宽度下直接迁移与重新调参的结果"></div><button type="button" class="figure-zoom" aria-label="放大：不同宽度下直接迁移与重新调参的结果" title="放大图形">↗</button></div><figcaption>不同宽度下直接迁移与重新调参的结果</figcaption></figure><div class="table-wrap"><div class="table-scroll" role="region" aria-label="数据表格"><table class="md-table">
 <thead>
 <tr>
 <th align="right">宽度</th>
@@ -2696,15 +2683,15 @@ S(V_0,\Delta x)=\frac{\|V_0^\top\Delta x\|}{\|V_0\|\|\Delta x\|}=\Theta(n^\omega
 </table></div></div>
 <p>看同一行中直接迁移与最佳采样的差值。宽度 128 的基线从 0.003 调到 0.006 后改善了约 0.068，μP 则无需换点。</p>
 <blockquote class="cs-answer"><p><strong>Answer</strong>　<strong>μP 在两档窄模型上直接使用 0.003 都达到自身网格最低值。</strong> 这说明它容易迁移，不能据此推断它的绝对损失一定更低。</p>
-</blockquote></div></details><h4 id="2分别调好步长五步测试的赢家还能领先吗">（2）分别调好步长，五步测试的赢家还能领先吗？</h4>
-<details class="cs-reveal"><summary>查看解答</summary><div class="cs-evidence"><p><a href="../images/A2/md_figures/p42_sweep_width.png">长程宽度扫描的原始网格</a></p>
+</blockquote><h4 id="2分别调好步长五步测试的赢家还能领先吗">（2）分别调好步长，五步测试的赢家还能领先吗？</h4>
+<p><a href="../images/A2/md_figures/p42_sweep_width.png">长程宽度扫描的原始网格</a></p>
 <p>宽度 128 时直接迁移用 μP 比基线低 0.067，重新调参后却是基线低 0.001。宽度 256 时 μP 仍在自身最佳采样点，损失也高于调优后的基线。</p>
 <blockquote class="cs-answer"><p><strong>Answer</strong>　<strong>长训练中，两档窄模型都是基线调优后略好。</strong> 五步测试中 μP 同时赢得迁移和调优，长训练只保留了迁移上的优势。</p>
-</blockquote></div></details><span id="p42c" class="cs-anchor"></span>
+</blockquote><span id="p42c" class="cs-anchor"></span>
 <h3 id="p42c-预测宽度-1024-的-lr-比直接迁移更好吗"><strong>P4.2c</strong> 预测宽度 1024 的 LR 比直接迁移更好吗？</h3>
 <blockquote class="cs-question"><p><strong>Description</strong>　暂时不看宽度 1024 的结果，用 128、256 和 512 的拟合最优 LR 分别预测两种方案的下一档步长。与直接使用 0.003 相比，额外拟合宽度规律能节省多少损失？</p>
 </blockquote><h4 id="1相对独立的五点网格两条预测各排在哪里">（1）相对独立的五点网格，两条预测各排在哪里？</h4>
-<details class="cs-reveal"><summary>查看实测与解答 · 1 张图、1 张表</summary><div class="cs-evidence"><figure class="wk-thumb" id="fig-doc-28-cs-28"><div class="figure-media"><div class="figure-trigger" role="img" aria-label="留出宽度的预测、直接迁移与本地扫描"><img src="../images/A2/md_figures/p42_holdout.png" width="2047" height="727" loading="lazy" decoding="async" alt="留出宽度的预测、直接迁移与本地扫描"></div><button type="button" class="figure-zoom" aria-label="放大：留出宽度的预测、直接迁移与本地扫描" title="放大图形">↗</button></div><figcaption>留出宽度的预测、直接迁移与本地扫描</figcaption></figure><p>三档来源宽度的幂律指数为 −0.830 和 −0.298。<span class="cs-archive-ref" title="仅限本地归档，公开版提供实验步骤和汇总数据">事前冻结的预测</span>及实测如下。差值相对五点网格最佳，预测点单列。</p>
+<figure class="wk-thumb" id="fig-doc-28-cs-28"><div class="figure-media"><div class="figure-trigger" role="img" aria-label="留出宽度的预测、直接迁移与本地扫描"><img src="../images/A2/md_figures/p42_holdout.png" width="2047" height="727" loading="lazy" decoding="async" alt="留出宽度的预测、直接迁移与本地扫描"></div><button type="button" class="figure-zoom" aria-label="放大：留出宽度的预测、直接迁移与本地扫描" title="放大图形">↗</button></div><figcaption>留出宽度的预测、直接迁移与本地扫描</figcaption></figure><p>三档来源宽度的幂律指数为 −0.830 和 −0.298。<span class="cs-archive-ref" title="仅限本地归档，公开版提供实验步骤和汇总数据">事前冻结的预测</span>及实测如下。差值相对五点网格最佳，预测点单列。</p>
 <div class="table-wrap"><div class="table-scroll" role="region" aria-label="数据表格"><table class="md-table">
 <thead>
 <tr>
@@ -2743,8 +2730,8 @@ S(V_0,\Delta x)=\frac{\|V_0^\top\Delta x\|}{\|V_0\|\|\Delta x\|}=\Theta(n^\omega
 </table></div></div>
 <p>基线拟合触及下界，预测点反而低于全部网格点，说明全区间二次拟合难以定位局部最低点。μP 的预测损失只比直接迁移高 0.064 × 10⁻³。</p>
 <blockquote class="cs-answer"><p><strong>Answer</strong>　<strong>基线预测好于五个网格点，μP 的直接迁移点已经最好。</strong> 相对网格最佳，基线预测低约 0.017，μP 预测只高 0.000064。</p>
-</blockquote></div></details><h4 id="2把预测点也算进去直接迁移的代价是多少">（2）把预测点也算进去，直接迁移的代价是多少？</h4>
-<details class="cs-reveal"><summary>查看实测与解答 · 1 张表</summary><div class="cs-evidence"><p>每种方案有五个网格点和一个独立预测点，直接迁移点 0.003 已在网格中。下表以各自六点中的最低实测损失为准，避免把预测优于网格误读为低于所有实测点。</p>
+</blockquote><h4 id="2把预测点也算进去直接迁移的代价是多少">（2）把预测点也算进去，直接迁移的代价是多少？</h4>
+<p>每种方案有五个网格点和一个独立预测点，直接迁移点 0.003 已在网格中。下表以各自六点中的最低实测损失为准，避免把预测优于网格误读为低于所有实测点。</p>
 <div class="table-wrap"><div class="table-scroll" role="region" aria-label="数据表格"><table class="md-table">
 <thead>
 <tr>
@@ -2774,29 +2761,29 @@ S(V_0,\Delta x)=\frac{\|V_0^\top\Delta x\|}{\|V_0\|\|\Delta x\|}=\Theta(n^\omega
 </table></div></div>
 <p>基线用预测点把直接迁移的损失差全部补回，仍比 μP 的最佳实测损失高 0.024294。μP 直接迁移与预测几乎持平，单次实验无法分辨这两个 LR 的稳定优劣。</p>
 <blockquote class="cs-answer"><p><strong>Answer</strong>　<strong>基线直接迁移多付出 0.124987，μP 则没有额外损失。</strong> 两种方案各计六个实测点，0.003 已在网格中，没有重复计数。</p>
-</blockquote></div></details><span id="p42d" class="cs-anchor"></span>
+</blockquote><span id="p42d" class="cs-anchor"></span>
 <h3 id="p42d-深度修正改善的是直接迁移还是调优后的损失"><strong>P4.2d</strong> 深度修正改善的是直接迁移还是调优后的损失？</h3>
 <blockquote class="cs-question"><p><strong>Description</strong>　以八层为参照向两侧改变深度，比较三种规则直接沿用 LR 和各自重调后的损失。深度修正的收益来自迁移更准，还是调优后能达到更低的损失？</p>
 </blockquote><h4 id="1从八层增至十六层哪种修正两项都有收益">（1）从八层增至十六层，哪种修正两项都有收益？</h4>
-<details class="cs-reveal"><summary>查看实测与解答 · 1 张图</summary><div class="cs-evidence"><p>宽度固定为 512，改用 r=L/8。八层时三种规则相同，共用课程参考点。</p>
+<p>宽度固定为 512，改用 r=L/8。八层时三种规则相同，共用课程参考点。</p>
 <figure class="wk-thumb" id="fig-doc-29-cs-29"><div class="figure-media"><div class="figure-trigger" role="img" aria-label="各深度的直接迁移与调优损失"><img src="../images/A2/md_figures/p42_depth.png" width="2527" height="767" loading="lazy" decoding="async" alt="各深度的直接迁移与调优损失"></div><button type="button" class="figure-zoom" aria-label="放大：各深度的直接迁移与调优损失" title="放大图形">↗</button></div><figcaption>各深度的直接迁移与调优损失</figcaption></figure><p>直接用 0.003 时，标准 μP、Depth-μP、CompleteP 分别为 3.185、3.165、3.188。各自调优后分别为 3.173、3.165、3.172。</p>
 <blockquote class="cs-answer"><p><strong>Answer</strong>　<strong>16 层时，Depth-μP 同时改善直接迁移和调优后的损失。</strong> 相对标准 μP，直接迁移低约 0.020，重调后仍低约 0.007。</p>
-</blockquote></div></details><h4 id="2反过来减至四层收益仍在吗">（2）反过来减至四层，收益仍在吗？</h4>
-<details class="cs-reveal"><summary>查看解答</summary><div class="cs-evidence"><p><a href="../images/A2/md_figures/p42_sweep_depth.png">长程深度扫描的原始网格</a></p>
+</blockquote><h4 id="2反过来减至四层收益仍在吗">（2）反过来减至四层，收益仍在吗？</h4>
+<p><a href="../images/A2/md_figures/p42_sweep_depth.png">长程深度扫描的原始网格</a></p>
 <p>4 层时三者直接迁移为 3.316、3.347、3.316，调优后为 3.316、3.325、3.316。</p>
 <blockquote class="cs-answer"><p><strong>Answer</strong>　<strong>4 层时 Depth-μP 重调后仍落后。</strong> CompleteP 与标准 μP 的最低损失在两档深度都相差不到 0.001。</p>
-</blockquote></div></details><span id="p42e" class="cs-anchor"></span>
+</blockquote><span id="p42e" class="cs-anchor"></span>
 <h3 id="p42e-最优-lr-的移动能否单独证明-μp-失稳"><strong>P4.2e</strong> 最优 LR 的移动能否单独证明 μP 失稳？</h3>
 <blockquote class="cs-question"><p><strong>Description</strong>　在直接迁移点和各组最佳采样点上，对照前五步与末步的固定输入诊断。早期输出变大是否一定预示最终损失更高？考虑梯度裁剪和 LR 与 WD 的耦合后，最优 LR 移动还能否单独证明 μP 失稳？</p>
 </blockquote><h4 id="1早期输出幅度更大最终损失一定更高吗">（1）早期输出幅度更大，最终损失一定更高吗？</h4>
-<details class="cs-reveal"><summary>查看实测与解答 · 1 张图</summary><div class="cs-evidence"><figure class="wk-thumb" id="fig-doc-30-cs-30"><div class="figure-media"><div class="figure-trigger" role="img" aria-label="直接迁移时各宽度的末步输出与特征诊断"><img src="../images/A2/md_figures/p42_probe_width.png" width="2527" height="727" loading="lazy" decoding="async" alt="直接迁移时各宽度的末步输出与特征诊断"></div><button type="button" class="figure-zoom" aria-label="放大：直接迁移时各宽度的末步输出与特征诊断" title="放大图形">↗</button></div><figcaption>直接迁移时各宽度的末步输出与特征诊断</figcaption></figure><p>同样用 0.003，宽度 128 的 μP 在第 5 步 logit RMS 为 1.843，基线为 0.970。末步两者分别为 4.506、4.351，验证损失却是 μP 更低（3.628 对 3.695）。单个检查点的 RMS 衡量输出幅度，无法判断相邻更新之间的波动大小。</p>
+<figure class="wk-thumb" id="fig-doc-30-cs-30"><div class="figure-media"><div class="figure-trigger" role="img" aria-label="直接迁移时各宽度的末步输出与特征诊断"><img src="../images/A2/md_figures/p42_probe_width.png" width="2527" height="727" loading="lazy" decoding="async" alt="直接迁移时各宽度的末步输出与特征诊断"></div><button type="button" class="figure-zoom" aria-label="放大：直接迁移时各宽度的末步输出与特征诊断" title="放大图形">↗</button></div><figcaption>直接迁移时各宽度的末步输出与特征诊断</figcaption></figure><p>同样用 0.003，宽度 128 的 μP 在第 5 步 logit RMS 为 1.843，基线为 0.970。末步两者分别为 4.506、4.351，验证损失却是 μP 更低（3.628 对 3.695）。单个检查点的 RMS 衡量输出幅度，无法判断相邻更新之间的波动大小。</p>
 <p><a href="#p42e-extra">直接迁移与调优配置的逐步诊断</a></p>
 <blockquote class="cs-answer"><p><strong>Answer</strong>　<strong>更大的早期输出仍可能对应更低的末次损失。</strong> 宽度 128 的 μP 是直接反例。单个检查点的 RMS 不能衡量相邻更新的波动。</p>
-</blockquote></div></details><h4 id="2不同深度和训练阶段支持哪种读出对齐假设">（2）不同深度和训练阶段支持哪种读出对齐假设？</h4>
-<details class="cs-reveal"><summary>查看实测与解答 · 1 张图</summary><div class="cs-evidence"><figure class="wk-thumb" id="fig-doc-31-cs-31"><div class="figure-media"><div class="figure-trigger" role="img" aria-label="直接迁移时各深度的末步诊断"><img src="../images/A2/md_figures/p42_probe_depth.png" width="2527" height="727" loading="lazy" decoding="async" alt="直接迁移时各深度的末步诊断"></div><button type="button" class="figure-zoom" aria-label="放大：直接迁移时各深度的末步诊断" title="放大图形">↗</button></div><figcaption>直接迁移时各深度的末步诊断</figcaption></figure><p>从第 5 步到末步，各深度的 ω 仍约为 0.5，支持初始读出与特征变化近似无对齐。它和训练早期接近 1 的读出更新对齐可以同时出现，因为两者考察的矩阵和输入不同。</p>
+</blockquote><h4 id="2不同深度和训练阶段支持哪种读出对齐假设">（2）不同深度和训练阶段支持哪种读出对齐假设？</h4>
+<figure class="wk-thumb" id="fig-doc-31-cs-31"><div class="figure-media"><div class="figure-trigger" role="img" aria-label="直接迁移时各深度的末步诊断"><img src="../images/A2/md_figures/p42_probe_depth.png" width="2527" height="727" loading="lazy" decoding="async" alt="直接迁移时各深度的末步诊断"></div><button type="button" class="figure-zoom" aria-label="放大：直接迁移时各深度的末步诊断" title="放大图形">↗</button></div><figcaption>直接迁移时各深度的末步诊断</figcaption></figure><p>从第 5 步到末步，各深度的 ω 仍约为 0.5，支持初始读出与特征变化近似无对齐。它和训练早期接近 1 的读出更新对齐可以同时出现，因为两者考察的矩阵和输入不同。</p>
 <blockquote class="cs-answer"><p><strong>Answer</strong>　<strong>不同深度的初始读出都更接近无对齐。</strong> 它与早期读出更新接近完全对齐并不矛盾。</p>
-</blockquote></div></details><h4 id="3裁剪和权重衰减如何影响稳定性判断">（3）裁剪和权重衰减如何影响稳定性判断？</h4>
-<details class="cs-reveal"><summary>查看实测与解答 · 2 张表</summary><div class="cs-evidence"><p>宽度 512、LR 0.003 的<span class="cs-archive-ref" title="仅限本地归档，公开版提供实验步骤和汇总数据">课程参考诊断</span>显示，梯度裁剪主要影响训练初期。</p>
+</blockquote><h4 id="3裁剪和权重衰减如何影响稳定性判断">（3）裁剪和权重衰减如何影响稳定性判断？</h4>
+<p>宽度 512、LR 0.003 的<span class="cs-archive-ref" title="仅限本地归档，公开版提供实验步骤和汇总数据">课程参考诊断</span>显示，梯度裁剪主要影响训练初期。</p>
 <div class="table-wrap"><div class="table-scroll" role="region" aria-label="数据表格"><table class="md-table">
 <thead>
 <tr>
@@ -2872,14 +2859,14 @@ S(V_0,\Delta x)=\frac{\|V_0^\top\Delta x\|}{\|V_0\|\|\Delta x\|}=\Theta(n^\omega
 </table></div></div>
 <p>第一步，宽度 128 的 μP 只保留原梯度的 3.4%，基线保留 26.3%。宽度 1024 时顺序反过来。到第 234 步，七组裁剪系数都已为 1。裁剪系数作用于梯度，不能把它直接当作 AdamW 参数步长的倍率。基线嵌入的初始化尺度随宽度按 1/n 下降，μP 则固定为 1/512，两者与 RMSNorm 中固定的稳定项相互作用，可能改变早期梯度。现有对照未单独消融归一化和裁剪，无法确定各自的贡献。P2 还表明，固定 WD 时改变 LR 会同时改变累积收缩，因而最低点的移动无法单独证明特征或输出随宽度失控。</p>
 <blockquote class="cs-answer"><p><strong>Answer</strong>　<strong>最优 LR 的移动不足以证明特征或输出失稳。</strong> 裁剪强度与宽度有关，改变 LR 还会改变累计收缩。未单独消融时，不能把损失差都归因于参数化。</p>
-</blockquote></div></details><h4 id="4仍只做-50-次训练怎样减轻网格偏差">（4）仍只做 50 次训练，怎样减轻网格偏差？</h4>
-<details class="cs-reveal"><summary>查看解答</summary><div class="cs-evidence"><p>P4.2a–e 的 AdamW 结果在扩展实验后保持不变。源模型每条曲线有五个点，目标基线却在网格下界附近漏掉了更低的实测值。对宽度 1024，基线 0.00075 和 0.0015 分别得到 3.140464 和 3.142412，中间的事前预测 0.00138652 反而达到 3.123319。</p>
+</blockquote><h4 id="4仍只做-50-次训练怎样减轻网格偏差">（4）仍只做 50 次训练，怎样减轻网格偏差？</h4>
+<p>P4.2a–e 的 AdamW 结果在扩展实验后保持不变。源模型每条曲线有五个点，目标基线却在网格下界附近漏掉了更低的实测值。对宽度 1024，基线 0.00075 和 0.0015 分别得到 3.140464 和 3.142412，中间的事前预测 0.00138652 反而达到 3.123319。</p>
 <blockquote class="cs-answer"><p><strong>Answer</strong>　<strong>保留参考 LR、两侧邻点及独立预测，把最远一档留作局部加密。</strong> 加密点只能检查失败原因，不能回填到原先的预测拟合。</p>
-</blockquote></div></details><span id="p42f" class="cs-anchor"></span>
+</blockquote><span id="p42f" class="cs-anchor"></span>
 <h3 id="p42f-换成-muon-后μp-还能降低跨宽度迁移的代价吗"><strong>P4.2f</strong> 换成 Muon 后，μP 还能降低跨宽度迁移的代价吗？</h3>
 <blockquote class="cs-question"><p><strong>Description</strong>　选做题。AdamW 下，μP 能减小跨宽度调参的代价。Muon 对隐藏矩阵的更新方向做近似正交化，还会按矩阵长宽比修正幅度。在此基础上再给隐藏层 LR 乘以 512/n，是否仍有利于迁移？重复 P4.2a–c，分别检验参考 LR、各宽度单独调优和留出宽度预测。</p>
 </blockquote><h4 id="1宽度-512-上muon-自己的参考-lr-是多少">（1）宽度 512 上，Muon 自己的参考 LR 是多少？</h4>
-<details class="cs-reveal"><summary>查看实测与解答 · 1 张表</summary><div class="cs-evidence"><p>原题把 Muon 列为选做，原 161 次训练和上面 166 次的示例都没有这组证据。下面的 32 次训练先在基准宽度校准，再用两档较窄模型预测留出宽度，最后单独检查目标网格的边界。这样可以区分换优化器后的真实变化和原先步长选择造成的偏差。</p>
+<p>原题把 Muon 列为选做，原 161 次训练和上面 166 次的示例都没有这组证据。下面的 32 次训练先在基准宽度校准，再用两档较窄模型预测留出宽度，最后单独检查目标网格的边界。这样可以区分换优化器后的真实变化和原先步长选择造成的偏差。</p>
 <p><strong>事前判断。</strong> μP 会放大窄模型隐藏矩阵的实际步长。预计它在较窄的模型上偏好更小的基础 LR，最优基础 LR 随宽度上升，基线的曲线相对平坦。</p>
 <p>每组仍训练 153.6M 个 token，共 2344 次更新。<span class="cs-archive-ref" title="仅限本地归档，公开版提供实验步骤和汇总数据">优化器适配</span>将隐藏层的线性矩阵交给课程 Muon，动量 0.95，使用五次 Newton–Schulz 迭代。嵌入、读出和归一化参数由辅助 AdamW 更新，峰值 LR 固定为 0.0003。全局 WD 为 0.1，按课程分组规则豁免部分参数。下文给出的基础 LR 只指 Muon 组在应用宽度倍率前的峰值。</p>
 <p>宽度 512 下两种参数化相同。LR 从 0.005 增至 0.02 时损失持续下降，进一步升到 0.04 后回升。</p>
@@ -2904,8 +2891,8 @@ S(V_0,\Delta x)=\frac{\|V_0^\top\Delta x\|}{\|V_0\|\|\Delta x\|}=\Theta(n^\omega
 </tbody>
 </table></div></div>
 <blockquote class="cs-answer"><p><strong>Answer</strong>　<strong>选 0.02 直接迁移。</strong> 它在四个校准点中损失最低，为 3.157690。随后两种参数化都用其一半、原值和两倍作主比较。</p>
-</blockquote></div></details><h4 id="2窄模型上哪种方案在共同网格内更容易迁移">（2）窄模型上，哪种方案在共同网格内更容易迁移？</h4>
-<details class="cs-reveal"><summary>查看实测与解答 · 1 张表</summary><div class="cs-evidence"><p><span class="cs-archive-ref" title="仅限本地归档，公开版提供实验步骤和汇总数据">共同网格</span>先在宽度 128 和 256 上比较两种方案。若某个宽度的最佳采样点触边，按两种方案触边方向的并集同步向外扩一档，最多两轮。扩展点只用于检验预测对网格的敏感性。两套预测都在查看宽度 1024 的结果前固定，重合的目标配置只训练一次。</p>
+</blockquote><h4 id="2窄模型上哪种方案在共同网格内更容易迁移">（2）窄模型上，哪种方案在共同网格内更容易迁移？</h4>
+<p><span class="cs-archive-ref" title="仅限本地归档，公开版提供实验步骤和汇总数据">共同网格</span>先在宽度 128 和 256 上比较两种方案。若某个宽度的最佳采样点触边，按两种方案触边方向的并集同步向外扩一档，最多两轮。扩展点只用于检验预测对网格的敏感性。两套预测都在查看宽度 1024 的结果前固定，重合的目标配置只训练一次。</p>
 <p>表中前三列损失对应相同的基础 LR。最后一列只比较共同网格内直接迁移与逐宽度重调的差值。</p>
 <div class="table-wrap"><div class="table-scroll" role="region" aria-label="数据表格"><table class="md-table">
 <thead>
@@ -2955,11 +2942,11 @@ S(V_0,\Delta x)=\frac{\|V_0^\top\Delta x\|}{\|V_0\|\|\Delta x\|}=\Theta(n^\omega
 </table></div></div>
 <p>基线在两个窄模型上都能沿用参考 LR。μP 在宽度 128 上需要减小基础 LR，但直接迁移的损失仍比基线低 0.066480。<strong>能否沿用参考值，与最终哪一组损失更低，是两个不同的问题。</strong> 在宽度 256，基线 0.02 与 0.04 只差 0.000094，不能把该采样点的微弱优势理解成精确锁定了最优值。</p>
 <blockquote class="cs-answer"><p><strong>Answer</strong>　<strong>基线两档都能沿用 0.02，μP 在宽度 128 需要更小的基础 LR。</strong> 直接迁移时，128 的 μP 仍比基线低 0.066480。</p>
-</blockquote></div></details><h4 id="3向下扩展宽度-128-的步长结论会改变吗">（3）向下扩展宽度 128 的步长，结论会改变吗？</h4>
-<details class="cs-reveal"><summary>查看解答</summary><div class="cs-evidence"><p>只有宽度 128 的 μP 选中共同网格下界。把两种方案的 LR 都<span class="cs-archive-ref" title="仅限本地归档，公开版提供实验步骤和汇总数据">减至 0.005</span>，再<span class="cs-archive-ref" title="仅限本地归档，公开版提供实验步骤和汇总数据">减至 0.0025</span>，μP 的损失先降至 3.651375，再回升至 3.714171。基线两次分别为 3.891788 和 4.133889。</p>
+</blockquote><h4 id="3向下扩展宽度-128-的步长结论会改变吗">（3）向下扩展宽度 128 的步长，结论会改变吗？</h4>
+<p>只有宽度 128 的 μP 选中共同网格下界。把两种方案的 LR 都<span class="cs-archive-ref" title="仅限本地归档，公开版提供实验步骤和汇总数据">减至 0.005</span>，再<span class="cs-archive-ref" title="仅限本地归档，公开版提供实验步骤和汇总数据">减至 0.0025</span>，μP 的损失先降至 3.651375，再回升至 3.714171。基线两次分别为 3.891788 和 4.133889。</p>
 <blockquote class="cs-answer"><p><strong>Answer</strong>　<strong>扩展后 μP 在宽度 128 的最佳实测 LR 降为 0.005。</strong> 它比直接迁移低 0.018679，进一步减半后损失回升。</p>
-</blockquote></div></details><h4 id="4三点和扩展网格会给出怎样的留出预测">（4）三点和扩展网格会给出怎样的留出预测？</h4>
-<details class="cs-reveal"><summary>查看实测与解答 · 1 张表</summary><div class="cs-evidence"><p>主比较始终使用相同三点。敏感性分析用每档宽度全部源点拟合，包括 512 的额外校准点和 128 的两档低 LR。下表列出<span class="cs-archive-ref" title="仅限本地归档，公开版提供实验步骤和汇总数据">训练目标模型前固定的预测</span>。</p>
+</blockquote><h4 id="4三点和扩展网格会给出怎样的留出预测">（4）三点和扩展网格会给出怎样的留出预测？</h4>
+<p>主比较始终使用相同三点。敏感性分析用每档宽度全部源点拟合，包括 512 的额外校准点和 128 的两档低 LR。下表列出<span class="cs-archive-ref" title="仅限本地归档，公开版提供实验步骤和汇总数据">训练目标模型前固定的预测</span>。</p>
 <div class="table-wrap"><div class="table-scroll" role="region" aria-label="数据表格"><table class="md-table">
 <thead>
 <tr>
@@ -2989,8 +2976,8 @@ S(V_0,\Delta x)=\frac{\|V_0^\top\Delta x\|}{\|V_0\|\|\Delta x\|}=\Theta(n^\omega
 </table></div></div>
 <p>μP 在宽度 128 时把基础 LR 乘 4，在宽度 1024 时只乘 1/2。即便基础 LR 随宽度上升，隐藏矩阵实际使用的步长仍可下降。</p>
 <blockquote class="cs-answer"><p><strong>Answer</strong>　<strong>两套拟合都预期基线接近平坦，μP 的基础 LR 随宽度上升。</strong> 对 1024 的主预测分别是 0.02334550 和 0.03424558，扩展预测分别为 0.02476470 和 0.03800014。</p>
-</blockquote></div></details><h4 id="5目标宽度上外推比直接迁移节省多少损失">（5）目标宽度上，外推比直接迁移节省多少损失？</h4>
-<details class="cs-reveal"><summary>查看实测与解答 · 1 张图、1 张表</summary><div class="cs-evidence"><figure class="wk-thumb" id="fig-doc-32-cs-32"><div class="figure-media"><div class="figure-trigger" role="img" aria-label="Muon 四档宽度的学习率扫描与留出预测，实心点为共同网格，空心点为额外源点，星号和叉号为两种预测"><img src="../images/A2/supplement/muon/muon_grids.png" width="1815" height="1221" loading="lazy" decoding="async" alt="Muon 四档宽度的学习率扫描与留出预测，实心点为共同网格，空心点为额外源点，星号和叉号为两种预测"></div><button type="button" class="figure-zoom" aria-label="放大：Muon 四档宽度的学习率扫描与留出预测，实心点为共同网格，空心点为额外源点，星号和叉号为两种预测" title="放大图形">↗</button></div><figcaption>Muon 四档宽度的学习率扫描与留出预测，实心点为共同网格，空心点为额外源点，星号和叉号为两种预测</figcaption></figure><p>两种方案各有五个独立测量，三个网格点加两个预测点。直接迁移就是中间的 0.02，表中各列均为验证损失。</p>
+</blockquote><h4 id="5目标宽度上外推比直接迁移节省多少损失">（5）目标宽度上，外推比直接迁移节省多少损失？</h4>
+<figure class="wk-thumb" id="fig-doc-32-cs-32"><div class="figure-media"><div class="figure-trigger" role="img" aria-label="Muon 四档宽度的学习率扫描与留出预测，实心点为共同网格，空心点为额外源点，星号和叉号为两种预测"><img src="../images/A2/supplement/muon/muon_grids.png" width="1815" height="1221" loading="lazy" decoding="async" alt="Muon 四档宽度的学习率扫描与留出预测，实心点为共同网格，空心点为额外源点，星号和叉号为两种预测"></div><button type="button" class="figure-zoom" aria-label="放大：Muon 四档宽度的学习率扫描与留出预测，实心点为共同网格，空心点为额外源点，星号和叉号为两种预测" title="放大图形">↗</button></div><figcaption>Muon 四档宽度的学习率扫描与留出预测，实心点为共同网格，空心点为额外源点，星号和叉号为两种预测</figcaption></figure><p>两种方案各有五个独立测量，三个网格点加两个预测点。直接迁移就是中间的 0.02，表中各列均为验证损失。</p>
 <div class="table-wrap"><div class="table-scroll" role="region" aria-label="数据表格"><table class="md-table">
 <thead>
 <tr>
@@ -3023,8 +3010,8 @@ S(V_0,\Delta x)=\frac{\|V_0^\top\Delta x\|}{\|V_0\|\|\Delta x\|}=\Theta(n^\omega
 </table></div></div>
 <p>基线的主预测比直接迁移高 0.002680。μP 的主预测比直接迁移低 0.019263，距五点中的最佳值仅 0.000036。扩展源网格没有进一步改善这两条预测。基线最低损失比 μP 低 0.013589。</p>
 <blockquote class="cs-answer"><p><strong>Answer</strong>　<strong>宽度 1024 的基线直接迁移最好，μP 则从预测中获益。</strong> 主预测使基线损失增加 0.002680，使 μP 降低 0.019263。扩展源网格未进一步改善这两条预测。</p>
-</blockquote></div></details><h4 id="6给两种方案再加-008是否会改写预测代价">（6）给两种方案再加 0.08，是否会改写预测代价？</h4>
-<details class="cs-reveal"><summary>查看实测与解答 · 1 张表</summary><div class="cs-evidence"><p>μP 在原比较中选中了网格上界 0.04。为检查更大 LR 是否还能降低损失，给两种方案各加一个 0.08 的测量。新点未参与源拟合或原五点评分。<span class="cs-archive-ref" title="仅限本地归档，公开版提供实验步骤和汇总数据">边界验证方案</span>规定，只有任一方案比各自原最佳损失再低至少 0.01，才给两者都加测 0.16。此门槛只控制实验预算。</p>
+</blockquote><h4 id="6给两种方案再加-008是否会改写预测代价">（6）给两种方案再加 0.08，是否会改写预测代价？</h4>
+<p>μP 在原比较中选中了网格上界 0.04。为检查更大 LR 是否还能降低损失，给两种方案各加一个 0.08 的测量。新点未参与源拟合或原五点评分。<span class="cs-archive-ref" title="仅限本地归档，公开版提供实验步骤和汇总数据">边界验证方案</span>规定，只有任一方案比各自原最佳损失再低至少 0.01，才给两者都加测 0.16。此门槛只控制实验预算。</p>
 <div class="table-wrap"><div class="table-scroll" role="region" aria-label="数据表格"><table class="md-table">
 <thead>
 <tr>
@@ -3057,19 +3044,19 @@ S(V_0,\Delta x)=\frac{\|V_0^\top\Delta x\|}{\|V_0\|\|\Delta x\|}=\Theta(n^\omega
 </table></div></div>
 <p>两组损失都回升，<span class="cs-archive-ref" title="仅限本地归档，公开版提供实验步骤和汇总数据">0.16 未触发</span>。纳入第六点后，最佳实测 LR 和预测代价均未改变。μP 的 0.04 现在有左右两侧的实测点，但它与主预测 0.03425 的损失十分接近，仍不足以断言连续最优值恰好等于 0.04。</p>
 <blockquote class="cs-answer"><p><strong>Answer</strong>　<strong>两个新点的损失都回升，原先的最佳点和预测代价不变。</strong> μP 的 0.04 已有左右邻点，但与主预测只差 0.000036，仍不能定位连续最优值。</p>
-</blockquote></div></details><h4 id="7和-adamw-相比能直接沿用参考-lr-的还是同一种方案吗">（7）和 AdamW 相比，能直接沿用参考 LR 的还是同一种方案吗？</h4>
-<details class="cs-reveal"><summary>查看实测与解答 · 1 张图</summary><div class="cs-evidence"><figure class="wk-thumb" id="fig-doc-33-cs-33"><div class="figure-media"><div class="figure-trigger" role="img" aria-label="Muon 的共同三点拟合和参考 LR 直接迁移损失"><img src="../images/A2/supplement/muon/muon_transfer.png" width="2145" height="660" loading="lazy" decoding="async" alt="Muon 的共同三点拟合和参考 LR 直接迁移损失"></div><button type="button" class="figure-zoom" aria-label="放大：Muon 的共同三点拟合和参考 LR 直接迁移损失" title="放大图形">↗</button></div><figcaption>Muon 的共同三点拟合和参考 LR 直接迁移损失</figcaption></figure><p>在 AdamW 上，宽度 1024 的 μP 能直接沿用参考 LR，基线需要明显减小步长。在当前 Muon 配方下，基线各档宽度的实测最佳点都是 0.02，μP 的实测最佳基础 LR 却从宽度 128 的 0.005 升至 1024 的 0.04。乘上 512/n 后，这两个隐藏矩阵的实际峰值 LR 恰好都是 0.02。对本组宽度，固定隐藏矩阵步长是值得保留的对照。两种方案还改变了初始化和读出倍率，不能把全部损失差归于 LR 缩放。</p>
+</blockquote><h4 id="7和-adamw-相比能直接沿用参考-lr-的还是同一种方案吗">（7）和 AdamW 相比，能直接沿用参考 LR 的还是同一种方案吗？</h4>
+<figure class="wk-thumb" id="fig-doc-33-cs-33"><div class="figure-media"><div class="figure-trigger" role="img" aria-label="Muon 的共同三点拟合和参考 LR 直接迁移损失"><img src="../images/A2/supplement/muon/muon_transfer.png" width="2145" height="660" loading="lazy" decoding="async" alt="Muon 的共同三点拟合和参考 LR 直接迁移损失"></div><button type="button" class="figure-zoom" aria-label="放大：Muon 的共同三点拟合和参考 LR 直接迁移损失" title="放大图形">↗</button></div><figcaption>Muon 的共同三点拟合和参考 LR 直接迁移损失</figcaption></figure><p>在 AdamW 上，宽度 1024 的 μP 能直接沿用参考 LR，基线需要明显减小步长。在当前 Muon 配方下，基线各档宽度的实测最佳点都是 0.02，μP 的实测最佳基础 LR 却从宽度 128 的 0.005 升至 1024 的 0.04。乘上 512/n 后，这两个隐藏矩阵的实际峰值 LR 恰好都是 0.02。对本组宽度，固定隐藏矩阵步长是值得保留的对照。两种方案还改变了初始化和读出倍率，不能把全部损失差归于 LR 缩放。</p>
 <blockquote class="cs-answer"><p><strong>Answer</strong>　<strong>沿用 LR 的优势换了方向。</strong> AdamW 上 μP 最便于直接迁移，Muon 上基线在各档宽度都选中 0.02。</p>
-</blockquote></div></details><h4 id="8muon-配方下读出对齐在每个宽度上都减弱吗">（8）Muon 配方下，读出对齐在每个宽度上都减弱吗？</h4>
-<details class="cs-reveal"><summary>查看实测与解答 · 1 张图</summary><div class="cs-evidence"><figure class="wk-thumb" id="fig-doc-34-cs-34"><div class="figure-media"><div class="figure-trigger" role="img" aria-label="Muon 在相同基础 LR 0.02 下的输出、特征移动及初始读出对齐"><img src="../images/A2/supplement/muon/muon_probes.png" width="2145" height="1171" loading="lazy" decoding="async" alt="Muon 在相同基础 LR 0.02 下的输出、特征移动及初始读出对齐"></div><button type="button" class="figure-zoom" aria-label="放大：Muon 在相同基础 LR 0.02 下的输出、特征移动及初始读出对齐" title="放大图形">↗</button></div><figcaption>Muon 在相同基础 LR 0.02 下的输出、特征移动及初始读出对齐</figcaption></figure><p>在基础 LR 0.02 下，宽度 1024 基线和 μP 的读出更新 α 分别从第 5 步的 0.890、0.863 降到末步的 0.705、0.689。对应的 ω 在末步为 0.500、0.502。宽度 128 的基线则从 0.687 变为 0.692，并没有明显下降。可见早期对齐强度也依赖宽度。这里的读出由辅助 AdamW 更新，不能用读出 α 代替隐藏矩阵的 Muon 诊断。</p>
+</blockquote><h4 id="8muon-配方下读出对齐在每个宽度上都减弱吗">（8）Muon 配方下，读出对齐在每个宽度上都减弱吗？</h4>
+<figure class="wk-thumb" id="fig-doc-34-cs-34"><div class="figure-media"><div class="figure-trigger" role="img" aria-label="Muon 在相同基础 LR 0.02 下的输出、特征移动及初始读出对齐"><img src="../images/A2/supplement/muon/muon_probes.png" width="2145" height="1171" loading="lazy" decoding="async" alt="Muon 在相同基础 LR 0.02 下的输出、特征移动及初始读出对齐"></div><button type="button" class="figure-zoom" aria-label="放大：Muon 在相同基础 LR 0.02 下的输出、特征移动及初始读出对齐" title="放大图形">↗</button></div><figcaption>Muon 在相同基础 LR 0.02 下的输出、特征移动及初始读出对齐</figcaption></figure><p>在基础 LR 0.02 下，宽度 1024 基线和 μP 的读出更新 α 分别从第 5 步的 0.890、0.863 降到末步的 0.705、0.689。对应的 ω 在末步为 0.500、0.502。宽度 128 的基线则从 0.687 变为 0.692，并没有明显下降。可见早期对齐强度也依赖宽度。这里的读出由辅助 AdamW 更新，不能用读出 α 代替隐藏矩阵的 Muon 诊断。</p>
 <p><a href="../images/A2/supplement/muon/muon_layers.png">各宽度逐矩阵更新对齐</a> · <a href="../images/A2/supplement/muon/muon_layers_512.png">宽度 512 参考点对齐</a> · <a href="../data/A2/supplement/muon/muon_results.csv" download="muon_results.csv">拟合与目标明细</a></p>
 <blockquote class="cs-answer"><p><strong>Answer</strong>　<strong>读出更新的变化依赖宽度。</strong> 1024 的两种方案都减弱，128 的基线变化很小。读出由辅助 AdamW 更新，不能把它当作隐藏矩阵的 Muon 诊断。</p>
-</blockquote></div></details><h2 id="选做范围">选做范围</h2>
+</blockquote><h2 id="选做范围">选做范围</h2>
 <h3 id="课程例题-复制模型来拓宽网络哪些学习率该随复制倍数缩小"><strong>课程例题</strong> 复制模型来拓宽网络，哪些学习率该随复制倍数缩小？</h3>
 <blockquote class="cs-question"><p><strong>Description</strong>　P4.1 的宽模型各自随机初始化。如果把宽度 640 的 Kaiming 模型复制 <span class="math"><span class="katex-source" data-katex-tex="k" data-katex-display="false"><math aria-label="k" xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>k</mi></mrow></math></span></span> 份，能不能让五步后的 logits 依旧接近原模型？设原 LR 为 0.001，<span class="math"><span class="katex-source" data-katex-tex="k=4" data-katex-display="false"><math aria-label="k=4" xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>k</mi><mo>&#x0003D;</mo><mn>4</mn></mrow></math></span></span> 或 8。复制嵌入坐标和随宽度增长的归一化增益，按完整的头复制注意力，头维度始终为 64，共享的 QK 归一化增益不变。每个隐藏矩阵拓成 <span class="math"><span class="katex-source" data-katex-tex="k\times k" data-katex-display="false"><math aria-label="k\times k" xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>k</mi><mo>&#x000D7;</mo><mi>k</mi></mrow></math></span></span> 个块，每块为 <span class="math"><span class="katex-source" data-katex-tex="W/k" data-katex-display="false"><math aria-label="W/k" xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>W</mi><mo>&#x0002F;</mo><mi>k</mi></mrow></math></span></span>，读出横向拼接 <span class="math"><span class="katex-source" data-katex-tex="k" data-katex-display="false"><math aria-label="k" xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>k</mi></mrow></math></span></span> 份 <span class="math"><span class="katex-source" data-katex-tex="V/k" data-katex-display="false"><math aria-label="V/k" xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>V</mi><mo>&#x0002F;</mo><mi>k</mi></mrow></math></span></span>。这些副本独立可训练。分别给出隐藏矩阵、读出和其余参数的 LR。</p>
-</blockquote><details class="cs-reveal"><summary>查看解答</summary><div class="cs-evidence"><p>同样的输入被重复了 <span class="math"><span class="katex-source" data-katex-tex="k" data-katex-display="false"><math aria-label="k" xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>k</mi></mrow></math></span></span> 次，每份权重除以 <span class="math"><span class="katex-source" data-katex-tex="k" data-katex-display="false"><math aria-label="k" xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>k</mi></mrow></math></span></span> 保持了初始的求和结果。若忽略 Adam 的稳定项，把整段梯度历史乘一个正常数，分子和分母会同步缩放，归一化后的方向几乎不变。要让各块始终保持原权重的 <span class="math"><span class="katex-source" data-katex-tex="1/k" data-katex-display="false"><math aria-label="1/k" xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>1</mn><mo>&#x0002F;</mo><mi>k</mi></mrow></math></span></span>，还需相应缩小每次更新。</p>
+</blockquote><p>同样的输入被重复了 <span class="math"><span class="katex-source" data-katex-tex="k" data-katex-display="false"><math aria-label="k" xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>k</mi></mrow></math></span></span> 次，每份权重除以 <span class="math"><span class="katex-source" data-katex-tex="k" data-katex-display="false"><math aria-label="k" xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>k</mi></mrow></math></span></span> 保持了初始的求和结果。若忽略 Adam 的稳定项，把整段梯度历史乘一个正常数，分子和分母会同步缩放，归一化后的方向几乎不变。要让各块始终保持原权重的 <span class="math"><span class="katex-source" data-katex-tex="1/k" data-katex-display="false"><math aria-label="1/k" xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>1</mn><mo>&#x0002F;</mo><mi>k</mi></mrow></math></span></span>，还需相应缩小每次更新。</p>
 <blockquote class="cs-answer"><p><strong>Answer</strong>　<strong>隐藏矩阵和读出用 <span class="math"><span class="katex-source" data-katex-tex="0.001/k" data-katex-display="false"><math aria-label="0.001/k" xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>0.001</mn><mo>&#x0002F;</mo><mi>k</mi></mrow></math></span></span>，嵌入和归一化保持 0.001。</strong> <a href="https://deep-learning-alchemy.github.io/assets/assignments/a2_hyperparameter_scaling.pdf#page=22" rel="noreferrer">课程选项与答案</a>对应宽度 2560 选 3、宽度 5120 选 2。这个结论依赖副本保持对称，不能替代独立初始化的实验。</p>
-</blockquote></div></details><p>P1e 使用给定余弦数据，P4.2f 用单独的 Muon 训练，P5 复用 P4.1 新增的低 LR 点。三个课程例题的数字与答案均来自讲义，不算入本报告的训练次数。</p>
+</blockquote><p>P1e 使用给定余弦数据，P4.2f 用单独的 Muon 训练，P5 复用 P4.1 新增的低 LR 点。三个课程例题的数字与答案均来自讲义，不算入本报告的训练次数。</p>
 <h2 id="p5-自拟预测题">P5 自拟预测题</h2>
 <span id="p5a-减小步长的两种影响" class="cs-anchor"></span>
 <h3 id="p5a-减半-lr-后有几档宽度的损失和输出同时下降"><strong>P5a</strong> 减半 LR 后，有几档宽度的损失和输出同时下降？</h3>
@@ -3082,13 +3069,13 @@ S(V_0,\Delta x)=\frac{\|V_0^\top\Delta x\|}{\|V_0\|\|\Delta x\|}=\Theta(n^\omega
 <li>B　只有一档</li>
 <li>C　两档都满足</li>
 </ul>
-<details class="cs-reveal"><summary>查看事前预测</summary><div class="cs-evidence"><p>宽度 5120 在原下界的损失仍达 8.029，步长过大的可能性较高。宽度 2560 的损失已经低至 7.246，我预计继续减半会让输出幅度下降，却不能再降低五步损失。<span class="cs-archive-ref" title="仅限本地归档，公开版提供实验步骤和汇总数据">预测与判分规则</span>在新点训练前已固定，两项均按未舍入数值比较。更低 LR 的后续测量不参与此题判分。</p>
+<p>宽度 5120 在原下界的损失仍达 8.029，步长过大的可能性较高。宽度 2560 的损失已经低至 7.246，我预计继续减半会让输出幅度下降，却不能再降低五步损失。<span class="cs-archive-ref" title="仅限本地归档，公开版提供实验步骤和汇总数据">预测与判分规则</span>在新点训练前已固定，两项均按未舍入数值比较。更低 LR 的后续测量不参与此题判分。</p>
 <blockquote class="cs-answer"><p><strong>Answer</strong>　<strong>事前选 B，预计只有一档同时下降。</strong> 预计同时满足两项条件的是宽度 5120。</p>
-</blockquote></div></details><span id="p5b-实测与复算" class="cs-anchor"></span>
+</blockquote><span id="p5b-实测与复算" class="cs-anchor"></span>
 <h3 id="p5b-实测支持哪一个选项如何复算"><strong>P5b</strong> 实测支持哪一个选项，如何复算？</h3>
 <blockquote class="cs-question"><p><strong>Description</strong>　按事前规则，用未舍入的第 5 步验证损失和固定探针 logit RMS 逐档判分。两项均严格降低才计数，再检查预测出错的原因。</p>
 </blockquote><h4 id="1两档宽度分别是否满足两个条件">（1）两档宽度分别是否满足两个条件？</h4>
-<details class="cs-reveal"><summary>查看实测与解答 · 1 张表</summary><div class="cs-evidence"><div class="table-wrap"><div class="table-scroll" role="region" aria-label="数据表格"><table class="md-table">
+<div class="table-wrap"><div class="table-scroll" role="region" aria-label="数据表格"><table class="md-table">
 <thead>
 <tr>
 <th align="right">宽度</th>
@@ -3120,13 +3107,13 @@ S(V_0,\Delta x)=\frac{\|V_0^\top\Delta x\|}{\|V_0\|\|\Delta x\|}=\Theta(n^\omega
 </table></div></div>
 <p>宽度 5120 的损失下降了 0.549，降幅确实更大。原网格只确定两条曲线在左边界最低，无法据此断定其中一条已经接近谷底。这里比较固定种子和固定数据上的两个配置，不能由此推断每个种子都给出同一答案。</p>
 <blockquote class="cs-answer"><p><strong>Answer</strong>　<strong>答案为 C，两档都满足。</strong> 宽度 2560 的损失也下降了 0.099，事前低估了它对步长的敏感性。</p>
-</blockquote></div></details><h4 id="2哪一处代码改动决定了这道题怎样独立核对">（2）哪一处代码改动决定了这道题，怎样独立核对？</h4>
-<details class="cs-reveal"><summary>查看解答</summary><div class="cs-evidence"><p>干预复用<span class="cs-archive-ref" title="仅限本地归档，公开版提供实验步骤和汇总数据">五步训练入口</span>的初始化、参数分组、固定输入和验收逻辑。以下是相对原网格的配置差异，完整的<span class="cs-archive-ref" title="仅限本地归档，公开版提供实验步骤和汇总数据">执行程序</span>还核对了<a href="../data/A2/supplement/prior.json" download="prior.json" title="下载实测摘要，省略原始运行记录">原测量</a>的训练与验证数据摘要。</p>
+</blockquote><h4 id="2哪一处代码改动决定了这道题怎样独立核对">（2）哪一处代码改动决定了这道题，怎样独立核对？</h4>
+<p>干预复用<span class="cs-archive-ref" title="仅限本地归档，公开版提供实验步骤和汇总数据">五步训练入口</span>的初始化、参数分组、固定输入和验收逻辑。以下是相对原网格的配置差异，完整的<span class="cs-archive-ref" title="仅限本地归档，公开版提供实验步骤和汇总数据">执行程序</span>还核对了<a href="../data/A2/supplement/prior.json" download="prior.json" title="下载实测摘要，省略原始运行记录">原测量</a>的训练与验证数据摘要。</p>
 <pre><code class="language-diff">- spec = dict(kind="width", width=width, depth=2, policy="kaiming", lr=0.00025)
 + spec = dict(kind="width", width=width, depth=2, policy="kaiming", lr=0.000125)
 </code></pre><p>在 A2 文件夹运行 <code>python -B supplement/p5.py supplement</code>，脚本会逐档打印两项指标、判定及选项。事前脚本的 SHA-256 为 <code>963a35795c37f1d158f337ce9f57c0b0bfd2c4bc81172183aee1a058e606393f</code>。</p>
 <blockquote class="cs-answer"><p><strong>Answer</strong>　<strong>只改基础 LR，其他训练与探针条件保持不变。</strong> 复算脚本分别核对原点、半步长点及数据摘要，更低 LR 的测量不参与判分。</p>
-</blockquote></div></details><h2 id="附录-实验明细与固定输入诊断">附录 实验明细与固定输入诊断</h2>
+</blockquote><h2 id="附录-实验明细与固定输入诊断">附录 实验明细与固定输入诊断</h2>
 <h3 id="按课程建议的次数怎样复算">按课程建议的次数怎样复算</h3>
 <span id="a2-budget" class="cs-anchor"></span>
 <p>原题建议约 166 次，五步和长训练都按一个独立配置记一次。下表把<a href="../data/A2/A2-results.csv" download="A2-results.csv">原网格</a>、<a href="../data/A2/budget/points.csv" download="points.csv">五点扩展示例</a>和全部测量分开。第三列是本次实际选定的基础配置，第四列是事后从已有测量中按边界规则增加五点的示例，不能当作当时单独执行过的一批训练。</p>
@@ -6365,60 +6352,20 @@ function mountOutline(host, pane, visit) {
 
 </script><script>(() => {
   'use strict';
-  const article = document.querySelector('article[data-cs]');
-  const all = Array.from(article.querySelectorAll('details.cs-reveal'));
-  const button = document.querySelector('[data-cs-toggle]');
-  const update = () => {
-    if (!button) return;
-    const open = all.every(e => e.open);
-    button.setAttribute('aria-pressed', String(open));
-    button.textContent = open ? '收起全部解答' : '展开全部解答';
-  };
-  if (button && all.length) {
-    button.hidden = false;
-    button.addEventListener('click', () => {
-      const open = !all.every(e => e.open);
-      for (const detail of all) detail.open = open;
-      update();
-    });
-    article.addEventListener('toggle', update, true);
-    update();
-  }
-  // Preserve the report's fragment names. Never expand an answer merely by
-  // following a question or a table-of-contents link.
-  function receive(hash) {
-    if (!hash || hash.length < 2) return;
+  // Only the attachment list in the guide is expandable. All report content is plain HTML.
+  function locate(hash) {
+    if (!hash || !hash.startsWith('#materials-')) return;
     let target;
     try { target = document.getElementById(decodeURIComponent(hash.slice(1))); } catch { return; }
-    if (!target) return;
-    const parent = target.closest('details.cs-files,details.cs-reveal');
-    if (parent && !parent.open) parent.open = true;
-    if (target.matches('.cs-anchor')) {
-      while (target.nextElementSibling && target.matches('.cs-anchor')) target = target.nextElementSibling;
-    }
-    const requested = target.matches('[id^="g1-"],[id^="g2-"]');
-    if (requested && target.nextElementSibling?.matches('.cs-reveal')) target.nextElementSibling.open = true;
-    if (parent || requested) {
-      requestAnimationFrame(() => target.scrollIntoView({block:'start', behavior:'instant'}));
-    }
+    if (!target?.matches('details.cs-files')) return;
+    target.open = true;
+    requestAnimationFrame(() => target.scrollIntoView({block:'start',behavior:'instant'}));
   }
-  window.addEventListener('hashchange', () => receive(location.hash));
+  window.addEventListener('hashchange', () => locate(location.hash));
   document.addEventListener('click', e => {
-    const link = e.target.closest('a[href^="#"]');
-    if (!link || e.ctrlKey || e.shiftKey || e.altKey || e.metaKey) return;
-    receive(link.getAttribute('href'));
-  }, true);
-  receive(location.hash);
-  let printState;
-  window.addEventListener('beforeprint', () => {
-    if (printState) return;
-    printState = all.map(e => e.open);
-    for (const e of all) e.open = true;
+    const a = e.target.closest('a[href^="#materials-"]');
+    if (a && !e.metaKey && !e.ctrlKey && !e.altKey && !e.shiftKey) locate(a.hash);
   });
-  window.addEventListener('afterprint', () => {
-    if (!printState) return;
-    all.forEach((e, i) => { e.open = printState[i]; });
-    printState = null;
-  });
+  locate(location.hash);
 })();
 </script></body></html>

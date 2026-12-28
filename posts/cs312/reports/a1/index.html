@@ -1594,7 +1594,7 @@ body[data-wiki=article] .reading-page .prose[data-cs] .math:has(>.katex-source) 
 .cs-quick [hidden] {display:none}
 body[data-wiki=article] .cs-quick {margin:14px 0 22px}
 body[data-wiki=article] .reading-page .prose[data-cs] > h2:first-child {margin-top:20px}
-.cs-quick :focus-visible, .cs-assets :focus-visible, .prose .cs-reveal summary:focus-visible {
+.cs-quick :focus-visible, .cs-assets :focus-visible {
   outline:2px solid var(--wk-link);outline-offset:3px
 }
 .cs-anchor {display:block; height:0; margin:0; padding:0; scroll-margin-top:24px}
@@ -1606,54 +1606,41 @@ body[data-wiki=article] .reading-page .cs-assets h2 {font-family:var(--wk-title,
 .cs-assets li {padding:4px 0}
 .cs-files {border:0; border-top:1px solid var(--wk-rule); background:none; padding:0; margin:0}
 .cs-files summary {color:var(--wk-link); padding:10px 0; cursor:pointer; font:550 16px/1.5 var(--wk-sans,sans-serif)}
-.cs-files summary::-webkit-details-marker,.cs-reveal summary::-webkit-details-marker {display:none}
 body[data-wiki=article] .reading-page .prose[data-cs] :is(.cs-question,.cs-answer) {
-  display:flow-root; background:none; border:0; border-left:2px solid var(--wk-rule);
-  border-radius:0; color:inherit; font:inherit; padding:0 0 0 16px; margin:14px 0;
+  display:flow-root; box-sizing:border-box; background:none; border:0;
+  color:inherit; font:inherit; margin:1em auto; padding:0;
   break-inside:avoid; overflow-wrap:anywhere;
 }
-body[data-wiki=article] .reading-page .prose[data-cs] .cs-question {
-  border-color:color-mix(in srgb,var(--wk-link) 53%,var(--wk-paper))
+body[data-wiki=article] .reading-page .prose[data-cs] .cs-answer {
+  clear:both; border:1px solid var(--wk-rule);
+  border-color:color-mix(in srgb,var(--wk-link) 34%,var(--wk-paper));
+  border-radius:8px; padding:.8em 1em; margin:1.2em auto 1.6em;
 }
 body[data-wiki=article] .reading-page .prose[data-cs] :is(.cs-question,.cs-answer) > p {
   margin:0; color:inherit; font:inherit; text-indent:0;
 }
 .cs-question > p > strong:first-child,.cs-answer > p > strong:first-child {
-  color:var(--wk-muted); font:550 .83em/1.5 var(--wk-sans,sans-serif);
+  color:var(--wk-muted); font:550 .86em/1.5 var(--wk-sans,sans-serif);
 }
-body[data-wiki=article] .reading-page .prose[data-cs] details.cs-reveal {
-  margin:8px auto 22px; padding:0; border:0; border-radius:0;
-  background:none; color:var(--wk-ink); overflow:visible; font:inherit;
+.cs-answer > p > strong:first-child {color:var(--wk-link); font-weight:600}
+@media (max-width:560px) {
+  body[data-wiki=article] .reading-page .prose[data-cs] .cs-answer {padding:.72em .78em}
 }
-body[data-wiki=article] .reading-page .prose[data-cs] details.cs-finding {margin:0; font:inherit}
-body[data-wiki=article] .reading-page .prose[data-cs] details.cs-reveal > summary {
-  display:flex; align-items:baseline; gap:9px; width:fit-content; max-width:100%;
-  margin:0; padding:2px 0; background:transparent; border:0; list-style:none; cursor:pointer;
-  color:var(--wk-link); font:450 15px/1.6 var(--wk-sans,sans-serif); text-indent:0;
-}
-body[data-wiki=article] .reading-page .prose[data-cs] details.cs-finding > summary {font-size:14px; white-space:nowrap; padding:0}
-body[data-wiki=article] .reading-page .prose[data-cs] details.cs-reveal > summary::before {
-  content:""; display:block; box-sizing:border-box; width:7px; height:7px; flex:none;
-  border:0; border-top:1.5px solid currentColor; border-right:1.5px solid currentColor;
-  transform:translateY(-2px) rotate(45deg);
-}
-body[data-wiki=article] .reading-page .prose[data-cs] details.cs-reveal[open] > summary::before {transform:translateY(-4px) rotate(135deg)}
-body[data-wiki=article] .reading-page .prose[data-cs] details.cs-reveal > summary:hover {text-decoration:underline; text-underline-offset:4px}
-.cs-evidence {display:flow-root; min-width:0; overflow-wrap:anywhere}
-.cs-finding .cs-evidence {margin-top:6px; text-align:left}
-.cs-evidence > :first-child {margin-top:14px}
-.cs-evidence > p {font:inherit; margin:1em 0}
+@media print { .prose[data-cs] .cs-answer {border:1px solid #8d99a5; padding:10pt} }
 .prose[data-cs] .md-table [align=right] {text-align:right;font-variant-numeric:tabular-nums}
 .prose[data-cs] .md-table [align=center] {text-align:center}
 body[data-wiki=article] .reading-page .prose[data-cs] .cs-roadmap {min-width:0; width:100%}
 .cs-roadmap th,.cs-roadmap td {text-align:left;vertical-align:top; white-space:normal; overflow-wrap:anywhere}
 .cs-roadmap th:first-child {width:26%}
-.cs-roadmap th:nth-child(2) {width:23%; min-width:110px}
-.cs-roadmap:has(.cs-finding[open]) th:nth-child(2) {width:42%}
+.cs-roadmap th:nth-child(2) {width:42%; min-width:110px}
 [data-cs=guide] .cs-roadmap th:first-child {width:7%}
 [data-cs=guide] .cs-roadmap th:nth-child(2) {width:34%}
 [data-cs=guide] .cs-roadmap th:nth-child(3) {min-width:110px}
 .cs-roadmap td a {display:inline-block}
+/* Reserve a proportional image box even before the lazy source is decoded. */
+body[data-wiki=article] .reading-page .prose[data-cs] figure.wk-thumb .figure-trigger > img {
+  width:100%; height:auto; object-fit:contain;
+}
 .cs-strip,.cs-plates {
   display:grid; align-items:start; clear:both; margin:20px 0;
   grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr)); gap:22px;
@@ -1677,7 +1664,7 @@ body[data-wiki=article] .reading-page .prose[data-cs] {container-type:inline-siz
 body[data-wiki=article] .reading-page .prose[data-cs] :is(pre,.equation,.table-scroll) {max-width:100%; overflow:auto}
 body[data-wiki=article] .reading-page .prose[data-cs] pre {white-space:pre; font-size:14px; line-height:1.65}
 @container (min-width:42em) {
-  body[data-wiki=article] .reading-page .prose[data-cs] :is(.cs-evidence,[data-cs]) > figure.wk-thumb:has(+ :is(p,blockquote)) {
+  body[data-wiki=article] .reading-page .prose[data-cs] > figure.wk-thumb:has(+ p:not([class])) {
     float:right; width:min(39%,390px); margin:8px 0 16px 24px;
   }
 }
@@ -1690,12 +1677,12 @@ body[data-wiki=article] .reading-page .prose[data-cs] pre {white-space:pre; font
   .cs-roadmap tbody tr {display:flex; flex-direction:column; gap:4px; border-bottom:1px solid var(--wk-rule); padding:12px 0}
   body[data-wiki=article] .reading-page .prose .cs-roadmap tbody tr > td {padding:0; border:0;background:transparent}
   .cs-roadmap td:first-child {font-weight:650}
-  .cs-roadmap td:has(.cs-finding) {order:3}
+  .cs-roadmap td.cs-result-cell {order:3}
 }
 @media print {
-  .cs-quick, .cs-reveal > summary, .cs-assets {display:none!important}
+  .cs-quick, .cs-assets {display:none!important}
   .cs-strip,.cs-plates {display:block}
-  .cs-plate, .cs-reveal figure {break-inside:avoid}
+  .cs-plate, .prose[data-cs] figure {break-inside:avoid}
 }
 body[data-wiki=article] .reading-page .document .cs-course {
   padding:9px 0; margin:12px 0 8px; border-block:1px solid var(--wk-rule);
@@ -1783,7 +1770,7 @@ body[data-wiki=article] .blog-next a.site-next:only-child {text-align:end}
   setAppearance(prefs);
   setMode(prefs, false);
 })();</script><div class="reader-dock" role="group" aria-label="阅读设置" hidden><div class="reader-menu paper-controls"><button class="reader-menu-toggle paper-toggle" type="button" data-paper-toggle aria-expanded="false" aria-controls="craft-paper-menu">配色</button><div id="craft-paper-menu" class="reader-menu-options" role="group" aria-label="配色" hidden><button type="button" data-paper-option="white" aria-pressed="true"><span class="paper-swatch paper-swatch-white" aria-hidden="true"></span><span>白色</span><span class="reader-selection-mark" aria-hidden="true">✓</span></button><button type="button" data-paper-option="cream" aria-pressed="false"><span class="paper-swatch paper-swatch-cream" aria-hidden="true"></span><span>米色</span><span class="reader-selection-mark" aria-hidden="true">✓</span></button><button type="button" data-paper-option="dark" aria-pressed="false"><span class="paper-swatch paper-swatch-dark" aria-hidden="true"></span><span>深色</span><span class="reader-selection-mark" aria-hidden="true">✓</span></button></div></div></div><div class="reading-page" tabindex="0" role="region" aria-label="文章阅读区"><main class="document"><nav class="blog-navigation" aria-label="站点"><a class="blog-brand" href="../index.html" title="CS312">CS312</a>
-<a href="../index.html#posts"><span aria-hidden="true">← </span>返回目录</a></nav><header class="masthead"><nav class="site-trail" aria-label="当前位置"><a href="../../../../index.html?category=all#posts">研究笔记</a><span class="trail-separator" aria-hidden="true">›</span><a href="../../index.html">CS312 课程学习</a><span class="trail-separator" aria-hidden="true">›</span><a href="../index.html#posts">实验报告</a><span class="trail-separator" aria-hidden="true">›</span><span aria-current="page">A1</span></nav><div class="reading-controls"><p class="eyebrow"><span data-tone="0">调参与优化</span></p></div><h1><span class="cs-series">CS312 A1 实验报告<span class="cs-separator">｜</span></span>怎样判断一次训练改动是否有效</h1></header><nav class="cs-quick cs-course" aria-label="关联课程"><a href="../../lect01/index.html" title="课程导论：用 d8 预测实验结果">第 01 讲</a><a href="../../llms101/index.html" title="LLMs 101（补充）：Transformer 的结构与训练">LLMs 101</a><a href="../../lect02/index.html" title="基础实验科学：超参数、缩放律、随机性与调试">第 02 讲</a><a href="../../a1/index.html">A1 作业与测验</a></nav><nav class="cs-quick" aria-label="本篇资料"><button type="button" hidden data-cs-toggle aria-pressed="false">展开全部解答</button><a href="../a1-curves/index.html">训练与验证曲线</a><a href="../guide/index.html#materials-a1">实验数据</a></nav><p class="cs-note">公开版附实测数据表，复算命令对应本地实验环境。训练脚本和原始日志未随文发布。</p><article class="prose" data-cs="a1"><h2 id="阅读导航">阅读导航</h2>
+<a href="../index.html#posts"><span aria-hidden="true">← </span>返回目录</a></nav><header class="masthead"><nav class="site-trail" aria-label="当前位置"><a href="../../../../index.html?category=all#posts">研究笔记</a><span class="trail-separator" aria-hidden="true">›</span><a href="../../index.html">CS312 课程学习</a><span class="trail-separator" aria-hidden="true">›</span><a href="../index.html#posts">实验报告</a><span class="trail-separator" aria-hidden="true">›</span><span aria-current="page">A1</span></nav><div class="reading-controls"><p class="eyebrow"><span data-tone="0">调参与优化</span></p></div><h1><span class="cs-series">CS312 A1 实验报告<span class="cs-separator">｜</span></span>怎样判断一次训练改动是否有效</h1></header><nav class="cs-quick cs-course" aria-label="关联课程"><a href="../../lect01/index.html" title="课程导论：用 d8 预测实验结果">第 01 讲</a><a href="../../llms101/index.html" title="LLMs 101（补充）：Transformer 的结构与训练">LLMs 101</a><a href="../../lect02/index.html" title="基础实验科学：超参数、缩放律、随机性与调试">第 02 讲</a><a href="../../a1/index.html">A1 作业与测验</a></nav><nav class="cs-quick" aria-label="本篇资料"><a href="../a1-curves/index.html">训练与验证曲线</a><a href="../guide/index.html#materials-a1">实验数据</a></nav><p class="cs-note">公开版附实测数据表，复算命令对应本地实验环境。训练脚本和原始日志未随文发布。</p><article class="prose" data-cs="a1"><h2 id="阅读导航">阅读导航</h2>
 <span id="contents" class="cs-anchor"></span>
 <p>点击题号或分题可直接跳转。<a href="#%E9%99%84%E5%BD%95-%E5%AE%9E%E9%AA%8C%E6%98%8E%E7%BB%86%E4%B8%8E%E9%A2%84%E6%B5%8B%E7%AD%94%E6%A1%88">查看实验明细与预测答案</a></p>
 <div class="table-wrap"><div class="table-scroll" role="region" aria-label="数据表格"><table class="md-table cs-roadmap">
@@ -1797,37 +1784,37 @@ body[data-wiki=article] .blog-next a.site-next:only-child {text-align:end}
 <tbody>
 <tr>
 <td><a href="#p1-%E5%93%AA%E4%BA%9B%E8%B6%85%E5%8F%82%E6%95%B0%E5%80%BC%E5%BE%97%E4%B8%80%E8%B5%B7%E8%B0%83">P1 调参和联动</a></td>
-<td><details class="cs-reveal cs-finding"><summary>查看发现</summary><div class="cs-evidence"><div>线性调度下，LR 0.006 配 30% 预热在六组联调中最低，比默认低 0.0154。</div></div></details></td>
+<td class="cs-result-cell">线性调度下，LR 0.006 配 30% 预热在六组联调中最低，比默认低 0.0154。</td>
 <td><a href="#p1a">a 单项扫描</a> · <a href="#p1b">b 双项联调</a> · <a href="#p1c">c 调度</a></td>
 </tr>
 <tr>
 <td><a href="#p2-%E5%B0%8F%E6%A8%A1%E5%9E%8B%E7%9A%84%E8%B6%8B%E5%8A%BF%E8%83%BD%E9%A2%84%E6%B5%8B%E5%A4%9A%E8%BF%9C">P2 规模与外推</a></td>
-<td><details class="cs-reveal cs-finding"><summary>查看发现</summary><div class="cs-evidence"><div>用小模型预测 d9，默认配方误差约 0.004，恒定 LR 约 0.046。</div></div></details></td>
+<td class="cs-result-cell">用小模型预测 d9，默认配方误差约 0.004，恒定 LR 约 0.046。</td>
 <td><a href="#p2a">a 规模预测</a> · <a href="#p2b">b 斜率变化</a> · <a href="#p2c">c 趋势失效</a></td>
 </tr>
 <tr>
 <td><a href="#p3-%E7%9B%B8%E5%B7%AE%E5%A4%9A%E5%B0%91%E6%89%8D%E5%80%BC%E5%BE%97%E7%9B%B8%E4%BF%A1">P3 随机波动</a></td>
-<td><details class="cs-reveal cs-finding"><summary>查看发现</summary><div class="cs-evidence"><div>种子 4–8 中，d9 的验证损失标准差小于 d8。扩至 4–13 后变为 d8 的 1.80 倍，主要受种子 10 影响。</div></div></details></td>
+<td class="cs-result-cell">种子 4–8 中，d9 的验证损失标准差小于 d8。扩至 4–13 后变为 d8 的 1.80 倍，主要受种子 10 影响。</td>
 <td><a href="#p3a">a 联合波动</a> · <a href="#p3b">b 随机来源</a> · <a href="#p3c">c 配置差异</a></td>
 </tr>
 <tr>
 <td><a href="#p4-%E4%B8%80%E4%B8%AA-token-%E7%9A%84%E6%94%B9%E5%8A%A8%E8%83%BD%E5%BD%B1%E5%93%8D%E8%AE%AD%E7%BB%83%E5%A4%9A%E4%B9%85">P4 输入扰动</a></td>
-<td><details class="cs-reveal cs-finding"><summary>查看发现</summary><div class="cs-evidence"><div>首步只改一个 token，默认 LR 下五对运行的末步训练损失平均绝对差约为 0.003。</div></div></details></td>
+<td class="cs-result-cell">首步只改一个 token，默认 LR 下五对运行的末步训练损失平均绝对差约为 0.003。</td>
 <td><a href="#p4a">a 单个词元</a> · <a href="#p4b">b 扰动时点与规模</a></td>
 </tr>
 <tr>
 <td><a href="#p5-%E4%BB%8E%E8%AE%AD%E7%BB%83%E6%9B%B2%E7%BA%BF%E8%83%BD%E8%AF%BB%E5%87%BA%E5%93%AA%E4%BA%9B%E9%85%8D%E7%BD%AE%E5%8F%98%E5%8C%96">P5 训练曲线</a></td>
-<td><details class="cs-reveal cs-finding"><summary>查看发现</summary><div class="cs-evidence"><div>GBS 从 32 增至 256，末 2000 步抖动减少约 65%，验证损失却从 2.919 升至 3.012。</div></div></details></td>
+<td class="cs-result-cell">GBS 从 32 增至 256，末 2000 步抖动减少约 65%，验证损失却从 2.919 升至 3.012。</td>
 <td><a href="#p5a">a 整体形状</a> · <a href="#p5b">b 逐步抖动</a> · <a href="#p5c">c 异常信号</a></td>
 </tr>
 <tr>
 <td><a href="#p6-%E5%90%84%E5%B1%82%E7%BB%9F%E8%AE%A1%E9%87%8F%E5%A6%82%E4%BD%95%E9%9A%8F%E8%AE%AD%E7%BB%83%E5%8F%98%E5%8C%96">P6 分层统计</a></td>
-<td><details class="cs-reveal cs-finding"><summary>查看发现</summary><div class="cs-evidence"><div>第 7 层注意力输出投影的权重 RMS 先升后降，梯度 RMS 则先降后升。</div></div></details></td>
+<td class="cs-result-cell">第 7 层注意力输出投影的权重 RMS 先升后降，梯度 RMS 则先降后升。</td>
 <td><a href="#p6a">a 分层变化</a> · <a href="#p6b">b 配方影响</a> · <a href="#p6c">c 整体缩放</a></td>
 </tr>
 <tr>
 <td><a href="#p7-%E5%BB%B6%E9%95%BF%E8%A1%B0%E5%87%8F%E8%83%BD%E8%AE%A9%E9%AB%98%E5%8A%A8%E9%87%8F%E8%83%9C%E5%87%BA%E5%90%97">P7 动量与衰减</a></td>
-<td><details class="cs-reveal cs-finding"><summary>查看发现</summary><div class="cs-evidence"><div>先预测高动量能赢几档，再查看实测结果。</div></div></details></td>
+<td class="cs-result-cell">先预测高动量能赢几档，再查看实测结果。</td>
 <td><a href="#p7a">a 预测与实测</a> · <a href="#p7b">b 复算</a></td>
 </tr>
 </tbody>
@@ -1965,21 +1952,21 @@ body[data-wiki=article] .blog-next a.site-next:only-child {text-align:end}
 <p>预算内共 15 个配置，四项共用默认点。LR、预热和 WD 的正值大致按 1、3、10 取点，GBS 按 2 倍取点。折线图上方是预算扫描，下方是全量 27 个配置中的对应档位。正值按对数排列，零值单列。训练曲线比较百步均值和各次验证损失。</p>
 <h4 id="1峰值学习率">（1）峰值学习率</h4>
 <blockquote class="cs-question"><p><strong>Description</strong>　从默认 LR 0.003 向两边按倍率取点，损失在哪一档最低？扫描到 0.03 能否看到发散？</p>
-</blockquote><details class="cs-reveal"><summary>查看实测与解答 · 4 张图</summary><div class="cs-evidence"><div class="cs-strip"><figure class="wk-thumb" id="fig-doc-1-cs-1"><div class="figure-media"><div class="figure-trigger" role="img" aria-label="峰值学习率与末次验证损失，预算在上、全量在下"><img src="../images/A1/md_figures/p1a_lines_lr.png" width="2348" height="1563" loading="lazy" decoding="async" alt="峰值学习率与末次验证损失，预算在上、全量在下"></div><button type="button" class="figure-zoom" aria-label="放大：峰值学习率与末次验证损失，预算在上、全量在下" title="放大图形">↗</button></div><figcaption>峰值学习率与末次验证损失，预算在上、全量在下</figcaption></figure><figure class="wk-thumb" id="fig-doc-2-cs-2"><div class="figure-media"><div class="figure-trigger" role="img" aria-label="峰值学习率预算内扫描"><img src="../images/A1/md_figures/budget_a_lr_small.png" width="2543" height="578" loading="lazy" decoding="async" alt="峰值学习率预算内扫描"></div><button type="button" class="figure-zoom" aria-label="放大：峰值学习率预算内扫描" title="放大图形">↗</button></div><figcaption>峰值学习率预算内扫描</figcaption></figure><figure class="wk-thumb" id="fig-doc-3-cs-3"><div class="figure-media"><div class="figure-trigger" role="img" aria-label="峰值学习率全量扫描"><img src="../images/A1/md_figures/budget_a_lr_full.png" width="2543" height="578" loading="lazy" decoding="async" alt="峰值学习率全量扫描"></div><button type="button" class="figure-zoom" aria-label="放大：峰值学习率全量扫描" title="放大图形">↗</button></div><figcaption>峰值学习率全量扫描</figcaption></figure><figure class="wk-thumb" id="fig-doc-4-cs-4"><div class="figure-media"><div class="figure-trigger" role="img" aria-label="十档峰值学习率的百步平均训练损失与验证损失"><img src="../images/A1/md_figures/p1a_curves_lr.png" width="2656" height="1084" loading="lazy" decoding="async" alt="十档峰值学习率的百步平均训练损失与验证损失"></div><button type="button" class="figure-zoom" aria-label="放大：十档峰值学习率的百步平均训练损失与验证损失" title="放大图形">↗</button></div><figcaption>十档峰值学习率的百步平均训练损失与验证损失</figcaption></figure></div><blockquote class="cs-answer"><p><strong>Answer</strong>　<strong>只有 LR 0.003 通过粗筛，过小的代价更大。</strong> 从 0.0001 提至 0.003，损失从 3.483 降至 2.926。再放大十倍至 0.03，损失只回升至 3.010。最高档仍能完成训练，尚不能确定发散边界。</p>
-</blockquote></div></details><h4 id="2全局批量大小">（2）全局批量大小</h4>
+</blockquote><div class="cs-strip"><figure class="wk-thumb" id="fig-doc-1-cs-1"><div class="figure-media"><div class="figure-trigger" role="img" aria-label="峰值学习率与末次验证损失，预算在上、全量在下"><img src="../images/A1/md_figures/p1a_lines_lr.png" width="2348" height="1563" loading="lazy" decoding="async" alt="峰值学习率与末次验证损失，预算在上、全量在下"></div><button type="button" class="figure-zoom" aria-label="放大：峰值学习率与末次验证损失，预算在上、全量在下" title="放大图形">↗</button></div><figcaption>峰值学习率与末次验证损失，预算在上、全量在下</figcaption></figure><figure class="wk-thumb" id="fig-doc-2-cs-2"><div class="figure-media"><div class="figure-trigger" role="img" aria-label="峰值学习率预算内扫描"><img src="../images/A1/md_figures/budget_a_lr_small.png" width="2543" height="578" loading="lazy" decoding="async" alt="峰值学习率预算内扫描"></div><button type="button" class="figure-zoom" aria-label="放大：峰值学习率预算内扫描" title="放大图形">↗</button></div><figcaption>峰值学习率预算内扫描</figcaption></figure><figure class="wk-thumb" id="fig-doc-3-cs-3"><div class="figure-media"><div class="figure-trigger" role="img" aria-label="峰值学习率全量扫描"><img src="../images/A1/md_figures/budget_a_lr_full.png" width="2543" height="578" loading="lazy" decoding="async" alt="峰值学习率全量扫描"></div><button type="button" class="figure-zoom" aria-label="放大：峰值学习率全量扫描" title="放大图形">↗</button></div><figcaption>峰值学习率全量扫描</figcaption></figure><figure class="wk-thumb" id="fig-doc-4-cs-4"><div class="figure-media"><div class="figure-trigger" role="img" aria-label="十档峰值学习率的百步平均训练损失与验证损失"><img src="../images/A1/md_figures/p1a_curves_lr.png" width="2656" height="1084" loading="lazy" decoding="async" alt="十档峰值学习率的百步平均训练损失与验证损失"></div><button type="button" class="figure-zoom" aria-label="放大：十档峰值学习率的百步平均训练损失与验证损失" title="放大图形">↗</button></div><figcaption>十档峰值学习率的百步平均训练损失与验证损失</figcaption></figure></div><blockquote class="cs-answer"><p><strong>Answer</strong>　<strong>只有 LR 0.003 通过粗筛，过小的代价更大。</strong> 从 0.0001 提至 0.003，损失从 3.483 降至 2.926。再放大十倍至 0.03，损失只回升至 3.010。最高档仍能完成训练，尚不能确定发散边界。</p>
+</blockquote><h4 id="2全局批量大小">（2）全局批量大小</h4>
 <blockquote class="cs-question"><p><strong>Description</strong>　训练序列数固定为 60 万条，GBS 从 16 增至 256，哪一档损失最低？大批量少做了多少次更新？</p>
-</blockquote><details class="cs-reveal"><summary>查看实测与解答 · 4 张图</summary><div class="cs-evidence"><div class="cs-strip"><figure class="wk-thumb" id="fig-doc-5-cs-5"><div class="figure-media"><div class="figure-trigger" role="img" aria-label="批量大小与末次验证损失，预算在上、全量在下"><img src="../images/A1/md_figures/p1a_lines_batch.png" width="2348" height="1563" loading="lazy" decoding="async" alt="批量大小与末次验证损失，预算在上、全量在下"></div><button type="button" class="figure-zoom" aria-label="放大：批量大小与末次验证损失，预算在上、全量在下" title="放大图形">↗</button></div><figcaption>批量大小与末次验证损失，预算在上、全量在下</figcaption></figure><figure class="wk-thumb" id="fig-doc-6-cs-6"><div class="figure-media"><div class="figure-trigger" role="img" aria-label="批量大小预算内扫描"><img src="../images/A1/md_figures/budget_a_batch_small.png" width="2543" height="578" loading="lazy" decoding="async" alt="批量大小预算内扫描"></div><button type="button" class="figure-zoom" aria-label="放大：批量大小预算内扫描" title="放大图形">↗</button></div><figcaption>批量大小预算内扫描</figcaption></figure><figure class="wk-thumb" id="fig-doc-7-cs-7"><div class="figure-media"><div class="figure-trigger" role="img" aria-label="批量大小全量扫描"><img src="../images/A1/md_figures/budget_a_batch_full.png" width="2543" height="578" loading="lazy" decoding="async" alt="批量大小全量扫描"></div><button type="button" class="figure-zoom" aria-label="放大：批量大小全量扫描" title="放大图形">↗</button></div><figcaption>批量大小全量扫描</figcaption></figure><figure class="wk-thumb" id="fig-doc-8-cs-8"><div class="figure-media"><div class="figure-trigger" role="img" aria-label="五档全局批量大小的百步平均训练损失与验证损失"><img src="../images/A1/md_figures/curves_batch.png" width="2216" height="874" loading="lazy" decoding="async" alt="五档全局批量大小的百步平均训练损失与验证损失"></div><button type="button" class="figure-zoom" aria-label="放大：五档全局批量大小的百步平均训练损失与验证损失" title="放大图形">↗</button></div><figcaption>五档全局批量大小的百步平均训练损失与验证损失</figcaption></figure></div><blockquote class="cs-answer"><p><strong>Answer</strong>　<strong>GBS 32 最低，16、32、64 都通过粗筛。</strong> 从 32 增至 256，更新从 18,750 步减到 2,344 步，末次验证损失高 0.094。训练进度 10% 时，两组百步均值已相差 0.904。</p>
-</blockquote></div></details><h4 id="3预热比例">（3）预热比例</h4>
+</blockquote><div class="cs-strip"><figure class="wk-thumb" id="fig-doc-5-cs-5"><div class="figure-media"><div class="figure-trigger" role="img" aria-label="批量大小与末次验证损失，预算在上、全量在下"><img src="../images/A1/md_figures/p1a_lines_batch.png" width="2348" height="1563" loading="lazy" decoding="async" alt="批量大小与末次验证损失，预算在上、全量在下"></div><button type="button" class="figure-zoom" aria-label="放大：批量大小与末次验证损失，预算在上、全量在下" title="放大图形">↗</button></div><figcaption>批量大小与末次验证损失，预算在上、全量在下</figcaption></figure><figure class="wk-thumb" id="fig-doc-6-cs-6"><div class="figure-media"><div class="figure-trigger" role="img" aria-label="批量大小预算内扫描"><img src="../images/A1/md_figures/budget_a_batch_small.png" width="2543" height="578" loading="lazy" decoding="async" alt="批量大小预算内扫描"></div><button type="button" class="figure-zoom" aria-label="放大：批量大小预算内扫描" title="放大图形">↗</button></div><figcaption>批量大小预算内扫描</figcaption></figure><figure class="wk-thumb" id="fig-doc-7-cs-7"><div class="figure-media"><div class="figure-trigger" role="img" aria-label="批量大小全量扫描"><img src="../images/A1/md_figures/budget_a_batch_full.png" width="2543" height="578" loading="lazy" decoding="async" alt="批量大小全量扫描"></div><button type="button" class="figure-zoom" aria-label="放大：批量大小全量扫描" title="放大图形">↗</button></div><figcaption>批量大小全量扫描</figcaption></figure><figure class="wk-thumb" id="fig-doc-8-cs-8"><div class="figure-media"><div class="figure-trigger" role="img" aria-label="五档全局批量大小的百步平均训练损失与验证损失"><img src="../images/A1/md_figures/curves_batch.png" width="2216" height="874" loading="lazy" decoding="async" alt="五档全局批量大小的百步平均训练损失与验证损失"></div><button type="button" class="figure-zoom" aria-label="放大：五档全局批量大小的百步平均训练损失与验证损失" title="放大图形">↗</button></div><figcaption>五档全局批量大小的百步平均训练损失与验证损失</figcaption></figure></div><blockquote class="cs-answer"><p><strong>Answer</strong>　<strong>GBS 32 最低，16、32、64 都通过粗筛。</strong> 从 32 增至 256，更新从 18,750 步减到 2,344 步，末次验证损失高 0.094。训练进度 10% 时，两组百步均值已相差 0.904。</p>
+</blockquote><h4 id="3预热比例">（3）预热比例</h4>
 <blockquote class="cs-question"><p><strong>Description</strong>　比较无预热、默认的 1% 和更长预热。先加上预热与继续延长预热，哪一步改善更大？</p>
-</blockquote><details class="cs-reveal"><summary>查看实测与解答 · 4 张图</summary><div class="cs-evidence"><div class="cs-strip"><figure class="wk-thumb" id="fig-doc-9-cs-9"><div class="figure-media"><div class="figure-trigger" role="img" aria-label="预热比例与末次验证损失，预算在上、全量在下"><img src="../images/A1/md_figures/p1a_lines_warmup.png" width="2348" height="1563" loading="lazy" decoding="async" alt="预热比例与末次验证损失，预算在上、全量在下"></div><button type="button" class="figure-zoom" aria-label="放大：预热比例与末次验证损失，预算在上、全量在下" title="放大图形">↗</button></div><figcaption>预热比例与末次验证损失，预算在上、全量在下</figcaption></figure><figure class="wk-thumb" id="fig-doc-10-cs-10"><div class="figure-media"><div class="figure-trigger" role="img" aria-label="预热比例预算内扫描"><img src="../images/A1/md_figures/budget_a_warmup_small.png" width="2543" height="578" loading="lazy" decoding="async" alt="预热比例预算内扫描"></div><button type="button" class="figure-zoom" aria-label="放大：预热比例预算内扫描" title="放大图形">↗</button></div><figcaption>预热比例预算内扫描</figcaption></figure><figure class="wk-thumb" id="fig-doc-11-cs-11"><div class="figure-media"><div class="figure-trigger" role="img" aria-label="预热比例全量扫描"><img src="../images/A1/md_figures/budget_a_warmup_full.png" width="2543" height="578" loading="lazy" decoding="async" alt="预热比例全量扫描"></div><button type="button" class="figure-zoom" aria-label="放大：预热比例全量扫描" title="放大图形">↗</button></div><figcaption>预热比例全量扫描</figcaption></figure><figure class="wk-thumb" id="fig-doc-12-cs-12"><div class="figure-media"><div class="figure-trigger" role="img" aria-label="九档预热比例的百步平均训练损失与验证损失"><img src="../images/A1/md_figures/p1a_curves_warmup.png" width="2656" height="1084" loading="lazy" decoding="async" alt="九档预热比例的百步平均训练损失与验证损失"></div><button type="button" class="figure-zoom" aria-label="放大：九档预热比例的百步平均训练损失与验证损失" title="放大图形">↗</button></div><figcaption>九档预热比例的百步平均训练损失与验证损失</figcaption></figure></div><p>无预热组在<a href="#p5c">第 5974 步</a>出现训练损失尖峰，至第 6000 步已回落，原因未确定。</p>
+</blockquote><div class="cs-strip"><figure class="wk-thumb" id="fig-doc-9-cs-9"><div class="figure-media"><div class="figure-trigger" role="img" aria-label="预热比例与末次验证损失，预算在上、全量在下"><img src="../images/A1/md_figures/p1a_lines_warmup.png" width="2348" height="1563" loading="lazy" decoding="async" alt="预热比例与末次验证损失，预算在上、全量在下"></div><button type="button" class="figure-zoom" aria-label="放大：预热比例与末次验证损失，预算在上、全量在下" title="放大图形">↗</button></div><figcaption>预热比例与末次验证损失，预算在上、全量在下</figcaption></figure><figure class="wk-thumb" id="fig-doc-10-cs-10"><div class="figure-media"><div class="figure-trigger" role="img" aria-label="预热比例预算内扫描"><img src="../images/A1/md_figures/budget_a_warmup_small.png" width="2543" height="578" loading="lazy" decoding="async" alt="预热比例预算内扫描"></div><button type="button" class="figure-zoom" aria-label="放大：预热比例预算内扫描" title="放大图形">↗</button></div><figcaption>预热比例预算内扫描</figcaption></figure><figure class="wk-thumb" id="fig-doc-11-cs-11"><div class="figure-media"><div class="figure-trigger" role="img" aria-label="预热比例全量扫描"><img src="../images/A1/md_figures/budget_a_warmup_full.png" width="2543" height="578" loading="lazy" decoding="async" alt="预热比例全量扫描"></div><button type="button" class="figure-zoom" aria-label="放大：预热比例全量扫描" title="放大图形">↗</button></div><figcaption>预热比例全量扫描</figcaption></figure><figure class="wk-thumb" id="fig-doc-12-cs-12"><div class="figure-media"><div class="figure-trigger" role="img" aria-label="九档预热比例的百步平均训练损失与验证损失"><img src="../images/A1/md_figures/p1a_curves_warmup.png" width="2656" height="1084" loading="lazy" decoding="async" alt="九档预热比例的百步平均训练损失与验证损失"></div><button type="button" class="figure-zoom" aria-label="放大：九档预热比例的百步平均训练损失与验证损失" title="放大图形">↗</button></div><figcaption>九档预热比例的百步平均训练损失与验证损失</figcaption></figure></div><p>无预热组在<a href="#p5c">第 5974 步</a>出现训练损失尖峰，至第 6000 步已回落，原因未确定。</p>
 <blockquote class="cs-answer"><p><strong>Answer</strong>　<strong>从无预热到 1% 收益最大，验证损失下降 0.112。</strong> 1% 至 50% 的七档都通过粗筛，全量新增的 20% 只比预算最优的 30% 低 0.0012。</p>
-</blockquote></div></details><h4 id="4权重衰减">（4）权重衰减</h4>
+</blockquote><h4 id="4权重衰减">（4）权重衰减</h4>
 <blockquote class="cs-question"><p><strong>Description</strong>　WD 从 0 加到 1，验证损失是否一直下降？哪些档位通过粗筛？</p>
-</blockquote><details class="cs-reveal"><summary>查看实测与解答 · 4 张图</summary><div class="cs-evidence"><div class="cs-strip"><figure class="wk-thumb" id="fig-doc-13-cs-13"><div class="figure-media"><div class="figure-trigger" role="img" aria-label="权重衰减与末次验证损失，预算在上、全量在下"><img src="../images/A1/md_figures/p1a_lines_wd.png" width="2348" height="1563" loading="lazy" decoding="async" alt="权重衰减与末次验证损失，预算在上、全量在下"></div><button type="button" class="figure-zoom" aria-label="放大：权重衰减与末次验证损失，预算在上、全量在下" title="放大图形">↗</button></div><figcaption>权重衰减与末次验证损失，预算在上、全量在下</figcaption></figure><figure class="wk-thumb" id="fig-doc-14-cs-14"><div class="figure-media"><div class="figure-trigger" role="img" aria-label="权重衰减预算内扫描"><img src="../images/A1/md_figures/budget_a_wd_small.png" width="2543" height="578" loading="lazy" decoding="async" alt="权重衰减预算内扫描"></div><button type="button" class="figure-zoom" aria-label="放大：权重衰减预算内扫描" title="放大图形">↗</button></div><figcaption>权重衰减预算内扫描</figcaption></figure><figure class="wk-thumb" id="fig-doc-15-cs-15"><div class="figure-media"><div class="figure-trigger" role="img" aria-label="权重衰减全量扫描"><img src="../images/A1/md_figures/budget_a_wd_full.png" width="2543" height="578" loading="lazy" decoding="async" alt="权重衰减全量扫描"></div><button type="button" class="figure-zoom" aria-label="放大：权重衰减全量扫描" title="放大图形">↗</button></div><figcaption>权重衰减全量扫描</figcaption></figure><figure class="wk-thumb" id="fig-doc-16-cs-16"><div class="figure-media"><div class="figure-trigger" role="img" aria-label="六档权重衰减的百步平均训练损失与验证损失"><img src="../images/A1/md_figures/curves_wd.png" width="2216" height="874" loading="lazy" decoding="async" alt="六档权重衰减的百步平均训练损失与验证损失"></div><button type="button" class="figure-zoom" aria-label="放大：六档权重衰减的百步平均训练损失与验证损失" title="放大图形">↗</button></div><figcaption>六档权重衰减的百步平均训练损失与验证损失</figcaption></figure></div><blockquote class="cs-answer"><p><strong>Answer</strong>　<strong>损失先降后升，预算和全量都在 WD 0.3 最低。</strong> 取消衰减，损失高 0.031。加至 1，损失高 0.043。0.1、0.3、0.5 都通过粗筛。</p>
-</blockquote></div></details><h4 id="5下一轮的搜索顺序">（5）下一轮的搜索顺序</h4>
+</blockquote><div class="cs-strip"><figure class="wk-thumb" id="fig-doc-13-cs-13"><div class="figure-media"><div class="figure-trigger" role="img" aria-label="权重衰减与末次验证损失，预算在上、全量在下"><img src="../images/A1/md_figures/p1a_lines_wd.png" width="2348" height="1563" loading="lazy" decoding="async" alt="权重衰减与末次验证损失，预算在上、全量在下"></div><button type="button" class="figure-zoom" aria-label="放大：权重衰减与末次验证损失，预算在上、全量在下" title="放大图形">↗</button></div><figcaption>权重衰减与末次验证损失，预算在上、全量在下</figcaption></figure><figure class="wk-thumb" id="fig-doc-14-cs-14"><div class="figure-media"><div class="figure-trigger" role="img" aria-label="权重衰减预算内扫描"><img src="../images/A1/md_figures/budget_a_wd_small.png" width="2543" height="578" loading="lazy" decoding="async" alt="权重衰减预算内扫描"></div><button type="button" class="figure-zoom" aria-label="放大：权重衰减预算内扫描" title="放大图形">↗</button></div><figcaption>权重衰减预算内扫描</figcaption></figure><figure class="wk-thumb" id="fig-doc-15-cs-15"><div class="figure-media"><div class="figure-trigger" role="img" aria-label="权重衰减全量扫描"><img src="../images/A1/md_figures/budget_a_wd_full.png" width="2543" height="578" loading="lazy" decoding="async" alt="权重衰减全量扫描"></div><button type="button" class="figure-zoom" aria-label="放大：权重衰减全量扫描" title="放大图形">↗</button></div><figcaption>权重衰减全量扫描</figcaption></figure><figure class="wk-thumb" id="fig-doc-16-cs-16"><div class="figure-media"><div class="figure-trigger" role="img" aria-label="六档权重衰减的百步平均训练损失与验证损失"><img src="../images/A1/md_figures/curves_wd.png" width="2216" height="874" loading="lazy" decoding="async" alt="六档权重衰减的百步平均训练损失与验证损失"></div><button type="button" class="figure-zoom" aria-label="放大：六档权重衰减的百步平均训练损失与验证损失" title="放大图形">↗</button></div><figcaption>六档权重衰减的百步平均训练损失与验证损失</figcaption></figure></div><blockquote class="cs-answer"><p><strong>Answer</strong>　<strong>损失先降后升，预算和全量都在 WD 0.3 最低。</strong> 取消衰减，损失高 0.031。加至 1，损失高 0.043。0.1、0.3、0.5 都通过粗筛。</p>
+</blockquote><h4 id="5下一轮的搜索顺序">（5）下一轮的搜索顺序</h4>
 <blockquote class="cs-question"><p><strong>Description</strong>　综合四组曲线，哪些参数值得先扫，哪些可以等主范围定下来再细调？</p>
-</blockquote><details class="cs-reveal"><summary>查看解答</summary><div class="cs-evidence"><blockquote class="cs-answer"><p><strong>Answer</strong>　<strong>先扫 LR，保留预热，再选 GBS，最后细调 WD 和预热。</strong> 全量中 LR 的损失跨度最大（0.557）。去掉无预热点后，GBS、WD、预热的跨度依次为 0.094、0.043、0.024。</p>
-</blockquote></div></details><p><a href="#a1-%E5%8D%95%E9%A1%B9%E6%89%AB%E6%8F%8F%E9%A2%84%E7%AE%97%E4%B8%8E%E7%B2%97%E7%AD%9B">附录 A1 单项扫描预算与粗筛</a></p>
+</blockquote><blockquote class="cs-answer"><p><strong>Answer</strong>　<strong>先扫 LR，保留预热，再选 GBS，最后细调 WD 和预热。</strong> 全量中 LR 的损失跨度最大（0.557）。去掉无预热点后，GBS、WD、预热的跨度依次为 0.094、0.043、0.024。</p>
+</blockquote><p><a href="#a1-%E5%8D%95%E9%A1%B9%E6%89%AB%E6%8F%8F%E9%A2%84%E7%AE%97%E4%B8%8E%E7%B2%97%E7%AD%9B">附录 A1 单项扫描预算与粗筛</a></p>
 <span id="p1b" class="cs-anchor"></span>
 <span id="p1b-哪些参数会改变彼此的最佳取值" class="cs-anchor"></span>
 <h3 id="p1b-哪些超参数需要一起调"><strong>P1b</strong> 哪些超参数需要一起调？</h3>
@@ -1993,7 +1980,7 @@ body[data-wiki=article] .blog-next a.site-next:only-child {text-align:end}
 <span id="p1b-lr-gbs" class="cs-anchor"></span>
 <h4 id="1学习率-批量大小">（1）学习率 × 批量大小</h4>
 <blockquote class="cs-question"><p><strong>Description</strong>　把 GBS 从 32 增到 128，LR 应从 3 按平方根放大到 6 吗？反过来，提高 LR 时该选多大批量？</p>
-</blockquote><details class="cs-reveal"><summary>查看实测与解答 · 5 张图、1 张表</summary><div class="cs-evidence"><div class="cs-strip"><figure class="wk-thumb" id="fig-doc-17-cs-17"><div class="figure-media"><div class="figure-trigger" role="img" aria-label="预算热图，横轴为 LR，纵轴为 GBS"><img src="../images/A1/md_figures/budget_b_lr_batch_small.png" width="1911" height="940" loading="lazy" decoding="async" alt="预算热图，横轴为 LR，纵轴为 GBS"></div><button type="button" class="figure-zoom" aria-label="放大：预算热图，横轴为 LR，纵轴为 GBS" title="放大图形">↗</button></div><figcaption>预算热图，横轴为 LR，纵轴为 GBS</figcaption></figure><figure class="wk-thumb" id="fig-doc-18-cs-18"><div class="figure-media"><div class="figure-trigger" role="img" aria-label="全量热图，两处行列同时最低，仅 LR 0.003、GBS 32 为全图最低"><img src="../images/A1/md_figures/p1b_lr_batch.png" width="1911" height="1116" loading="lazy" decoding="async" alt="全量热图，两处行列同时最低，仅 LR 0.003、GBS 32 为全图最低"></div><button type="button" class="figure-zoom" aria-label="放大：全量热图，两处行列同时最低，仅 LR 0.003、GBS 32 为全图最低" title="放大图形">↗</button></div><figcaption>全量热图，两处行列同时最低，仅 LR 0.003、GBS 32 为全图最低</figcaption></figure></div><p>预算内三档 GBS 都选 LR 3。全量增加两端后，只有 GBS 16 选 1.5，32 至 256 仍都选 3。</p>
+</blockquote><div class="cs-strip"><figure class="wk-thumb" id="fig-doc-17-cs-17"><div class="figure-media"><div class="figure-trigger" role="img" aria-label="预算热图，横轴为 LR，纵轴为 GBS"><img src="../images/A1/md_figures/budget_b_lr_batch_small.png" width="1911" height="940" loading="lazy" decoding="async" alt="预算热图，横轴为 LR，纵轴为 GBS"></div><button type="button" class="figure-zoom" aria-label="放大：预算热图，横轴为 LR，纵轴为 GBS" title="放大图形">↗</button></div><figcaption>预算热图，横轴为 LR，纵轴为 GBS</figcaption></figure><figure class="wk-thumb" id="fig-doc-18-cs-18"><div class="figure-media"><div class="figure-trigger" role="img" aria-label="全量热图，两处行列同时最低，仅 LR 0.003、GBS 32 为全图最低"><img src="../images/A1/md_figures/p1b_lr_batch.png" width="1911" height="1116" loading="lazy" decoding="async" alt="全量热图，两处行列同时最低，仅 LR 0.003、GBS 32 为全图最低"></div><button type="button" class="figure-zoom" aria-label="放大：全量热图，两处行列同时最低，仅 LR 0.003、GBS 32 为全图最低" title="放大图形">↗</button></div><figcaption>全量热图，两处行列同时最低，仅 LR 0.003、GBS 32 为全图最低</figcaption></figure></div><p>预算内三档 GBS 都选 LR 3。全量增加两端后，只有 GBS 16 选 1.5，32 至 256 仍都选 3。</p>
 <figure class="wk-thumb" id="fig-doc-19-cs-19"><div class="figure-media"><div class="figure-trigger" role="img" aria-label="全量验证损失曲面，横轴为 LR，纵轴为 GBS"><img src="../images/A1/md_figures/p1b_surface_lr_batch.png" width="2038" height="1771" loading="lazy" decoding="async" alt="全量验证损失曲面，横轴为 LR，纵轴为 GBS"></div><button type="button" class="figure-zoom" aria-label="放大：全量验证损失曲面，横轴为 LR，纵轴为 GBS" title="放大图形">↗</button></div><figcaption>全量验证损失曲面，横轴为 LR，纵轴为 GBS</figcaption></figure><p>反过来，在五档 GBS 都测过的九档 LR 中，0.1、0.3、1、1.5 选 16，3、6、9 选 32，10 和 30 选 64。LR 27 只测了 GBS 64，不能排出批量优劣。</p>
 <div class="cs-strip"><figure class="wk-thumb" id="fig-doc-20-cs-20"><div class="figure-media"><div class="figure-trigger" role="img" aria-label="LR 单项扫描与各档 LR 分别调 GBS 后的最低验证损失"><img src="../images/A1/md_figures/p1b_profile_lr_batch.png" width="1600" height="880" loading="lazy" decoding="async" alt="LR 单项扫描与各档 LR 分别调 GBS 后的最低验证损失"></div><button type="button" class="figure-zoom" aria-label="放大：LR 单项扫描与各档 LR 分别调 GBS 后的最低验证损失" title="放大图形">↗</button></div><figcaption>LR 单项扫描与各档 LR 分别调 GBS 后的最低验证损失</figcaption></figure><figure class="wk-thumb" id="fig-doc-21-cs-21"><div class="figure-media"><div class="figure-trigger" role="img" aria-label="GBS 单项扫描与各档 GBS 分别调 LR 后的最低验证损失"><img src="../images/A1/md_figures/p1b_profile_batch_lr.png" width="1600" height="880" loading="lazy" decoding="async" alt="GBS 单项扫描与各档 GBS 分别调 LR 后的最低验证损失"></div><button type="button" class="figure-zoom" aria-label="放大：GBS 单项扫描与各档 GBS 分别调 LR 后的最低验证损失" title="放大图形">↗</button></div><figcaption>GBS 单项扫描与各档 GBS 分别调 LR 后的最低验证损失</figcaption></figure></div><p><strong>LR 从 3 提到 10，各档都变差，损失增幅在 GBS 64 最小。</strong></p>
 <div class="table-wrap"><div class="table-scroll" role="region" aria-label="数据表格"><table class="md-table">
@@ -2020,50 +2007,50 @@ body[data-wiki=article] .blog-next a.site-next:only-child {text-align:end}
 </table></div></div>
 <p>各档 LR 自选 GBS 后，LR 1 从比 10 差 0.0282 变为好 0.0188。反过来调 LR，只有 GBS 16 改善了 0.0054。小批量的梯度噪声和大批量的更新次数不足都可能影响结果，这组实验无法分开验证。</p>
 <blockquote class="cs-answer"><p><strong>Answer</strong>　<strong>把 GBS 从 32 加到 128，先保留 LR 3（实际学习率 0.003）。</strong> 同在 GBS 128 下，改用 6 反而使损失升高 0.0231。反过来，九个可比 LR 档位的最佳 GBS 分段变化，多档共用同一个值。线性放大到 12 未测。</p>
-</blockquote></div></details><span id="p1b-lr-warmup" class="cs-anchor"></span>
+</blockquote><span id="p1b-lr-warmup" class="cs-anchor"></span>
 <h4 id="2学习率-预热比例">（2）学习率 × 预热比例</h4>
 <blockquote class="cs-question"><p><strong>Description</strong>　预热从 1% 延长到 10%，提高 LR 的效果会反转吗？加入中间学习率和更长预热后，最低点落在哪里？</p>
-</blockquote><details class="cs-reveal"><summary>查看实测与解答 · 5 张图</summary><div class="cs-evidence"><div class="cs-strip"><figure class="wk-thumb" id="fig-doc-22-cs-22"><div class="figure-media"><div class="figure-trigger" role="img" aria-label="预算热图，每行固定预热，比较各档 LR"><img src="../images/A1/md_figures/budget_b_lr_warmup_small.png" width="1937" height="940" loading="lazy" decoding="async" alt="预算热图，每行固定预热，比较各档 LR"></div><button type="button" class="figure-zoom" aria-label="放大：预算热图，每行固定预热，比较各档 LR" title="放大图形">↗</button></div><figcaption>预算热图，每行固定预热，比较各档 LR</figcaption></figure><figure class="wk-thumb" id="fig-doc-23-cs-23"><div class="figure-media"><div class="figure-trigger" role="img" aria-label="全量热图，每行固定预热，比较各档 LR"><img src="../images/A1/md_figures/p1b_lr_warmup.png" width="1937" height="1679" loading="lazy" decoding="async" alt="全量热图，每行固定预热，比较各档 LR"></div><button type="button" class="figure-zoom" aria-label="放大：全量热图，每行固定预热，比较各档 LR" title="放大图形">↗</button></div><figcaption>全量热图，每行固定预热，比较各档 LR</figcaption></figure></div><p>无预热选 LR 1.5，预热 0.3% 和 1% 选 3，3% 至 50% 都选 6。</p>
+</blockquote><div class="cs-strip"><figure class="wk-thumb" id="fig-doc-22-cs-22"><div class="figure-media"><div class="figure-trigger" role="img" aria-label="预算热图，每行固定预热，比较各档 LR"><img src="../images/A1/md_figures/budget_b_lr_warmup_small.png" width="1937" height="940" loading="lazy" decoding="async" alt="预算热图，每行固定预热，比较各档 LR"></div><button type="button" class="figure-zoom" aria-label="放大：预算热图，每行固定预热，比较各档 LR" title="放大图形">↗</button></div><figcaption>预算热图，每行固定预热，比较各档 LR</figcaption></figure><figure class="wk-thumb" id="fig-doc-23-cs-23"><div class="figure-media"><div class="figure-trigger" role="img" aria-label="全量热图，每行固定预热，比较各档 LR"><img src="../images/A1/md_figures/p1b_lr_warmup.png" width="1937" height="1679" loading="lazy" decoding="async" alt="全量热图，每行固定预热，比较各档 LR"></div><button type="button" class="figure-zoom" aria-label="放大：全量热图，每行固定预热，比较各档 LR" title="放大图形">↗</button></div><figcaption>全量热图，每行固定预热，比较各档 LR</figcaption></figure></div><p>无预热选 LR 1.5，预热 0.3% 和 1% 选 3，3% 至 50% 都选 6。</p>
 <figure class="wk-thumb" id="fig-doc-24-cs-24"><div class="figure-media"><div class="figure-trigger" role="img" aria-label="全量验证损失曲面，横轴为 LR，纵轴为预热"><img src="../images/A1/md_figures/p1b_surface_lr_warmup.png" width="2029" height="1770" loading="lazy" decoding="async" alt="全量验证损失曲面，横轴为 LR，纵轴为预热"></div><button type="button" class="figure-zoom" aria-label="放大：全量验证损失曲面，横轴为 LR，纵轴为预热" title="放大图形">↗</button></div><figcaption>全量验证损失曲面，横轴为 LR，纵轴为预热</figcaption></figure><p>换个方向沿曲面看，最佳预热先延长、再缩短。下面把每档 LR 对应的最低点连成橙线，和固定预热的蓝线比较。</p>
 <figure class="wk-thumb" id="fig-doc-25-cs-25"><div class="figure-media"><div class="figure-trigger" role="img" aria-label="LR 单项扫描与各档 LR 分别调预热后的最低验证损失"><img src="../images/A1/md_figures/p1b_profile_lr_warmup.png" width="1600" height="880" loading="lazy" decoding="async" alt="LR 单项扫描与各档 LR 分别调预热后的最低验证损失"></div><button type="button" class="figure-zoom" aria-label="放大：LR 单项扫描与各档 LR 分别调预热后的最低验证损失" title="放大图形">↗</button></div><figcaption>LR 单项扫描与各档 LR 分别调预热后的最低验证损失</figcaption></figure><p>这张图固定 GBS 64、WD 0.1。<strong>蓝点全部用 1% 预热，橙点在每个 LR 下从九档预热里单独选最低值。</strong> 例如 LR 3、6、9 的橙点分别用 20%、30%、20% 预热，LR 27 和 30 则都用 10%。其余各点见图下两行和<a href="../data/A1/P1b-profile-values.csv" download="P1b-profile-values.csv">逐点参数与损失表</a>。</p>
 <p>例如从 LR 3 移到 6，蓝线的预热不变，损失升高 0.015223。橙线同时把预热从 20% 换到 30%，损失反而下降 0.006796。下一张图交换两项，固定一个预热比例后再选 LR。</p>
 <figure class="wk-thumb" id="fig-doc-26-cs-26"><div class="figure-media"><div class="figure-trigger" role="img" aria-label="预热单项扫描与各档预热分别调 LR 后的最低验证损失"><img src="../images/A1/md_figures/p1b_profile_warmup_lr.png" width="1600" height="880" loading="lazy" decoding="async" alt="预热单项扫描与各档预热分别调 LR 后的最低验证损失"></div><button type="button" class="figure-zoom" aria-label="放大：预热单项扫描与各档预热分别调 LR 后的最低验证损失" title="放大图形">↗</button></div><figcaption>预热单项扫描与各档预热分别调 LR 后的最低验证损失</figcaption></figure><p><strong>高 LR 更受益于延长预热。</strong> 预算内把 LR 从 3 提到 10，预热 1% 时损失升高 0.0241，预热 10% 时反降 0.0050。各档自选预热后，10 对 1 的优势从 0.0282 扩至 0.0528，与调 GBS 相反。</p>
 <p>调 LR 后，无预热虽改善 0.0512，仍最差。预算最低点在 LR 10、预热 10%，所以值得在它附近补测 LR 6 和更长的预热。</p>
 <blockquote class="cs-answer"><p><strong>Answer</strong>　<strong>延长预热能让提高 LR 从有害变为有益，全量最低点是 LR 6、预热 30%。</strong> 它比单项最优组合 3、20% 低 0.0068。但同用 6 时，20% 与 30% 只差 0.0009。</p>
-</blockquote></div></details><span id="p1b-lr-wd" class="cs-anchor"></span>
+</blockquote><span id="p1b-lr-wd" class="cs-anchor"></span>
 <h4 id="3学习率-权重衰减">（3）学习率 × 权重衰减</h4>
 <blockquote class="cs-question"><p><strong>Description</strong>　LR 和 WD 都影响每步衰减。学习率越高，WD 是否也应越高？两者乘积相同就能得到相同损失吗？</p>
-</blockquote><details class="cs-reveal"><summary>查看实测与解答 · 5 张图</summary><div class="cs-evidence"><div class="cs-strip"><figure class="wk-thumb" id="fig-doc-27-cs-27"><div class="figure-media"><div class="figure-trigger" role="img" aria-label="预算热图，每行固定 WD，比较各档 LR"><img src="../images/A1/md_figures/budget_b_lr_wd_small.png" width="1900" height="940" loading="lazy" decoding="async" alt="预算热图，每行固定 WD，比较各档 LR"></div><button type="button" class="figure-zoom" aria-label="放大：预算热图，每行固定 WD，比较各档 LR" title="放大图形">↗</button></div><figcaption>预算热图，每行固定 WD，比较各档 LR</figcaption></figure><figure class="wk-thumb" id="fig-doc-28-cs-28"><div class="figure-media"><div class="figure-trigger" role="img" aria-label="全量热图，每行固定 WD，比较各档 LR"><img src="../images/A1/md_figures/p1b_lr_wd.png" width="1900" height="1257" loading="lazy" decoding="async" alt="全量热图，每行固定 WD，比较各档 LR"></div><button type="button" class="figure-zoom" aria-label="放大：全量热图，每行固定 WD，比较各档 LR" title="放大图形">↗</button></div><figcaption>全量热图，每行固定 WD，比较各档 LR</figcaption></figure></div><p>LR 1、1.5、3、6、9、10、30 分别选 WD 1、0.5、0.3、0.1、0.1、0.1、0.03。 WD 0 至 0.3 都选 LR 3，WD 0.5 和 1 改选 1.5。预算内未测 1.5。</p>
+</blockquote><div class="cs-strip"><figure class="wk-thumb" id="fig-doc-27-cs-27"><div class="figure-media"><div class="figure-trigger" role="img" aria-label="预算热图，每行固定 WD，比较各档 LR"><img src="../images/A1/md_figures/budget_b_lr_wd_small.png" width="1900" height="940" loading="lazy" decoding="async" alt="预算热图，每行固定 WD，比较各档 LR"></div><button type="button" class="figure-zoom" aria-label="放大：预算热图，每行固定 WD，比较各档 LR" title="放大图形">↗</button></div><figcaption>预算热图，每行固定 WD，比较各档 LR</figcaption></figure><figure class="wk-thumb" id="fig-doc-28-cs-28"><div class="figure-media"><div class="figure-trigger" role="img" aria-label="全量热图，每行固定 WD，比较各档 LR"><img src="../images/A1/md_figures/p1b_lr_wd.png" width="1900" height="1257" loading="lazy" decoding="async" alt="全量热图，每行固定 WD，比较各档 LR"></div><button type="button" class="figure-zoom" aria-label="放大：全量热图，每行固定 WD，比较各档 LR" title="放大图形">↗</button></div><figcaption>全量热图，每行固定 WD，比较各档 LR</figcaption></figure></div><p>LR 1、1.5、3、6、9、10、30 分别选 WD 1、0.5、0.3、0.1、0.1、0.1、0.03。 WD 0 至 0.3 都选 LR 3，WD 0.5 和 1 改选 1.5。预算内未测 1.5。</p>
 <div class="cs-strip"><figure class="wk-thumb" id="fig-doc-29-cs-29"><div class="figure-media"><div class="figure-trigger" role="img" aria-label="全量验证损失曲面，横轴为 LR，纵轴为 WD"><img src="../images/A1/md_figures/p1b_surface_lr_wd.png" width="2038" height="1770" loading="lazy" decoding="async" alt="全量验证损失曲面，横轴为 LR，纵轴为 WD"></div><button type="button" class="figure-zoom" aria-label="放大：全量验证损失曲面，横轴为 LR，纵轴为 WD" title="放大图形">↗</button></div><figcaption>全量验证损失曲面，横轴为 LR，纵轴为 WD</figcaption></figure><figure class="wk-thumb" id="fig-doc-30-cs-30"><div class="figure-media"><div class="figure-trigger" role="img" aria-label="LR 单项扫描与各档 LR 分别调 WD 后的最低验证损失"><img src="../images/A1/md_figures/p1b_profile_lr_wd.png" width="1600" height="880" loading="lazy" decoding="async" alt="LR 单项扫描与各档 LR 分别调 WD 后的最低验证损失"></div><button type="button" class="figure-zoom" aria-label="放大：LR 单项扫描与各档 LR 分别调 WD 后的最低验证损失" title="放大图形">↗</button></div><figcaption>LR 单项扫描与各档 LR 分别调 WD 后的最低验证损失</figcaption></figure><figure class="wk-thumb" id="fig-doc-31-cs-31"><div class="figure-media"><div class="figure-trigger" role="img" aria-label="WD 单项扫描与各档 WD 分别调 LR 后的最低验证损失"><img src="../images/A1/md_figures/p1b_profile_wd_lr.png" width="1600" height="880" loading="lazy" decoding="async" alt="WD 单项扫描与各档 WD 分别调 LR 后的最低验证损失"></div><button type="button" class="figure-zoom" aria-label="放大：WD 单项扫描与各档 WD 分别调 LR 后的最低验证损失" title="放大图形">↗</button></div><figcaption>WD 单项扫描与各档 WD 分别调 LR 后的最低验证损失</figcaption></figure></div><p><strong>调 WD 后，小 LR 不一定吃亏。</strong> LR 1 从比 10 差 0.0282 变为好 0.0165。1.5 与最佳档 3 的差距从 0.0213 缩至 0.0020。不过，极小的 0.1 仍比 30 差 0.4123。反过来调 LR，WD 1 从比不衰减差 0.0127 变为好 0.0183，0.3 仍最低。</p>
 <p>AdamW 将衰减与梯度更新分开，但每步仍将参与衰减的权重乘以 <code>1 − 当步实际 LR × WD</code>。上面七组的<strong>实际峰值 LR × WD</strong> 落在 0.0006–0.001，可据此选相邻档。</p>
 <blockquote class="cs-answer"><p><strong>Answer</strong>　<strong>提高 LR 时通常应减小 WD，但只固定乘积还不够。</strong> LR 1 配 WD 1 和 LR 10 配 WD 0.1 的衰减因子相同，损失却不同，还要考虑梯度更新幅度。LR 1 已选到 WD 上界，更大值未测。</p>
-</blockquote></div></details><span id="p1b-gbs-warmup" class="cs-anchor"></span>
+</blockquote><span id="p1b-gbs-warmup" class="cs-anchor"></span>
 <h4 id="4批量大小-预热比例">（4）批量大小 × 预热比例</h4>
 <blockquote class="cs-question"><p><strong>Description</strong>　固定训练量，增大 GBS 后需要更长的预热吗？反过来改变预热，最佳 GBS 会跟着变吗？</p>
-</blockquote><details class="cs-reveal"><summary>查看实测与解答 · 5 张图</summary><div class="cs-evidence"><div class="cs-strip"><figure class="wk-thumb" id="fig-doc-32-cs-32"><div class="figure-media"><div class="figure-trigger" role="img" aria-label="预算热图，每行固定 GBS，比较各档预热"><img src="../images/A1/md_figures/budget_b_batch_warmup_small.png" width="1908" height="940" loading="lazy" decoding="async" alt="预算热图，每行固定 GBS，比较各档预热"></div><button type="button" class="figure-zoom" aria-label="放大：预算热图，每行固定 GBS，比较各档预热" title="放大图形">↗</button></div><figcaption>预算热图，每行固定 GBS，比较各档预热</figcaption></figure><figure class="wk-thumb" id="fig-doc-33-cs-33"><div class="figure-media"><div class="figure-trigger" role="img" aria-label="全量热图，每行固定 GBS，比较各档预热"><img src="../images/A1/md_figures/p1b_batch_warmup.png" width="1908" height="1197" loading="lazy" decoding="async" alt="全量热图，每行固定 GBS，比较各档预热"></div><button type="button" class="figure-zoom" aria-label="放大：全量热图，每行固定 GBS，比较各档预热" title="放大图形">↗</button></div><figcaption>全量热图，每行固定 GBS，比较各档预热</figcaption></figure></div><p>GBS 16、32 选预热 10%，64 至 256 选 30%。</p>
+</blockquote><div class="cs-strip"><figure class="wk-thumb" id="fig-doc-32-cs-32"><div class="figure-media"><div class="figure-trigger" role="img" aria-label="预算热图，每行固定 GBS，比较各档预热"><img src="../images/A1/md_figures/budget_b_batch_warmup_small.png" width="1908" height="940" loading="lazy" decoding="async" alt="预算热图，每行固定 GBS，比较各档预热"></div><button type="button" class="figure-zoom" aria-label="放大：预算热图，每行固定 GBS，比较各档预热" title="放大图形">↗</button></div><figcaption>预算热图，每行固定 GBS，比较各档预热</figcaption></figure><figure class="wk-thumb" id="fig-doc-33-cs-33"><div class="figure-media"><div class="figure-trigger" role="img" aria-label="全量热图，每行固定 GBS，比较各档预热"><img src="../images/A1/md_figures/p1b_batch_warmup.png" width="1908" height="1197" loading="lazy" decoding="async" alt="全量热图，每行固定 GBS，比较各档预热"></div><button type="button" class="figure-zoom" aria-label="放大：全量热图，每行固定 GBS，比较各档预热" title="放大图形">↗</button></div><figcaption>全量热图，每行固定 GBS，比较各档预热</figcaption></figure></div><p>GBS 16、32 选预热 10%，64 至 256 选 30%。</p>
 <div class="cs-strip"><figure class="wk-thumb" id="fig-doc-34-cs-34"><div class="figure-media"><div class="figure-trigger" role="img" aria-label="全量验证损失曲面，横轴为预热，纵轴为 GBS"><img src="../images/A1/md_figures/p1b_surface_batch_warmup.png" width="2038" height="1771" loading="lazy" decoding="async" alt="全量验证损失曲面，横轴为预热，纵轴为 GBS"></div><button type="button" class="figure-zoom" aria-label="放大：全量验证损失曲面，横轴为预热，纵轴为 GBS" title="放大图形">↗</button></div><figcaption>全量验证损失曲面，横轴为预热，纵轴为 GBS</figcaption></figure><figure class="wk-thumb" id="fig-doc-35-cs-35"><div class="figure-media"><div class="figure-trigger" role="img" aria-label="GBS 单项扫描与各档 GBS 分别调预热后的最低验证损失"><img src="../images/A1/md_figures/p1b_profile_batch_warmup.png" width="1600" height="880" loading="lazy" decoding="async" alt="GBS 单项扫描与各档 GBS 分别调预热后的最低验证损失"></div><button type="button" class="figure-zoom" aria-label="放大：GBS 单项扫描与各档 GBS 分别调预热后的最低验证损失" title="放大图形">↗</button></div><figcaption>GBS 单项扫描与各档 GBS 分别调预热后的最低验证损失</figcaption></figure><figure class="wk-thumb" id="fig-doc-36-cs-36"><div class="figure-media"><div class="figure-trigger" role="img" aria-label="预热单项扫描与各档预热分别调 GBS 后的最低验证损失"><img src="../images/A1/md_figures/p1b_profile_warmup_batch.png" width="1600" height="880" loading="lazy" decoding="async" alt="预热单项扫描与各档预热分别调 GBS 后的最低验证损失"></div><button type="button" class="figure-zoom" aria-label="放大：预热单项扫描与各档预热分别调 GBS 后的最低验证损失" title="放大图形">↗</button></div><figcaption>预热单项扫描与各档预热分别调 GBS 后的最低验证损失</figcaption></figure></div><p>各档 GBS 自选预热后，256 与 32 的差距从 0.0936 缩至 0.0616，缩小约 34%。只调 LR 时差距不变。</p>
 <blockquote class="cs-answer"><p><strong>Answer</strong>　<strong>大批量倾向更长预热，七档预热却都选 GBS 32。</strong> 各档预热自选 GBS 后，共同七档的最低点从 30% 移到 10%，仅领先 0.0009。可先试这两档，中间的 20% 未测。</p>
-</blockquote></div></details><span id="p1b-gbs-wd" class="cs-anchor"></span>
+</blockquote><span id="p1b-gbs-wd" class="cs-anchor"></span>
 <h4 id="5批量大小-权重衰减">（5）批量大小 × 权重衰减</h4>
 <blockquote class="cs-question"><p><strong>Description</strong>　GBS 增大、更新次数减少时，加大 WD 能补回多少损失差距？能否直接拼接单项最优值？</p>
-</blockquote><details class="cs-reveal"><summary>查看实测与解答 · 5 张图</summary><div class="cs-evidence"><div class="cs-strip"><figure class="wk-thumb" id="fig-doc-37-cs-37"><div class="figure-media"><div class="figure-trigger" role="img" aria-label="预算热图，每行固定 GBS，比较各档 WD"><img src="../images/A1/md_figures/budget_b_batch_wd_small.png" width="1908" height="940" loading="lazy" decoding="async" alt="预算热图，每行固定 GBS，比较各档 WD"></div><button type="button" class="figure-zoom" aria-label="放大：预算热图，每行固定 GBS，比较各档 WD" title="放大图形">↗</button></div><figcaption>预算热图，每行固定 GBS，比较各档 WD</figcaption></figure><figure class="wk-thumb" id="fig-doc-38-cs-38"><div class="figure-media"><div class="figure-trigger" role="img" aria-label="全量热图，每行固定 GBS，比较各档 WD"><img src="../images/A1/md_figures/p1b_batch_wd.png" width="1908" height="1116" loading="lazy" decoding="async" alt="全量热图，每行固定 GBS，比较各档 WD"></div><button type="button" class="figure-zoom" aria-label="放大：全量热图，每行固定 GBS，比较各档 WD" title="放大图形">↗</button></div><figcaption>全量热图，每行固定 GBS，比较各档 WD</figcaption></figure></div><p>GBS 16、32、64、128、256 分别选 WD 0.1、0.1、0.3、0.5、1。 WD 从 0.03 增至 1，最佳 GBS 从 16 逐步升至 128。例外是 WD 0，选 64。</p>
+</blockquote><div class="cs-strip"><figure class="wk-thumb" id="fig-doc-37-cs-37"><div class="figure-media"><div class="figure-trigger" role="img" aria-label="预算热图，每行固定 GBS，比较各档 WD"><img src="../images/A1/md_figures/budget_b_batch_wd_small.png" width="1908" height="940" loading="lazy" decoding="async" alt="预算热图，每行固定 GBS，比较各档 WD"></div><button type="button" class="figure-zoom" aria-label="放大：预算热图，每行固定 GBS，比较各档 WD" title="放大图形">↗</button></div><figcaption>预算热图，每行固定 GBS，比较各档 WD</figcaption></figure><figure class="wk-thumb" id="fig-doc-38-cs-38"><div class="figure-media"><div class="figure-trigger" role="img" aria-label="全量热图，每行固定 GBS，比较各档 WD"><img src="../images/A1/md_figures/p1b_batch_wd.png" width="1908" height="1116" loading="lazy" decoding="async" alt="全量热图，每行固定 GBS，比较各档 WD"></div><button type="button" class="figure-zoom" aria-label="放大：全量热图，每行固定 GBS，比较各档 WD" title="放大图形">↗</button></div><figcaption>全量热图，每行固定 GBS，比较各档 WD</figcaption></figure></div><p>GBS 16、32、64、128、256 分别选 WD 0.1、0.1、0.3、0.5、1。 WD 从 0.03 增至 1，最佳 GBS 从 16 逐步升至 128。例外是 WD 0，选 64。</p>
 <div class="cs-strip"><figure class="wk-thumb" id="fig-doc-39-cs-39"><div class="figure-media"><div class="figure-trigger" role="img" aria-label="全量验证损失曲面，横轴为 WD，纵轴为 GBS"><img src="../images/A1/md_figures/p1b_surface_batch_wd.png" width="2031" height="1771" loading="lazy" decoding="async" alt="全量验证损失曲面，横轴为 WD，纵轴为 GBS"></div><button type="button" class="figure-zoom" aria-label="放大：全量验证损失曲面，横轴为 WD，纵轴为 GBS" title="放大图形">↗</button></div><figcaption>全量验证损失曲面，横轴为 WD，纵轴为 GBS</figcaption></figure><figure class="wk-thumb" id="fig-doc-40-cs-40"><div class="figure-media"><div class="figure-trigger" role="img" aria-label="GBS 单项扫描与各档 GBS 分别调 WD 后的最低验证损失"><img src="../images/A1/md_figures/p1b_profile_batch_wd.png" width="1600" height="880" loading="lazy" decoding="async" alt="GBS 单项扫描与各档 GBS 分别调 WD 后的最低验证损失"></div><button type="button" class="figure-zoom" aria-label="放大：GBS 单项扫描与各档 GBS 分别调 WD 后的最低验证损失" title="放大图形">↗</button></div><figcaption>GBS 单项扫描与各档 GBS 分别调 WD 后的最低验证损失</figcaption></figure><figure class="wk-thumb" id="fig-doc-41-cs-41"><div class="figure-media"><div class="figure-trigger" role="img" aria-label="WD 单项扫描与各档 WD 分别调 GBS 后的最低验证损失"><img src="../images/A1/md_figures/p1b_profile_wd_batch.png" width="1600" height="880" loading="lazy" decoding="async" alt="WD 单项扫描与各档 WD 分别调 GBS 后的最低验证损失"></div><button type="button" class="figure-zoom" aria-label="放大：WD 单项扫描与各档 WD 分别调 GBS 后的最低验证损失" title="放大图形">↗</button></div><figcaption>WD 单项扫描与各档 WD 分别调 GBS 后的最低验证损失</figcaption></figure></div><p><strong>调 WD 比调预热更能缩小批量差距。</strong> GBS 256 与 32 的差距从 0.0936 降至 0.0519，缩小约 45%。固定训练量和 LR 调度时，批量翻倍，更新次数约减半。增大 WD 能补偿累计衰减的减弱，却补不回少做的梯度更新。</p>
 <p>自选 GBS 后，WD 1 也反超了 WD 0，最佳 WD 从 0.3 变为 0.1，仅领先 0.0016。</p>
 <blockquote class="cs-answer"><p><strong>Answer</strong>　<strong>大批量值得加强衰减，但直接拼单项最优值在这组代价最大。</strong> GBS 32 配 WD 0.3 比配 0.1 差 0.0142。GBS 256 的最佳 WD 已到上界 1，可再向上试。</p>
-</blockquote></div></details><span id="p1b-warmup-wd" class="cs-anchor"></span>
+</blockquote><span id="p1b-warmup-wd" class="cs-anchor"></span>
 <h4 id="6预热比例-权重衰减">（6）预热比例 × 权重衰减</h4>
 <blockquote class="cs-question"><p><strong>Description</strong>　把预热拉长后，应该怎样调 WD？能否只用学习率曲线的面积解释这种联动？</p>
-</blockquote><details class="cs-reveal"><summary>查看实测与解答 · 5 张图</summary><div class="cs-evidence"><div class="cs-strip"><figure class="wk-thumb" id="fig-doc-42-cs-42"><div class="figure-media"><div class="figure-trigger" role="img" aria-label="预算热图，每行固定预热，比较各档 WD"><img src="../images/A1/md_figures/budget_b_warmup_wd_small.png" width="1937" height="940" loading="lazy" decoding="async" alt="预算热图，每行固定预热，比较各档 WD"></div><button type="button" class="figure-zoom" aria-label="放大：预算热图，每行固定预热，比较各档 WD" title="放大图形">↗</button></div><figcaption>预算热图，每行固定预热，比较各档 WD</figcaption></figure><figure class="wk-thumb" id="fig-doc-43-cs-43"><div class="figure-media"><div class="figure-trigger" role="img" aria-label="全量热图，每行固定预热，比较各档 WD"><img src="../images/A1/md_figures/p1b_warmup_wd.png" width="1937" height="1479" loading="lazy" decoding="async" alt="全量热图，每行固定预热，比较各档 WD"></div><button type="button" class="figure-zoom" aria-label="放大：全量热图，每行固定预热，比较各档 WD" title="放大图形">↗</button></div><figcaption>全量热图，每行固定预热，比较各档 WD</figcaption></figure></div><p>无预热选 WD 0.5，预热 0.3% 至 10% 选 0.3，30% 和 50% 选 0.1。 WD 0 至 0.1 选预热 30%，0.3 选 10%，0.5 和 1 选 3%。</p>
+</blockquote><div class="cs-strip"><figure class="wk-thumb" id="fig-doc-42-cs-42"><div class="figure-media"><div class="figure-trigger" role="img" aria-label="预算热图，每行固定预热，比较各档 WD"><img src="../images/A1/md_figures/budget_b_warmup_wd_small.png" width="1937" height="940" loading="lazy" decoding="async" alt="预算热图，每行固定预热，比较各档 WD"></div><button type="button" class="figure-zoom" aria-label="放大：预算热图，每行固定预热，比较各档 WD" title="放大图形">↗</button></div><figcaption>预算热图，每行固定预热，比较各档 WD</figcaption></figure><figure class="wk-thumb" id="fig-doc-43-cs-43"><div class="figure-media"><div class="figure-trigger" role="img" aria-label="全量热图，每行固定预热，比较各档 WD"><img src="../images/A1/md_figures/p1b_warmup_wd.png" width="1937" height="1479" loading="lazy" decoding="async" alt="全量热图，每行固定预热，比较各档 WD"></div><button type="button" class="figure-zoom" aria-label="放大：全量热图，每行固定预热，比较各档 WD" title="放大图形">↗</button></div><figcaption>全量热图，每行固定预热，比较各档 WD</figcaption></figure></div><p>无预热选 WD 0.5，预热 0.3% 至 10% 选 0.3，30% 和 50% 选 0.1。 WD 0 至 0.1 选预热 30%，0.3 选 10%，0.5 和 1 选 3%。</p>
 <div class="cs-strip"><figure class="wk-thumb" id="fig-doc-44-cs-44"><div class="figure-media"><div class="figure-trigger" role="img" aria-label="全量验证损失曲面，横轴为 WD，纵轴为预热"><img src="../images/A1/md_figures/p1b_surface_warmup_wd.png" width="2030" height="1817" loading="lazy" decoding="async" alt="全量验证损失曲面，横轴为 WD，纵轴为预热"></div><button type="button" class="figure-zoom" aria-label="放大：全量验证损失曲面，横轴为 WD，纵轴为预热" title="放大图形">↗</button></div><figcaption>全量验证损失曲面，横轴为 WD，纵轴为预热</figcaption></figure><figure class="wk-thumb" id="fig-doc-45-cs-45"><div class="figure-media"><div class="figure-trigger" role="img" aria-label="预热单项扫描与各档预热分别调 WD 后的最低验证损失"><img src="../images/A1/md_figures/p1b_profile_warmup_wd.png" width="1600" height="880" loading="lazy" decoding="async" alt="预热单项扫描与各档预热分别调 WD 后的最低验证损失"></div><button type="button" class="figure-zoom" aria-label="放大：预热单项扫描与各档预热分别调 WD 后的最低验证损失" title="放大图形">↗</button></div><figcaption>预热单项扫描与各档预热分别调 WD 后的最低验证损失</figcaption></figure><figure class="wk-thumb" id="fig-doc-46-cs-46"><div class="figure-media"><div class="figure-trigger" role="img" aria-label="WD 单项扫描与各档 WD 分别调预热后的最低验证损失"><img src="../images/A1/md_figures/p1b_profile_wd_warmup.png" width="1600" height="880" loading="lazy" decoding="async" alt="WD 单项扫描与各档 WD 分别调预热后的最低验证损失"></div><button type="button" class="figure-zoom" aria-label="放大：WD 单项扫描与各档 WD 分别调预热后的最低验证损失" title="放大图形">↗</button></div><figcaption>WD 单项扫描与各档 WD 分别调预热后的最低验证损失</figcaption></figure></div><p>调预热后，WD 0 改善 0.0186，WD 1 只改善 0.0012。两端排名未反转，0.3 仍最低。反过来调 WD，无预热仍最差，共同七档中 10% 仅比 30% 好 0.0013。WD 0.5 下，3% 与 1% 只差 0.00006，不必据此细分。</p>
 <blockquote class="cs-answer"><p><strong>Answer</strong>　<strong>预热越长，最佳 WD 总体越低，累计衰减难以单独解释这一点。</strong> 线性预热后线性降至零，峰值和总步数相同时，改变预热长度主要改变高 LR 出现的时点，曲线面积近似不变。</p>
-</blockquote></div></details><h4 id="7六组联调的搜索优先级">（7）六组联调的搜索优先级</h4>
+</blockquote><h4 id="7六组联调的搜索优先级">（7）六组联调的搜索优先级</h4>
 <blockquote class="cs-question"><p><strong>Description</strong>　预算内哪组组合领先？如果调整 20 次新增训练的分配，最值得补哪一档？</p>
-</blockquote><details class="cs-reveal"><summary>查看解答</summary><div class="cs-evidence"><blockquote class="cs-answer"><p><strong>Answer</strong>　<strong>预算内 GBS 32、预热 10% 以 2.9137 领先，下一轮优先把 LR 0.006 加进预热扫描。</strong> 补齐网格后 LR 0.006、预热 30% 以 2.9102 反超。只测 0.003 和 0.01 就会漏掉这个组合。</p>
-</blockquote></div></details><h4 id="8讲义例题-批量翻倍后的排序">（8）讲义例题 · 批量翻倍后的排序</h4>
+</blockquote><blockquote class="cs-answer"><p><strong>Answer</strong>　<strong>预算内 GBS 32、预热 10% 以 2.9137 领先，下一轮优先把 LR 0.006 加进预热扫描。</strong> 补齐网格后 LR 0.006、预热 30% 以 2.9102 反超。只测 0.003 和 0.01 就会漏掉这个组合。</p>
+</blockquote><h4 id="8讲义例题-批量翻倍后的排序">（8）讲义例题 · 批量翻倍后的排序</h4>
 <blockquote class="cs-question"><p><strong>Description</strong>　A 沿用 LR 0.003、GBS 64，B 和 C 都把 GBS 加到 128，LR 分别改为 0.001 和 0.009。三组按末次验证损失从低到高怎样排？</p>
-</blockquote><details class="cs-reveal"><summary>查看解答</summary><div class="cs-evidence"><p>预算网格的高档是 0.01，只有全量包含例题指定的 0.009。</p>
+</blockquote><p>预算网格的高档是 0.01，只有全量包含例题指定的 0.009。</p>
 <blockquote class="cs-answer"><p><strong>Answer</strong>　<strong>顺序为 A、C、B。</strong> 三组依次为 2.925628、2.991484、3.025181。C 虽胜过 B，却输给了 GBS 128 下沿用默认 LR 的 2.950933。只比较两个改过的 LR 会漏掉更好的选择。</p>
-</blockquote></div></details><span id="p1c" class="cs-anchor"></span>
+</blockquote><span id="p1c" class="cs-anchor"></span>
 <span id="p1c-换调度后哪些参数能沿用" class="cs-anchor"></span>
 <h3 id="p1c-换调度后哪些参数能沿用-1"><strong>P1c</strong> 换调度后哪些参数能沿用？</h3>
 <blockquote class="cs-question"><p><strong>Description</strong>　把线性调度分别换成余弦、WSD 和恒定学习率。前四项的合适取值怎样变化？还需要联调哪些优化器参数？（15–20 次）</p>
@@ -2115,29 +2102,29 @@ body[data-wiki=article] .blog-next a.site-next:only-child {text-align:end}
 <p><a href="#a3-%E8%B0%83%E5%BA%A6%E6%89%AB%E6%8F%8F%E9%A2%84%E7%AE%97%E4%B8%8E%E6%BC%8F%E9%80%89%E7%BB%93%E6%9E%9C">附录 A3 调度扫描预算与漏选结果</a></p>
 <h4 id="1调度-峰值学习率">（1）调度 × 峰值学习率</h4>
 <blockquote class="cs-question"><p><strong>Description</strong>　把 LR 从 0.003 降到 0.001，四种调度里哪些会获益？继续降低还有用吗？</p>
-</blockquote><details class="cs-reveal"><summary>查看实测与解答 · 3 张图</summary><div class="cs-evidence"><div class="cs-strip"><figure class="wk-thumb" id="fig-doc-47-cs-47"><div class="figure-media"><div class="figure-trigger" role="img" aria-label="各调度的学习率预算内扫描，12 格"><img src="../images/A1/md_figures/budget_c_lr_small.png" width="2216" height="1205" loading="lazy" decoding="async" alt="各调度的学习率预算内扫描，12 格"></div><button type="button" class="figure-zoom" aria-label="放大：各调度的学习率预算内扫描，12 格" title="放大图形">↗</button></div><figcaption>各调度的学习率预算内扫描，12 格</figcaption></figure><figure class="wk-thumb" id="fig-doc-48-cs-48"><div class="figure-media"><div class="figure-trigger" role="img" aria-label="各调度的学习率全量扫描，40 格"><img src="../images/A1/md_figures/budget_c_lr_full.png" width="2744" height="1199" loading="lazy" decoding="async" alt="各调度的学习率全量扫描，40 格"></div><button type="button" class="figure-zoom" aria-label="放大：各调度的学习率全量扫描，40 格" title="放大图形">↗</button></div><figcaption>各调度的学习率全量扫描，40 格</figcaption></figure></div><p>LR 从 0.003 降到 0.001，恒定调度损失下降 0.118，再降到 0.0003 则回升 0.046。其余三种调度降到 0.001 都变差，但 WSD 在 0.0015 和 0.003 只差 0.001。</p>
+</blockquote><div class="cs-strip"><figure class="wk-thumb" id="fig-doc-47-cs-47"><div class="figure-media"><div class="figure-trigger" role="img" aria-label="各调度的学习率预算内扫描，12 格"><img src="../images/A1/md_figures/budget_c_lr_small.png" width="2216" height="1205" loading="lazy" decoding="async" alt="各调度的学习率预算内扫描，12 格"></div><button type="button" class="figure-zoom" aria-label="放大：各调度的学习率预算内扫描，12 格" title="放大图形">↗</button></div><figcaption>各调度的学习率预算内扫描，12 格</figcaption></figure><figure class="wk-thumb" id="fig-doc-48-cs-48"><div class="figure-media"><div class="figure-trigger" role="img" aria-label="各调度的学习率全量扫描，40 格"><img src="../images/A1/md_figures/budget_c_lr_full.png" width="2744" height="1199" loading="lazy" decoding="async" alt="各调度的学习率全量扫描，40 格"></div><button type="button" class="figure-zoom" aria-label="放大：各调度的学习率全量扫描，40 格" title="放大图形">↗</button></div><figcaption>各调度的学习率全量扫描，40 格</figcaption></figure></div><p>LR 从 0.003 降到 0.001，恒定调度损失下降 0.118，再降到 0.0003 则回升 0.046。其余三种调度降到 0.001 都变差，但 WSD 在 0.0015 和 0.003 只差 0.001。</p>
 <figure class="wk-thumb" id="fig-doc-49-cs-49"><div class="figure-media"><div class="figure-trigger" role="img" aria-label="学习率为 0.009 时四种调度的训练与验证损失"><img src="../images/A1/md_figures/overlay_group_1_14.png" width="1375" height="493" loading="lazy" decoding="async" alt="学习率为 0.009 时四种调度的训练与验证损失"></div><button type="button" class="figure-zoom" aria-label="放大：学习率为 0.009 时四种调度的训练与验证损失" title="放大图形">↗</button></div><figcaption>学习率为 0.009 时四种调度的训练与验证损失</figcaption></figure><p>高 LR 下，WSD 在进度 80% 开始衰减时损失加速下降，恒定调度末段趋平。恒定调度缺少末段降速的机会，这可能解释了它为何更依赖较低的 LR。</p>
 <blockquote class="cs-answer"><p><strong>Answer</strong>　<strong>只有恒定调度值得先降到 0.001。</strong> 再降到 0.0003 已经变差。其余三组可从 0.003 起步，WSD 还可比较 0.0015。</p>
-</blockquote></div></details><h4 id="2调度-批量大小">（2）调度 × 批量大小</h4>
+</blockquote><h4 id="2调度-批量大小">（2）调度 × 批量大小</h4>
 <blockquote class="cs-question"><p><strong>Description</strong>　GBS 从 64 减半，四种调度是否都有改善？哪种调度更适合增大批量？</p>
-</blockquote><details class="cs-reveal"><summary>查看实测与解答 · 2 张图</summary><div class="cs-evidence"><div class="cs-strip"><figure class="wk-thumb" id="fig-doc-50-cs-50"><div class="figure-media"><div class="figure-trigger" role="img" aria-label="各调度的批量大小预算内扫描，12 格"><img src="../images/A1/md_figures/budget_c_batch_small.png" width="2216" height="1205" loading="lazy" decoding="async" alt="各调度的批量大小预算内扫描，12 格"></div><button type="button" class="figure-zoom" aria-label="放大：各调度的批量大小预算内扫描，12 格" title="放大图形">↗</button></div><figcaption>各调度的批量大小预算内扫描，12 格</figcaption></figure><figure class="wk-thumb" id="fig-doc-51-cs-51"><div class="figure-media"><div class="figure-trigger" role="img" aria-label="各调度的批量大小全量扫描，20 格"><img src="../images/A1/md_figures/budget_c_batch_full.png" width="2216" height="1205" loading="lazy" decoding="async" alt="各调度的批量大小全量扫描，20 格"></div><button type="button" class="figure-zoom" aria-label="放大：各调度的批量大小全量扫描，20 格" title="放大图形">↗</button></div><figcaption>各调度的批量大小全量扫描，20 格</figcaption></figure></div><blockquote class="cs-answer"><p><strong>Answer</strong>　<strong>减半只对线性和余弦有益，恒定调度应改试 128。</strong> 线性和余弦损失下降 0.007–0.011，恒定和 WSD 却上升 0.041 和 0.015。WSD 可保留 64。恒定调度在 128 最低，再增至 256 回升 0.030。</p>
-</blockquote></div></details><h4 id="3调度-预热比例">（3）调度 × 预热比例</h4>
+</blockquote><div class="cs-strip"><figure class="wk-thumb" id="fig-doc-50-cs-50"><div class="figure-media"><div class="figure-trigger" role="img" aria-label="各调度的批量大小预算内扫描，12 格"><img src="../images/A1/md_figures/budget_c_batch_small.png" width="2216" height="1205" loading="lazy" decoding="async" alt="各调度的批量大小预算内扫描，12 格"></div><button type="button" class="figure-zoom" aria-label="放大：各调度的批量大小预算内扫描，12 格" title="放大图形">↗</button></div><figcaption>各调度的批量大小预算内扫描，12 格</figcaption></figure><figure class="wk-thumb" id="fig-doc-51-cs-51"><div class="figure-media"><div class="figure-trigger" role="img" aria-label="各调度的批量大小全量扫描，20 格"><img src="../images/A1/md_figures/budget_c_batch_full.png" width="2216" height="1205" loading="lazy" decoding="async" alt="各调度的批量大小全量扫描，20 格"></div><button type="button" class="figure-zoom" aria-label="放大：各调度的批量大小全量扫描，20 格" title="放大图形">↗</button></div><figcaption>各调度的批量大小全量扫描，20 格</figcaption></figure></div><blockquote class="cs-answer"><p><strong>Answer</strong>　<strong>减半只对线性和余弦有益，恒定调度应改试 128。</strong> 线性和余弦损失下降 0.007–0.011，恒定和 WSD 却上升 0.041 和 0.015。WSD 可保留 64。恒定调度在 128 最低，再增至 256 回升 0.030。</p>
+</blockquote><h4 id="3调度-预热比例">（3）调度 × 预热比例</h4>
 <blockquote class="cs-question"><p><strong>Description</strong>　对有预热阶段的三种调度，从无预热到 1%、20% 和 30%，哪段的收益最大？</p>
-</blockquote><details class="cs-reveal"><summary>查看实测与解答 · 2 张图</summary><div class="cs-evidence"><div class="cs-strip"><figure class="wk-thumb" id="fig-doc-52-cs-52"><div class="figure-media"><div class="figure-trigger" role="img" aria-label="各调度的预热比例预算内扫描，6 格"><img src="../images/A1/md_figures/budget_c_warmup_small.png" width="2216" height="1030" loading="lazy" decoding="async" alt="各调度的预热比例预算内扫描，6 格"></div><button type="button" class="figure-zoom" aria-label="放大：各调度的预热比例预算内扫描，6 格" title="放大图形">↗</button></div><figcaption>各调度的预热比例预算内扫描，6 格</figcaption></figure><figure class="wk-thumb" id="fig-doc-53-cs-53"><div class="figure-media"><div class="figure-trigger" role="img" aria-label="各调度的预热比例全量扫描，27 格"><img src="../images/A1/md_figures/budget_c_warmup_full.png" width="2511" height="1030" loading="lazy" decoding="async" alt="各调度的预热比例全量扫描，27 格"></div><button type="button" class="figure-zoom" aria-label="放大：各调度的预热比例全量扫描，27 格" title="放大图形">↗</button></div><figcaption>各调度的预热比例全量扫描，27 格</figcaption></figure></div><blockquote class="cs-answer"><p><strong>Answer</strong>　<strong>前 1% 预热贡献了大部分改善，三组最低点都在 20%。</strong> 从无预热到预热 20%，损失下降 0.080–0.121。延至 30% 仅回升 0.0012–0.0035，需多种子复验才能区分这两档。</p>
-</blockquote></div></details><h4 id="4调度-权重衰减">（4）调度 × 权重衰减</h4>
+</blockquote><div class="cs-strip"><figure class="wk-thumb" id="fig-doc-52-cs-52"><div class="figure-media"><div class="figure-trigger" role="img" aria-label="各调度的预热比例预算内扫描，6 格"><img src="../images/A1/md_figures/budget_c_warmup_small.png" width="2216" height="1030" loading="lazy" decoding="async" alt="各调度的预热比例预算内扫描，6 格"></div><button type="button" class="figure-zoom" aria-label="放大：各调度的预热比例预算内扫描，6 格" title="放大图形">↗</button></div><figcaption>各调度的预热比例预算内扫描，6 格</figcaption></figure><figure class="wk-thumb" id="fig-doc-53-cs-53"><div class="figure-media"><div class="figure-trigger" role="img" aria-label="各调度的预热比例全量扫描，27 格"><img src="../images/A1/md_figures/budget_c_warmup_full.png" width="2511" height="1030" loading="lazy" decoding="async" alt="各调度的预热比例全量扫描，27 格"></div><button type="button" class="figure-zoom" aria-label="放大：各调度的预热比例全量扫描，27 格" title="放大图形">↗</button></div><figcaption>各调度的预热比例全量扫描，27 格</figcaption></figure></div><blockquote class="cs-answer"><p><strong>Answer</strong>　<strong>前 1% 预热贡献了大部分改善，三组最低点都在 20%。</strong> 从无预热到预热 20%，损失下降 0.080–0.121。延至 30% 仅回升 0.0012–0.0035，需多种子复验才能区分这两档。</p>
+</blockquote><h4 id="4调度-权重衰减">（4）调度 × 权重衰减</h4>
 <blockquote class="cs-question"><p><strong>Description</strong>　WD 从 0.1 提到 0.3，哪种调度获益？若反向降到 0，哪种调度最值得重调？</p>
-</blockquote><details class="cs-reveal"><summary>查看实测与解答 · 2 张图</summary><div class="cs-evidence"><div class="cs-strip"><figure class="wk-thumb" id="fig-doc-54-cs-54"><div class="figure-media"><div class="figure-trigger" role="img" aria-label="各调度的权重衰减预算内扫描，8 格"><img src="../images/A1/md_figures/budget_c_wd_small.png" width="2216" height="1205" loading="lazy" decoding="async" alt="各调度的权重衰减预算内扫描，8 格"></div><button type="button" class="figure-zoom" aria-label="放大：各调度的权重衰减预算内扫描，8 格" title="放大图形">↗</button></div><figcaption>各调度的权重衰减预算内扫描，8 格</figcaption></figure><figure class="wk-thumb" id="fig-doc-55-cs-55"><div class="figure-media"><div class="figure-trigger" role="img" aria-label="各调度的权重衰减全量扫描，24 格"><img src="../images/A1/md_figures/budget_c_wd_full.png" width="2216" height="1205" loading="lazy" decoding="async" alt="各调度的权重衰减全量扫描，24 格"></div><button type="button" class="figure-zoom" aria-label="放大：各调度的权重衰减全量扫描，24 格" title="放大图形">↗</button></div><figcaption>各调度的权重衰减全量扫描，24 格</figcaption></figure></div><blockquote class="cs-answer"><p><strong>Answer</strong>　<strong>线性和余弦适合把 WD 提到 0.3，恒定调度最值得反向试 0。</strong> WD 从 0.1 提到 0.3，线性和余弦损失都降至约 2.920，恒定和 WSD 却分别上升 0.095 和 0.029。反向降到 0，恒定调度改善 0.072，WSD 仅改善 0.001。恒定调度可交叉试 LR 0.001、0.003 与 WD 0、0.1，WSD 可先保留默认 WD。</p>
-</blockquote></div></details><h4 id="5一阶动量与衰减长度">（5）一阶动量与衰减长度</h4>
+</blockquote><div class="cs-strip"><figure class="wk-thumb" id="fig-doc-54-cs-54"><div class="figure-media"><div class="figure-trigger" role="img" aria-label="各调度的权重衰减预算内扫描，8 格"><img src="../images/A1/md_figures/budget_c_wd_small.png" width="2216" height="1205" loading="lazy" decoding="async" alt="各调度的权重衰减预算内扫描，8 格"></div><button type="button" class="figure-zoom" aria-label="放大：各调度的权重衰减预算内扫描，8 格" title="放大图形">↗</button></div><figcaption>各调度的权重衰减预算内扫描，8 格</figcaption></figure><figure class="wk-thumb" id="fig-doc-55-cs-55"><div class="figure-media"><div class="figure-trigger" role="img" aria-label="各调度的权重衰减全量扫描，24 格"><img src="../images/A1/md_figures/budget_c_wd_full.png" width="2216" height="1205" loading="lazy" decoding="async" alt="各调度的权重衰减全量扫描，24 格"></div><button type="button" class="figure-zoom" aria-label="放大：各调度的权重衰减全量扫描，24 格" title="放大图形">↗</button></div><figcaption>各调度的权重衰减全量扫描，24 格</figcaption></figure></div><blockquote class="cs-answer"><p><strong>Answer</strong>　<strong>线性和余弦适合把 WD 提到 0.3，恒定调度最值得反向试 0。</strong> WD 从 0.1 提到 0.3，线性和余弦损失都降至约 2.920，恒定和 WSD 却分别上升 0.095 和 0.029。反向降到 0，恒定调度改善 0.072，WSD 仅改善 0.001。恒定调度可交叉试 LR 0.001、0.003 与 WD 0、0.1，WSD 可先保留默认 WD。</p>
+</blockquote><h4 id="5一阶动量与衰减长度">（5）一阶动量与衰减长度</h4>
 <blockquote class="cs-question"><p><strong>Description</strong>　先固定线性调度，β₁ 从默认的 0.9 降到 0 或升到 0.98，哪一端更好？这个结果能否直接用于 WSD？</p>
-</blockquote><details class="cs-reveal"><summary>查看实测与解答 · 1 张图</summary><div class="cs-evidence"><p>先做 <a href="#p7a">P7 预测题</a>，再看<a href="#g3-%E8%A1%B0%E5%87%8F%E9%95%BF%E5%BA%A6%E4%B8%8E%E5%8A%A8%E9%87%8F%E5%AF%B9%E7%85%A7">七档衰减与动量对照</a>。</p>
+</blockquote><p>先做 <a href="#p7a">P7 预测题</a>，再看<a href="#g3-%E8%A1%B0%E5%87%8F%E9%95%BF%E5%BA%A6%E4%B8%8E%E5%8A%A8%E9%87%8F%E5%AF%B9%E7%85%A7">七档衰减与动量对照</a>。</p>
 <figure class="wk-thumb" id="fig-doc-56-cs-56"><div class="figure-media"><div class="figure-trigger" role="img" aria-label="线性调度下的 AdamW 一阶动量"><img src="../images/A1/md_figures/detail_p1c_beta1.png" width="1266" height="594" loading="lazy" decoding="async" alt="线性调度下的 AdamW 一阶动量"></div><button type="button" class="figure-zoom" aria-label="放大：线性调度下的 AdamW 一阶动量" title="放大图形">↗</button></div><figcaption>线性调度下的 AdamW 一阶动量</figcaption></figure><blockquote class="cs-answer"><p><strong>Answer</strong>　<strong>线性调度五档中仍是 β₁ 0.9 最低。</strong> 降到 0 或升到 0.98 分别高出 0.075 和 0.047。WSD 还会改变末段衰减长度，需要另做配对。</p>
-</blockquote></div></details><h4 id="6讲义例题-高学习率与强权重衰减">（6）讲义例题 · 高学习率与强权重衰减</h4>
+</blockquote><h4 id="6讲义例题-高学习率与强权重衰减">（6）讲义例题 · 高学习率与强权重衰减</h4>
 <blockquote class="cs-question"><p><strong>Description</strong>　固定 LR 0.009、WD 1。A 用 WSD 无预热，B 用 WSD 预热 20%，C 用线性预热 10%。按验证损失从低到高怎样排？</p>
-</blockquote><details class="cs-reveal"><summary>查看实测与解答 · 1 张图</summary><div class="cs-evidence"><figure class="wk-thumb" id="fig-doc-57-cs-57"><div class="figure-media"><div class="figure-trigger" role="img" aria-label="固定 LR 0.009、WD 1 时三种预热与调度配置的对照"><img src="../images/A1/md_figures/detail_p1c_highwd.png" width="1266" height="594" loading="lazy" decoding="async" alt="固定 LR 0.009、WD 1 时三种预热与调度配置的对照"></div><button type="button" class="figure-zoom" aria-label="放大：固定 LR 0.009、WD 1 时三种预热与调度配置的对照" title="放大图形">↗</button></div><figcaption>固定 LR 0.009、WD 1 时三种预热与调度配置的对照</figcaption></figure><blockquote class="cs-answer"><p><strong>Answer</strong>　<strong>顺序为 C、B、A。</strong> 三组依次为 3.057130、3.206705 和 3.412062。B 比 A 低 0.205，体现了这组条件下的预热收益。C 又换了调度，不能把它的优势都归给预热。</p>
-</blockquote></div></details><h4 id="7换调度后的复用范围">（7）换调度后的复用范围</h4>
+</blockquote><figure class="wk-thumb" id="fig-doc-57-cs-57"><div class="figure-media"><div class="figure-trigger" role="img" aria-label="固定 LR 0.009、WD 1 时三种预热与调度配置的对照"><img src="../images/A1/md_figures/detail_p1c_highwd.png" width="1266" height="594" loading="lazy" decoding="async" alt="固定 LR 0.009、WD 1 时三种预热与调度配置的对照"></div><button type="button" class="figure-zoom" aria-label="放大：固定 LR 0.009、WD 1 时三种预热与调度配置的对照" title="放大图形">↗</button></div><figcaption>固定 LR 0.009、WD 1 时三种预热与调度配置的对照</figcaption></figure><blockquote class="cs-answer"><p><strong>Answer</strong>　<strong>顺序为 C、B、A。</strong> 三组依次为 3.057130、3.206705 和 3.412062。B 比 A 低 0.205，体现了这组条件下的预热收益。C 又换了调度，不能把它的优势都归给预热。</p>
+</blockquote><h4 id="7换调度后的复用范围">（7）换调度后的复用范围</h4>
 <blockquote class="cs-question"><p><strong>Description</strong>　把四项单独扫描的结果合起来看，换调度时哪些档位可以先沿用？</p>
-</blockquote><details class="cs-reveal"><summary>查看解答</summary><div class="cs-evidence"><blockquote class="cs-answer"><p><strong>Answer</strong>　<strong>换成余弦可沿用线性扫描的四档最低点，换成 WSD 先重扫 GBS 和 WD。</strong> 恒定调度先降低 LR，再与 WD 联调。各项来自单独扫描，组合后仍要实测。</p>
-</blockquote></div></details><p><a href="#a4-%E5%90%84%E8%B0%83%E5%BA%A6%E7%9A%84%E6%8D%9F%E5%A4%B1%E4%B8%8E%E8%AE%AD%E7%BB%83%E6%9B%B2%E7%BA%BF">附录 A4 各调度的损失与训练曲线</a></p>
+</blockquote><blockquote class="cs-answer"><p><strong>Answer</strong>　<strong>换成余弦可沿用线性扫描的四档最低点，换成 WSD 先重扫 GBS 和 WD。</strong> 恒定调度先降低 LR，再与 WD 联调。各项来自单独扫描，组合后仍要实测。</p>
+</blockquote><p><a href="#a4-%E5%90%84%E8%B0%83%E5%BA%A6%E7%9A%84%E6%8D%9F%E5%A4%B1%E4%B8%8E%E8%AE%AD%E7%BB%83%E6%9B%B2%E7%BA%BF">附录 A4 各调度的损失与训练曲线</a></p>
 <h2 id="p2-小模型的趋势能预测多远">P2 小模型的趋势能预测多远</h2>
 <span id="p2" class="cs-anchor"></span>
 <p>在 d8 上把六张网格跑完已经很贵。准备训练更大模型时，能不能先在小模型上选出值得投入的配方？这分成两个问题。先规定每放大一级模型、数据和学习率怎样变化，再问小规模曲线能预测多远。前者决定比较的是哪一组模型，后者才是拟合和检验。</p>
@@ -2149,7 +2136,7 @@ body[data-wiki=article] .blog-next a.site-next:only-child {text-align:end}
 <blockquote class="cs-question"><p><strong>Description</strong>　默认、恒定 LR、dropout 0.2 和峰值 LR 0.03 四种配方，分别用 d4–d7 预测 d8、d9，再外推到 d20。提前登记的预测与实测差多少？（20 次）</p>
 </blockquote><h4 id="1留出-d8d9-检验预测">（1）留出 d8、d9 检验预测</h4>
 <blockquote class="cs-question"><p><strong>Description</strong>　固定训练量，用同一套幂律拟合四种配方。哪组在 d9 上偏差最大，哪几组最接近实测？</p>
-</blockquote><details class="cs-reveal"><summary>查看实测与解答 · 1 张图、1 张表</summary><div class="cs-evidence"><figure class="wk-thumb" id="fig-doc-58-cs-58"><div class="figure-media"><div class="figure-trigger" role="img" aria-label="四种配方的拟合点、拟合曲线与更大模型实测值"><img src="../images/A1/md_figures/p2a.png" width="2106" height="1380" loading="lazy" decoding="async" alt="四种配方的拟合点、拟合曲线与更大模型实测值"></div><button type="button" class="figure-zoom" aria-label="放大：四种配方的拟合点、拟合曲线与更大模型实测值" title="放大图形">↗</button></div><figcaption>四种配方的拟合点、拟合曲线与更大模型实测值</figcaption></figure><p>d4–d7 拟合，默认 d8 回算，其余七点检验预先登记的预测。d20 未实测。</p>
+</blockquote><figure class="wk-thumb" id="fig-doc-58-cs-58"><div class="figure-media"><div class="figure-trigger" role="img" aria-label="四种配方的拟合点、拟合曲线与更大模型实测值"><img src="../images/A1/md_figures/p2a.png" width="2106" height="1380" loading="lazy" decoding="async" alt="四种配方的拟合点、拟合曲线与更大模型实测值"></div><button type="button" class="figure-zoom" aria-label="放大：四种配方的拟合点、拟合曲线与更大模型实测值" title="放大图形">↗</button></div><figcaption>四种配方的拟合点、拟合曲线与更大模型实测值</figcaption></figure><p>d4–d7 拟合，默认 d8 回算，其余七点检验预先登记的预测。d20 未实测。</p>
 <p>四条曲线各有六个点。模拟沿用 P1 的默认、恒定 LR 和高 LR 三个 d8 点，先做 16 个小模型，再做 dropout 的 d8 和按题面顺序排列的前三个 d9，正好新增 20 次。此时能看出恒定 LR 的外推误差大，却还不知道高 LR 的预测是否也偏离。全量第 21 次补上高 LR 的 d9，实测 2.979761，比预测高约 0.033，方向与恒定 LR 相反。这里的复用顺序只是模拟，原实验先登记预测再跑留出点。</p>
 <p>固定曝光量，同步增加深度、宽度和头数。用 C = (d/8)³ 表示相对规模，拟合 L = c + aC⁻ᵅ。α 从 0.020 到 2.000 按 0.002 搜索，a、c 均非负。</p>
 <div class="table-wrap"><div class="table-scroll" role="region" aria-label="数据表格"><table class="md-table">
@@ -2199,11 +2186,11 @@ body[data-wiki=article] .blog-next a.site-next:only-child {text-align:end}
 </tbody>
 </table></div></div>
 <blockquote class="cs-answer"><p><strong>Answer</strong>　<strong>恒定 LR 对 d9 的损失高估约 0.046，默认和 dropout 各只差约 0.004。</strong> 高 LR 的误差方向相反，低估约 0.033。默认 d8 已知，只能用于回算。</p>
-</blockquote></div></details><h4 id="2远推到-d20">（2）远推到 d20</h4>
+</blockquote><h4 id="2远推到-d20">（2）远推到 d20</h4>
 <blockquote class="cs-question"><p><strong>Description</strong>　若按上表继续外推，哪种配方的 d20 预测最低？小模型拟合得好，能否保证远处的排名？</p>
-</blockquote><details class="cs-reveal"><summary>查看解答</summary><div class="cs-evidence"><p>轮流去掉一个拟合点，恒定 LR 的 d20 预测就在 2.810–3.208 间波动。</p>
+</blockquote><p>轮流去掉一个拟合点，恒定 LR 的 d20 预测就在 2.810–3.208 间波动。</p>
 <blockquote class="cs-answer"><p><strong>Answer</strong>　<strong>预测最低的是 dropout（2.611），但它能否反超默认仍未验证。</strong> 默认的预测为 2.645。实测到 d9 时 dropout 仍落后，d20 没有实测点。</p>
-</blockquote></div></details><span id="p2b" class="cs-anchor"></span>
+</blockquote><span id="p2b" class="cs-anchor"></span>
 <span id="p2b-哪些干预能改变缩放斜率" class="cs-anchor"></span>
 <h3 id="p2b-哪些干预会改变缩放斜率"><strong>P2b</strong> 哪些干预会改变缩放斜率？</h3>
 <blockquote class="cs-question"><p><strong>Description</strong>　分别扩大模型和增加数据量，哪些超参数能改变损失下降的斜率，同时保留近似线性趋势？（10 次）</p>
@@ -2212,48 +2199,48 @@ body[data-wiki=article] .blog-next a.site-next:only-child {text-align:end}
 <p>按原计划，10 次先补低 LR 的 d4–d9，再给默认 d8 加四档较小数据量。模型轴上已能比较默认与 dropout 的斜率（−0.168 和 −0.184），数据轴却只有默认组连成线，无法比较干预。若重排这 10 次，可利用 P2a 已有的模型曲线，把其中四次低 LR 模型实验移给低 LR 数据轴，代价是无法拟合完整的低 LR 模型曲线。</p>
 <h4 id="1模型规模轴">（1）模型规模轴</h4>
 <blockquote class="cs-question"><p><strong>Description</strong>　固定 60 万条序列，把模型从 d4 放大到 d9。dropout 和低 LR 分别改变了斜率还是整体高度？</p>
-</blockquote><details class="cs-reveal"><summary>查看实测与解答 · 1 张图</summary><div class="cs-evidence"><p><a href="../images/A1/md_figures/overlay_group_2_04.png">dropout</a> 和<a href="../images/A1/md_figures/overlay_group_2_06.png">低 LR</a> 的训练与验证曲线可用来核对末次读数。</p>
+</blockquote><p><a href="../images/A1/md_figures/overlay_group_2_04.png">dropout</a> 和<a href="../images/A1/md_figures/overlay_group_2_06.png">低 LR</a> 的训练与验证曲线可用来核对末次读数。</p>
 <figure class="wk-thumb" id="fig-doc-59-cs-59"><div class="figure-media"><div class="figure-trigger" role="img" aria-label="固定训练量，比较四种配方的模型规模趋势"><img src="../images/A1/md_figures/p2b_four_model.png" width="1996" height="1072" loading="lazy" decoding="async" alt="固定训练量，比较四种配方的模型规模趋势"></div><button type="button" class="figure-zoom" aria-label="放大：固定训练量，比较四种配方的模型规模趋势" title="放大图形">↗</button></div><figcaption>固定训练量，比较四种配方的模型规模趋势</figcaption></figure><p>d4 到 d9，dropout 与默认的差距从 0.156 缩至 0.119，高 LR 则从 0.023 扩至 0.097。虚线按六点最小二乘拟合 L = b + m ln C。横轴按 ln C 排列，标注深度。斜率 m 与 P2a 的幂律指数 α 含义不同。</p>
 <blockquote class="cs-answer"><p><strong>Answer</strong>　<strong>dropout 让下降斜率更陡，低 LR 主要抬高整条曲线。</strong> 按 ln C 拟合，三组斜率分别为 dropout −0.184、低 LR −0.171、默认 −0.168。下降更快的 dropout 在已测六档仍落后。</p>
-</blockquote></div></details><p><a href="#b1-%E6%A8%A1%E5%9E%8B%E8%A7%84%E6%A8%A1%E6%8B%9F%E5%90%88%E4%B8%8E%E5%AE%9E%E6%B5%8B%E5%80%BC">附录 B1 模型规模拟合与实测值</a></p>
+</blockquote><p><a href="#b1-%E6%A8%A1%E5%9E%8B%E8%A7%84%E6%A8%A1%E6%8B%9F%E5%90%88%E4%B8%8E%E5%AE%9E%E6%B5%8B%E5%80%BC">附录 B1 模型规模拟合与实测值</a></p>
 <h4 id="2数据量轴">（2）数据量轴</h4>
 <blockquote class="cs-question"><p><strong>Description</strong>　固定 d8，训练数据从 3.75 万条逐档翻倍到 60 万条。哪组下降最快？领先者是否随数据量改变？</p>
-</blockquote><details class="cs-reveal"><summary>查看实测与解答 · 2 张图</summary><div class="cs-evidence"><p>全量补上低 LR、dropout 和高 LR 各四档，才看出低 LR 在 3.75 万条时领先默认 0.318，到 15 万条时反而落后 0.021。</p>
+</blockquote><p>全量补上低 LR、dropout 和高 LR 各四档，才看出低 LR 在 3.75 万条时领先默认 0.318，到 15 万条时反而落后 0.021。</p>
 <figure class="wk-thumb" id="fig-doc-60-cs-60"><div class="figure-media"><div class="figure-trigger" role="img" aria-label="固定 d8，比较四种配方的训练量趋势"><img src="../images/A1/md_figures/p2b_four_data.png" width="1996" height="1072" loading="lazy" decoding="async" alt="固定 d8，比较四种配方的训练量趋势"></div><button type="button" class="figure-zoom" aria-label="放大：固定 d8，比较四种配方的训练量趋势" title="放大图形">↗</button></div><figcaption>固定 d8，比较四种配方的训练量趋势</figcaption></figure><p><a href="../images/A1/md_figures/overlay_group_2_09.png">低 LR</a> 在最小预算下领先，<a href="../images/A1/md_figures/overlay_p2b.png">默认</a> 到 15 万条时反超。此后默认、低 LR 和 dropout 每翻倍都降约 0.15，平均降幅相差不到 0.002。</p>
 <p><a href="#b2-%E6%95%B0%E6%8D%AE%E9%87%8F%E6%8B%9F%E5%90%88%E4%B8%8E%E5%AE%9E%E6%B5%8B%E5%80%BC">附录 B2 数据量拟合与实测值</a></p>
 <figure class="wk-thumb" id="fig-doc-61-cs-61"><div class="figure-media"><div class="figure-trigger" role="img" aria-label="固定 d8 与 dropout 0.2，四档数据预算的训练和验证损失"><img src="../images/A1/md_figures/overlay_extra_p2b_drop.png" width="1375" height="493" loading="lazy" decoding="async" alt="固定 d8 与 dropout 0.2，四档数据预算的训练和验证损失"></div><button type="button" class="figure-zoom" aria-label="放大：固定 d8 与 dropout 0.2，四档数据预算的训练和验证损失" title="放大图形">↗</button></div><figcaption>固定 d8 与 dropout 0.2，四档数据预算的训练和验证损失</figcaption></figure><p>四档分别训练 586、1,172、2,344、4,688 步。曲线按训练进度对齐，曝光量不同。</p>
 <blockquote class="cs-answer"><p><strong>Answer</strong>　<strong>高 LR 下降最快，但五档损失都高于默认。</strong> 它主要在小预算时追赶。以 15 万条为界，前后各翻倍两次，每翻倍比默认多降的损失从前段平均 0.154 缩至后段约 0.017。</p>
-</blockquote></div></details><span id="p2c" class="cs-anchor"></span>
+</blockquote><span id="p2c" class="cs-anchor"></span>
 <span id="p2c-哪些干预会破坏缩放趋势" class="cs-anchor"></span>
 <h3 id="p2c-哪些干预会破坏缩放趋势-1"><strong>P2c</strong> 哪些干预会破坏缩放趋势？</h3>
 <blockquote class="cs-question"><p><strong>Description</strong>　分别改变归一化、学习率和样本重复次数。损失在哪条扩展轴、哪个区间明显偏离幂律预测？（20 次）</p>
 </blockquote><p>把斜率调陡，仍然假设扩大规模有益。现在反过来试两种可能让这个假设失效的做法。第一种让优化更难，第二种让模型看过的 token 变多、新信息却不增加。</p>
 <h4 id="1关闭-qk-归一化-提高学习率">（1）关闭 QK 归一化 × 提高学习率</h4>
 <blockquote class="cs-question"><p><strong>Description</strong>　同时关闭 QK 归一化并把 LR 提至 0.006，模型从哪一级开始明显变差？两项各自造成的增量相加，能解释联合变化吗？</p>
-</blockquote><details class="cs-reveal"><summary>查看实测与解答 · 2 张图</summary><div class="cs-evidence"><p>预算内先做六个深度的联合干预、六个深度的重复训练和五档循环曝光，共 17 次。再在基准 d8 各拆一项，合计 19 次。余下一次不够在另一深度再拆完整一对。只有 d8 的单项对照时，还不能判断交互是从哪一级开始的。</p>
+</blockquote><p>预算内先做六个深度的联合干预、六个深度的重复训练和五档循环曝光，共 17 次。再在基准 d8 各拆一项，合计 19 次。余下一次不够在另一深度再拆完整一对。只有 d8 的单项对照时，还不能判断交互是从哪一级开始的。</p>
 <p>全量把另外五个深度的单项补齐，看到单改一项时损失仍随深度下降。若只有 20 次，可以少做一档重复曝光，腾出一对单项的名额给 d7，与 d8 分别对照。这样能缩小异常开始的范围，具体机制仍需另查。</p>
 <figure class="wk-thumb" id="fig-doc-62-cs-62"><div class="figure-media"><div class="figure-trigger" role="img" aria-label="各深度单独与同时改变 QK 归一化和学习率的结果"><img src="../images/A1/md_figures/extra/p2c.png" width="2023" height="823" loading="lazy" decoding="async" alt="各深度单独与同时改变 QK 归一化和学习率的结果"></div><button type="button" class="figure-zoom" aria-label="放大：各深度单独与同时改变 QK 归一化和学习率的结果" title="放大图形">↗</button></div><figcaption>各深度单独与同时改变 QK 归一化和学习率的结果</figcaption></figure><p>左右图分别为单项和联合变化，纵轴量程不同。12 组单项对照只关闭 QK 归一化（保留 LR 0.003），或只提高 LR（保留归一化）。增量相对同深度默认组计算，交互量为联合增量减去两项单独增量之和。</p>
 <p><a href="#b3-%E5%90%84%E6%B7%B1%E5%BA%A6%E7%9A%84%E5%8D%95%E9%A1%B9%E4%B8%8E%E8%81%94%E5%90%88%E6%8D%9F%E5%A4%B1%E5%A2%9E%E9%87%8F">附录 B3 各深度的单项与联合损失增量</a></p>
 <figure class="wk-thumb" id="fig-doc-63-cs-63"><div class="figure-media"><div class="figure-trigger" role="img" aria-label="保留 QK 归一化，仅把 LR 提高到 0.006，比较 d4 至 d9 的训练和验证损失"><img src="../images/A1/md_figures/overlay_extra_p2c_lr006.png" width="1375" height="493" loading="lazy" decoding="async" alt="保留 QK 归一化，仅把 LR 提高到 0.006，比较 d4 至 d9 的训练和验证损失"></div><button type="button" class="figure-zoom" aria-label="放大：保留 QK 归一化，仅把 LR 提高到 0.006，比较 d4 至 d9 的训练和验证损失" title="放大图形">↗</button></div><figcaption>保留 QK 归一化，仅把 LR 提高到 0.006，比较 d4 至 d9 的训练和验证损失</figcaption></figure><p>d4–d9 绝对损失曲线见上图及<a href="../images/A1/md_figures/overlay_extra_p2c_noqk.png">只关闭 QK 归一化</a>、<a href="../images/A1/md_figures/overlay_group_2_08.png">同时改变两项</a>。</p>
 <blockquote class="cs-answer"><p><strong>Answer</strong>　<strong>从 d7 到 d8，联合干预使损失跳升 0.634，单项增量相加解释不了。</strong> d8 单项增量合计仅 0.037，联合增量达 0.805，d9 的损失继续升高。</p>
-</blockquote></div></details><h4 id="2相同曝光量下扩大模型">（2）相同曝光量下扩大模型</h4>
+</blockquote><h4 id="2相同曝光量下扩大模型">（2）相同曝光量下扩大模型</h4>
 <blockquote class="cs-question"><p><strong>Description</strong>　同样看 60 万条序列，改成 7.5 万条重复八轮后，从 d8 扩到 d9 的收益还在吗？</p>
-</blockquote><details class="cs-reveal"><summary>查看实测与解答 · 1 张图</summary><div class="cs-evidence"><figure class="wk-thumb" id="fig-doc-64-cs-64"><div class="figure-media"><div class="figure-trigger" role="img" aria-label="总曝光量固定为 60 万条，新数据与 7.5 万条重复八轮的对照"><img src="../images/A1/md_figures/detail_p2c_depth.png" width="1266" height="594" loading="lazy" decoding="async" alt="总曝光量固定为 60 万条，新数据与 7.5 万条重复八轮的对照"></div><button type="button" class="figure-zoom" aria-label="放大：总曝光量固定为 60 万条，新数据与 7.5 万条重复八轮的对照" title="放大图形">↗</button></div><figcaption>总曝光量固定为 60 万条，新数据与 7.5 万条重复八轮的对照</figcaption></figure><blockquote class="cs-answer"><p><strong>Answer</strong>　<strong>重复八轮后，扩大模型的收益接近零。</strong> d8 到 d9，新数据组验证损失降 0.043，八轮重复组微升 0.004。后者的收益已接近零，尚不足以判断继续扩大会使损失持续上升。</p>
-</blockquote></div></details><h4 id="3固定模型反复使用样本">（3）固定模型反复使用样本</h4>
+</blockquote><figure class="wk-thumb" id="fig-doc-64-cs-64"><div class="figure-media"><div class="figure-trigger" role="img" aria-label="总曝光量固定为 60 万条，新数据与 7.5 万条重复八轮的对照"><img src="../images/A1/md_figures/detail_p2c_depth.png" width="1266" height="594" loading="lazy" decoding="async" alt="总曝光量固定为 60 万条，新数据与 7.5 万条重复八轮的对照"></div><button type="button" class="figure-zoom" aria-label="放大：总曝光量固定为 60 万条，新数据与 7.5 万条重复八轮的对照" title="放大图形">↗</button></div><figcaption>总曝光量固定为 60 万条，新数据与 7.5 万条重复八轮的对照</figcaption></figure><blockquote class="cs-answer"><p><strong>Answer</strong>　<strong>重复八轮后，扩大模型的收益接近零。</strong> d8 到 d9，新数据组验证损失降 0.043，八轮重复组微升 0.004。后者的收益已接近零，尚不足以判断继续扩大会使损失持续上升。</p>
+</blockquote><h4 id="3固定模型反复使用样本">（3）固定模型反复使用样本</h4>
 <blockquote class="cs-question"><p><strong>Description</strong>　固定 d8，循环训练同一批 9,375 条序列。验证损失从哪一轮开始回升？同等曝光量下使用新数据又怎样？</p>
-</blockquote><details class="cs-reveal"><summary>查看实测与解答 · 1 张图</summary><div class="cs-evidence"><p>比较每档曝光量下的末次验证损失，同时检查末段训练损失，区分优化停滞和过拟合。</p>
+</blockquote><p>比较每档曝光量下的末次验证损失，同时检查末段训练损失，区分优化停滞和过拟合。</p>
 <figure class="wk-thumb" id="fig-doc-65-cs-65"><div class="figure-media"><div class="figure-trigger" role="img" aria-label="固定 d8，比较新数据与同一批 9375 条序列循环训练"><img src="../images/A1/md_figures/detail_p2c_budget.png" width="1266" height="594" loading="lazy" decoding="async" alt="固定 d8，比较新数据与同一批 9375 条序列循环训练"></div><button type="button" class="figure-zoom" aria-label="放大：固定 d8，比较新数据与同一批 9375 条序列循环训练" title="放大图形">↗</button></div><figcaption>固定 d8，比较新数据与同一批 9375 条序列循环训练</figcaption></figure><p>第 64 轮末段训练损失均值降至 0.342，验证损失却升至 9.814。尾批使更新次数略有差异。</p>
 <p><a href="../images/A1/md_figures/overlay_group_2_10.png">循环训练曲线</a>按累计曝光量标注。<a href="../images/A1/md_figures/overlay_group_2_07.png">固定八轮、改变模型深度</a>和 <a href="../images/A1/md_figures/overlay_p2c.png">d8 各干预的直接对照</a>。</p>
 <blockquote class="cs-answer"><p><strong>Answer</strong>　<strong>所测档位中第 8 轮最低，到第 16 轮已经反弹。</strong> 重复组验证损失回升 0.527，同等曝光量下新数据组下降 0.327。未测第 9 至 15 轮的独立终点，无法精确定位转折。</p>
-</blockquote></div></details><h4 id="4讲义例题-固定与增长的上下文">（4）讲义例题 · 固定与增长的上下文</h4>
+</blockquote><h4 id="4讲义例题-固定与增长的上下文">（4）讲义例题 · 固定与增长的上下文</h4>
 <blockquote class="cs-question"><p><strong>Description</strong>　根据 d4–d6 的短程拟合，增长上下文的配方在 d10 会领先还是落后？重复训练会给预测带来什么风险？</p>
-</blockquote><details class="cs-reveal"><summary>查看解答</summary><div class="cs-evidence"><p><a href="https://deep-learning-alchemy.github.io/assets/assignments/a1_basics.pdf#page=11" rel="noreferrer">讲义第 11 页</a>让人比较固定 1024 上下文和随深度增加上下文的两条路线。两组都把同一批数据看 15 遍，每步处理 61,440 个 token，都用 1024 长度的验证序列。结合刚看到的重复数据实验，应先检查 d6 验证曲线是否已经回升。</p>
+</blockquote><p><a href="https://deep-learning-alchemy.github.io/assets/assignments/a1_basics.pdf#page=11" rel="noreferrer">讲义第 11 页</a>让人比较固定 1024 上下文和随深度增加上下文的两条路线。两组都把同一批数据看 15 遍，每步处理 61,440 个 token，都用 1024 长度的验证序列。结合刚看到的重复数据实验，应先检查 d6 验证曲线是否已经回升。</p>
 <blockquote class="cs-answer"><p><strong>Answer</strong>　<strong>拟合预测增长上下文组在 d10 落后 0.055，实际排名未知。</strong> 若大模型更早过拟合，把全部 15 轮的终点放在同一条幂律上就可能误导判断。本报告没有这两次 d10 的实测。</p>
-</blockquote></div></details><h4 id="5讲义例题-同时扩大模型和数据">（5）讲义例题 · 同时扩大模型和数据</h4>
+</blockquote><h4 id="5讲义例题-同时扩大模型和数据">（5）讲义例题 · 同时扩大模型和数据</h4>
 <blockquote class="cs-question"><p><strong>Description</strong>　以 d8 为基准把主体计算量增至 64 倍，若参数量和 token 数按相同比例增加，深度、宽度和 LR 怎样配合？</p>
-</blockquote><details class="cs-reveal"><summary>查看解答</summary><div class="cs-evidence"><p>上面固定训练量只放大模型，或固定模型只增加数据。讲义还给出一条同时分配算力的路线。以 d8 为基准，若主体计算量增加 64 倍，把参数量和 token 数各增至 8 倍，深度与宽度各翻倍，峰值 LR 随宽度减半。</p>
+</blockquote><p>上面固定训练量只放大模型，或固定模型只增加数据。讲义还给出一条同时分配算力的路线。以 d8 为基准，若主体计算量增加 64 倍，把参数量和 token 数各增至 8 倍，深度与宽度各翻倍，峰值 LR 随宽度减半。</p>
 <blockquote class="cs-answer"><p><strong>Answer</strong>　<strong>可从 d8、宽 512、6.144 亿 token、LR 0.003，走到 d16、宽 1024、49.152 亿 token、LR 0.0015。</strong> 这是设计例子，本次没有按这条路线训练 d16，不能直接用上面的斜率预测它。</p>
-</blockquote></div></details><h2 id="p3-相差多少才值得相信">P3 相差多少才值得相信</h2>
+</blockquote><h2 id="p3-相差多少才值得相信">P3 相差多少才值得相信</h2>
 <span id="p3" class="cs-anchor"></span>
 <p>P2 中，默认配方对 d9 的预测只差约 0.004。要知道这个误差算不算小，先问同一配方重跑一次会差多少。初始化决定从哪里出发，打乱数据决定每一步看到哪些样本。即便把两个种子都固定，GPU 上浮点加法的顺序也可能改变末位数字。训练轨迹还能把很小的初始差异放大，所以不能简单把各来源的波动相加。</p>
 <p><a href="../a1-curves/index.html#p3">P3 各组训练与验证曲线</a> · <a href="#%E9%98%85%E8%AF%BB%E5%AF%BC%E8%88%AA">返回目录</a></p>
@@ -2261,15 +2248,15 @@ body[data-wiki=article] .blog-next a.site-next:only-child {text-align:end}
 <span id="p3a-多种随机因素下的损失分布" class="cs-anchor"></span>
 <h3 id="p3a-多种随机因素同时变化时损失有多分散"><strong>P3a</strong> 多种随机因素同时变化时，损失有多分散？</h3>
 <blockquote class="cs-question"><p><strong>Description</strong>　以 d8 为基准，同时更换初始化、数据顺序和计算环境。三次训练能否判断最终损失的分布形状？用末步和末段衡量训练损失有何差别？（3 次）</p>
-</blockquote><details class="cs-reveal"><summary>查看实测与解答 · 1 张图</summary><div class="cs-evidence"><p>按原计划先看种子 4–6 的三次联合变化，验证损失均值为 2.928209，样本标准差只有 0.000627。加入种子 7 的 2.934126，<strong>四次的均值变为 2.930，标准差增至 0.003002</strong>。一条记录就让波动估计变成原来的约 4.8 倍。</p>
+</blockquote><p>按原计划先看种子 4–6 的三次联合变化，验证损失均值为 2.928209，样本标准差只有 0.000627。加入种子 7 的 2.934126，<strong>四次的均值变为 2.930，标准差增至 0.003002</strong>。一条记录就让波动估计变成原来的约 4.8 倍。</p>
 <figure class="wk-thumb" id="fig-doc-66-cs-66"><div class="figure-media"><div class="figure-trigger" role="img" aria-label="联合变化组四次训练与验证曲线"><img src="../images/A1/md_figures/overlay_group_3_01.png" width="1403" height="493" loading="lazy" decoding="async" alt="联合变化组四次训练与验证曲线"></div><button type="button" class="figure-zoom" aria-label="放大：联合变化组四次训练与验证曲线" title="放大图形">↗</button></div><figcaption>联合变化组四次训练与验证曲线</figcaption></figure><blockquote class="cs-answer"><p><strong>Answer</strong>　<strong>验证损失的波动在千分之几，三四次训练还看不出分布形状。</strong> P3c 十次默认训练的验证损失为 2.926–2.935。若两次独立同方差，差值的标准差约为 0.004。末步只看一个 batch，训练损失标准差达 0.0385，取末段均值后降至 0.0015。</p>
-</blockquote></div></details><span id="p3b" class="cs-anchor"></span>
+</blockquote><span id="p3b" class="cs-anchor"></span>
 <span id="p3b-单一随机来源能解释多少波动" class="cs-anchor"></span>
 <h3 id="p3b-单一随机来源能解释多少波动-1"><strong>P3b</strong> 单一随机来源能解释多少波动？</h3>
 <blockquote class="cs-question"><p><strong>Description</strong>　仅换初始化、仅换数据顺序或固定双种子跨机器重跑，各组标准差相当于联合变化的百分之几？硬件对照至少用两台机器。（6–12 次）</p>
 </blockquote><h4 id="1初始化数据顺序与同机换卡">（1）初始化、数据顺序与同机换卡</h4>
 <blockquote class="cs-question"><p><strong>Description</strong>　固定另外两项，只改变一项。使用三次和四次联合运行作分母，比例有多敏感？</p>
-</blockquote><details class="cs-reveal"><summary>查看实测与解答 · 1 张图、1 张表</summary><div class="cs-evidence"><p>25 次总额中，这里用 10 次，初始化和数据顺序各取种子 43–45，再给两台机器各两次。三组标准差依次为 0.003990、0.002307、0.001170。若除以前三次联合变化的 0.000627，会得到约 637%、368%、187%。分母恰好很小，比例便异常大。下图改用四次联合变化，初始化与顺序也各补到四次，比较比例随样本怎样变化。</p>
+</blockquote><p>25 次总额中，这里用 10 次，初始化和数据顺序各取种子 43–45，再给两台机器各两次。三组标准差依次为 0.003990、0.002307、0.001170。若除以前三次联合变化的 0.000627，会得到约 637%、368%、187%。分母恰好很小，比例便异常大。下图改用四次联合变化，初始化与顺序也各补到四次，比较比例随样本怎样变化。</p>
 <figure class="wk-thumb" id="fig-doc-67-cs-67"><div class="figure-media"><div class="figure-trigger" role="img" aria-label="P3a 联合变化与 P3b 分别改变初始化、数据顺序和计划卡号的对照"><img src="../images/A1/md_figures/detail_p3_sources.png" width="1263" height="502" loading="lazy" decoding="async" alt="P3a 联合变化与 P3b 分别改变初始化、数据顺序和计划卡号的对照"></div><button type="button" class="figure-zoom" aria-label="放大：P3a 联合变化与 P3b 分别改变初始化、数据顺序和计划卡号的对照" title="放大图形">↗</button></div><figcaption>P3a 联合变化与 P3b 分别改变初始化、数据顺序和计划卡号的对照</figcaption></figure><div class="table-wrap"><div class="table-scroll" role="region" aria-label="数据表格"><table class="md-table">
 <thead>
 <tr>
@@ -2307,19 +2294,19 @@ body[data-wiki=article] .blog-next a.site-next:only-child {text-align:end}
 </tbody>
 </table></div></div>
 <blockquote class="cs-answer"><p><strong>Answer</strong>　<strong>四次对照中，只换初始化波动最大，约为联合组的 117%。</strong> 只换数据顺序约为 63%，同机固定种子换卡约为 50%。每组仅四次，标准差之比不能当作方差贡献。</p>
-</blockquote></div></details><h4 id="2跨机与同卡重复">（2）跨机与同卡重复</h4>
+</blockquote><h4 id="2跨机与同卡重复">（2）跨机与同卡重复</h4>
 <blockquote class="cs-question"><p><strong>Description</strong>　同机换卡无法回答换机器的影响。两台物理机各固定一张 L40S，各跑两次，机器之间的均值差比同卡重复差大吗？</p>
-</blockquote><details class="cs-reveal"><summary>查看实测与解答 · 1 张图</summary><div class="cs-evidence"><p>模型种子与数据种子均设为 42，保留默认的非确定性计算。每张卡从头串行训练两次，训练代码、数据和软件版本一致，四次都完成了 9375 步。</p>
+</blockquote><p>模型种子与数据种子均设为 42，保留默认的非确定性计算。每张卡从头串行训练两次，训练代码、数据和软件版本一致，四次都完成了 9375 步。</p>
 <figure class="wk-thumb" id="fig-doc-68-cs-68"><div class="figure-media"><div class="figure-trigger" role="img" aria-label="两台机器各自的两次末次验证损失，线段连接同一张卡上的两次训练"><img src="../images/A1/md_figures/p3b_machines.png" width="1800" height="657" loading="lazy" decoding="async" alt="两台机器各自的两次末次验证损失，线段连接同一张卡上的两次训练"></div><button type="button" class="figure-zoom" aria-label="放大：两台机器各自的两次末次验证损失，线段连接同一张卡上的两次训练" title="放大图形">↗</button></div><figcaption>两台机器各自的两次末次验证损失，线段连接同一张卡上的两次训练</figcaption></figure><p>机器 A 的两次均值为 2.926948，机器 B 为 2.925128。四次验证损失的样本标准差为 0.001170，约为 P3a 联合组的 39%。</p>
 <blockquote class="cs-answer"><p><strong>Answer</strong>　<strong>两机均值差为 0.001820，大于各自的同卡重复差 0.000210 和 0.001242。</strong> 每台机器只测了一张卡、重复两次，机器、具体显卡和计算本身的波动仍混在一起，无法判断哪台机器会稳定地得到更低损失。</p>
-</blockquote></div></details><p><a href="../data/A1/A1-P3b.csv" download="A1-P3b.csv">四次训练的原始数值</a>。逐步曲线、机器核验记录和复算程序保留在本地档案中。</p>
+</blockquote><p><a href="../data/A1/A1-P3b.csv" download="A1-P3b.csv">四次训练的原始数值</a>。逐步曲线、机器核验记录和复算程序保留在本地档案中。</p>
 <span id="p3c" class="cs-anchor"></span>
 <span id="p3c-改变训练配置后波动有多大" class="cs-anchor"></span>
 <h3 id="p3c-损失更低的配方也更稳定吗"><strong>P3c</strong> 损失更低的配方也更稳定吗？</h3>
 <blockquote class="cs-question"><p><strong>Description</strong>　按相同种子比较默认 d8、d9 和双倍数据的 d8。扩大模型或增加数据，能否同时降低验证损失和运行间波动？（10–16 次）</p>
 </blockquote><h4 id="1扩大模型与增加数据">（1）扩大模型与增加数据</h4>
 <blockquote class="cs-question"><p><strong>Description</strong>　先用种子 4–7 做四组配对，再扩至 4–13。哪种干预在两种样本量下都降低波动？</p>
-</blockquote><details class="cs-reveal"><summary>查看实测与解答 · 1 张表</summary><div class="cs-evidence"><p>余下 12 次按种子 4–7 分成四组，每组各训练一次 d8、d9 和双倍数据的 d8。</p>
+</blockquote><p>余下 12 次按种子 4–7 分成四组，每组各训练一次 d8、d9 和双倍数据的 d8。</p>
 <div class="table-wrap"><div class="table-scroll" role="region" aria-label="数据表格"><table class="md-table">
 <thead>
 <tr>
@@ -2345,13 +2332,13 @@ body[data-wiki=article] .blog-next a.site-next:only-child {text-align:end}
 </tbody>
 </table></div></div>
 <blockquote class="cs-answer"><p><strong>Answer</strong>　<strong>两种干预都赢了十对，只有双倍数据在两种样本量下都降低波动。</strong> d9 的标准差从四对时的 0.000751 升到十对时的 0.005416，超过默认 d8。</p>
-</blockquote></div></details><h4 id="2种子对波动排名的影响">（2）种子对波动排名的影响</h4>
+</blockquote><h4 id="2种子对波动排名的影响">（2）种子对波动排名的影响</h4>
 <blockquote class="cs-question"><p><strong>Description</strong>　从前五对扩到十对，为什么 d9 和 d8 的稳定性排名会反转？</p>
-</blockquote><details class="cs-reveal"><summary>查看实测与解答 · 2 张图</summary><div class="cs-evidence"><figure class="wk-thumb" id="fig-doc-69-cs-69"><div class="figure-media"><div class="figure-trigger" role="img" aria-label="五种配置下种子 4 至 13 的末次验证损失相对本组均值的偏差"><img src="../images/A1/md_figures/extra/p3c.png" width="2720" height="1204" loading="lazy" decoding="async" alt="五种配置下种子 4 至 13 的末次验证损失相对本组均值的偏差"></div><button type="button" class="figure-zoom" aria-label="放大：五种配置下种子 4 至 13 的末次验证损失相对本组均值的偏差" title="放大图形">↗</button></div><figcaption>五种配置下种子 4 至 13 的末次验证损失相对本组均值的偏差</figcaption></figure><p>验证损失减去本组均值（10⁻³ nats/token）。蓝低橙高，白色为零，方框标各组最低值。</p>
+</blockquote><figure class="wk-thumb" id="fig-doc-69-cs-69"><div class="figure-media"><div class="figure-trigger" role="img" aria-label="五种配置下种子 4 至 13 的末次验证损失相对本组均值的偏差"><img src="../images/A1/md_figures/extra/p3c.png" width="2720" height="1204" loading="lazy" decoding="async" alt="五种配置下种子 4 至 13 的末次验证损失相对本组均值的偏差"></div><button type="button" class="figure-zoom" aria-label="放大：五种配置下种子 4 至 13 的末次验证损失相对本组均值的偏差" title="放大图形">↗</button></div><figcaption>五种配置下种子 4 至 13 的末次验证损失相对本组均值的偏差</figcaption></figure><p>验证损失减去本组均值（10⁻³ nats/token）。蓝低橙高，白色为零，方框标各组最低值。</p>
 <p>种子 4–8 中，d9 标准差低于 d8（0.0020 对 0.0036）。扩至 4–13 后，d9 反而是 d8 的 1.80 倍。</p>
 <figure class="wk-thumb" id="fig-doc-70-cs-70"><div class="figure-media"><div class="figure-trigger" role="img" aria-label="d9 种子 9 至 13 的训练与验证损失"><img src="../images/A1/md_figures/overlay_extra_larger.png" width="1375" height="493" loading="lazy" decoding="async" alt="d9 种子 9 至 13 的训练与验证损失"></div><button type="button" class="figure-zoom" aria-label="放大：d9 种子 9 至 13 的训练与验证损失" title="放大图形">↗</button></div><figcaption>d9 种子 9 至 13 的训练与验证损失</figcaption></figure><p>图中五次 d9 均训练 9,375 步，种子 10 比种子 11 高 0.018，差距最大。种子 4–13 最后 25% 进度的曲线见<a href="../images/A1/md_figures/overlay_tail10_larger.png">d9</a>和 <a href="../images/A1/md_figures/overlay_tail10_longer.png">d8 双倍数据</a>。</p>
 <blockquote class="cs-answer"><p><strong>Answer</strong>　<strong>排名主要受 d9 的种子 10 影响，去掉它后两组标准差都约为 0.003。</strong> 这是敏感性检查，正式比较保留全部种子。若最关心 d9 的稳定性，同样 12 次可只做 d8 和 d9 各六次，减少一项干预来增加独立种子。</p>
-</blockquote></div></details><p><a href="#c1-%E4%BA%94%E7%A7%8D%E9%85%8D%E7%BD%AE%E7%9A%84%E6%B3%A2%E5%8A%A8%E4%B8%8E%E9%85%8D%E5%AF%B9%E5%B7%AE">附录 C1 五种配置的波动与配对差</a></p>
+</blockquote><p><a href="#c1-%E4%BA%94%E7%A7%8D%E9%85%8D%E7%BD%AE%E7%9A%84%E6%B3%A2%E5%8A%A8%E4%B8%8E%E9%85%8D%E5%AF%B9%E5%B7%AE">附录 C1 五种配置的波动与配对差</a></p>
 <h2 id="p4-一个-token-的改动能影响训练多久">P4 一个 token 的改动能影响训练多久</h2>
 <span id="p4" class="cs-anchor"></span>
 <p>P3 换一次数据种子，就会打乱训练序列的顺序。可浮点计算最初造成的差异远小于换一批样本，为什么也值得担心？把变化缩小到一个 token，开启确定性计算，让两次训练从相同的参数出发，之后看到相同的 batch。如果两条曲线先分开又靠近，就能直接观察微小差异如何传播。这个实验能测出放大程度，不能单凭曲线证明训练具有数学意义上的混沌。</p>
@@ -2362,7 +2349,7 @@ body[data-wiki=article] .blog-next a.site-next:only-child {text-align:end}
 <blockquote class="cs-question"><p><strong>Description</strong>　固定初始化、数据顺序和确定性计算，只改首步首条序列的一个 token。默认 LR 和高 LR 下，末步训练损失和末次验证损失分别相差多少？（1–5 次）</p>
 </blockquote><h4 id="1末步训练损失">（1）末步训练损失</h4>
 <blockquote class="cs-question"><p><strong>Description</strong>　LR 0.003 与 0.009 各做一对原样和扰动训练。只看种子 42 和看五个种子，结论相同吗？</p>
-</blockquote><details class="cs-reveal"><summary>查看实测与解答 · 1 张图、1 张表</summary><div class="cs-evidence"><p>在 1–5 次里，先按原顺序做种子 42 的两对，共 4 次。两档 LR 各有一次原样训练和一次首步扰动。只看这一个种子，默认 LR 的末步差不到高 LR 的一半。</p>
+</blockquote><p>在 1–5 次里，先按原顺序做种子 42 的两对，共 4 次。两档 LR 各有一次原样训练和一次首步扰动。只看这一个种子，默认 LR 的末步差不到高 LR 的一半。</p>
 <div class="table-wrap"><div class="table-scroll" role="region" aria-label="数据表格"><table class="md-table">
 <thead>
 <tr>
@@ -2392,11 +2379,11 @@ body[data-wiki=article] .blog-next a.site-next:only-child {text-align:end}
 </table></div></div>
 <p>表中均取绝对值。多给一次训练不足以补齐下一个种子的对照，因此把次数留给下一问。全量另做一次完全相同的确定性复跑，检查未扰动时能否逐步对齐。</p>
 <figure class="wk-thumb" id="fig-doc-71-cs-71"><div class="figure-media"><div class="figure-trigger" role="img" aria-label="默认学习率和高学习率下，首步改动一个 token 后的末步训练损失差"><img src="../images/A1/md_figures/detail_p4_train.png" width="1176" height="495" loading="lazy" decoding="async" alt="默认学习率和高学习率下，首步改动一个 token 后的末步训练损失差"></div><button type="button" class="figure-zoom" aria-label="放大：默认学习率和高学习率下，首步改动一个 token 后的末步训练损失差" title="放大图形">↗</button></div><figcaption>默认学习率和高学习率下，首步改动一个 token 后的末步训练损失差</figcaption></figure><blockquote class="cs-answer"><p><strong>Answer</strong>　<strong>单个种子夸大了两档 LR 的差别，五对平均末步差都约为 0.003。</strong> 每对固定配置和种子，只改首步首条序列。两次未改动的确定性对照，验证损失均为 2.925。</p>
-</blockquote></div></details><h4 id="2末次验证损失">（2）末次验证损失</h4>
+</blockquote><h4 id="2末次验证损失">（2）末次验证损失</h4>
 <blockquote class="cs-question"><p><strong>Description</strong>　扰动后验证损失总会升高吗？哪一个种子对高 LR 组的平均绝对差影响最大？</p>
-</blockquote><details class="cs-reveal"><summary>查看实测与解答 · 1 张图</summary><div class="cs-evidence"><figure class="wk-thumb" id="fig-doc-72-cs-72"><div class="figure-media"><div class="figure-trigger" role="img" aria-label="首步扰动后五对验证损失的有符号差值"><img src="../images/A1/md_figures/p4.png" width="1776" height="720" loading="lazy" decoding="async" alt="首步扰动后五对验证损失的有符号差值"></div><button type="button" class="figure-zoom" aria-label="放大：首步扰动后五对验证损失的有符号差值" title="放大图形">↗</button></div><figcaption>首步扰动后五对验证损失的有符号差值</figcaption></figure><p>图中取扰动减对照的末次验证损失差，乘 10³ 显示。</p>
+</blockquote><figure class="wk-thumb" id="fig-doc-72-cs-72"><div class="figure-media"><div class="figure-trigger" role="img" aria-label="首步扰动后五对验证损失的有符号差值"><img src="../images/A1/md_figures/p4.png" width="1776" height="720" loading="lazy" decoding="async" alt="首步扰动后五对验证损失的有符号差值"></div><button type="button" class="figure-zoom" aria-label="放大：首步扰动后五对验证损失的有符号差值" title="放大图形">↗</button></div><figcaption>首步扰动后五对验证损失的有符号差值</figcaption></figure><p>图中取扰动减对照的末次验证损失差，乘 10³ 显示。</p>
 <blockquote class="cs-answer"><p><strong>Answer</strong>　<strong>验证差有正有负，种子 45 的绝对差 0.00446 拉高了高 LR 组均值。</strong> 从一对扩大到五对后，两档 LR 的验证平均绝对差分别为 0.000934 和 0.001372，排序与种子 42 时相反。</p>
-</blockquote></div></details><p><a href="#d1-%E4%BA%94%E4%B8%AA%E7%A7%8D%E5%AD%90%E7%9A%84%E6%8D%9F%E5%A4%B1%E7%BB%9D%E5%AF%B9%E5%B7%AE">附录 D1 五个种子的损失绝对差</a></p>
+</blockquote><p><a href="#d1-%E4%BA%94%E4%B8%AA%E7%A7%8D%E5%AD%90%E7%9A%84%E6%8D%9F%E5%A4%B1%E7%BB%9D%E5%AF%B9%E5%B7%AE">附录 D1 五个种子的损失绝对差</a></p>
 <span id="p4b" class="cs-anchor"></span>
 <span id="p4b-扰动规模和剩余步数怎样影响差异" class="cs-anchor"></span>
 <h3 id="p4b-扰动规模和剩余步数怎样影响差异-1"><strong>P4b</strong> 扰动规模和剩余步数怎样影响差异？</h3>
@@ -2404,17 +2391,17 @@ body[data-wiki=article] .blog-next a.site-next:only-child {text-align:end}
 </blockquote><p>末步只看一个 batch，可能恰巧两条曲线在这里靠近。沿用种子 42、默认 LR 的原样和单 token 训练，按注入时点排序再做 11 次，能覆盖前四个时点各 1、16、256 个 token。全量再补 3 次，才看到只剩约 100 步时的情形。若仍限 11 次，可用最后一个时点替换中间一个时点，对比最早和最晚的扰动。</p>
 <h4 id="1改动量与后续传播">（1）改动量与后续传播</h4>
 <blockquote class="cs-question"><p><strong>Description</strong>　首步改 1 个 token，损失差是一直扩大还是先放大再回落？改到 256 个时，末段差异按比例放大吗？</p>
-</blockquote><details class="cs-reveal"><summary>查看实测与解答 · 1 张图</summary><div class="cs-evidence"><figure class="wk-thumb" id="fig-doc-73-cs-73"><div class="figure-media"><div class="figure-trigger" role="img" aria-label="五个注入时点与三种改动量下的末步训练和末次验证损失绝对差"><img src="../images/A1/md_figures/detail_p4_grid.png" width="2657" height="1343" loading="lazy" decoding="async" alt="五个注入时点与三种改动量下的末步训练和末次验证损失绝对差"></div><button type="button" class="figure-zoom" aria-label="放大：五个注入时点与三种改动量下的末步训练和末次验证损失绝对差" title="放大图形">↗</button></div><figcaption>五个注入时点与三种改动量下的末步训练和末次验证损失绝对差</figcaption></figure><p>左图为末步训练损失绝对差，右图为末次验证损失绝对差（10⁻³ nats/token）。两图独立定标，黄低紫高，方框标各图最低值。</p>
+</blockquote><figure class="wk-thumb" id="fig-doc-73-cs-73"><div class="figure-media"><div class="figure-trigger" role="img" aria-label="五个注入时点与三种改动量下的末步训练和末次验证损失绝对差"><img src="../images/A1/md_figures/detail_p4_grid.png" width="2657" height="1343" loading="lazy" decoding="async" alt="五个注入时点与三种改动量下的末步训练和末次验证损失绝对差"></div><button type="button" class="figure-zoom" aria-label="放大：五个注入时点与三种改动量下的末步训练和末次验证损失绝对差" title="放大图形">↗</button></div><figcaption>五个注入时点与三种改动量下的末步训练和末次验证损失绝对差</figcaption></figure><p>左图为末步训练损失绝对差，右图为末次验证损失绝对差（10⁻³ nats/token）。两图独立定标，黄低紫高，方框标各图最低值。</p>
 <blockquote class="cs-answer"><p><strong>Answer</strong>　<strong>差异先放大再回落，改动更多 token 也没有等比例放大末段差异。</strong> 首步改一个 token，训练损失平均绝对差在随后两个 50 步窗口从 0.0030 升至 0.0090，末 50 步回落至 0.0019。改 256 个 token，末窗差异只增加约 16%。</p>
-</blockquote></div></details><h4 id="2注入时点与剩余更新">（2）注入时点与剩余更新</h4>
+</blockquote><h4 id="2注入时点与剩余更新">（2）注入时点与剩余更新</h4>
 <blockquote class="cs-question"><p><strong>Description</strong>　同样改 256 个 token，在第 1 步与第 9275 步注入，随后 50 步的平均绝对差有多大？</p>
-</blockquote><details class="cs-reveal"><summary>查看解答</summary><div class="cs-evidence"><blockquote class="cs-answer"><p><strong>Answer</strong>　<strong>晚到第 9275 步再改，随后 50 步的差异小得多。</strong> 首步改 256 个 token，随后 50 步平均绝对差为 0.0113。到第 9275 步再改，三种改动量都约为 0.00005。注入时点与 LR、优化器状态和样本同步变化，无法单独估计剩余步数的影响。</p>
-</blockquote></div></details><p><a href="#d2-%E4%B8%8D%E5%90%8C%E6%89%B0%E5%8A%A8%E7%AA%97%E5%8F%A3%E7%9A%84%E5%B9%B3%E5%9D%87%E7%BB%9D%E5%AF%B9%E5%B7%AE">附录 D2 不同扰动窗口的平均绝对差</a></p>
+</blockquote><blockquote class="cs-answer"><p><strong>Answer</strong>　<strong>晚到第 9275 步再改，随后 50 步的差异小得多。</strong> 首步改 256 个 token，随后 50 步平均绝对差为 0.0113。到第 9275 步再改，三种改动量都约为 0.00005。注入时点与 LR、优化器状态和样本同步变化，无法单独估计剩余步数的影响。</p>
+</blockquote><p><a href="#d2-%E4%B8%8D%E5%90%8C%E6%89%B0%E5%8A%A8%E7%AA%97%E5%8F%A3%E7%9A%84%E5%B9%B3%E5%9D%87%E7%BB%9D%E5%AF%B9%E5%B7%AE">附录 D2 不同扰动窗口的平均绝对差</a></p>
 <h4 id="3讲义例题-波动是否翻倍">（3）讲义例题 · 波动是否翻倍</h4>
 <blockquote class="cs-question"><p><strong>Description</strong>　固定同一张 GPU，用种子 4–13 分别跑默认配置、batch 16 和峰值 LR 0.009，后两项有哪一项会让验证损失标准差超过默认的两倍？</p>
-</blockquote><details class="cs-reveal"><summary>查看解答</summary><div class="cs-evidence"><p>预算内没有这两组完整记录。全量中两组标准差为 0.004083 和 0.005003，与默认逐种子比较，各有 3 次和 0 次损失更低。</p>
+</blockquote><p>预算内没有这两组完整记录。全量中两组标准差为 0.004083 和 0.005003，与默认逐种子比较，各有 3 次和 0 次损失更低。</p>
 <blockquote class="cs-answer"><p><strong>Answer</strong>　<strong>选第 4 项，两者都没有翻倍。</strong> 小批量和高 LR 的标准差约为默认的 1.36 倍和 1.66 倍。微扰会被放大，并不意味着改一次超参数就会让波动翻倍。</p>
-</blockquote></div></details><h2 id="p5-从训练曲线能读出哪些配置变化">P5 从训练曲线能读出哪些配置变化</h2>
+</blockquote><h2 id="p5-从训练曲线能读出哪些配置变化">P5 从训练曲线能读出哪些配置变化</h2>
 <span id="p5" class="cs-anchor"></span>
 <p>P4 可以逐步对齐两条曲线。平时调试模型时，手头往往只有一条。训练突然跳升，究竟是学习率过高、这个 batch 恰好更难，还是模型已经开始失稳？先看平滑后的整体走势，再放大一小段看每一步偏离趋势多少，最后用验证曲线判断改善有没有延伸到未见数据。</p>
 <p>讲义建议最多新增 5 次。模拟沿用 P1 的调度和批量，另外跑 LR 0.009 与四档非默认动量。全量在 P1 的扩展实验里已有这五条记录，因此 P5 不再新增。两种方案都能回答动量问题，差别集中在 batch 的上界。</p>
@@ -2425,54 +2412,54 @@ body[data-wiki=article] .blog-next a.site-next:only-child {text-align:end}
 <blockquote class="cs-question"><p><strong>Description</strong>　回看学习率、动量、调度和批量实验。分别比较开头与末尾 5% 的平均训练损失，哪些设置让起步变慢，哪些主要影响收尾？（0–5 次）</p>
 </blockquote><h4 id="1学习率与起步速度">（1）学习率与起步速度</h4>
 <blockquote class="cs-question"><p><strong>Description</strong>　固定其他参数，LR 0.001、0.003、0.009 哪档的首段损失最低？能靠起步慢判断 LR 偏大还是偏小吗？</p>
-</blockquote><details class="cs-reveal"><summary>查看实测与解答 · 1 张图</summary><div class="cs-evidence"><figure class="wk-thumb" id="fig-doc-74-cs-74"><div class="figure-media"><div class="figure-trigger" role="img" aria-label="不同学习率的百步平均训练损失和验证损失"><img src="../images/A1/md_figures/curves_lr.png" width="2216" height="874" loading="lazy" decoding="async" alt="不同学习率的百步平均训练损失和验证损失"></div><button type="button" class="figure-zoom" aria-label="放大：不同学习率的百步平均训练损失和验证损失" title="放大图形">↗</button></div><figcaption>不同学习率的百步平均训练损失和验证损失</figcaption></figure><blockquote class="cs-answer"><p><strong>Answer</strong>　<strong>默认 LR 0.003 的首段损失最低，仅凭起步慢分不清 LR 偏大还是偏小。</strong> LR 0.001 和 0.009 时首段损失都约为 4.76，高于默认的 4.58。</p>
-</blockquote></div></details><h4 id="2一阶动量与首尾损失">（2）一阶动量与首尾损失</h4>
+</blockquote><figure class="wk-thumb" id="fig-doc-74-cs-74"><div class="figure-media"><div class="figure-trigger" role="img" aria-label="不同学习率的百步平均训练损失和验证损失"><img src="../images/A1/md_figures/curves_lr.png" width="2216" height="874" loading="lazy" decoding="async" alt="不同学习率的百步平均训练损失和验证损失"></div><button type="button" class="figure-zoom" aria-label="放大：不同学习率的百步平均训练损失和验证损失" title="放大图形">↗</button></div><figcaption>不同学习率的百步平均训练损失和验证损失</figcaption></figure><blockquote class="cs-answer"><p><strong>Answer</strong>　<strong>默认 LR 0.003 的首段损失最低，仅凭起步慢分不清 LR 偏大还是偏小。</strong> LR 0.001 和 0.009 时首段损失都约为 4.76，高于默认的 4.58。</p>
+</blockquote><h4 id="2一阶动量与首尾损失">（2）一阶动量与首尾损失</h4>
 <blockquote class="cs-question"><p><strong>Description</strong>　把 β₁ 从 0.9 降到 0 或升到 0.98，首尾两段的平均训练损失怎样变化？</p>
-</blockquote><details class="cs-reveal"><summary>查看解答</summary><div class="cs-evidence"><p><a href="#e1-%E4%B9%9D%E7%A7%8D%E9%85%8D%E6%96%B9%E7%9A%84%E8%AE%AD%E7%BB%83%E4%B8%8E%E9%AA%8C%E8%AF%81%E8%AF%BB%E6%95%B0">九组训练读数</a>显示，默认首段和末段分别为 4.578、2.903。β₁ 为 0 时变为 5.321、2.978，为 0.98 时变为 5.038、2.949。</p>
+</blockquote><p><a href="#e1-%E4%B9%9D%E7%A7%8D%E9%85%8D%E6%96%B9%E7%9A%84%E8%AE%AD%E7%BB%83%E4%B8%8E%E9%AA%8C%E8%AF%81%E8%AF%BB%E6%95%B0">九组训练读数</a>显示，默认首段和末段分别为 4.578、2.903。β₁ 为 0 时变为 5.321、2.978，为 0.98 时变为 5.038、2.949。</p>
 <blockquote class="cs-answer"><p><strong>Answer</strong>　<strong>两个方向都让首尾损失升高，完全去掉动量影响更大。</strong> β₁ 降至 0 时，首段比默认高约 0.74，末段仍高约 0.075。</p>
-</blockquote></div></details><h4 id="3学习率调度与收尾">（3）学习率调度与收尾</h4>
+</blockquote><h4 id="3学习率调度与收尾">（3）学习率调度与收尾</h4>
 <blockquote class="cs-question"><p><strong>Description</strong>　保持峰值 LR 不变，线性和 WSD 的曲线从一开始就不同吗？恒定 LR 的末段表现如何？</p>
-</blockquote><details class="cs-reveal"><summary>查看解答</summary><div class="cs-evidence"><blockquote class="cs-answer"><p><strong>Answer</strong>　<strong>线性与 WSD 起步接近，差距主要在末段，恒定 LR 的末段损失最高。</strong> WSD 与线性首段仅差 0.004，末段分别为 2.925 和 2.903，恒定 LR 为 3.154。</p>
-</blockquote></div></details><h4 id="4训练量固定时的批量效应">（4）训练量固定时的批量效应</h4>
+</blockquote><blockquote class="cs-answer"><p><strong>Answer</strong>　<strong>线性与 WSD 起步接近，差距主要在末段，恒定 LR 的末段损失最高。</strong> WSD 与线性首段仅差 0.004，末段分别为 2.925 和 2.903，恒定 LR 为 3.154。</p>
+</blockquote><h4 id="4训练量固定时的批量效应">（4）训练量固定时的批量效应</h4>
 <blockquote class="cs-question"><p><strong>Description</strong>　同样训练 60 万条序列，batch 从 16 加到 256，首段和末段损失会一起升高吗？</p>
-</blockquote><details class="cs-reveal"><summary>查看实测与解答 · 1 张图</summary><div class="cs-evidence"><figure class="wk-thumb" id="fig-doc-75-cs-75"><div class="figure-media"><div class="figure-trigger" role="img" aria-label="各档 batch 的百步平均训练损失与验证损失"><img src="../images/A1/md_figures/curves_batch.png" width="2216" height="874" loading="lazy" decoding="async" alt="各档 batch 的百步平均训练损失与验证损失"></div><button type="button" class="figure-zoom" aria-label="放大：各档 batch 的百步平均训练损失与验证损失" title="放大图形">↗</button></div><figcaption>各档 batch 的百步平均训练损失与验证损失</figcaption></figure><blockquote class="cs-answer"><p><strong>Answer</strong>　<strong>首段随 batch 增大而升高，末段在 32 和 64 附近最低。</strong> 固定训练量时，batch 越大，更新越少。从 16 到 256，首段均值由 4.279 升至 5.839，末段则先降后升。</p>
-</blockquote></div></details><p><a href="#e1-%E4%B9%9D%E7%A7%8D%E9%85%8D%E6%96%B9%E7%9A%84%E8%AE%AD%E7%BB%83%E4%B8%8E%E9%AA%8C%E8%AF%81%E8%AF%BB%E6%95%B0">附录 E1 九种配方的训练与验证读数</a></p>
+</blockquote><figure class="wk-thumb" id="fig-doc-75-cs-75"><div class="figure-media"><div class="figure-trigger" role="img" aria-label="各档 batch 的百步平均训练损失与验证损失"><img src="../images/A1/md_figures/curves_batch.png" width="2216" height="874" loading="lazy" decoding="async" alt="各档 batch 的百步平均训练损失与验证损失"></div><button type="button" class="figure-zoom" aria-label="放大：各档 batch 的百步平均训练损失与验证损失" title="放大图形">↗</button></div><figcaption>各档 batch 的百步平均训练损失与验证损失</figcaption></figure><blockquote class="cs-answer"><p><strong>Answer</strong>　<strong>首段随 batch 增大而升高，末段在 32 和 64 附近最低。</strong> 固定训练量时，batch 越大，更新越少。从 16 到 256，首段均值由 4.279 升至 5.839，末段则先降后升。</p>
+</blockquote><p><a href="#e1-%E4%B9%9D%E7%A7%8D%E9%85%8D%E6%96%B9%E7%9A%84%E8%AE%AD%E7%BB%83%E4%B8%8E%E9%AA%8C%E8%AF%81%E8%AF%BB%E6%95%B0">附录 E1 九种配方的训练与验证读数</a></p>
 <span id="p5b" class="cs-anchor"></span>
 <span id="p5b-批量大小怎样影响逐步抖动" class="cs-anchor"></span>
 <h3 id="p5b-批量大小怎样影响逐步抖动-1"><strong>P5b</strong> 批量大小怎样影响逐步抖动？</h3>
 <blockquote class="cs-question"><p><strong>Description</strong>　扣除整体下降趋势后，batch 扩大四倍能让曲线平滑多少？学习率调度、动量和统计窗口会改变判断吗？（复用已有运行）</p>
 </blockquote><h4 id="1批量与抖动的平方根关系">（1）批量与抖动的平方根关系</h4>
 <blockquote class="cs-question"><p><strong>Description</strong>　若样本损失近似独立，平均后的标准差应按 1/√batch 缩小。把 batch 从 32 增至 128，实测符合吗？</p>
-</blockquote><details class="cs-reveal"><summary>查看实测与解答 · 1 张图</summary><div class="cs-evidence"><p>取最后 2000 步的逐步损失，减去居中 51 步均值，两端各去 25 步，以 1950 个残差的总体标准差衡量抖动。</p>
+</blockquote><p>取最后 2000 步的逐步损失，减去居中 51 步均值，两端各去 25 步，以 1950 个残差的总体标准差衡量抖动。</p>
 <figure class="wk-thumb" id="fig-doc-76-cs-76"><div class="figure-media"><div class="figure-trigger" role="img" aria-label="实测抖动与 batch 平方根倒数的比较"><img src="../images/A1/md_figures/p5.png" width="1776" height="764" loading="lazy" decoding="async" alt="实测抖动与 batch 平方根倒数的比较"></div><button type="button" class="figure-zoom" aria-label="放大：实测抖动与 batch 平方根倒数的比较" title="放大图形">↗</button></div><figcaption>实测抖动与 batch 平方根倒数的比较</figcaption></figure><p>预算内从 batch 32 增至 128，抖动从 0.05591 降到 0.02839，验证损失从 2.918633 升至 2.950933。全量把上界推到 256，抖动再降到 0.01983，验证损失却继续升到 3.012248。两次比较都说明，更平滑的曲线未必给出更好的模型。若想在五次内检验更宽的 batch 范围，可以把 β₁ 的一个中间档换成 batch 256。</p>
 <blockquote class="cs-answer"><p><strong>Answer</strong>　<strong>符合这次对照的量级，batch 扩大四倍，抖动降到原来的约 51%。</strong> 验证损失同时升高了 0.0323，平滑程度不能单独衡量模型质量。</p>
-</blockquote></div></details><h4 id="2调度与动量的影响">（2）调度与动量的影响</h4>
+</blockquote><h4 id="2调度与动量的影响">（2）调度与动量的影响</h4>
 <blockquote class="cs-question"><p><strong>Description</strong>　换调度后，batch 扩大四倍还能让抖动减半吗？固定 batch 再换学习率和动量，变化有多大？</p>
-</blockquote><details class="cs-reveal"><summary>查看实测与解答 · 1 张图</summary><div class="cs-evidence"><figure class="wk-thumb" id="fig-doc-77-cs-77"><div class="figure-media"><div class="figure-trigger" role="img" aria-label="多种学习率调度与 batch 设置下的末段逐步抖动"><img src="../images/A1/md_figures/detail_p5_jitter.png" width="1405" height="580" loading="lazy" decoding="async" alt="多种学习率调度与 batch 设置下的末段逐步抖动"></div><button type="button" class="figure-zoom" aria-label="放大：多种学习率调度与 batch 设置下的末段逐步抖动" title="放大图形">↗</button></div><figcaption>多种学习率调度与 batch 设置下的末段逐步抖动</figcaption></figure><blockquote class="cs-answer"><p><strong>Answer</strong>　<strong>各调度下的抖动都近似减半，固定批量后差异小得多。</strong> 各调度下，batch 从 32 增至 128，抖动都降至原来的约 51%。固定 batch 64，P5a 各组抖动均约 0.040。</p>
-</blockquote></div></details><h4 id="3固定步数与固定进度">（3）固定步数与固定进度</h4>
+</blockquote><figure class="wk-thumb" id="fig-doc-77-cs-77"><div class="figure-media"><div class="figure-trigger" role="img" aria-label="多种学习率调度与 batch 设置下的末段逐步抖动"><img src="../images/A1/md_figures/detail_p5_jitter.png" width="1405" height="580" loading="lazy" decoding="async" alt="多种学习率调度与 batch 设置下的末段逐步抖动"></div><button type="button" class="figure-zoom" aria-label="放大：多种学习率调度与 batch 设置下的末段逐步抖动" title="放大图形">↗</button></div><figcaption>多种学习率调度与 batch 设置下的末段逐步抖动</figcaption></figure><blockquote class="cs-answer"><p><strong>Answer</strong>　<strong>各调度下的抖动都近似减半，固定批量后差异小得多。</strong> 各调度下，batch 从 32 增至 128，抖动都降至原来的约 51%。固定 batch 64，P5a 各组抖动均约 0.040。</p>
+</blockquote><h4 id="3固定步数与固定进度">（3）固定步数与固定进度</h4>
 <blockquote class="cs-question"><p><strong>Description</strong>　最后 2000 步在不同批量下覆盖的进度不同。只看末段 5%，batch 32 到 256 的降幅还接近吗？</p>
-</blockquote><details class="cs-reveal"><summary>查看解答</summary><div class="cs-evidence"><p>最后 2000 步在 batch 16 和 256 时分别覆盖全程的 5.3% 和 85.3%。</p>
+</blockquote><p>最后 2000 步在 batch 16 和 256 时分别覆盖全程的 5.3% 和 85.3%。</p>
 <blockquote class="cs-answer"><p><strong>Answer</strong>　<strong>换窗口后抖动仍减少约 60%，与固定窗口的 65% 接近。</strong> 但 batch 256 仅剩 67 个有效点，且窗口重叠。</p>
-</blockquote></div></details><p><a href="#e2-%E5%90%84%E6%A1%A3%E6%89%B9%E9%87%8F%E7%9A%84%E6%8D%9F%E5%A4%B1%E4%B8%8E%E6%8A%96%E5%8A%A8">附录 E2 各档批量的损失与抖动</a></p>
+</blockquote><p><a href="#e2-%E5%90%84%E6%A1%A3%E6%89%B9%E9%87%8F%E7%9A%84%E6%8D%9F%E5%A4%B1%E4%B8%8E%E6%8A%96%E5%8A%A8">附录 E2 各档批量的损失与抖动</a></p>
 <span id="p5c" class="cs-anchor"></span>
 <span id="p5c-哪些曲线能提示异常" class="cs-anchor"></span>
 <h3 id="p5c-哪些曲线能提示训练异常"><strong>P5c</strong> 哪些曲线能提示训练异常？</h3>
 <blockquote class="cs-question"><p><strong>Description</strong>　对照训练与验证曲线，怎样区分短暂尖峰、过拟合和持续的配置问题？只看训练前四分之一，能判断最后是否发散吗？（复用已有运行）</p>
 </blockquote><h4 id="1训练与验证走势分离">（1）训练与验证走势分离</h4>
 <blockquote class="cs-question"><p><strong>Description</strong>　把同一批 9375 条序列重复训练 64 轮。训练损失还在降，是否值得继续？</p>
-</blockquote><details class="cs-reveal"><summary>查看实测与解答 · 1 张图</summary><div class="cs-evidence"><figure class="wk-thumb" id="fig-doc-78-cs-78"><div class="figure-media"><div class="figure-trigger" role="img" aria-label="同一批 9375 条序列反复训练时的训练和验证损失"><img src="../images/A1/md_figures/overlay_group_2_10.png" width="1375" height="493" loading="lazy" decoding="async" alt="同一批 9375 条序列反复训练时的训练和验证损失"></div><button type="button" class="figure-zoom" aria-label="放大：同一批 9375 条序列反复训练时的训练和验证损失" title="放大图形">↗</button></div><figcaption>同一批 9375 条序列反复训练时的训练和验证损失</figcaption></figure><blockquote class="cs-answer"><p><strong>Answer</strong>　<strong>单看训练损失会错过过拟合，验证损失在第 8 轮后已反弹。</strong> P2c 的训练损失仍持续下降，到第 64 轮末段均值只有 0.342，验证损失却升至 9.814。</p>
-</blockquote></div></details><h4 id="2取消预热后的尖峰">（2）取消预热后的尖峰</h4>
+</blockquote><figure class="wk-thumb" id="fig-doc-78-cs-78"><div class="figure-media"><div class="figure-trigger" role="img" aria-label="同一批 9375 条序列反复训练时的训练和验证损失"><img src="../images/A1/md_figures/overlay_group_2_10.png" width="1375" height="493" loading="lazy" decoding="async" alt="同一批 9375 条序列反复训练时的训练和验证损失"></div><button type="button" class="figure-zoom" aria-label="放大：同一批 9375 条序列反复训练时的训练和验证损失" title="放大图形">↗</button></div><figcaption>同一批 9375 条序列反复训练时的训练和验证损失</figcaption></figure><blockquote class="cs-answer"><p><strong>Answer</strong>　<strong>单看训练损失会错过过拟合，验证损失在第 8 轮后已反弹。</strong> P2c 的训练损失仍持续下降，到第 64 轮末段均值只有 0.342，验证损失却升至 9.814。</p>
+</blockquote><h4 id="2取消预热后的尖峰">（2）取消预热后的尖峰</h4>
 <blockquote class="cs-question"><p><strong>Description</strong>　第 5974 步训练损失跳升，能否断定此后持续失稳，或者把末次验证变差归因于这一步？</p>
-</blockquote><details class="cs-reveal"><summary>查看解答</summary><div class="cs-evidence"><p>默认 LR 下，<a href="../images/A1/md_figures/curves_warmup.png">取消预热</a>后，训练损失在第 5974 步升至 3.74，到第 6000 步已回落至 3.16。</p>
+</blockquote><p>默认 LR 下，<a href="../images/A1/md_figures/curves_warmup.png">取消预热</a>后，训练损失在第 5974 步升至 3.74，到第 6000 步已回落至 3.16。</p>
 <blockquote class="cs-answer"><p><strong>Answer</strong>　<strong>这次尖峰很快回落，无法据此判断末次验证变差的原因。</strong> 末次验证损失虽高出 0.112，但尖峰处没有验证读数。</p>
-</blockquote></div></details><h4 id="3权重衰减与持续偏差">（3）权重衰减与持续偏差</h4>
+</blockquote><h4 id="3权重衰减与持续偏差">（3）权重衰减与持续偏差</h4>
 <blockquote class="cs-question"><p><strong>Description</strong>　逐步加强权重衰减，验证损失会持续改善吗？</p>
-</blockquote><details class="cs-reveal"><summary>查看解答</summary><div class="cs-evidence"><blockquote class="cs-answer"><p><strong>Answer</strong>　<strong>WD 超过 0.3 后，已测档位的损失重新升高。</strong> <a href="../images/A1/md_figures/curves_wd.png">WD 曲线</a>显示，从 0 增到 0.3 改善 0.031，再增到 1 反而恶化 0.043。</p>
-</blockquote></div></details><h4 id="4讲义例题-根据早期曲线预测终点">（4）讲义例题 · 根据早期曲线预测终点</h4>
+</blockquote><blockquote class="cs-answer"><p><strong>Answer</strong>　<strong>WD 超过 0.3 后，已测档位的损失重新升高。</strong> <a href="../images/A1/md_figures/curves_wd.png">WD 曲线</a>显示，从 0 增到 0.3 改善 0.031，再增到 1 反而恶化 0.043。</p>
+</blockquote><h4 id="4讲义例题-根据早期曲线预测终点">（4）讲义例题 · 根据早期曲线预测终点</h4>
 <blockquote class="cs-question"><p><strong>Description</strong>　讲义给出训练前四分之一的曲线，候选为默认 d8、batch 256、LR 0.0003 和 LR 0.009。哪组最像图中剧烈变化的轨迹？最终验证损失会比默认高多少？</p>
-</blockquote><details class="cs-reveal"><summary>查看解答</summary><div class="cs-evidence"><p>先把平滑后的下降速度与 <a href="#p5a">P5a 的学习率曲线</a>比较，再看局部抖动。早期大幅波动未必会持续到训练结束。</p>
+</blockquote><p>先把平滑后的下降速度与 <a href="#p5a">P5a 的学习率曲线</a>比较，再看局部抖动。早期大幅波动未必会持续到训练结束。</p>
 <blockquote class="cs-answer"><p><strong>Answer</strong>　<strong>最符合高 LR 0.009，实测终点落在“至多高 0.05”一档。</strong> 本次训练以 2.956441 结束，比默认高 0.030813，没有数值发散。</p>
-</blockquote></div></details><h2 id="p6-各层统计量如何随训练变化">P6 各层统计量如何随训练变化</h2>
+</blockquote><h2 id="p6-各层统计量如何随训练变化">P6 各层统计量如何随训练变化</h2>
 <span id="p6" class="cs-anchor"></span>
 <p>曲线能告诉我们哪一步出了问题，却不能指出哪一层先变了。沿前向传播看激活，可以追踪信号逐层放大还是缩小；沿反向传播看梯度，可以检查更新信号能否传到浅层。参数本身的尺度则决定同样大的更新占权重多大比例。讲义用 Xavier 初始化和把归一化放到残差分支之前的设计说明，研究这些量还能帮助改进模型结构。</p>
 <p>对一组数，先求平方的平均再开方，就是这里比较的 RMS。它能比较不同大小的张量，但少数极端值可能被平均掉。若怀疑某一层偶尔出现尖峰，还要在异常附近记录最大值或高分位数。</p>
@@ -2483,25 +2470,25 @@ body[data-wiki=article] .blog-next a.site-next:only-child {text-align:end}
 <blockquote class="cs-question"><p><strong>Description</strong>　比较标准 d8 在起点、中段和末段的分层 RMS。注意力和 MLP 的输入与输出怎样随深度变化？参数与梯度的变化方向相同吗？（复用已有记录）</p>
 </blockquote><h4 id="1分支输入与输出">（1）分支输入与输出</h4>
 <blockquote class="cs-question"><p><strong>Description</strong>　把第 1 层和第 7 层放在一起比较，归一化后的输入和分支输出，哪一项的层间差距更大？</p>
-</blockquote><details class="cs-reveal"><summary>查看实测与解答 · 1 张图</summary><div class="cs-evidence"><figure class="wk-thumb" id="fig-doc-79-cs-79"><div class="figure-media"><div class="figure-trigger" role="img" aria-label="八层注意力和前馈网络在三个时点的激活、参数和梯度均方根"><img src="../images/A1/md_figures/p6.png" width="1996" height="1986" loading="lazy" decoding="async" alt="八层注意力和前馈网络在三个时点的激活、参数和梯度均方根"></div><button type="button" class="figure-zoom" aria-label="放大：八层注意力和前馈网络在三个时点的激活、参数和梯度均方根" title="放大图形">↗</button></div><figcaption>八层注意力和前馈网络在三个时点的激活、参数和梯度均方根</figcaption></figure><p>默认 d8 在第 1、4701、9301 步测量第 0–7 层的均方根（RMS），末次采样距结束 74 步。各图量程不同。</p>
+</blockquote><figure class="wk-thumb" id="fig-doc-79-cs-79"><div class="figure-media"><div class="figure-trigger" role="img" aria-label="八层注意力和前馈网络在三个时点的激活、参数和梯度均方根"><img src="../images/A1/md_figures/p6.png" width="1996" height="1986" loading="lazy" decoding="async" alt="八层注意力和前馈网络在三个时点的激活、参数和梯度均方根"></div><button type="button" class="figure-zoom" aria-label="放大：八层注意力和前馈网络在三个时点的激活、参数和梯度均方根" title="放大图形">↗</button></div><figcaption>八层注意力和前馈网络在三个时点的激活、参数和梯度均方根</figcaption></figure><p>默认 d8 在第 1、4701、9301 步测量第 0–7 层的均方根（RMS），末次采样距结束 74 步。各图量程不同。</p>
 <p>第 1、7 层 MLP 输出首步都约为 0.58，中期升至 3.40 和 13.21，末期回落至 2.11 和 8.78。此时两层的归一化输入仅为 0.50 和 0.82。</p>
 <blockquote class="cs-answer"><p><strong>Answer</strong>　<strong>分支输出的层间差距更大，尤其是 MLP。</strong> 注意力与 MLP 的输出都随深度增大。归一化约束了输入尺度，分支变换后仍能拉开差距。</p>
-</blockquote></div></details><h4 id="2注意力输出投影的权重和梯度">（2）注意力输出投影的权重和梯度</h4>
+</blockquote><h4 id="2注意力输出投影的权重和梯度">（2）注意力输出投影的权重和梯度</h4>
 <blockquote class="cs-question"><p><strong>Description</strong>　沿上图第 7 层的三个采样点看，投影权重和裁剪前梯度的 RMS 同步变化吗？</p>
-</blockquote><details class="cs-reveal"><summary>查看解答</summary><div class="cs-evidence"><blockquote class="cs-answer"><p><strong>Answer</strong>　<strong>变化方向相反，权重先升后降，梯度先骤降再略升。</strong> 权重 RMS 依次为 0.0436、0.1115、0.1005，梯度 RMS 依次为 439、12、15（×10⁻⁶）。</p>
-</blockquote></div></details><span id="p6b" class="cs-anchor"></span>
+</blockquote><blockquote class="cs-answer"><p><strong>Answer</strong>　<strong>变化方向相反，权重先升后降，梯度先骤降再略升。</strong> 权重 RMS 依次为 0.0436、0.1115、0.1005，梯度 RMS 依次为 439、12、15（×10⁻⁶）。</p>
+</blockquote><span id="p6b" class="cs-anchor"></span>
 <span id="p6b-改变训练配方如何影响统计量" class="cs-anchor"></span>
 <h3 id="p6b-改变训练配方会怎样影响各层统计量"><strong>P6b</strong> 改变训练配方会怎样影响各层统计量？</h3>
 <blockquote class="cs-question"><p><strong>Description</strong>　以默认 d8 为参照，在相同步数比较无预热和升高 LR 两组。哪些变化集中在激活，哪些同时改变参数和梯度？（复用已有记录）</p>
 </blockquote><p>先把标准轨迹当作参照，再回看 P1 已经记录的相同步数。前两问都无需新增训练。</p>
 <h4 id="1取消预热">（1）取消预热</h4>
 <blockquote class="cs-question"><p><strong>Description</strong>　末期激活、参数和梯度中，哪项偏离默认最多？中途的梯度峰值能解释后来的损失尖峰吗？</p>
-</blockquote><details class="cs-reveal"><summary>查看解答</summary><div class="cs-evidence"><p>无预热组第 2801 步的梯度 RMS 为默认的 2.77 倍，早于 <a href="#p5c">P5c</a> 的损失尖峰 3173 步，无法解释该尖峰。</p>
+</blockquote><p>无预热组第 2801 步的梯度 RMS 为默认的 2.77 倍，早于 <a href="#p5c">P5c</a> 的损失尖峰 3173 步，无法解释该尖峰。</p>
 <blockquote class="cs-answer"><p><strong>Answer</strong>　<strong>取消预热主要抬高末期激活，梯度峰值与损失尖峰并不同步。</strong> 激活 RMS 从 2.588 升至 3.447，末期参数和梯度仍接近默认。</p>
-</blockquote></div></details><h4 id="2提高峰值学习率">（2）提高峰值学习率</h4>
+</blockquote><h4 id="2提高峰值学习率">（2）提高峰值学习率</h4>
 <blockquote class="cs-question"><p><strong>Description</strong>　若保留预热，把峰值 LR 提到 0.01，末期参数和梯度还会接近默认吗？</p>
-</blockquote><details class="cs-reveal"><summary>查看解答</summary><div class="cs-evidence"><blockquote class="cs-answer"><p><strong>Answer</strong>　<strong>参数 RMS 接近翻倍，梯度 RMS 反而降低。</strong> 末期参数和梯度的全局 RMS 分别为默认的 1.95 倍和 72%。下一问用 WD 对照检验能否有意控制这些量。</p>
-</blockquote></div></details><p><a href="#f1-%E4%B8%83%E7%BB%84%E9%85%8D%E7%BD%AE%E7%9A%84%E5%85%A8%E5%B1%80-rms">附录 F1 七组配置的全局 RMS</a></p>
+</blockquote><blockquote class="cs-answer"><p><strong>Answer</strong>　<strong>参数 RMS 接近翻倍，梯度 RMS 反而降低。</strong> 末期参数和梯度的全局 RMS 分别为默认的 1.95 倍和 72%。下一问用 WD 对照检验能否有意控制这些量。</p>
+</blockquote><p><a href="#f1-%E4%B8%83%E7%BB%84%E9%85%8D%E7%BD%AE%E7%9A%84%E5%85%A8%E5%B1%80-rms">附录 F1 七组配置的全局 RMS</a></p>
 <span id="p6c" class="cs-anchor"></span>
 <span id="p6c-能否控制统计量的变化幅度和时点" class="cs-anchor"></span>
 <h3 id="p6c-能否控制统计量变化的幅度和时点"><strong>P6c</strong> 能否控制统计量变化的幅度和时点？</h3>
@@ -2509,17 +2496,17 @@ body[data-wiki=article] .blog-next a.site-next:only-child {text-align:end}
 </blockquote><p>既然预热影响训练开头，能不能找一个主要改变后期的参数？WD 的作用随更新累积，所以先比较有无 WD 的配对。模拟新增两次带分层探针的线性训练，再补一次恒定 LR、WD 0。全量已有最后一项，只新增两次。虽然两边计费不同，分析用的是同四条记录，结论相同。</p>
 <h4 id="1权重衰减的累积作用">（1）权重衰减的累积作用</h4>
 <blockquote class="cs-question"><p><strong>Description</strong>　在线性和恒定调度下，取消 WD 对首步、中期和末期的影响是否相同？</p>
-</blockquote><details class="cs-reveal"><summary>查看实测与解答 · 1 张图</summary><div class="cs-evidence"><figure class="wk-thumb" id="fig-doc-80-cs-80"><div class="figure-media"><div class="figure-trigger" role="img" aria-label="线性与恒定学习率下，取消 WD 对逐层激活、投影权重和梯度的影响"><img src="../images/A1/md_figures/detail_p6_wd.png" width="1751" height="888" loading="lazy" decoding="async" alt="线性与恒定学习率下，取消 WD 对逐层激活、投影权重和梯度的影响"></div><button type="button" class="figure-zoom" aria-label="放大：线性与恒定学习率下，取消 WD 对逐层激活、投影权重和梯度的影响" title="放大图形">↗</button></div><figcaption>线性与恒定学习率下，取消 WD 对逐层激活、投影权重和梯度的影响</figcaption></figure><p>线性调度下，WD 从 0 增至 0.1，末期全局激活和参数分别降低 64% 和 45%，梯度增加 80%。恒定 LR 下恢复 WD，激活降低，验证损失却从 3.110 升至 3.181。</p>
+</blockquote><figure class="wk-thumb" id="fig-doc-80-cs-80"><div class="figure-media"><div class="figure-trigger" role="img" aria-label="线性与恒定学习率下，取消 WD 对逐层激活、投影权重和梯度的影响"><img src="../images/A1/md_figures/detail_p6_wd.png" width="1751" height="888" loading="lazy" decoding="async" alt="线性与恒定学习率下，取消 WD 对逐层激活、投影权重和梯度的影响"></div><button type="button" class="figure-zoom" aria-label="放大：线性与恒定学习率下，取消 WD 对逐层激活、投影权重和梯度的影响" title="放大图形">↗</button></div><figcaption>线性与恒定学习率下，取消 WD 对逐层激活、投影权重和梯度的影响</figcaption></figure><p>线性调度下，WD 从 0 增至 0.1，末期全局激活和参数分别降低 64% 和 45%，梯度增加 80%。恒定 LR 下恢复 WD，激活降低，验证损失却从 3.110 升至 3.181。</p>
 <blockquote class="cs-answer"><p><strong>Answer</strong>　<strong>取消 WD 对首步几乎没有影响，到中、末期，各层分支输出和投影权重都增大，投影梯度都减小。</strong> 激活变小也不保证验证损失改善。</p>
-</blockquote></div></details><p><a href="#f2-%E5%90%84%E5%B1%82-rms-%E6%AF%94%E5%80%BC%E8%8C%83%E5%9B%B4">附录 F2 各层 RMS 比值范围</a></p>
+</blockquote><p><a href="#f2-%E5%90%84%E5%B1%82-rms-%E6%AF%94%E5%80%BC%E8%8C%83%E5%9B%B4">附录 F2 各层 RMS 比值范围</a></p>
 <h4 id="2只改变训练的某个阶段">（2）只改变训练的某个阶段</h4>
 <blockquote class="cs-question"><p><strong>Description</strong>　三个采样点能证明 WD 只影响末期吗？余下两次训练怎样检验？</p>
-</blockquote><details class="cs-reveal"><summary>查看解答</summary><div class="cs-evidence"><blockquote class="cs-answer"><p><strong>Answer</strong>　<strong>不能，已有采样也没有显示三者能全程同向变化。</strong> 若用足 5 次，可把余下两次分别用于只在前半程、只在后半程施加 WD，直接检验时点。这两种分段设置尚未实测。</p>
-</blockquote></div></details><h4 id="3讲义例题-用残差流诊断配置">（3）讲义例题 · 用残差流诊断配置</h4>
+</blockquote><blockquote class="cs-answer"><p><strong>Answer</strong>　<strong>不能，已有采样也没有显示三者能全程同向变化。</strong> 若用足 5 次，可把余下两次分别用于只在前半程、只在后半程施加 WD，直接检验时点。这两种分段设置尚未实测。</p>
+</blockquote><h4 id="3讲义例题-用残差流诊断配置">（3）讲义例题 · 用残差流诊断配置</h4>
 <blockquote class="cs-question"><p><strong>Description</strong>　只给第 1、3、6 层残差流的 RMS，能否拿本题的分支输出数值作阈值，直接判定是否为标准 d8？</p>
-</blockquote><details class="cs-reveal"><summary>查看解答</summary><div class="cs-evidence"><p><a href="https://deep-learning-alchemy.github.io/assets/assignments/a1_basics.pdf#page=18" rel="noreferrer">讲义第 18 页</a>在每次验证后，对同一组输入记录三个层的完整残差流。上图取注意力和 MLP 分支的输出。</p>
+</blockquote><p><a href="https://deep-learning-alchemy.github.io/assets/assignments/a1_basics.pdf#page=18" rel="noreferrer">讲义第 18 页</a>在每次验证后，对同一组输入记录三个层的完整残差流。上图取注意力和 MLP 分支的输出。</p>
 <blockquote class="cs-answer"><p><strong>Answer</strong>　<strong>不能直接套用，两个统计量的取值位置不同。</strong> 分支输出还要与原输入相加，才是残差流。诊断前应对齐层号、输入和取值位置，再比较增长速度。</p>
-</blockquote></div></details><h2 id="p7-延长衰减能让高动量胜出吗">P7 延长衰减能让高动量胜出吗</h2>
+</blockquote><h2 id="p7-延长衰减能让高动量胜出吗">P7 延长衰减能让高动量胜出吗</h2>
 <span id="p7" class="cs-anchor"></span>
 <p>讲义最后邀请我们把一个出乎意料的现象写成别人能推理、也能用程序核验的预测题。P6 里，同一项改动的影响会随训练时间变化。回到 P1 的 WSD 调度，高动量对较早梯度保留得更久，遇到短促的学习率下降时，更新方向可能来不及调整。若把下降过程拉长，它会不会反超？另一个可能是，高动量在前面已经落后，即使多给时间也追不上。先选答案，再看实测。（选做，5–10 次）</p>
 <p><a href="../a1-curves/index.html#p7">P7 各组训练与验证曲线</a> · <a href="#%E9%98%85%E8%AF%BB%E5%AF%BC%E8%88%AA">返回目录</a></p>
@@ -2529,20 +2516,20 @@ body[data-wiki=article] .blog-next a.site-next:only-child {text-align:end}
 <blockquote class="cs-question"><p><strong>Description</strong>　仿照讲义设计一道可以用程序客观判分的预测题。能否从已有的动量与调度实验出发，提出一个超出例题的可检验猜想？</p>
 </blockquote><p><strong>预测题</strong>　固定 d8、GBS 64、峰值 LR 0.003，其余沿用默认设置。WSD 的末段衰减分别占总步数的 2%、5%、10%、20%、35%、50%。将 β₁ 从 0.90 提至 0.98，有几档的末次验证损失会降低？请先选一个 0 至 6 的整数。</p>
 <p><a href="#g1-%E4%BA%8B%E5%89%8D%E9%A2%84%E6%B5%8B">查看事前预测</a> · <a href="#g2-%E5%AE%9E%E6%B5%8B%E7%AD%94%E6%A1%88%E4%B8%8E%E8%A1%A5%E6%B5%8B%E7%BB%93%E6%9E%9C">查看实测答案和补测结果</a></p>
-<details class="cs-reveal"><summary>查看事前预测</summary><div class="cs-evidence"><blockquote class="cs-answer"><p><strong>Answer</strong>　<strong>事前预测是 1 档。</strong> 衰减期越长，高动量可能越有时间适应逐渐降低的 LR。这里先记录猜想，按六档实测判分。</p>
-</blockquote></div></details><span id="p7b" class="cs-anchor"></span>
+<blockquote class="cs-answer"><p><strong>Answer</strong>　<strong>事前预测是 1 档。</strong> 衰减期越长，高动量可能越有时间适应逐渐降低的 LR。这里先记录猜想，按六档实测判分。</p>
+</blockquote><span id="p7b" class="cs-anchor"></span>
 <span id="p7b-如何复算答案" class="cs-anchor"></span>
 <h3 id="p7b-怎样复算六档预测的答案"><strong>P7b</strong> 怎样复算六档预测的答案？</h3>
 <blockquote class="cs-question"><p><strong>Description</strong>　给出少于 100 行的配置差异和可执行程序。怎样核验每一对训练，再判断高动量获胜的档数？</p>
 </blockquote><h4 id="1判分规则">（1）判分规则</h4>
 <blockquote class="cs-question"><p><strong>Description</strong>　每档如何计算差值？若损失相同，是否计入高动量获胜？</p>
-</blockquote><details class="cs-reveal"><summary>查看解答</summary><div class="cs-evidence"><p>按<span class="cs-archive-ref" title="仅限本地归档，公开版提供实验步骤和汇总数据">六档配置</span>准备运行记录，在本报告目录执行 <code>python p7.py &lt;实验根目录&gt;</code>。根目录下须有 <code>runs/</code> 中的原始运行记录，单独的汇总表不足以判分。</p>
+</blockquote><p>按<span class="cs-archive-ref" title="仅限本地归档，公开版提供实验步骤和汇总数据">六档配置</span>准备运行记录，在本报告目录执行 <code>python p7.py &lt;实验根目录&gt;</code>。根目录下须有 <code>runs/</code> 中的原始运行记录，单独的汇总表不足以判分。</p>
 <blockquote class="cs-answer"><p><strong>Answer</strong>　<strong>只计高动量损失严格更低的档位，相等不计。</strong> <span class="cs-archive-ref" title="仅限本地归档，公开版提供实验步骤和汇总数据">评分程序</span>核对配置、步数和完成状态，再逐档计算高动量减默认的验证损失差。输出的 <code>gaps</code> 保留六位小数，<code>count_better</code> 统计其中负值的个数。</p>
-</blockquote></div></details><h4 id="2预算内判断与完整判分">（2）预算内判断与完整判分</h4>
+</blockquote><h4 id="2预算内判断与完整判分">（2）预算内判断与完整判分</h4>
 <blockquote class="cs-question"><p><strong>Description</strong>　P1c 只留下默认动量的 20% 一条。再训练 10 次能确定六档的答案吗？补齐后预测是否命中？</p>
-</blockquote><details class="cs-reveal"><summary>查看解答</summary><div class="cs-evidence"><p>六档需要 12 条训练。按计划先凑齐默认动量，再依次跑高动量，新增 10 次只能得到五个完整配对，50% 仍缺一条。若重新出题，可删掉一档，或把题面改成只考前五档。这里保留原题六档和原评分程序。</p>
+</blockquote><p>六档需要 12 条训练。按计划先凑齐默认动量，再依次跑高动量，新增 10 次只能得到五个完整配对，50% 仍缺一条。若重新出题，可删掉一档，或把题面改成只考前五档。这里保留原题六档和原评分程序。</p>
 <blockquote class="cs-answer"><p><strong>Answer</strong>　<strong>预算内只能确定是 0 或 1 档，补齐后实测为 0 档，事前预测未命中。</strong> 第六对中高动量比默认高 0.035192。另测的 80% 不计入判分。见<a href="#g2-%E5%AE%9E%E6%B5%8B%E7%AD%94%E6%A1%88%E4%B8%8E%E8%A1%A5%E6%B5%8B%E7%BB%93%E6%9E%9C">六档原值与补测图</a>。</p>
-</blockquote></div></details><h2 id="附录-实验明细与预测答案">附录 实验明细与预测答案</h2>
+</blockquote><h2 id="附录-实验明细与预测答案">附录 实验明细与预测答案</h2>
 <p>在报告目录运行 <code>python -B budget.py</code> 即可从两份结果表重新生成 <a href="../data/A1/A1-budget.csv" download="A1-budget.csv">A1-budget.csv</a>。每行是一个分题使用的一次训练，<code>id</code> 对应原表，<code>budget</code> 和 <code>full</code> 分别标记该方案首次计入（<code>new</code>）、已在前题出现（<code>reuse</code>）或未选（<code>outside</code>）。只加总各列的 <code>new</code>。P1 的 <code>in_P1_50</code> 标明严格 50 次时保留的记录。清单按题号和原表顺序展示，不代表训练完成时间。P7 的正式判分仍需使用原始运行记录。</p>
 <p>这里把已有实验放回讲义的提问顺序。比如 P3b 要求两台机器，所以模拟优先保留后来完成的四次跨机训练，再依次取初始化与数据顺序的前几个种子；这不是在声称原计划已有两台机器。P4 明确保留未改动的对应训练，P5 直接读曲线，P6 只给额外探针和缺失的 WD 对照计费。P1 的网格与后续各组选择都先按配置或编号确定，再读损失。</p>
 <h3 id="a1-单项扫描预算与粗筛">A1 单项扫描预算与粗筛</h3>
@@ -3569,10 +3556,10 @@ body[data-wiki=article] .blog-next a.site-next:only-child {text-align:end}
 </table></div></div>
 <p><a href="#p6c">返回 P6c</a> · <a href="#%E9%98%85%E8%AF%BB%E5%AF%BC%E8%88%AA">返回目录</a></p>
 <h3 id="g1-事前预测">G1 事前预测</h3>
-<details class="cs-reveal"><summary>查看事前预测</summary><div class="cs-evidence"><p>我预测有 1 档。衰减期越长，高动量可能越有时间适应逐渐降低的 LR。</p>
-</div></details><p><a href="#p7a">返回 P7a</a> · <a href="#%E9%98%85%E8%AF%BB%E5%AF%BC%E8%88%AA">返回目录</a></p>
+<p>我预测有 1 档。衰减期越长，高动量可能越有时间适应逐渐降低的 LR。</p>
+<p><a href="#p7a">返回 P7a</a> · <a href="#%E9%98%85%E8%AF%BB%E5%AF%BC%E8%88%AA">返回目录</a></p>
 <h3 id="g2-实测答案与补测结果">G2 实测答案与补测结果</h3>
-<details class="cs-reveal"><summary>查看实测答案与补测</summary><div class="cs-evidence"><p><strong>答案是 0 档。</strong> 预算内前五对高动量都落后，最小差距仍有 0.031399，故只能确定答案是 0 或 1。第 11 次新增训练给出 50% 的高动量损失 2.953894，比默认高 0.035192，排除了 1。两组损失都在 50% 最低。图中浅色区的 80% 再花两次，仅用于看趋势，不计入判分。</p>
+<p><strong>答案是 0 档。</strong> 预算内前五对高动量都落后，最小差距仍有 0.031399，故只能确定答案是 0 或 1。第 11 次新增训练给出 50% 的高动量损失 2.953894，比默认高 0.035192，排除了 1。两组损失都在 50% 最低。图中浅色区的 80% 再花两次，仅用于看趋势，不计入判分。</p>
 <figure class="wk-thumb" id="fig-doc-82-cs-82"><div class="figure-media"><div class="figure-trigger" role="img" aria-label="原题六档与补测 80% 的两种动量验证损失和配对差值"><img src="../images/A1/md_figures/p7_seven_pairs.png" width="2216" height="896" loading="lazy" decoding="async" alt="原题六档与补测 80% 的两种动量验证损失和配对差值"></div><button type="button" class="figure-zoom" aria-label="放大：原题六档与补测 80% 的两种动量验证损失和配对差值" title="放大图形">↗</button></div><figcaption>原题六档与补测 80% 的两种动量验证损失和配对差值</figcaption></figure><div class="table-wrap"><div class="table-scroll" role="region" aria-label="数据表格"><table class="md-table">
 <thead>
 <tr>
@@ -3629,10 +3616,10 @@ body[data-wiki=article] .blog-next a.site-next:only-child {text-align:end}
 </table></div></div>
 <p>从 50% 延长到 80%，默认和高动量的损失分别回升 0.0025 和 0.0073。每档只有一对同种子运行，换种子后最优比例是否仍为 50% 未知。</p>
 <figure class="wk-thumb" id="fig-doc-83-cs-83"><div class="figure-media"><div class="figure-trigger" role="img" aria-label="固定 β₁ 为 0.98，比较六种衰减时长在最后四分之一训练中的训练与验证损失"><img src="../images/A1/md_figures/overlay_p7b.png" width="1403" height="493" loading="lazy" decoding="async" alt="固定 β₁ 为 0.98，比较六种衰减时长在最后四分之一训练中的训练与验证损失"></div><button type="button" class="figure-zoom" aria-label="放大：固定 β₁ 为 0.98，比较六种衰减时长在最后四分之一训练中的训练与验证损失" title="放大图形">↗</button></div><figcaption>固定 β₁ 为 0.98，比较六种衰减时长在最后四分之一训练中的训练与验证损失</figcaption></figure><p>高动量组最后四分之一的训练中，衰减仅占 2% 时，损失临近结束才明显下降。</p>
-</div></details><p><a href="#p7a">返回 P7a</a> · <a href="#%E9%98%85%E8%AF%BB%E5%AF%BC%E8%88%AA">返回目录</a></p>
+<p><a href="#p7a">返回 P7a</a> · <a href="#%E9%98%85%E8%AF%BB%E5%AF%BC%E8%88%AA">返回目录</a></p>
 <h3 id="g3-衰减长度与动量对照">G3 衰减长度与动量对照</h3>
-<details class="cs-reveal"><summary>查看衰减与动量的对照</summary><div class="cs-evidence"><figure class="wk-thumb" id="fig-doc-84-cs-84"><div class="figure-media"><div class="figure-trigger" role="img" aria-label="WSD 衰减段占比与验证损失"><img src="../images/A1/md_figures/detail_p1c_decay.png" width="1996" height="808" loading="lazy" decoding="async" alt="WSD 衰减段占比与验证损失"></div><button type="button" class="figure-zoom" aria-label="放大：WSD 衰减段占比与验证损失" title="放大图形">↗</button></div><figcaption>WSD 衰减段占比与验证损失</figcaption></figure><p>衰减段从 20% 延至 50%，β₁ 为 0.9 和 0.98 时损失分别降低 0.017 和 0.014，均在 50% 最低。七档中高动量始终高出 0.031–0.045，建议先固定 β₁ 为 0.9，优先调衰减长度。完整对照见 <a href="#p7-%E5%BB%B6%E9%95%BF%E8%A1%B0%E5%87%8F%E8%83%BD%E8%AE%A9%E9%AB%98%E5%8A%A8%E9%87%8F%E8%83%9C%E5%87%BA%E5%90%97">P7</a>。</p>
-</div></details><p><a href="#p1c">返回 P1c</a> · <a href="#%E9%98%85%E8%AF%BB%E5%AF%BC%E8%88%AA">返回目录</a></p></article><nav class="blog-next" aria-label="相邻文章"><a href="../a2/index.html"><span>下一章</span>小规模训练能预测大规模训练的超参数吗</a></nav><a class="blog-home" href="../index.html#posts"><span aria-hidden="true">← </span>返回目录</a></main></div>
+<figure class="wk-thumb" id="fig-doc-84-cs-84"><div class="figure-media"><div class="figure-trigger" role="img" aria-label="WSD 衰减段占比与验证损失"><img src="../images/A1/md_figures/detail_p1c_decay.png" width="1996" height="808" loading="lazy" decoding="async" alt="WSD 衰减段占比与验证损失"></div><button type="button" class="figure-zoom" aria-label="放大：WSD 衰减段占比与验证损失" title="放大图形">↗</button></div><figcaption>WSD 衰减段占比与验证损失</figcaption></figure><p>衰减段从 20% 延至 50%，β₁ 为 0.9 和 0.98 时损失分别降低 0.017 和 0.014，均在 50% 最低。七档中高动量始终高出 0.031–0.045，建议先固定 β₁ 为 0.9，优先调衰减长度。完整对照见 <a href="#p7-%E5%BB%B6%E9%95%BF%E8%A1%B0%E5%87%8F%E8%83%BD%E8%AE%A9%E9%AB%98%E5%8A%A8%E9%87%8F%E8%83%9C%E5%87%BA%E5%90%97">P7</a>。</p>
+<p><a href="#p1c">返回 P1c</a> · <a href="#%E9%98%85%E8%AF%BB%E5%AF%BC%E8%88%AA">返回目录</a></p></article><nav class="blog-next" aria-label="相邻文章"><a href="../a2/index.html"><span>下一章</span>小规模训练能预测大规模训练的超参数吗</a></nav><a class="blog-home" href="../index.html#posts"><span aria-hidden="true">← </span>返回目录</a></main></div>
 <dialog id="image-viewer" class="image-viewer" aria-label="查看大图"><header class="viewer-head"><span class="viewer-label"></span><button type="button" data-close>关闭</button></header><div class="viewer-canvas" tabindex="0"></div></dialog><script>/* Offline reading: paper colour, native zoom, local scrolling and image detail. */
 (() => {
   'use strict';
@@ -6061,60 +6048,20 @@ function mountOutline(host, pane, visit) {
 
 </script><script>(() => {
   'use strict';
-  const article = document.querySelector('article[data-cs]');
-  const all = Array.from(article.querySelectorAll('details.cs-reveal'));
-  const button = document.querySelector('[data-cs-toggle]');
-  const update = () => {
-    if (!button) return;
-    const open = all.every(e => e.open);
-    button.setAttribute('aria-pressed', String(open));
-    button.textContent = open ? '收起全部解答' : '展开全部解答';
-  };
-  if (button && all.length) {
-    button.hidden = false;
-    button.addEventListener('click', () => {
-      const open = !all.every(e => e.open);
-      for (const detail of all) detail.open = open;
-      update();
-    });
-    article.addEventListener('toggle', update, true);
-    update();
-  }
-  // Preserve the report's fragment names. Never expand an answer merely by
-  // following a question or a table-of-contents link.
-  function receive(hash) {
-    if (!hash || hash.length < 2) return;
+  // Only the attachment list in the guide is expandable. All report content is plain HTML.
+  function locate(hash) {
+    if (!hash || !hash.startsWith('#materials-')) return;
     let target;
     try { target = document.getElementById(decodeURIComponent(hash.slice(1))); } catch { return; }
-    if (!target) return;
-    const parent = target.closest('details.cs-files,details.cs-reveal');
-    if (parent && !parent.open) parent.open = true;
-    if (target.matches('.cs-anchor')) {
-      while (target.nextElementSibling && target.matches('.cs-anchor')) target = target.nextElementSibling;
-    }
-    const requested = target.matches('[id^="g1-"],[id^="g2-"]');
-    if (requested && target.nextElementSibling?.matches('.cs-reveal')) target.nextElementSibling.open = true;
-    if (parent || requested) {
-      requestAnimationFrame(() => target.scrollIntoView({block:'start', behavior:'instant'}));
-    }
+    if (!target?.matches('details.cs-files')) return;
+    target.open = true;
+    requestAnimationFrame(() => target.scrollIntoView({block:'start',behavior:'instant'}));
   }
-  window.addEventListener('hashchange', () => receive(location.hash));
+  window.addEventListener('hashchange', () => locate(location.hash));
   document.addEventListener('click', e => {
-    const link = e.target.closest('a[href^="#"]');
-    if (!link || e.ctrlKey || e.shiftKey || e.altKey || e.metaKey) return;
-    receive(link.getAttribute('href'));
-  }, true);
-  receive(location.hash);
-  let printState;
-  window.addEventListener('beforeprint', () => {
-    if (printState) return;
-    printState = all.map(e => e.open);
-    for (const e of all) e.open = true;
+    const a = e.target.closest('a[href^="#materials-"]');
+    if (a && !e.metaKey && !e.ctrlKey && !e.altKey && !e.shiftKey) locate(a.hash);
   });
-  window.addEventListener('afterprint', () => {
-    if (!printState) return;
-    all.forEach((e, i) => { e.open = printState[i]; });
-    printState = null;
-  });
+  locate(location.hash);
 })();
 </script></body></html>

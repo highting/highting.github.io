@@ -1594,7 +1594,7 @@ body[data-wiki=article] .reading-page .prose[data-cs] .math:has(>.katex-source) 
 .cs-quick [hidden] {display:none}
 body[data-wiki=article] .cs-quick {margin:14px 0 22px}
 body[data-wiki=article] .reading-page .prose[data-cs] > h2:first-child {margin-top:20px}
-.cs-quick :focus-visible, .cs-assets :focus-visible, .prose .cs-reveal summary:focus-visible {
+.cs-quick :focus-visible, .cs-assets :focus-visible {
   outline:2px solid var(--wk-link);outline-offset:3px
 }
 .cs-anchor {display:block; height:0; margin:0; padding:0; scroll-margin-top:24px}
@@ -1606,54 +1606,41 @@ body[data-wiki=article] .reading-page .cs-assets h2 {font-family:var(--wk-title,
 .cs-assets li {padding:4px 0}
 .cs-files {border:0; border-top:1px solid var(--wk-rule); background:none; padding:0; margin:0}
 .cs-files summary {color:var(--wk-link); padding:10px 0; cursor:pointer; font:550 16px/1.5 var(--wk-sans,sans-serif)}
-.cs-files summary::-webkit-details-marker,.cs-reveal summary::-webkit-details-marker {display:none}
 body[data-wiki=article] .reading-page .prose[data-cs] :is(.cs-question,.cs-answer) {
-  display:flow-root; background:none; border:0; border-left:2px solid var(--wk-rule);
-  border-radius:0; color:inherit; font:inherit; padding:0 0 0 16px; margin:14px 0;
+  display:flow-root; box-sizing:border-box; background:none; border:0;
+  color:inherit; font:inherit; margin:1em auto; padding:0;
   break-inside:avoid; overflow-wrap:anywhere;
 }
-body[data-wiki=article] .reading-page .prose[data-cs] .cs-question {
-  border-color:color-mix(in srgb,var(--wk-link) 53%,var(--wk-paper))
+body[data-wiki=article] .reading-page .prose[data-cs] .cs-answer {
+  clear:both; border:1px solid var(--wk-rule);
+  border-color:color-mix(in srgb,var(--wk-link) 34%,var(--wk-paper));
+  border-radius:8px; padding:.8em 1em; margin:1.2em auto 1.6em;
 }
 body[data-wiki=article] .reading-page .prose[data-cs] :is(.cs-question,.cs-answer) > p {
   margin:0; color:inherit; font:inherit; text-indent:0;
 }
 .cs-question > p > strong:first-child,.cs-answer > p > strong:first-child {
-  color:var(--wk-muted); font:550 .83em/1.5 var(--wk-sans,sans-serif);
+  color:var(--wk-muted); font:550 .86em/1.5 var(--wk-sans,sans-serif);
 }
-body[data-wiki=article] .reading-page .prose[data-cs] details.cs-reveal {
-  margin:8px auto 22px; padding:0; border:0; border-radius:0;
-  background:none; color:var(--wk-ink); overflow:visible; font:inherit;
+.cs-answer > p > strong:first-child {color:var(--wk-link); font-weight:600}
+@media (max-width:560px) {
+  body[data-wiki=article] .reading-page .prose[data-cs] .cs-answer {padding:.72em .78em}
 }
-body[data-wiki=article] .reading-page .prose[data-cs] details.cs-finding {margin:0; font:inherit}
-body[data-wiki=article] .reading-page .prose[data-cs] details.cs-reveal > summary {
-  display:flex; align-items:baseline; gap:9px; width:fit-content; max-width:100%;
-  margin:0; padding:2px 0; background:transparent; border:0; list-style:none; cursor:pointer;
-  color:var(--wk-link); font:450 15px/1.6 var(--wk-sans,sans-serif); text-indent:0;
-}
-body[data-wiki=article] .reading-page .prose[data-cs] details.cs-finding > summary {font-size:14px; white-space:nowrap; padding:0}
-body[data-wiki=article] .reading-page .prose[data-cs] details.cs-reveal > summary::before {
-  content:""; display:block; box-sizing:border-box; width:7px; height:7px; flex:none;
-  border:0; border-top:1.5px solid currentColor; border-right:1.5px solid currentColor;
-  transform:translateY(-2px) rotate(45deg);
-}
-body[data-wiki=article] .reading-page .prose[data-cs] details.cs-reveal[open] > summary::before {transform:translateY(-4px) rotate(135deg)}
-body[data-wiki=article] .reading-page .prose[data-cs] details.cs-reveal > summary:hover {text-decoration:underline; text-underline-offset:4px}
-.cs-evidence {display:flow-root; min-width:0; overflow-wrap:anywhere}
-.cs-finding .cs-evidence {margin-top:6px; text-align:left}
-.cs-evidence > :first-child {margin-top:14px}
-.cs-evidence > p {font:inherit; margin:1em 0}
+@media print { .prose[data-cs] .cs-answer {border:1px solid #8d99a5; padding:10pt} }
 .prose[data-cs] .md-table [align=right] {text-align:right;font-variant-numeric:tabular-nums}
 .prose[data-cs] .md-table [align=center] {text-align:center}
 body[data-wiki=article] .reading-page .prose[data-cs] .cs-roadmap {min-width:0; width:100%}
 .cs-roadmap th,.cs-roadmap td {text-align:left;vertical-align:top; white-space:normal; overflow-wrap:anywhere}
 .cs-roadmap th:first-child {width:26%}
-.cs-roadmap th:nth-child(2) {width:23%; min-width:110px}
-.cs-roadmap:has(.cs-finding[open]) th:nth-child(2) {width:42%}
+.cs-roadmap th:nth-child(2) {width:42%; min-width:110px}
 [data-cs=guide] .cs-roadmap th:first-child {width:7%}
 [data-cs=guide] .cs-roadmap th:nth-child(2) {width:34%}
 [data-cs=guide] .cs-roadmap th:nth-child(3) {min-width:110px}
 .cs-roadmap td a {display:inline-block}
+/* Reserve a proportional image box even before the lazy source is decoded. */
+body[data-wiki=article] .reading-page .prose[data-cs] figure.wk-thumb .figure-trigger > img {
+  width:100%; height:auto; object-fit:contain;
+}
 .cs-strip,.cs-plates {
   display:grid; align-items:start; clear:both; margin:20px 0;
   grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr)); gap:22px;
@@ -1677,7 +1664,7 @@ body[data-wiki=article] .reading-page .prose[data-cs] {container-type:inline-siz
 body[data-wiki=article] .reading-page .prose[data-cs] :is(pre,.equation,.table-scroll) {max-width:100%; overflow:auto}
 body[data-wiki=article] .reading-page .prose[data-cs] pre {white-space:pre; font-size:14px; line-height:1.65}
 @container (min-width:42em) {
-  body[data-wiki=article] .reading-page .prose[data-cs] :is(.cs-evidence,[data-cs]) > figure.wk-thumb:has(+ :is(p,blockquote)) {
+  body[data-wiki=article] .reading-page .prose[data-cs] > figure.wk-thumb:has(+ p:not([class])) {
     float:right; width:min(39%,390px); margin:8px 0 16px 24px;
   }
 }
@@ -1690,12 +1677,12 @@ body[data-wiki=article] .reading-page .prose[data-cs] pre {white-space:pre; font
   .cs-roadmap tbody tr {display:flex; flex-direction:column; gap:4px; border-bottom:1px solid var(--wk-rule); padding:12px 0}
   body[data-wiki=article] .reading-page .prose .cs-roadmap tbody tr > td {padding:0; border:0;background:transparent}
   .cs-roadmap td:first-child {font-weight:650}
-  .cs-roadmap td:has(.cs-finding) {order:3}
+  .cs-roadmap td.cs-result-cell {order:3}
 }
 @media print {
-  .cs-quick, .cs-reveal > summary, .cs-assets {display:none!important}
+  .cs-quick, .cs-assets {display:none!important}
   .cs-strip,.cs-plates {display:block}
-  .cs-plate, .cs-reveal figure {break-inside:avoid}
+  .cs-plate, .prose[data-cs] figure {break-inside:avoid}
 }
 body[data-wiki=article] .reading-page .document .cs-course {
   padding:9px 0; margin:12px 0 8px; border-block:1px solid var(--wk-rule);
@@ -4308,60 +4295,20 @@ function mountOutline(host, pane, visit) {
 
 </script><script>(() => {
   'use strict';
-  const article = document.querySelector('article[data-cs]');
-  const all = Array.from(article.querySelectorAll('details.cs-reveal'));
-  const button = document.querySelector('[data-cs-toggle]');
-  const update = () => {
-    if (!button) return;
-    const open = all.every(e => e.open);
-    button.setAttribute('aria-pressed', String(open));
-    button.textContent = open ? '收起全部解答' : '展开全部解答';
-  };
-  if (button && all.length) {
-    button.hidden = false;
-    button.addEventListener('click', () => {
-      const open = !all.every(e => e.open);
-      for (const detail of all) detail.open = open;
-      update();
-    });
-    article.addEventListener('toggle', update, true);
-    update();
-  }
-  // Preserve the report's fragment names. Never expand an answer merely by
-  // following a question or a table-of-contents link.
-  function receive(hash) {
-    if (!hash || hash.length < 2) return;
+  // Only the attachment list in the guide is expandable. All report content is plain HTML.
+  function locate(hash) {
+    if (!hash || !hash.startsWith('#materials-')) return;
     let target;
     try { target = document.getElementById(decodeURIComponent(hash.slice(1))); } catch { return; }
-    if (!target) return;
-    const parent = target.closest('details.cs-files,details.cs-reveal');
-    if (parent && !parent.open) parent.open = true;
-    if (target.matches('.cs-anchor')) {
-      while (target.nextElementSibling && target.matches('.cs-anchor')) target = target.nextElementSibling;
-    }
-    const requested = target.matches('[id^="g1-"],[id^="g2-"]');
-    if (requested && target.nextElementSibling?.matches('.cs-reveal')) target.nextElementSibling.open = true;
-    if (parent || requested) {
-      requestAnimationFrame(() => target.scrollIntoView({block:'start', behavior:'instant'}));
-    }
+    if (!target?.matches('details.cs-files')) return;
+    target.open = true;
+    requestAnimationFrame(() => target.scrollIntoView({block:'start',behavior:'instant'}));
   }
-  window.addEventListener('hashchange', () => receive(location.hash));
+  window.addEventListener('hashchange', () => locate(location.hash));
   document.addEventListener('click', e => {
-    const link = e.target.closest('a[href^="#"]');
-    if (!link || e.ctrlKey || e.shiftKey || e.altKey || e.metaKey) return;
-    receive(link.getAttribute('href'));
-  }, true);
-  receive(location.hash);
-  let printState;
-  window.addEventListener('beforeprint', () => {
-    if (printState) return;
-    printState = all.map(e => e.open);
-    for (const e of all) e.open = true;
+    const a = e.target.closest('a[href^="#materials-"]');
+    if (a && !e.metaKey && !e.ctrlKey && !e.altKey && !e.shiftKey) locate(a.hash);
   });
-  window.addEventListener('afterprint', () => {
-    if (!printState) return;
-    all.forEach((e, i) => { e.open = printState[i]; });
-    printState = null;
-  });
+  locate(location.hash);
 })();
 </script></body></html>

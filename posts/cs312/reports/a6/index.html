@@ -1617,7 +1617,7 @@ body[data-wiki=article] .reading-page .prose[data-cs] .math:has(>.katex-source) 
 .cs-quick [hidden] {display:none}
 body[data-wiki=article] .cs-quick {margin:14px 0 22px}
 body[data-wiki=article] .reading-page .prose[data-cs] > h2:first-child {margin-top:20px}
-.cs-quick :focus-visible, .cs-assets :focus-visible, .prose .cs-reveal summary:focus-visible {
+.cs-quick :focus-visible, .cs-assets :focus-visible {
   outline:2px solid var(--wk-link);outline-offset:3px
 }
 .cs-anchor {display:block; height:0; margin:0; padding:0; scroll-margin-top:24px}
@@ -1629,54 +1629,41 @@ body[data-wiki=article] .reading-page .cs-assets h2 {font-family:var(--wk-title,
 .cs-assets li {padding:4px 0}
 .cs-files {border:0; border-top:1px solid var(--wk-rule); background:none; padding:0; margin:0}
 .cs-files summary {color:var(--wk-link); padding:10px 0; cursor:pointer; font:550 16px/1.5 var(--wk-sans,sans-serif)}
-.cs-files summary::-webkit-details-marker,.cs-reveal summary::-webkit-details-marker {display:none}
 body[data-wiki=article] .reading-page .prose[data-cs] :is(.cs-question,.cs-answer) {
-  display:flow-root; background:none; border:0; border-left:2px solid var(--wk-rule);
-  border-radius:0; color:inherit; font:inherit; padding:0 0 0 16px; margin:14px 0;
+  display:flow-root; box-sizing:border-box; background:none; border:0;
+  color:inherit; font:inherit; margin:1em auto; padding:0;
   break-inside:avoid; overflow-wrap:anywhere;
 }
-body[data-wiki=article] .reading-page .prose[data-cs] .cs-question {
-  border-color:color-mix(in srgb,var(--wk-link) 53%,var(--wk-paper))
+body[data-wiki=article] .reading-page .prose[data-cs] .cs-answer {
+  clear:both; border:1px solid var(--wk-rule);
+  border-color:color-mix(in srgb,var(--wk-link) 34%,var(--wk-paper));
+  border-radius:8px; padding:.8em 1em; margin:1.2em auto 1.6em;
 }
 body[data-wiki=article] .reading-page .prose[data-cs] :is(.cs-question,.cs-answer) > p {
   margin:0; color:inherit; font:inherit; text-indent:0;
 }
 .cs-question > p > strong:first-child,.cs-answer > p > strong:first-child {
-  color:var(--wk-muted); font:550 .83em/1.5 var(--wk-sans,sans-serif);
+  color:var(--wk-muted); font:550 .86em/1.5 var(--wk-sans,sans-serif);
 }
-body[data-wiki=article] .reading-page .prose[data-cs] details.cs-reveal {
-  margin:8px auto 22px; padding:0; border:0; border-radius:0;
-  background:none; color:var(--wk-ink); overflow:visible; font:inherit;
+.cs-answer > p > strong:first-child {color:var(--wk-link); font-weight:600}
+@media (max-width:560px) {
+  body[data-wiki=article] .reading-page .prose[data-cs] .cs-answer {padding:.72em .78em}
 }
-body[data-wiki=article] .reading-page .prose[data-cs] details.cs-finding {margin:0; font:inherit}
-body[data-wiki=article] .reading-page .prose[data-cs] details.cs-reveal > summary {
-  display:flex; align-items:baseline; gap:9px; width:fit-content; max-width:100%;
-  margin:0; padding:2px 0; background:transparent; border:0; list-style:none; cursor:pointer;
-  color:var(--wk-link); font:450 15px/1.6 var(--wk-sans,sans-serif); text-indent:0;
-}
-body[data-wiki=article] .reading-page .prose[data-cs] details.cs-finding > summary {font-size:14px; white-space:nowrap; padding:0}
-body[data-wiki=article] .reading-page .prose[data-cs] details.cs-reveal > summary::before {
-  content:""; display:block; box-sizing:border-box; width:7px; height:7px; flex:none;
-  border:0; border-top:1.5px solid currentColor; border-right:1.5px solid currentColor;
-  transform:translateY(-2px) rotate(45deg);
-}
-body[data-wiki=article] .reading-page .prose[data-cs] details.cs-reveal[open] > summary::before {transform:translateY(-4px) rotate(135deg)}
-body[data-wiki=article] .reading-page .prose[data-cs] details.cs-reveal > summary:hover {text-decoration:underline; text-underline-offset:4px}
-.cs-evidence {display:flow-root; min-width:0; overflow-wrap:anywhere}
-.cs-finding .cs-evidence {margin-top:6px; text-align:left}
-.cs-evidence > :first-child {margin-top:14px}
-.cs-evidence > p {font:inherit; margin:1em 0}
+@media print { .prose[data-cs] .cs-answer {border:1px solid #8d99a5; padding:10pt} }
 .prose[data-cs] .md-table [align=right] {text-align:right;font-variant-numeric:tabular-nums}
 .prose[data-cs] .md-table [align=center] {text-align:center}
 body[data-wiki=article] .reading-page .prose[data-cs] .cs-roadmap {min-width:0; width:100%}
 .cs-roadmap th,.cs-roadmap td {text-align:left;vertical-align:top; white-space:normal; overflow-wrap:anywhere}
 .cs-roadmap th:first-child {width:26%}
-.cs-roadmap th:nth-child(2) {width:23%; min-width:110px}
-.cs-roadmap:has(.cs-finding[open]) th:nth-child(2) {width:42%}
+.cs-roadmap th:nth-child(2) {width:42%; min-width:110px}
 [data-cs=guide] .cs-roadmap th:first-child {width:7%}
 [data-cs=guide] .cs-roadmap th:nth-child(2) {width:34%}
 [data-cs=guide] .cs-roadmap th:nth-child(3) {min-width:110px}
 .cs-roadmap td a {display:inline-block}
+/* Reserve a proportional image box even before the lazy source is decoded. */
+body[data-wiki=article] .reading-page .prose[data-cs] figure.wk-thumb .figure-trigger > img {
+  width:100%; height:auto; object-fit:contain;
+}
 .cs-strip,.cs-plates {
   display:grid; align-items:start; clear:both; margin:20px 0;
   grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr)); gap:22px;
@@ -1700,7 +1687,7 @@ body[data-wiki=article] .reading-page .prose[data-cs] {container-type:inline-siz
 body[data-wiki=article] .reading-page .prose[data-cs] :is(pre,.equation,.table-scroll) {max-width:100%; overflow:auto}
 body[data-wiki=article] .reading-page .prose[data-cs] pre {white-space:pre; font-size:14px; line-height:1.65}
 @container (min-width:42em) {
-  body[data-wiki=article] .reading-page .prose[data-cs] :is(.cs-evidence,[data-cs]) > figure.wk-thumb:has(+ :is(p,blockquote)) {
+  body[data-wiki=article] .reading-page .prose[data-cs] > figure.wk-thumb:has(+ p:not([class])) {
     float:right; width:min(39%,390px); margin:8px 0 16px 24px;
   }
 }
@@ -1713,12 +1700,12 @@ body[data-wiki=article] .reading-page .prose[data-cs] pre {white-space:pre; font
   .cs-roadmap tbody tr {display:flex; flex-direction:column; gap:4px; border-bottom:1px solid var(--wk-rule); padding:12px 0}
   body[data-wiki=article] .reading-page .prose .cs-roadmap tbody tr > td {padding:0; border:0;background:transparent}
   .cs-roadmap td:first-child {font-weight:650}
-  .cs-roadmap td:has(.cs-finding) {order:3}
+  .cs-roadmap td.cs-result-cell {order:3}
 }
 @media print {
-  .cs-quick, .cs-reveal > summary, .cs-assets {display:none!important}
+  .cs-quick, .cs-assets {display:none!important}
   .cs-strip,.cs-plates {display:block}
-  .cs-plate, .cs-reveal figure {break-inside:avoid}
+  .cs-plate, .prose[data-cs] figure {break-inside:avoid}
 }
 body[data-wiki=article] .reading-page .document .cs-course {
   padding:9px 0; margin:12px 0 8px; border-block:1px solid var(--wk-rule);
@@ -1806,7 +1793,7 @@ body[data-wiki=article] .blog-next a.site-next:only-child {text-align:end}
   setAppearance(prefs);
   setMode(prefs, false);
 })();</script><div class="reader-dock" role="group" aria-label="阅读设置" hidden><div class="reader-menu paper-controls"><button class="reader-menu-toggle paper-toggle" type="button" data-paper-toggle aria-expanded="false" aria-controls="craft-paper-menu">配色</button><div id="craft-paper-menu" class="reader-menu-options" role="group" aria-label="配色" hidden><button type="button" data-paper-option="white" aria-pressed="true"><span class="paper-swatch paper-swatch-white" aria-hidden="true"></span><span>白色</span><span class="reader-selection-mark" aria-hidden="true">✓</span></button><button type="button" data-paper-option="cream" aria-pressed="false"><span class="paper-swatch paper-swatch-cream" aria-hidden="true"></span><span>米色</span><span class="reader-selection-mark" aria-hidden="true">✓</span></button><button type="button" data-paper-option="dark" aria-pressed="false"><span class="paper-swatch paper-swatch-dark" aria-hidden="true"></span><span>深色</span><span class="reader-selection-mark" aria-hidden="true">✓</span></button></div></div></div><div class="reading-page" tabindex="0" role="region" aria-label="文章阅读区"><main class="document"><nav class="blog-navigation" aria-label="站点"><a class="blog-brand" href="../index.html" title="CS312">CS312</a>
-<a href="../index.html#posts"><span aria-hidden="true">← </span>返回目录</a></nav><header class="masthead"><nav class="site-trail" aria-label="当前位置"><a href="../../../../index.html?category=all#posts">研究笔记</a><span class="trail-separator" aria-hidden="true">›</span><a href="../../index.html">CS312 课程学习</a><span class="trail-separator" aria-hidden="true">›</span><a href="../index.html#posts">实验报告</a><span class="trail-separator" aria-hidden="true">›</span><span aria-current="page">A6</span></nav><div class="reading-controls"><p class="eyebrow"><span data-tone="2">泛化与迁移</span></p></div><h1><span class="cs-series">CS312 A6 实验报告<span class="cs-separator">｜</span></span>数据有限时，怎样降低验证损失</h1></header><nav class="cs-quick cs-course" aria-label="关联课程"><a href="../../lect10/index.html" title="泛化 1：双下降、无限算力缩放律与迁移微调">第 10 讲</a><a href="../../lect11/index.html" title="泛化 2：压缩理论、最小描述长度与数据增强">第 11 讲</a><a href="../../a6/index.html">A6 作业与测验</a></nav><nav class="cs-quick" aria-label="本篇资料"><button type="button" hidden data-cs-toggle aria-pressed="false">展开全部解答</button><a href="../guide/index.html#materials-a6">实验数据</a></nav><p class="cs-note">公开版附实测数据表，复算命令对应本地实验环境。训练脚本和原始日志未随文发布。</p><article class="prose" data-cs="a6"><h2 id="阅读导航">阅读导航</h2>
+<a href="../index.html#posts"><span aria-hidden="true">← </span>返回目录</a></nav><header class="masthead"><nav class="site-trail" aria-label="当前位置"><a href="../../../../index.html?category=all#posts">研究笔记</a><span class="trail-separator" aria-hidden="true">›</span><a href="../../index.html">CS312 课程学习</a><span class="trail-separator" aria-hidden="true">›</span><a href="../index.html#posts">实验报告</a><span class="trail-separator" aria-hidden="true">›</span><span aria-current="page">A6</span></nav><div class="reading-controls"><p class="eyebrow"><span data-tone="2">泛化与迁移</span></p></div><h1><span class="cs-series">CS312 A6 实验报告<span class="cs-separator">｜</span></span>数据有限时，怎样降低验证损失</h1></header><nav class="cs-quick cs-course" aria-label="关联课程"><a href="../../lect10/index.html" title="泛化 1：双下降、无限算力缩放律与迁移微调">第 10 讲</a><a href="../../lect11/index.html" title="泛化 2：压缩理论、最小描述长度与数据增强">第 11 讲</a><a href="../../a6/index.html">A6 作业与测验</a></nav><nav class="cs-quick" aria-label="本篇资料"><a href="../guide/index.html#materials-a6">实验数据</a></nav><p class="cs-note">公开版附实测数据表，复算命令对应本地实验环境。训练脚本和原始日志未随文发布。</p><article class="prose" data-cs="a6"><h2 id="阅读导航">阅读导航</h2>
 <span id="contents" class="cs-anchor"></span>
 <p>固定 3 万条训练样本后，<strong>相关数据预训练带来的收益最大</strong>。仅用 1,000 条目标样本微调，验证损失就低于用全部 3 万条从头训练的结果。若只能从头训练，5% 注意力 dropout 在两个种子上都有效。把它与五模型集成叠加，额外收益已经很小。<a href="#appendix">数据与复算</a></p>
 <div class="table-wrap"><div class="table-scroll" role="region" aria-label="数据表格"><table class="md-table cs-roadmap">
@@ -1820,22 +1807,22 @@ body[data-wiki=article] .blog-next a.site-next:only-child {text-align:end}
 <tbody>
 <tr>
 <td><a href="#p1">P1 架构</a></td>
-<td><details class="cs-reveal cs-finding"><summary>查看发现</summary><div class="cs-evidence"><div>Loop 省下 62.5% 的参数，损失略高于 d8，低于等参数的 d3。</div></div></details></td>
+<td class="cs-result-cell">Loop 省下 62.5% 的参数，损失略高于 d8，低于等参数的 d3。</td>
 <td><a href="#p1a">a 参数规模</a> · <a href="#p1b">b MoE</a> · <a href="#p1c">c Loop</a> · <a href="#p1d">d 等参数比较</a></td>
 </tr>
 <tr>
 <td><a href="#p2">P2 正则化</a></td>
-<td><details class="cs-reveal cs-finding"><summary>查看发现</summary><div class="cs-evidence"><div>调好 WD 的 AdamW 胜过 Hyperball。无 dropout 时，五模型集成使 NLL 降低 0.00767。</div></div></details></td>
+<td class="cs-result-cell">调好 WD 的 AdamW 胜过 Hyperball。无 dropout 时，五模型集成使 NLL 降低 0.00767。</td>
 <td><a href="#p2ai">a.i LR 与 WD</a> · <a href="#p2aii">a.ii Hyperball</a> · <a href="#p2bi">b.i dropout</a> · <a href="#p2bii">b.ii 集成</a> · <a href="#p2biii">b.iii 叠加</a></td>
 </tr>
 <tr>
 <td><a href="#p3">P3 优化</a></td>
-<td><details class="cs-reveal cs-finding"><summary>查看发现</summary><div class="cs-evidence"><div>联合缩放时 B16 与 B64 在四个种子上各胜两次。固定配方时两个种子均以 B64 最低。</div></div></details></td>
+<td class="cs-result-cell">联合缩放时 B16 与 B64 在四个种子上各胜两次。固定配方时两个种子均以 B64 最低。</td>
 <td><a href="#p3a">a 调度</a> · <a href="#p3b">b 批量</a> · <a href="#p3c">c SAM</a> · <a href="#p3d">d SGD</a></td>
 </tr>
 <tr>
 <td><a href="#p4">P4 迁移</a></td>
-<td><details class="cs-reveal cs-finding"><summary>查看发现</summary><div class="cs-evidence"><div>相关 DNA 初始化在 1、4、16 轮均领先，其中 4 轮最好。</div></div></details></td>
+<td class="cs-result-cell">相关 DNA 初始化在 1、4、16 轮均领先，其中 4 轮最好。</td>
 <td><a href="#p4a">a 微调轮数</a> · <a href="#p4b">b 等效样本</a> · <a href="#p4c">c 适配方式</a> · <a href="#p4d">d dropout</a></td>
 </tr>
 </tbody>
@@ -1859,26 +1846,26 @@ body[data-wiki=article] .blog-next a.site-next:only-child {text-align:end}
 <h3 id="p1a-模型越大收益越小吗"><strong>P1a</strong> 模型越大，收益越小吗</h3>
 <blockquote class="cs-question"><p><strong>Description</strong>　直接使用课程为 d4–d10 选出的配方。参数量与验证 NLL 怎样变化？拟合幂律后，能否说每扩大一档都有效？入选轮数和计算量又怎样变化？</p>
 </blockquote><h4 id="1参数翻倍能降低多少验证损失">（1）参数翻倍能降低多少验证损失？</h4>
-<details class="cs-reveal"><summary>查看实测与解答 · 1 张图</summary><div class="cs-evidence"><p>课程已经在同一批数据上为 d4–d10 做过局部搜索。我们直接使用种子 42 的七个入选点，不重复训练。把每个点的验证 NLL 画在参数量旁边，同时标出入选轮数和训练开销，才能看清收益是否随规模单调变化。这里的 d8 正是默认的 32 轮配方。</p>
+<p>课程已经在同一批数据上为 d4–d10 做过局部搜索。我们直接使用种子 42 的七个入选点，不重复训练。把每个点的验证 NLL 画在参数量旁边，同时标出入选轮数和训练开销，才能看清收益是否随规模单调变化。这里的 d8 正是默认的 32 轮配方。</p>
 <figure class="wk-thumb" id="fig-doc-1-cs-1"><div class="figure-media"><div class="figure-trigger" role="img" aria-label="参数规模、验证损失及各深度的训练量"><img src="../images/A6/md_figures/p1-scale.png" width="1856" height="617" loading="lazy" decoding="async" alt="参数规模、验证损失及各深度的训练量"></div><button type="button" class="figure-zoom" aria-label="放大：参数规模、验证损失及各深度的训练量" title="放大图形">↗</button></div><figcaption>参数规模、验证损失及各深度的训练量</figcaption></figure><p>图 1　课程种子 42，每个深度取入选配方。左图横轴为百万参数，虚线拟合七个实测点。右图按训练轮数着色，1 PFLOP 表示 <span class="math"><span class="katex-source" data-katex-tex="10^{15}" data-katex-display="false"><math aria-label="10^{15}" xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mn>10</mn><mrow><mn>15</mn></mrow></msup></mrow></math></span></span> 次浮点运算。</p>
 <p>以百万参数为 <span class="math"><span class="katex-source" data-katex-tex="N" data-katex-display="false"><math aria-label="N" xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>N</mi></mrow></math></span></span>，最小二乘拟合得到 <span class="math"><span class="katex-source" data-katex-tex="L(N)=1.25897+0.02587N^{-0.664}" data-katex-display="false"><math aria-label="L(N)=1.25897+0.02587N^{-0.664}" xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>L</mi><mo stretchy="false">&#x00028;</mo><mi>N</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mn>1.25897</mn><mo>&#x0002B;</mo><mn>0.02587</mn><msup><mi>N</mi><mrow><mo>&#x02212;</mo><mn>0.664</mn></mrow></msup></mrow></math></span></span>，均方根误差 0.00093。按曲线，参数从 4 增至 8 百万可降约 0.0038，从 16 增至 32 百万只降约 0.0015。</p>
 <blockquote class="cs-answer"><p><strong>Answer</strong>　<strong>平均收益递减，实测并不单调。</strong> d6 到 d7 回升 0.00014，d9 到 d10 回升 0.00209。换到种子 43，d9、d10 为 1.26576、1.26602，后者仍高，但差距缩至 0.00026。</p>
-</blockquote></div></details><h4 id="2更大的模型一定消耗更多计算吗">（2）更大的模型一定消耗更多计算吗？</h4>
-<details class="cs-reveal"><summary>查看解答</summary><div class="cs-evidence"><p>图 1 右侧，d4、d6、d8、d9 选择了 32 轮，其余三档只训练 16 轮。额外两个复测点只检验 d9 和 d10 的排序，未混入七点拟合。若只够复测两次，优先检验这段反转，比再跑两个相距很远的规模更能检验单调性。</p>
+</blockquote><h4 id="2更大的模型一定消耗更多计算吗">（2）更大的模型一定消耗更多计算吗？</h4>
+<p>图 1 右侧，d4、d6、d8、d9 选择了 32 轮，其余三档只训练 16 轮。额外两个复测点只检验 d9 和 d10 的排序，未混入七点拟合。若只够复测两次，优先检验这段反转，比再跑两个相距很远的规模更能检验单调性。</p>
 <blockquote class="cs-answer"><p><strong>Answer</strong>　<strong>计算量随模型规模起伏。</strong> d9 训练 32 轮，约 318 PFLOP。d10 只训练 16 轮，约 214 PFLOP。模型宽度和训练配方也在变，无法把差异单独归因于参数量，拟合截距也不代表能达到的损失下限。</p>
-</blockquote></div></details><h4 id="3更低的-nll-能否转化成辨别能力">（3）更低的 NLL 能否转化成辨别能力？</h4>
-<details class="cs-reveal"><summary>查看解答</summary><div class="cs-evidence"><p><a href="https://deep-learning-alchemy.github.io/assets/assignments/a6_generalization.pdf#page=3" rel="noreferrer">原题图 1</a>还给了 Patel 等人（2024）的 DART 例子。把真实调控片段与随机打乱它得到的对照放在一起，字符组成相同，模型只能靠排列规律区分。课程对 8,192 对样本取两条链的平均结果。</p>
+</blockquote><h4 id="3更低的-nll-能否转化成辨别能力">（3）更低的 NLL 能否转化成辨别能力？</h4>
+<p><a href="https://deep-learning-alchemy.github.io/assets/assignments/a6_generalization.pdf#page=3" rel="noreferrer">原题图 1</a>还给了 Patel 等人（2024）的 DART 例子。把真实调控片段与随机打乱它得到的对照放在一起，字符组成相同，模型只能靠排列规律区分。课程对 8,192 对样本取两条链的平均结果。</p>
 <blockquote class="cs-answer"><p><strong>Answer</strong>　<strong>课程的 DART 结果也显示了改善。</strong> DART 没参与选参，训练时也未特意排除它的测试染色体。这是原题给出的下游观察，本次只复算 NLL。</p>
-</blockquote></div></details><span id="p1b" class="cs-anchor"></span>
+</blockquote><span id="p1b" class="cs-anchor"></span>
 <h3 id="p1b-相同活跃计算量下增加专家有用吗"><strong>P1b</strong> 相同活跃计算量下，增加专家有用吗</h3>
 <blockquote class="cs-question"><p><strong>Description</strong>　在同一批 3 万条样本上训练 32 轮，固定 WD 3.2。给四专家、每次只激活一个专家的 MoE 单独调 LR，与 d8 相比，额外存储能否换来更低的验证损失？</p>
 </blockquote><h4 id="1四专家-moe-应选哪一档-lr">（1）四专家 MoE 应选哪一档 LR？</h4>
-<details class="cs-reveal"><summary>查看实测与解答 · 1 张图</summary><div class="cs-evidence"><p>如果只想增加可存储的知识，是否需要每次都用到全部参数？沿用 A5 的四专家 MoE，学习一个路由器，为每个 token 只选一个专家，并用分位数平衡负载。这样可以额外存储三组专家权重，同时让每个 token 的计算量接近 d8。</p>
+<p>如果只想增加可存储的知识，是否需要每次都用到全部参数？沿用 A5 的四专家 MoE，学习一个路由器，为每个 token 只选一个专家，并用分位数平衡负载。这样可以额外存储三组专家权重，同时让每个 token 的计算量接近 d8。</p>
 <p>课程没有提供 MoE 和下一节的 Loop 训练记录。两者都在同一批 3 万条样本上训练 32 轮，固定 WD 3.2，按原题分别试 LR 0.001、0.003、0.01。与课程 LR 0.003 的 d8 比较时，用各自的 NLL 减去 d8 的 NLL，正值表示变差。MoE 的三个点依次为 1.35743、1.26727、1.27832。</p>
 <figure class="wk-thumb" id="fig-doc-2-cs-2"><div class="figure-media"><div class="figure-trigger" role="img" aria-label="不同架构的学习率扫描与种子复测"><img src="../images/A6/md_figures/p1-arch.png" width="1856" height="589" loading="lazy" decoding="async" alt="不同架构的学习率扫描与种子复测"></div><button type="button" class="figure-zoom" aria-label="放大：不同架构的学习率扫描与种子复测" title="放大图形">↗</button></div><figcaption>不同架构的学习率扫描与种子复测</figcaption></figure><p>图 2　左图是指定三档 LR 的实测结果，右图固定各自选中的 LR。d8 的种子 42 取课程基线，其余点为本次训练。d3 与 Loop 参数量相同。</p>
 <blockquote class="cs-answer"><p><strong>Answer</strong>　<strong>三档中 LR 0.003 最好。</strong> 种子 42 的 NLL 为 1.26727，两侧均回升。全量没有再加候选，初扫和全量选择一致。</p>
-</blockquote></div></details><h4 id="2活跃计算量相近时额外存储有用吗">（2）活跃计算量相近时，额外存储有用吗？</h4>
-<details class="cs-reveal"><summary>查看实测与解答 · 1 张表</summary><div class="cs-evidence"><div class="table-wrap"><div class="table-scroll" role="region" aria-label="数据表格"><table class="md-table">
+</blockquote><h4 id="2活跃计算量相近时额外存储有用吗">（2）活跃计算量相近时，额外存储有用吗？</h4>
+<div class="table-wrap"><div class="table-scroll" role="region" aria-label="数据表格"><table class="md-table">
 <thead>
 <tr>
 <th>模型</th>
@@ -1914,16 +1901,16 @@ body[data-wiki=article] .blog-next a.site-next:only-child {text-align:end}
 </table></div></div>
 <p>MoE 每次约激活 3,045 万个不同参数，总存储增至 d8 的 3.17 倍。三种模型按课程公式均约 229 PFLOP，未计路由和填充。分流后单个专家接触的样本更少，可能影响学习。</p>
 <blockquote class="cs-answer"><p><strong>Answer</strong>　<strong>额外专家没有降低 NLL。</strong> MoE 比 d8 分别高 0.00456、0.00828。对照未分离路由和数据量的影响，估算的计算量相同也不保证训练耗时相同。</p>
-</blockquote></div></details><span id="p1c" class="cs-anchor"></span>
+</blockquote><span id="p1c" class="cs-anchor"></span>
 <h3 id="p1c-反复使用同一层能省多少参数"><strong>P1c</strong> 反复使用同一层能省多少参数</h3>
 <blockquote class="cs-question"><p><strong>Description</strong>　沿用 32 轮、WD 3.2 和三档 LR，测试 RMS + recall 循环结构。反复调用同一核心层能节省多少参数？与执行相同层数的 d8 相比要付出多少损失？</p>
-</blockquote><details class="cs-reveal"><summary>查看解答</summary><div class="cs-evidence"><p>既然多存专家没有换来更低的损失，反过来减少独立权重会付出多大代价？A5 的 RMS + recall 循环结构先经过首层，再把同一核心层重复使用六次，最后经过尾层。它仍做八次计算，只存三层权重。</p>
+</blockquote><p>既然多存专家没有换来更低的损失，反过来减少独立权重会付出多大代价？A5 的 RMS + recall 循环结构先经过首层，再把同一核心层重复使用六次，最后经过尾层。它仍做八次计算，只存三层权重。</p>
 <p>图 2 中，种子 42 在 LR 0.001、0.003、0.01 上分别得到 1.26400、1.27074、1.27634。将最低档再减半到 0.0005，NLL 回升至 1.26766，初扫与全量都选中 0.001。</p>
 <blockquote class="cs-answer"><p><strong>Answer</strong>　<strong>Loop 节省 62.5% 的参数，验证损失略高于 d8。</strong> 参数量从 30,437,888 降至 11,426,688，两个种子的 NLL 分别增加 0.00128、0.00331。八次计算仍要执行。</p>
-</blockquote></div></details><span id="p1d" class="cs-anchor"></span>
+</blockquote><span id="p1d" class="cs-anchor"></span>
 <h3 id="p1d-参数预算相同时循环计算值得吗"><strong>P1d</strong> 参数预算相同时，循环计算值得吗</h3>
 <blockquote class="cs-question"><p><strong>Description</strong>　在相同存储预算下，将前两种设计中损失较低的一种与等参数稠密模型比较。分别调 LR 后，哪种模型的数据效率更高，计算代价多大？</p>
-</blockquote><details class="cs-reveal"><summary>查看实测与解答 · 1 张表</summary><div class="cs-evidence"><p>上面固定计算量，Loop 的损失略高。若设备只能容纳 1,143 万个参数，真正可选的稠密模型有多强？先按种子 42 在 MoE 与 Loop 中选出损失较低的 Loop，再按实际参数量匹配宽 512 的 d3。两者各自用同样三档 LR 调参。</p>
+</blockquote><p>上面固定计算量，Loop 的损失略高。若设备只能容纳 1,143 万个参数，真正可选的稠密模型有多强？先按种子 42 在 MoE 与 Loop 中选出损失较低的 Loop，再按实际参数量匹配宽 512 的 d3。两者各自用同样三档 LR 调参。</p>
 <div class="table-wrap"><div class="table-scroll" role="region" aria-label="数据表格"><table class="md-table">
 <thead>
 <tr>
@@ -1950,7 +1937,7 @@ body[data-wiki=article] .blog-next a.site-next:only-child {text-align:end}
 </table></div></div>
 <p>d3 的三档 NLL 分别为 1.27051、1.27601、1.28251。补测 LR 0.0005 反而升至 1.27954。Loop 也在这一档回退，两者都保留 0.001。若另做一次三点探索，可以把最远的 0.01 换为更低一档，检验低端边界。<a href="#sources">架构明细</a></p>
 <blockquote class="cs-answer"><p><strong>Answer</strong>　<strong>相同存储预算下 Loop 胜过 d3。</strong> 两个种子分别降低 0.00652、0.00730，代价是约 2.67 倍计算量。计算受限时应回到 <a href="#p1c">P1c</a> 的 d8 对照。</p>
-</blockquote></div></details><h2 id="p2-正则化">P2 正则化</h2>
+</blockquote><h2 id="p2-正则化">P2 正则化</h2>
 <span id="p2" class="cs-anchor"></span>
 <p>换架构无法增加独立样本，多读几遍又可能让模型过度适应训练集。先看<a href="https://deep-learning-alchemy.github.io/assets/assignments/a6_generalization.pdf#page=3" rel="noreferrer">原题图 2</a>中种子 42 的 d8。每一列都是相同 3 万条样本、不同训练时长下的入选终点，均用线性衰减。</p>
 <div class="table-wrap"><div class="table-scroll" role="region" aria-label="数据表格"><table class="md-table">
@@ -1992,19 +1979,19 @@ body[data-wiki=article] .blog-next a.site-next:only-child {text-align:end}
 <h3 id="p2ai-lr-与-wd-的乘积能解释多少差异"><strong>P2a.i</strong> LR 与 WD 的乘积能解释多少差异</h3>
 <blockquote class="cs-question"><p><strong>Description</strong>　用课程 16 轮的 21 个配置拟合对数二次曲面，比较最佳 WD 与 0.1。若把 LR 和 WD 合成乘积，损失能否由这一个数解释？</p>
 </blockquote><h4 id="1固定-16-轮哪组-lr-和-wd-最好">（1）固定 16 轮，哪组 LR 和 WD 最好？</h4>
-<details class="cs-reveal"><summary>查看实测与解答 · 1 张图</summary><div class="cs-evidence"><p>AdamW 每步都会把参与衰减的权重乘以 <span class="math"><span class="katex-source" data-katex-tex="1-\eta_t\lambda" data-katex-display="false"><math aria-label="1-\eta_t\lambda" xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>1</mn><mo>&#x02212;</mo><msub><mi>&#x003B7;</mi><mi>t</mi></msub><mi>&#x003BB;</mi></mrow></math></span></span>，其中 <span class="math"><span class="katex-source" data-katex-tex="\eta_t" data-katex-display="false"><math aria-label="\eta_t" xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>&#x003B7;</mi><mi>t</mi></msub></mrow></math></span></span> 是当步 LR，<span class="math"><span class="katex-source" data-katex-tex="\lambda" data-katex-display="false"><math aria-label="\lambda" xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003BB;</mi></mrow></math></span></span> 是 WD。调度形状和轮数相同时，峰值 LR × WD 可能比单看 WD 更能解释结果。为检验这一点，沿用 A2 的方法，把训练时长固定在 16 轮，用课程另给的 21 个点分析，不再训练。两种口径共享这一网格。</p>
+<p>AdamW 每步都会把参与衰减的权重乘以 <span class="math"><span class="katex-source" data-katex-tex="1-\eta_t\lambda" data-katex-display="false"><math aria-label="1-\eta_t\lambda" xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>1</mn><mo>&#x02212;</mo><msub><mi>&#x003B7;</mi><mi>t</mi></msub><mi>&#x003BB;</mi></mrow></math></span></span>，其中 <span class="math"><span class="katex-source" data-katex-tex="\eta_t" data-katex-display="false"><math aria-label="\eta_t" xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>&#x003B7;</mi><mi>t</mi></msub></mrow></math></span></span> 是当步 LR，<span class="math"><span class="katex-source" data-katex-tex="\lambda" data-katex-display="false"><math aria-label="\lambda" xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003BB;</mi></mrow></math></span></span> 是 WD。调度形状和轮数相同时，峰值 LR × WD 可能比单看 WD 更能解释结果。为检验这一点，沿用 A2 的方法，把训练时长固定在 16 轮，用课程另给的 21 个点分析，不再训练。两种口径共享这一网格。</p>
 <figure class="wk-thumb" id="fig-doc-3-cs-3"><div class="figure-media"><div class="figure-trigger" role="img" aria-label="16 轮 LR 与 WD 的实测网格"><img src="../images/A6/md_figures/p2-grid.png" width="1911" height="645" loading="lazy" decoding="async" alt="16 轮 LR 与 WD 的实测网格"></div><button type="button" class="figure-zoom" aria-label="放大：16 轮 LR 与 WD 的实测网格" title="放大图形">↗</button></div><figcaption>16 轮 LR 与 WD 的实测网格</figcaption></figure><p>图 3　课程 d8、种子 42、16 轮。每格为末次验证 NLL，亮色较低，星号标记 21 个实测点中的最低值。</p>
 <p>每档 LR 都有独立的最低值。固定 LR 0.003 时 WD 1 最好，放开 LR 后，最低点移到 LR 0.01、WD 0.3。它比上方轮数表的 16 轮入选值低 0.00110，两个表的候选范围不同。</p>
 <blockquote class="cs-answer"><p><strong>Answer</strong>　<strong>实测最佳 WD 为 0.3，是 0.1 的 3 倍。</strong> 此时 NLL 为 1.26208。这是 16 轮的结果，下一节的 WD 3.2 对应 32 轮。</p>
-</blockquote></div></details><h4 id="2lr-与-wd-的乘积能否替代二维网格">（2）LR 与 WD 的乘积能否替代二维网格？</h4>
-<details class="cs-reveal"><summary>查看实测与解答 · 1 张图</summary><div class="cs-evidence"><p>将正 LR 和正 WD 分别取自然对数、减去各自均值，记为 <span class="math"><span class="katex-source" data-katex-tex="u,v" data-katex-display="false"><math aria-label="u,v" xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>u</mi><mo>&#x0002C;</mo><mi>v</mi></mrow></math></span></span>。用课程的 <span class="cs-archive-ref" title="仅限本地归档，公开版提供实验步骤和汇总数据">quadratic_fit.py</span> 拟合 <span class="math"><span class="katex-source" data-katex-tex="a+bu+cv+du^2+euv+fv^2" data-katex-display="false"><math aria-label="a+bu+cv+du^2+euv+fv^2" xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>a</mi><mo>&#x0002B;</mo><mi>b</mi><mi>u</mi><mo>&#x0002B;</mo><mi>c</mi><mi>v</mi><mo>&#x0002B;</mo><mi>d</mi><msup><mi>u</mi><mn>2</mn></msup><mo>&#x0002B;</mo><mi>e</mi><mi>u</mi><mi>v</mi><mo>&#x0002B;</mo><mi>f</mi><msup><mi>v</mi><mn>2</mn></msup></mrow></math></span></span>。等高线表示预测损失相同的位置，选参仍以实测值为准。</p>
+</blockquote><h4 id="2lr-与-wd-的乘积能否替代二维网格">（2）LR 与 WD 的乘积能否替代二维网格？</h4>
+<p>将正 LR 和正 WD 分别取自然对数、减去各自均值，记为 <span class="math"><span class="katex-source" data-katex-tex="u,v" data-katex-display="false"><math aria-label="u,v" xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>u</mi><mo>&#x0002C;</mo><mi>v</mi></mrow></math></span></span>。用课程的 <span class="cs-archive-ref" title="仅限本地归档，公开版提供实验步骤和汇总数据">quadratic_fit.py</span> 拟合 <span class="math"><span class="katex-source" data-katex-tex="a+bu+cv+du^2+euv+fv^2" data-katex-display="false"><math aria-label="a+bu+cv+du^2+euv+fv^2" xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>a</mi><mo>&#x0002B;</mo><mi>b</mi><mi>u</mi><mo>&#x0002B;</mo><mi>c</mi><mi>v</mi><mo>&#x0002B;</mo><mi>d</mi><msup><mi>u</mi><mn>2</mn></msup><mo>&#x0002B;</mo><mi>e</mi><mi>u</mi><mi>v</mi><mo>&#x0002B;</mo><mi>f</mi><msup><mi>v</mi><mn>2</mn></msup></mrow></math></span></span>。等高线表示预测损失相同的位置，选参仍以实测值为准。</p>
 <figure class="wk-thumb" id="fig-doc-4-cs-4"><div class="figure-media"><div class="figure-trigger" role="img" aria-label="对数二次曲面等高线和乘积关系"><img src="../images/A6/md_figures/p2-surface.png" width="1856" height="682" loading="lazy" decoding="async" alt="对数二次曲面等高线和乘积关系"></div><button type="button" class="figure-zoom" aria-label="放大：对数二次曲面等高线和乘积关系" title="放大图形">↗</button></div><figcaption>对数二次曲面等高线和乘积关系</figcaption></figure><p>图 4　左图黑点与星号为 18 个正 WD 配置，线条为拟合 NLL 等高线。右图按 LR 分组，横轴为两者乘积。WD 为零的三点只出现在图 3。</p>
 <p>乘积同为 0.003 时，LR 0.003 配 WD 1 得到 1.26318，LR 0.01 配 WD 0.3 得到 1.26208。但乘积同为 0.001 时，LR 0.001 与 0.01 的损失相差 0.02465。若只能试少数配方，可以先沿乘积约 0.003 的区域取不同 LR，再在较优 LR 两侧改变 WD，避免所有点落在同一条乘积线上。</p>
 <blockquote class="cs-answer"><p><strong>Answer</strong>　<strong>乘积可以提示低损失区域，不能唯一决定损失。</strong> 只用对数乘积做二次拟合，均方根误差为 0.01116，加入两个变量及交叉项后降至 0.00859。两者都在拟合数据上评估。</p>
-</blockquote></div></details><span id="p2aii" class="cs-anchor"></span>
+</blockquote><span id="p2aii" class="cs-anchor"></span>
 <h3 id="p2aii-hyperball-能替代调好的权重衰减吗"><strong>P2a.ii</strong> Hyperball 能替代调好的权重衰减吗</h3>
 <blockquote class="cs-question"><p><strong>Description</strong>　用 32 轮的 AdamW、WD 0.1 和 3.2 作对照。把 Hyperball 的 WD 设为零并单独调 LR，能否达到调好 WD 的 AdamW 的水平？能收回多少收益？</p>
-</blockquote><details class="cs-reveal"><summary>查看实测与解答 · 1 张表</summary><div class="cs-evidence"><p>A2 还给出另一种控制尺度的办法。Hyperball 对选中的权重张量按当前范数缩放更新，再把候选权重投回原来的范数，因此可以把 WD 设为零。少调一个参数后，还能保留多少收益？回到 32 轮，用课程给出的 WD 0.1 与 3.2 两个 AdamW 对照，为 Hyperball 单独选 LR。</p>
+</blockquote><p>A2 还给出另一种控制尺度的办法。Hyperball 对选中的权重张量按当前范数缩放更新，再把候选权重投回原来的范数，因此可以把 WD 设为零。少调一个参数后，还能保留多少收益？回到 32 轮，用课程给出的 WD 0.1 与 3.2 两个 AdamW 对照，为 Hyperball 单独选 LR。</p>
 <div class="table-wrap"><div class="table-scroll" role="region" aria-label="数据表格"><table class="md-table">
 <thead>
 <tr>
@@ -2043,18 +2030,18 @@ body[data-wiki=article] .blog-next a.site-next:only-child {text-align:end}
 </table></div></div>
 <p>把从 WD 0.1 到 3.2 的 NLL 降幅定为 100%。种子 42 初扫 LR 0.003、0.01、0.03 得 1.57516、1.36706、1.27155，最低点已收回 93.8% 的收益。再试 0.06 降低 0.00244，0.12 又回升至 1.27990。若仍只试三次，可先试 0.01、0.03，再按损失下降方向外扩或内插，把第三次留给尚未探清的一侧。</p>
 <blockquote class="cs-answer"><p><strong>Answer</strong>　<strong>Hyperball 能收回约 95% 的收益，仍落后于调好 WD 的 AdamW。</strong> 从初扫 LR 0.03 改到 0.06，两个种子分别降低 0.00244 和 0.00195。这项比例以 WD 0.1 的损失为起点。</p>
-</blockquote></div></details><span id="p2bi" class="cs-anchor"></span>
+</blockquote><span id="p2bi" class="cs-anchor"></span>
 <h3 id="p2bi-单模型是否受益于-dropout"><strong>P2b.i</strong> 单模型是否受益于 dropout</h3>
 <blockquote class="cs-question"><p><strong>Description</strong>　固定 d8、32 轮、LR 0.003 和 WD 3.2，测试 5%、15%、25% 注意力 dropout，验证时关闭。哪些比例能稳定改善单模型？</p>
-</blockquote><details class="cs-reveal"><summary>查看实测与解答 · 1 张图</summary><div class="cs-evidence"><p>控制权重尺度之外，训练时也可以随机屏蔽一部分注意力连接。每次前向看到的连接不同，这让人联想到多个模型的集成。若两者减少的是同一类错误，集成越大，额外加入 dropout 的收益就应越小。先固定 d8、LR 0.003、WD 3.2 和 32 轮，只改变注意力概率上的 dropout 比例，验证时关闭随机屏蔽。</p>
+</blockquote><p>控制权重尺度之外，训练时也可以随机屏蔽一部分注意力连接。每次前向看到的连接不同，这让人联想到多个模型的集成。若两者减少的是同一类错误，集成越大，额外加入 dropout 的收益就应越小。先固定 d8、LR 0.003、WD 3.2 和 32 轮，只改变注意力概率上的 dropout 比例，验证时关闭随机屏蔽。</p>
 <figure class="wk-thumb" id="fig-doc-5-cs-5"><div class="figure-media"><div class="figure-trigger" role="img" aria-label="单模型 dropout 与集成曲线"><img src="../images/A6/md_figures/p2-bank.png" width="1856" height="608" loading="lazy" decoding="async" alt="单模型 dropout 与集成曲线"></div><button type="button" class="figure-zoom" aria-label="放大：单模型 dropout 与集成曲线" title="放大图形">↗</button></div><figcaption>单模型 dropout 与集成曲线</figcaption></figure><p>图 5　左图每点为一次训练。右图用种子 42–46 的两组模型，对每个 K 的全部成员子集取平均，点为实测，线为幂律拟合。左图无 dropout 的种子 43 来自本次复测，右图无 dropout 的五个成员均来自课程。</p>
 <p>5% 将 1.26271 / 1.26038 降至 1.26019 / 1.25855。15% 得到 1.26122 / 1.26242，25% 得到 1.26041 / 1.26119，均在种子 43 上回退。追加 2.5% 的种子 42 得 1.26030，比 5% 高 0.00012。原题指定三档能看出高比例的风险，却无法区分很接近的低比例。下一轮若只够追加一次，复测 2.5% 比继续加大 dropout 更能检验低比例之间的差异。</p>
 <blockquote class="cs-answer"><p><strong>Answer</strong>　<strong>指定比例中只有 5% 在两次训练里都降低了损失。</strong> 与不加 dropout 相比，NLL 分别降低 0.00253 和 0.00183。追加的 2.5% 只有一个种子，不能确定两档低比例的排序。</p>
-</blockquote></div></details><span id="p2bii" class="cs-anchor"></span>
+</blockquote><span id="p2bii" class="cs-anchor"></span>
 <h3 id="p2bii-五个独立模型能带来多少收益"><strong>P2b.ii</strong> 五个独立模型能带来多少收益</h3>
 <blockquote class="cs-question"><p><strong>Description</strong>　用五个独立训练的无 dropout 模型，对每种集成规模平均所有成员组合。集成如何改变验证 NLL？五个点能否可靠预测无限集成的损失，训练和推理需要多少成本？</p>
 </blockquote><h4 id="1增加一个成员还能获得多少收益">（1）增加一个成员还能获得多少收益？</h4>
-<details class="cs-reveal"><summary>查看实测与解答 · 1 张表</summary><div class="cs-evidence"><p>现在把随机性放在模型之间。课程提供五个不同初始化、无 dropout 的模型在同一验证集上的预测。从中任选 K 个，对每个位置的正确字符先平均概率，再取负对数。例如两个模型给出的概率为 0.2 和 0.8，集成损失为 <span class="math"><span class="katex-source" data-katex-tex="-\log(0.5)" data-katex-display="false"><math aria-label="-\log(0.5)" xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo>&#x02212;</mo><mi>log</mi><mo stretchy="false">&#x00028;</mo><mn>0.5</mn><mo stretchy="false">&#x00029;</mo></mrow></math></span></span>，约 0.693。若先算各模型损失再平均，就会得到约 0.916。</p>
+<p>现在把随机性放在模型之间。课程提供五个不同初始化、无 dropout 的模型在同一验证集上的预测。从中任选 K 个，对每个位置的正确字符先平均概率，再取负对数。例如两个模型给出的概率为 0.2 和 0.8，集成损失为 <span class="math"><span class="katex-source" data-katex-tex="-\log(0.5)" data-katex-display="false"><math aria-label="-\log(0.5)" xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mo>&#x02212;</mo><mi>log</mi><mo stretchy="false">&#x00028;</mo><mn>0.5</mn><mo stretchy="false">&#x00029;</mo></mrow></math></span></span>，约 0.693。若先算各模型损失再平均，就会得到约 0.916。</p>
 <p>K 从 1 到 5 时，分别平均全部 5、10、10、5、1 个子集的结果。因此 K=1 表示单模型均值。两种口径共用这五个成员，下面用 <span class="math"><span class="katex-source" data-katex-tex="L(K)=L_{\infty}+AK^{-\alpha}" data-katex-display="false"><math aria-label="L(K)=L_{\infty}+AK^{-\alpha}" xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>L</mi><mo stretchy="false">&#x00028;</mo><mi>K</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><msub><mi>L</mi><mrow><mo>&#x0221E;</mo></mrow></msub><mo>&#x0002B;</mo><mi>A</mi><msup><mi>K</mi><mrow><mo>&#x02212;</mo><mi>&#x003B1;</mi></mrow></msup></mrow></math></span></span> 描述边际收益，并改变拟合范围和形式检验外推。</p>
 <div class="table-wrap"><div class="table-scroll" role="region" aria-label="数据表格"><table class="md-table">
 <thead>
@@ -2100,23 +2087,23 @@ body[data-wiki=article] .blog-next a.site-next:only-child {text-align:end}
 </table></div></div>
 <p>无 dropout 的拟合为 <span class="math"><span class="katex-source" data-katex-tex="1.25245+0.00948K^{-1.030}" data-katex-display="false"><math aria-label="1.25245+0.00948K^{-1.030}" xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>1.25245</mn><mo>&#x0002B;</mo><mn>0.00948</mn><msup><mi>K</mi><mrow><mo>&#x02212;</mo><mn>1.030</mn></mrow></msup></mrow></math></span></span>。第二个成员让 NLL 降低 0.00484，贡献五模型总降幅的 63%，第五个只再降 0.00047。区间按相同验证块配对重抽。</p>
 <blockquote class="cs-answer"><p><strong>Answer</strong>　<strong>五模型集成平均降低 0.00767，收益明显递减。</strong> K=5 减 K=1 的 95% 区间为 [−0.00815, −0.00725]。独立训练、逐次前向的总计算与权重存储都约为单模型的五倍。</p>
-</blockquote></div></details><h4 id="2五个点能确定无限集成的极限吗">（2）五个点能确定无限集成的极限吗？</h4>
-<details class="cs-reveal"><summary>查看解答</summary><div class="cs-evidence"><p>全量五点拟合的截距为 1.25245。只拟合 K=2–5，截距降至 1.25239。保留五点、固定指数为 1，截距为 1.25232。</p>
+</blockquote><h4 id="2五个点能确定无限集成的极限吗">（2）五个点能确定无限集成的极限吗？</h4>
+<p>全量五点拟合的截距为 1.25245。只拟合 K=2–5，截距降至 1.25239。保留五点、固定指数为 1，截距为 1.25232。</p>
 <blockquote class="cs-answer"><p><strong>Answer</strong>　<strong>五个点不足以确定无限集成的损失。</strong> 三种拟合的截距相差约 0.00013，但各点共享模型成员，观测区间外的偏差可能更大。</p>
-</blockquote></div></details><span id="p2biii" class="cs-anchor"></span>
+</blockquote><span id="p2biii" class="cs-anchor"></span>
 <h3 id="p2biii-dropout-和集成能叠加吗"><strong>P2b.iii</strong> dropout 和集成能叠加吗</h3>
 <blockquote class="cs-question"><p><strong>Description</strong>　另训足五个 5% dropout 成员，与课程五个无 dropout 成员采用相同集成方式。两条曲线的下降幅度怎样变化？集成后再加 dropout 是否仍有收益？</p>
-</blockquote><details class="cs-reveal"><summary>查看解答</summary><div class="cs-evidence"><p>课程没有提供带 dropout 的预测。初扫和加入 2.5% 候选后都选中 5%，因此直接复用前面的 42、43，再训练 44、45、46 三个成员，按相同方法平均概率。这样只需增加三次训练，就能考察从 K=1 到 5 的全部组合。若只比较一组恰好表现好的成员，很容易高估集成的作用。</p>
+</blockquote><p>课程没有提供带 dropout 的预测。初扫和加入 2.5% 候选后都选中 5%，因此直接复用前面的 42、43，再训练 44、45、46 三个成员，按相同方法平均概率。这样只需增加三次训练，就能考察从 K=1 到 5 的全部组合。若只比较一组恰好表现好的成员，很容易高估集成的作用。</p>
 <p>图 5 和上表给出两组逐 K 的结果。5% dropout 的拟合为 <span class="math"><span class="katex-source" data-katex-tex="1.25272+0.00691K^{-1.018}" data-katex-display="false"><math aria-label="1.25272+0.00691K^{-1.018}" xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>1.25272</mn><mo>&#x0002B;</mo><mn>0.00691</mn><msup><mi>K</mi><mrow><mo>&#x02212;</mo><mn>1.018</mn></mrow></msup></mrow></math></span></span>。从单模型到五模型再降 0.00557，配对区间为 [−0.00599, −0.00520]。两种办法可能减少了部分相同的预测误差，现有曲线无法证明机制相同。<a href="#bootstrap">配对复算</a></p>
 <blockquote class="cs-answer"><p><strong>Answer</strong>　<strong>两者能叠加，但五模型集成后的额外收益很小。</strong> dropout 的降幅从 K=1 的 0.00230 缩至 K=5 的 0.00019，后者的区间跨零。课程成员的数据顺序未知，区间只反映验证样本变化。</p>
-</blockquote></div></details><h2 id="p3-优化">P3 优化</h2>
+</blockquote><h2 id="p3-优化">P3 优化</h2>
 <span id="p3" class="cs-anchor"></span>
 <p>除了显式的正则化，更新参数的方式也可能影响泛化。Keskar 等人（2017）曾将大批量训练中的尖锐极小值与较差的泛化联系起来。Jiang 等人（2020）随后在更广的模型和超参数范围内检验了多种泛化指标。这里沿用<a href="https://deep-learning-alchemy.github.io/assets/assignments/a6_generalization.pdf#page=6" rel="noreferrer">原题第 6 页</a>的思路，先看学习率怎样改变训练轨迹，再用同一探针检验一个可被数据推翻的猜想：小批量或 SAM 得到的参数若对扰动更不敏感，验证损失也应更低。</p>
 <span id="p3a" class="cs-anchor"></span>
 <h3 id="p3a-训练时间改变时哪种调度占优"><strong>P3a</strong> 训练时间改变时，哪种调度占优</h3>
 <blockquote class="cs-question"><p><strong>Description</strong>　复用课程中 16 至 256 轮的训练历史。预热后保持恒定 LR 与线性降至零相比，验证曲线在哪里反转？调度与尖锐度能否解释这种变化？</p>
 </blockquote><h4 id="1短训练和长训练分别适合哪种调度">（1）短训练和长训练分别适合哪种调度？</h4>
-<details class="cs-reveal"><summary>查看实测与解答 · 1 张图、1 张表</summary><div class="cs-evidence"><p>在训练早期和结束前，学习率调度的作用可能不同。我们保留相同的预热方式，一组随后保持恒定，另一组线性降至零。直接使用课程两种调度、五个训练时长的全部历史，不追加新调度。原题允许这组比较只看一个种子，因此两种口径共用下列十条轨迹。</p>
+<p>在训练早期和结束前，学习率调度的作用可能不同。我们保留相同的预热方式，一组随后保持恒定，另一组线性降至零。直接使用课程两种调度、五个训练时长的全部历史，不追加新调度。原题允许这组比较只看一个种子，因此两种口径共用下列十条轨迹。</p>
 <figure class="wk-thumb" id="fig-doc-6-cs-6"><div class="figure-media"><div class="figure-trigger" role="img" aria-label="不同时间预算下的验证轨迹及末次损失"><img src="../images/A6/md_figures/p3-schedule.png" width="2041" height="608" loading="lazy" decoding="async" alt="不同时间预算下的验证轨迹及末次损失"></div><button type="button" class="figure-zoom" aria-label="放大：不同时间预算下的验证轨迹及末次损失" title="放大图形">↗</button></div><figcaption>不同时间预算下的验证轨迹及末次损失</figcaption></figure><p>图 6　课程 d8、3 万条样本。前两图展示 32 和 128 轮的验证记录，右图比较五种时长的末次验证。各图纵轴范围不同。</p>
 <div class="table-wrap"><div class="table-scroll" role="region" aria-label="数据表格"><table class="md-table">
 <thead>
@@ -2150,14 +2137,14 @@ body[data-wiki=article] .blog-next a.site-next:only-child {text-align:end}
 </table></div></div>
 <p>32 轮时恒定配方早期领先，线性配方在末段反超。128 轮时，线性配方到末段才迅速下降，仍落后 0.00537。</p>
 <blockquote class="cs-answer"><p><strong>Answer</strong>　<strong>在课程给出的配方中，16、32 轮时线性较低，64 轮起恒定较低。</strong> 32 轮时线性领先约 0.00153，128 轮时排序已反转。原题允许这一题只看一个种子。</p>
-</blockquote></div></details><h4 id="2这种反转能由尖锐度解释吗">（2）这种反转能由尖锐度解释吗？</h4>
-<details class="cs-reveal"><summary>查看解答</summary><div class="cs-evidence"><p>表中恒定 LR 约 0.000333，线性峰值在前两档约为 0.00141、0.00352，后三档均为 0.01。持续更新可能让参数离开狭窄低谷，衰减则便于末段精调。</p>
+</blockquote><h4 id="2这种反转能由尖锐度解释吗">（2）这种反转能由尖锐度解释吗？</h4>
+<p>表中恒定 LR 约 0.000333，线性峰值在前两档约为 0.00141、0.00352，后三档均为 0.01。持续更新可能让参数离开狭窄低谷，衰减则便于末段精调。</p>
 <blockquote class="cs-answer"><p><strong>Answer</strong>　<strong>调度与尖锐度之间的解释还只是猜想。</strong> 十条历史缺少逐轮尖锐度测量，峰值 LR 也不同。下一节改用同一探针直接比较末态。</p>
-</blockquote></div></details><span id="p3b" class="cs-anchor"></span>
+</blockquote><span id="p3b" class="cs-anchor"></span>
 <h3 id="p3b-小批量的优势来自哪里"><strong>P3b</strong> 小批量的优势来自哪里</h3>
 <blockquote class="cs-question"><p><strong>Description</strong>　固定 d8、3 万条样本、32 轮，把全局批量从 16 增至 4,096。按课程同时缩放 LR 和 WD 时哪档最好？固定两者后排序是否变化，方向尖锐度能否预测泛化？</p>
 </blockquote><h4 id="1联合缩放时最小批量会稳定领先吗">（1）联合缩放时，最小批量会稳定领先吗？</h4>
-<details class="cs-reveal"><summary>查看实测与解答 · 1 张图、1 张表</summary><div class="cs-evidence"><p>从这里开始固定 32 轮。小批量的梯度噪声较大，直觉上可能让模型离开狭窄的低谷。课程给出了五档全局批量 B，必要时用多个微批完成一次更新。从 B64 出发，LR 和 WD 各乘以 <span class="math"><span class="katex-source" data-katex-tex="\sqrt{B/64}" data-katex-display="false"><math aria-label="\sqrt{B/64}" xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msqrt><mrow><mi>B</mi><mo>&#x0002F;</mo><mn>64</mn></mrow></msqrt></mrow></math></span></span>。例如 B16 时变为 0.0015 和 1.6。这样同时改变了三个量，因此预先另设八次训练，在其余四档、两个种子上都固定 LR 0.003、WD 3.2，B64 直接复用。</p>
+<p>从这里开始固定 32 轮。小批量的梯度噪声较大，直觉上可能让模型离开狭窄的低谷。课程给出了五档全局批量 B，必要时用多个微批完成一次更新。从 B64 出发，LR 和 WD 各乘以 <span class="math"><span class="katex-source" data-katex-tex="\sqrt{B/64}" data-katex-display="false"><math aria-label="\sqrt{B/64}" xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msqrt><mrow><mi>B</mi><mo>&#x0002F;</mo><mn>64</mn></mrow></msqrt></mrow></math></span></span>。例如 B16 时变为 0.0015 和 1.6。这样同时改变了三个量，因此预先另设八次训练，在其余四档、两个种子上都固定 LR 0.003、WD 3.2，B64 直接复用。</p>
 <figure class="wk-thumb" id="fig-doc-7-cs-7"><div class="figure-media"><div class="figure-trigger" role="img" aria-label="批量与损失、方向尖锐度的关系"><img src="../images/A6/md_figures/p3-batch.png" width="2226" height="617" loading="lazy" decoding="async" alt="批量与损失、方向尖锐度的关系"></div><button type="button" class="figure-zoom" aria-label="放大：批量与损失、方向尖锐度的关系" title="放大图形">↗</button></div><figcaption>批量与损失、方向尖锐度的关系</figcaption></figure><p>图 7　左图比较 32 轮后的验证损失，联合缩放用课程检查点复测，固定配方用本次训练，B64 共享基线。中图对相同的前 4 条训练样本沿单位梯度正负方向扰动 0.05，取两侧较大的损失增量。右图比较联合缩放下四个种子的 NLL 差值，负数表示 B16 更低，种子 42 取课程记录。</p>
 <div class="table-wrap"><div class="table-scroll" role="region" aria-label="数据表格"><table class="md-table">
 <thead>
@@ -2203,28 +2190,28 @@ body[data-wiki=article] .blog-next a.site-next:only-child {text-align:end}
 </table></div></div>
 <p>B16 减 B64 的差值在种子 42–45 上依次为 −0.00033、+0.00034、+0.00068、−0.00106。只看最初 42、43 的两组结果，B16 减 B64 的均值约为 +0.000007。再给两个批量各补 44、45，均值换了符号，仍远小于各次波动。若只有四次额外训练，围绕相邻的前两名做两组配对复测，比继续往更大批量扩展更能检验排序。课程批量记录缺少数据顺序种子，因此不能确认所有配方间训练顺序完全一致。</p>
 <blockquote class="cs-answer"><p><strong>Answer</strong>　<strong>课程种子 42 下 B16 最低，但四个种子中两档各胜两次。</strong> B16 的平均优势只有 0.00009，远小于各次差异，不能断言小批量稳定领先。</p>
-</blockquote></div></details><h4 id="2固定-lr-与-wd批量排序会改变吗">（2）固定 LR 与 WD，批量排序会改变吗？</h4>
-<details class="cs-reveal"><summary>查看解答</summary><div class="cs-evidence"><p>图 7 左侧，固定配方的 B16 在两次训练中得到 1.27467 和 1.27431，均高于 B64 的 1.26271 和 1.26038。B16 每轮更新更多，保持 LR 和 WD 不变时累计衰减也会更强。</p>
+</blockquote><h4 id="2固定-lr-与-wd批量排序会改变吗">（2）固定 LR 与 WD，批量排序会改变吗？</h4>
+<p>图 7 左侧，固定配方的 B16 在两次训练中得到 1.27467 和 1.27431，均高于 B64 的 1.26271 和 1.26038。B16 每轮更新更多，保持 LR 和 WD 不变时累计衰减也会更强。</p>
 <blockquote class="cs-answer"><p><strong>Answer</strong>　<strong>固定配方下，两个种子均以 B64 最低。</strong> B16 分别高出约 0.01195、0.01393。这组对照固定了峰值 LR 和 WD，更新次数仍随批量改变。</p>
-</blockquote></div></details><h4 id="3方向尖锐度更低的模型是否一定更好">（3）方向尖锐度更低的模型是否一定更好？</h4>
-<details class="cs-reveal"><summary>查看解答</summary><div class="cs-evidence"><p>图 7 中，固定配方下 B1024 的尖锐度只有 0.0381 / 0.0409，低于 B64 的 0.0996 / 0.0918，验证损失却达到 1.26987 / 1.27220。</p>
+</blockquote><h4 id="3方向尖锐度更低的模型是否一定更好">（3）方向尖锐度更低的模型是否一定更好？</h4>
+<p>图 7 中，固定配方下 B1024 的尖锐度只有 0.0381 / 0.0409，低于 B64 的 0.0996 / 0.0918，验证损失却达到 1.26987 / 1.27220。</p>
 <blockquote class="cs-answer"><p><strong>Answer</strong>　<strong>方向尖锐度更低并不保证 NLL 更低。</strong> B1024 的损失在两个种子上都更高。探针只沿一个方向测量，不能当作所有扰动中的最大损失增量。</p>
-</blockquote></div></details><span id="p3c" class="cs-anchor"></span>
+</blockquote><span id="p3c" class="cs-anchor"></span>
 <h3 id="p3c-主动降低尖锐度能否改善泛化"><strong>P3c</strong> 主动降低尖锐度，能否改善泛化</h3>
 <blockquote class="cs-question"><p><strong>Description</strong>　用 d8 训练 32 轮，先固定 SAM 训练半径调 LR，再改变训练半径。统一在半径 0.05 测量尖锐度，SAM 与 AdamW 谁的验证损失更低，计算代价相差多少？</p>
 </blockquote><h4 id="1固定训练半径-005只调-lr-有用吗">（1）固定训练半径 0.05，只调 LR 有用吗？</h4>
-<details class="cs-reveal"><summary>查看实测与解答 · 1 张图</summary><div class="cs-evidence"><p>批量和调度只能间接影响尖锐度。SAM 则先沿增损方向把权重移动一个小半径，再用扰动位置的梯度更新原权重。它直接要求模型在邻近位置也有较低损失。训练半径可以调，测量时必须使用同一半径，才知道模型本身是否对扰动更稳定。</p>
+<p>批量和调度只能间接影响尖锐度。SAM 则先沿增损方向把权重移动一个小半径，再用扰动位置的梯度更新原权重。它直接要求模型在邻近位置也有较低损失。训练半径可以调，测量时必须使用同一半径，才知道模型本身是否对扰动更稳定。</p>
 <figure class="wk-thumb" id="fig-doc-8-cs-8"><div class="figure-media"><div class="figure-trigger" role="img" aria-label="SAM 训练半径对验证损失和尖锐度的影响"><img src="../images/A6/md_figures/p3-sam.png" width="1949" height="645" loading="lazy" decoding="async" alt="SAM 训练半径对验证损失和尖锐度的影响"></div><button type="button" class="figure-zoom" aria-label="放大：SAM 训练半径对验证损失和尖锐度的影响" title="放大图形">↗</button></div><figcaption>SAM 训练半径对验证损失和尖锐度的影响</figcaption></figure><p>图 8　d8、32 轮、LR 0.003。种子 42 扫五档 SAM 训练半径，种子 43 复测 0.0125 和 0.05。水平线为同色种子的 AdamW 基线。右图始终使用 0.05 的测量半径。</p>
 <p>LR 0.001、0.003、0.01 分别得到 1.26852、1.26337、1.28623。入选 LR 0.003 后，方向尖锐度降至 0.0184 / 0.0175。由于每步要多做一遍前向与反向，训练计算量约从 229 增至 458 PFLOP。</p>
 <blockquote class="cs-answer"><p><strong>Answer</strong>　<strong>默认半径下，AdamW 的损失更低。</strong> SAM 在两个种子上分别高 0.00065、0.00340，尖锐度上的改善没有转化成验证收益。</p>
-</blockquote></div></details><h4 id="2把半径也调小优势能否复现">（2）把半径也调小，优势能否复现？</h4>
-<details class="cs-reveal"><summary>查看解答</summary><div class="cs-evidence"><p>半径 0.0125 时，两个种子的损失为 1.26137、1.26095。种子 42 继续减至 0.00625 时回升到 1.26256。若将半径从 0.0125 增至 0.1，尖锐度从 0.0292 降至 0.0134，损失却升到 1.26781。</p>
+</blockquote><h4 id="2把半径也调小优势能否复现">（2）把半径也调小，优势能否复现？</h4>
+<p>半径 0.0125 时，两个种子的损失为 1.26137、1.26095。种子 42 继续减至 0.00625 时回升到 1.26256。若将半径从 0.0125 增至 0.1，尖锐度从 0.0292 降至 0.0134，损失却升到 1.26781。</p>
 <p>调半径使种子 42 的入选 NLL 比只调 LR 降低 0.00200。初扫盲点是固定了半径，全量仍只在 LR 0.003 上扫半径。若把三次探索优先用于检验 SAM 机制，可以固定基线 LR，比较三个相隔两倍的半径，再用第二种子确认，代价是不能同步辨别 LR 的影响。</p>
 <blockquote class="cs-answer"><p><strong>Answer</strong>　<strong>半径 0.0125 在种子 42 上胜出，换到 43 后优势消失。</strong> 与 AdamW 相比，种子 42 低 0.00134，种子 43 高 0.00057。全量仍未联合遍历 LR 和训练半径。</p>
-</blockquote></div></details><span id="p3d" class="cs-anchor"></span>
+</blockquote><span id="p3d" class="cs-anchor"></span>
 <h3 id="p3d-换成带动量的-sgd-会怎样"><strong>P3d</strong> 换成带动量的 SGD 会怎样</h3>
 <blockquote class="cs-question"><p><strong>Description</strong>　把 AdamW 换成动量 0.9 的 SGD，保留 32 轮和解耦 WD 3.2。独立选 LR 并复测后，能否用同样多的数据获得更低 NLL？</p>
-</blockquote><details class="cs-reveal"><summary>查看实测与解答 · 1 张表</summary><div class="cs-evidence"><p>如果两次前向和反向传播换不来稳定收益，更简单的优化器会怎样？保留 32 轮和解耦衰减，改用动量 0.9 的 SGD，先按计划试 LR 0.01、0.03、0.1，再向下补一档。</p>
+</blockquote><p>如果两次前向和反向传播换不来稳定收益，更简单的优化器会怎样？保留 32 轮和解耦衰减，改用动量 0.9 的 SGD，先按计划试 LR 0.01、0.03、0.1，再向下补一档。</p>
 <div class="table-wrap"><div class="table-scroll" role="region" aria-label="数据表格"><table class="md-table">
 <thead>
 <tr>
@@ -2248,7 +2235,7 @@ body[data-wiki=article] .blog-next a.site-next:only-child {text-align:end}
 </table></div></div>
 <p>补到 0.005 后比 0.01 高 0.00049，两轮搜索都选 0.01。SGD 没有 AdamW 的逐坐标自适应缩放，沿用同一 WD 也未必合适。若仍限三次，可先试两个 LR，再把第三次放在较优 LR 下改变 WD。这个改法尚未实测。<a href="#sources">优化明细</a></p>
 <blockquote class="cs-answer"><p><strong>Answer</strong>　<strong>没有观察到 SGD 的数据效率优势。</strong> 两个种子分别比 AdamW 高 0.07735、0.08026。这里只搜索了 LR，不能排除其他动量与 WD 组合。</p>
-</blockquote></div></details><h2 id="p4-迁移">P4 迁移</h2>
+</blockquote><h2 id="p4-迁移">P4 迁移</h2>
 <span id="p4" class="cs-anchor"></span>
 <p>前三题都在同一批样本上改变训练方法。若允许先在其他数据上学习，已有知识相当于多少目标样本？Hernandez、Kaplan 等人（2021）在《Scaling Laws for Transfer》中用等效数据量描述迁移收益。<a href="https://deep-learning-alchemy.github.io/assets/assignments/a6_generalization.pdf#page=7" rel="noreferrer">原题第 7 页</a>安排了四种起点，以区分领域知识、其他序列上学到的能力，以及单纯经历过训练的影响。</p>
 <div class="table-wrap"><div class="table-scroll" role="region" aria-label="数据表格"><table class="md-table">
@@ -2287,12 +2274,12 @@ body[data-wiki=article] .blog-next a.site-next:only-child {text-align:end}
 <h3 id="p4a-多训练几轮能追上相关预训练吗"><strong>P4a</strong> 多训练几轮能追上相关预训练吗</h3>
 <blockquote class="cs-question"><p><strong>Description</strong>　在 3 万条样本上全量微调 1、4、16 轮。对四种起点、每档轮数分别选 LR，哪种起点最好？扩大搜索后，多训练几轮能否缩小从头训练的差距？</p>
 </blockquote><h4 id="1初扫会不会把学习率选错看成过拟合">（1）初扫会不会把学习率选错看成过拟合？</h4>
-<details class="cs-reveal"><summary>查看实测与解答 · 1 张图</summary><div class="cs-evidence"><p>先看同样多的数据读几遍才能发挥预训练的优势。固定 3 万条样本，四种起点都更新全部参数，WD 设为零。随机起点初扫 LR 0.0003、0.001、0.003，三种预训练起点初扫 0.00001、0.0001、0.001。每个训练时长单独选 LR，避免把短训练的最优值原样套到长训练上。</p>
+<p>先看同样多的数据读几遍才能发挥预训练的优势。固定 3 万条样本，四种起点都更新全部参数，WD 设为零。随机起点初扫 LR 0.0003、0.001、0.003，三种预训练起点初扫 0.00001、0.0001、0.001。每个训练时长单独选 LR，避免把短训练的最优值原样套到长训练上。</p>
 <figure class="wk-thumb" id="fig-doc-9-cs-9"><div class="figure-media"><div class="figure-trigger" role="img" aria-label="初扫扩大到全部候选后，各起点的验证损失变化"><img src="../images/A6/md_figures/p4-budget.png" width="1949" height="635" loading="lazy" decoding="async" alt="初扫扩大到全部候选后，各起点的验证损失变化"></div><button type="button" class="figure-zoom" aria-label="放大：初扫扩大到全部候选后，各起点的验证损失变化" title="放大图形">↗</button></div><figcaption>初扫扩大到全部候选后，各起点的验证损失变化</figcaption></figure><p>图 9a　固定种子 42，用初扫最低 NLL 减去扩展后的最低 NLL，纵轴一格数值 1 代表下降 0.001。左图改变轮数，右图改变独立样本数。3 万条、16 轮的端点在两图共享，相关 DNA 的所有降幅均为零。</p>
 <p>种子 42 下，随机起点从 4 轮的 1.27983 升到 16 轮的 1.29352。当时 16 轮最低点仍在最高 LR 0.003。把上界逐次加倍至 0.048，最终选到 0.024，NLL 降至 1.27192，比初扫低 0.02160，也低于 4 轮。相关 DNA 的入选值没有改变。因此同一种子下，16 轮的迁移优势从 0.06359 收窄至 0.04199。</p>
 <blockquote class="cs-answer"><p><strong>Answer</strong>　<strong>随机起点在 16 轮时的回退可以通过调 LR 消除。</strong> 种子 43 也从 1.29666 降到 1.27386。双种子均值从 1.29509 降到 1.27289，低于 4 轮的 1.28002。两个种子共用同一验证集。</p>
-</blockquote></div></details><h4 id="2四种起点在不同轮数下谁领先">（2）四种起点在不同轮数下谁领先？</h4>
-<details class="cs-reveal"><summary>查看实测与解答 · 1 张图、1 张表</summary><div class="cs-evidence"><figure class="wk-thumb" id="fig-doc-10-cs-10"><div class="figure-media"><div class="figure-trigger" role="img" aria-label="微调轮数和独立样本数对四种初始化的影响"><img src="../images/A6/md_figures/p4-transfer.png" width="1856" height="682" loading="lazy" decoding="async" alt="微调轮数和独立样本数对四种初始化的影响"></div><button type="button" class="figure-zoom" aria-label="放大：微调轮数和独立样本数对四种初始化的影响" title="放大图形">↗</button></div><figcaption>微调轮数和独立样本数对四种初始化的影响</figcaption></figure><p>图 9b　按全量候选选 LR 后，点为种子 42、43 的末次 NLL 均值。左图固定 3 万条样本，右图固定 16 轮，虚线为损失对样本数常用对数的直线拟合。两图共享 3 万条、16 轮的结果。</p>
+</blockquote><h4 id="2四种起点在不同轮数下谁领先">（2）四种起点在不同轮数下谁领先？</h4>
+<figure class="wk-thumb" id="fig-doc-10-cs-10"><div class="figure-media"><div class="figure-trigger" role="img" aria-label="微调轮数和独立样本数对四种初始化的影响"><img src="../images/A6/md_figures/p4-transfer.png" width="1856" height="682" loading="lazy" decoding="async" alt="微调轮数和独立样本数对四种初始化的影响"></div><button type="button" class="figure-zoom" aria-label="放大：微调轮数和独立样本数对四种初始化的影响" title="放大图形">↗</button></div><figcaption>微调轮数和独立样本数对四种初始化的影响</figcaption></figure><p>图 9b　按全量候选选 LR 后，点为种子 42、43 的末次 NLL 均值。左图固定 3 万条样本，右图固定 16 轮，虚线为损失对样本数常用对数的直线拟合。两图共享 3 万条、16 轮的结果。</p>
 <div class="table-wrap"><div class="table-scroll" role="region" aria-label="数据表格"><table class="md-table">
 <thead>
 <tr>
@@ -2336,11 +2323,11 @@ body[data-wiki=article] .blog-next a.site-next:only-child {text-align:end}
 </table></div></div>
 <p>随机模型继续改善，相关模型在 4 轮后回升 0.00113。DCLM 在 4 轮时比随机低 0.00904，16 轮时反高 0.00595。噪声模型 4 轮时两个种子分别为 1.28956、1.33543，差距很大，不能只报较好的那次。</p>
 <blockquote class="cs-answer"><p><strong>Answer</strong>　<strong>相关 DNA 始终最低，4 轮时达到 1.22880。</strong> 相对从头训练的平均优势从 0.06821 缩至 0.05121、0.04296。每档只有两个种子，尤其要留意噪声初始化的波动。</p>
-</blockquote></div></details><h4 id="3短期微调的最佳-lr-可以沿用到更长训练吗">（3）短期微调的最佳 LR 可以沿用到更长训练吗？</h4>
-<details class="cs-reveal"><summary>查看解答</summary><div class="cs-evidence"><p>DCLM 微调 1 轮时，初扫选中 LR 0.001，继续增加到 0.004 后，种子 42 的 NLL 降低 0.001250。种子 43 却从 1.292775 升至 1.292972，排序反转。两个种子的平均损失分别为 1.294543 和 1.294016。4 轮时从 0.001 调至 0.002，两个种子分别降低 0.000590、0.000911。再试 0.004，种子 42 从 1.27192 升至 1.27786，因此保留 0.002。</p>
+</blockquote><h4 id="3短期微调的最佳-lr-可以沿用到更长训练吗">（3）短期微调的最佳 LR 可以沿用到更长训练吗？</h4>
+<p>DCLM 微调 1 轮时，初扫选中 LR 0.001，继续增加到 0.004 后，种子 42 的 NLL 降低 0.001250。种子 43 却从 1.292775 升至 1.292972，排序反转。两个种子的平均损失分别为 1.294543 和 1.294016。4 轮时从 0.001 调至 0.002，两个种子分别降低 0.000590、0.000911。再试 0.004，种子 42 从 1.27192 升至 1.27786，因此保留 0.002。</p>
 <blockquote class="cs-answer"><p><strong>Answer</strong>　<strong>DCLM 在 1、4、16 轮依次选到 0.004、0.002、0.0001。</strong> 1 轮时最大候选 0.004 的优势没有跨种子复现。0.004 仍是种子 42 选出的配方，不根据复测结果重新选参。</p>
-</blockquote></div></details><h4 id="4噪声起点在-4-轮和-16-轮能否复现同样的收益">（4）噪声起点在 4 轮和 16 轮能否复现同样的收益？</h4>
-<details class="cs-reveal"><summary>查看实测与解答 · 1 张表</summary><div class="cs-evidence"><div class="table-wrap"><div class="table-scroll" role="region" aria-label="数据表格"><table class="md-table">
+</blockquote><h4 id="4噪声起点在-4-轮和-16-轮能否复现同样的收益">（4）噪声起点在 4 轮和 16 轮能否复现同样的收益？</h4>
+<div class="table-wrap"><div class="table-scroll" role="region" aria-label="数据表格"><table class="md-table">
 <thead>
 <tr>
 <th>3 万条样本</th>
@@ -2365,15 +2352,15 @@ body[data-wiki=article] .blog-next a.site-next:only-child {text-align:end}
 </tbody>
 </table></div></div>
 <blockquote class="cs-answer"><p><strong>Answer</strong>　<strong>16 轮的改善在两个种子上都出现，4 轮的选择却发生明显反转。</strong> 4 轮在种子 42 上降低 0.00355，换到 43 后升高 0.04475，均值反而升高 0.02060。两个种子不足以确定大幅回退发生的频率。</p>
-</blockquote></div></details><span id="p4b" class="cs-anchor"></span>
+</blockquote><span id="p4b" class="cs-anchor"></span>
 <h3 id="p4b-预训练相当于多少目标样本"><strong>P4b</strong> 预训练相当于多少目标样本</h3>
 <blockquote class="cs-question"><p><strong>Description</strong>　固定 16 轮，改变不同目标样本数，对四种起点分别拟合缩放关系。增加数据和扩展 LR 搜索各会怎样影响结论？预训练收益相当于多少从头训练样本？</p>
 </blockquote><h4 id="1从-3-千条增至-1-万条为什么一度变差">（1）从 3 千条增至 1 万条为什么一度变差？</h4>
-<details class="cs-reveal"><summary>查看解答</summary><div class="cs-evidence"><p>多读几遍只能部分缩小差距。如果换成更多不同的样本，结论是否一样？现在固定 16 轮，分别用 1 千、3 千、1 万、3 万条样本更新全部参数。上一节每种起点的 3 万条、16 轮结果都能直接复用，因此只需再搜索 12 组。</p>
+<p>多读几遍只能部分缩小差距。如果换成更多不同的样本，结论是否一样？现在固定 16 轮，分别用 1 千、3 千、1 万、3 万条样本更新全部参数。上一节每种起点的 3 万条、16 轮结果都能直接复用，因此只需再搜索 12 组。</p>
 <p>图 9a 右侧揭示了一个容易误读的拐点。初扫时，随机模型从 3 千条的 1.30529 增至 1 万条的 1.31288，增加数据反而变差。1 万条补测到 LR 0.012 后降至 1.29192，比初扫低 0.02096。均匀噪声在 3 千、1 万条分别改善 0.00696、0.00804，相关 DNA 四档均未改变。若每组只能试三次，可先用两档相距较大的 LR 探方向，再根据该组结果选第三档，避免给预训练和随机起点强行共用一个上界。</p>
 <blockquote class="cs-answer"><p><strong>Answer</strong>　<strong>初扫没有覆盖随机起点在 1 万条时需要的较大 LR。</strong> 扩大范围后两个种子分别降低 0.02096 和 0.03080，双种子均值从 1.31812 降至 1.29224。相关 DNA 的四个入选点都没有改变。</p>
-</blockquote></div></details><h4 id="2噪声起点在-3-千和-1-万条上的改善都能复现吗">（2）噪声起点在 3 千和 1 万条上的改善都能复现吗？</h4>
-<details class="cs-reveal"><summary>查看实测与解答 · 1 张表</summary><div class="cs-evidence"><div class="table-wrap"><div class="table-scroll" role="region" aria-label="数据表格"><table class="md-table">
+</blockquote><h4 id="2噪声起点在-3-千和-1-万条上的改善都能复现吗">（2）噪声起点在 3 千和 1 万条上的改善都能复现吗？</h4>
+<div class="table-wrap"><div class="table-scroll" role="region" aria-label="数据表格"><table class="md-table">
 <thead>
 <tr>
 <th>16 轮</th>
@@ -2415,8 +2402,8 @@ body[data-wiki=article] .blog-next a.site-next:only-child {text-align:end}
 </tbody>
 </table></div></div>
 <blockquote class="cs-answer"><p><strong>Answer</strong>　<strong>3 千条时两次均改善，1 万条时种子 43 的排序反转。</strong> 前者平均降低 0.007482。后者在种子 42 上降低 0.008036，换到 43 后升高 0.003803，均值仍降低 0.002117。仅看均值会掩盖这次反转。</p>
-</blockquote></div></details><h4 id="3样本量增加十倍哪条曲线下降最快">（3）样本量增加十倍，哪条曲线下降最快？</h4>
-<details class="cs-reveal"><summary>查看实测与解答 · 1 张表</summary><div class="cs-evidence"><div class="table-wrap"><div class="table-scroll" role="region" aria-label="数据表格"><table class="md-table">
+</blockquote><h4 id="3样本量增加十倍哪条曲线下降最快">（3）样本量增加十倍，哪条曲线下降最快？</h4>
+<div class="table-wrap"><div class="table-scroll" role="region" aria-label="数据表格"><table class="md-table">
 <thead>
 <tr>
 <th>初始化</th>
@@ -2464,14 +2451,14 @@ body[data-wiki=article] .blog-next a.site-next:only-child {text-align:end}
 </table></div></div>
 <p>按图 9b，在观测范围内用 <span class="math"><span class="katex-source" data-katex-tex="L(n)=a-b\log_{10}(n/1000)" data-katex-display="false"><math aria-label="L(n)=a-b\log_{10}(n/1000)" xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>L</mi><mo stretchy="false">&#x00028;</mo><mi>n</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mi>a</mi><mo>&#x02212;</mo><mi>b</mi><msub><mi>log</mi><mrow><mn>10</mn></mrow></msub><mo stretchy="false">&#x00028;</mo><mi>n</mi><mo>&#x0002F;</mo><mn>1000</mn><mo stretchy="false">&#x00029;</mo></mrow></math></span></span> 描述。按表中顺序，截距为 1.31597、1.24845、1.30987、1.36256。</p>
 <blockquote class="cs-answer"><p><strong>Answer</strong>　<strong>噪声起点的拟合降幅最大，但主要因为小数据时表现差。</strong> 每十倍样本约降 0.06701，拟合误差为 0.01350，远高于其余三组的 0.00090–0.00267。相关 DNA 虽然斜率较小，四档绝对损失都最低。</p>
-</blockquote></div></details><h4 id="4怎样把迁移收益换算为等效样本数">（4）怎样把迁移收益换算为等效样本数？</h4>
-<details class="cs-reveal"><summary>查看解答</summary><div class="cs-evidence"><p>若从头训练的损失继续单调下降，要追平它需超过 3 万条，即样本倍率超过 30。将 1.24757 代入随机拟合反解得到约 32.4 万条，超过实测上界十倍，不能当成可靠估计。作为区间内的例子，DCLM 用 1 千条得到 1.30693，在随机曲线的 1 千与 3 千两点之间做对数插值，约等效 2,230 条。这个换算只计目标样本，不抵扣预训练成本。</p>
+</blockquote><h4 id="4怎样把迁移收益换算为等效样本数">（4）怎样把迁移收益换算为等效样本数？</h4>
+<p>若从头训练的损失继续单调下降，要追平它需超过 3 万条，即样本倍率超过 30。将 1.24757 代入随机拟合反解得到约 32.4 万条，超过实测上界十倍，不能当成可靠估计。作为区间内的例子，DCLM 用 1 千条得到 1.30693，在随机曲线的 1 千与 3 千两点之间做对数插值，约等效 2,230 条。这个换算只计目标样本，不抵扣预训练成本。</p>
 <blockquote class="cs-answer"><p><strong>Answer</strong>　<strong>相关 DNA 微调 1 千条已超过从头训练 3 万条的结果。</strong> 两者相差 0.02532。若从头训练的损失继续单调下降，等效样本倍率超过 30。具体数值需要更多大样本实测。</p>
-</blockquote></div></details><span id="p4c" class="cs-anchor"></span>
+</blockquote><span id="p4c" class="cs-anchor"></span>
 <h3 id="p4c-应保留哪些预训练权重"><strong>P4c</strong> 应保留哪些预训练权重</h3>
 <blockquote class="cs-question"><p><strong>Description</strong>　相关 DNA 在 3 万条、16 轮下，分别向零或向预训练初值衰减，再尝试只冻结输出头或冻结主体。与无衰减全量微调相比，哪种适配能降低 NLL？</p>
 </blockquote><h4 id="1向零还是向预训练初值衰减">（1）向零还是向预训练初值衰减？</h4>
-<details class="cs-reveal"><summary>查看实测与解答 · 1 张图、1 张表</summary><div class="cs-evidence"><p>既然相关 DNA 的优势最大，下一步是弄清微调时该允许哪些权重改变。标准衰减把权重拉向零，改成拉向预训练初值，就会惩罚偏离已有解的变化。还可以直接冻结输出头，或冻结整个主体、只训练输入嵌入和输出头。统一使用 3 万条、16 轮，与同一初始化的全量微调比较。</p>
+<p>既然相关 DNA 的优势最大，下一步是弄清微调时该允许哪些权重改变。标准衰减把权重拉向零，改成拉向预训练初值，就会惩罚偏离已有解的变化。还可以直接冻结输出头，或冻结整个主体、只训练输入嵌入和输出头。统一使用 3 万条、16 轮，与同一初始化的全量微调比较。</p>
 <figure class="wk-thumb" id="fig-doc-11-cs-11"><div class="figure-media"><div class="figure-trigger" role="img" aria-label="微调中的权重衰减、冻结和 dropout 对比"><img src="../images/A6/md_figures/p4-adapt.png" width="1597" height="728" loading="lazy" decoding="async" alt="微调中的权重衰减、冻结和 dropout 对比"></div><button type="button" class="figure-zoom" aria-label="放大：微调中的权重衰减、冻结和 dropout 对比" title="放大图形">↗</button></div><figcaption>微调中的权重衰减、冻结和 dropout 对比</figcaption></figure><p>图 10　每个点对应一个种子。虚线是种子 42 的无衰减全量微调。两种衰减沿用基线 LR，冻结和 dropout 另选 LR。</p>
 <div class="table-wrap"><div class="table-scroll" role="region" aria-label="数据表格"><table class="md-table">
 <thead>
@@ -2529,14 +2516,14 @@ body[data-wiki=article] .blog-next a.site-next:only-child {text-align:end}
 </table></div></div>
 <p>种子 42 依次用 WD 0.1、1、3.2、6.4，向零衰减得到 1.229881、1.229658、1.229354、1.229979，超过 3.2 后收益消失。向初值衰减依次得到 1.229921、1.229930、1.229914、1.229907，最佳 WD 仍在上边界。两个种子的平均改善约 0.00004，远小于向零衰减。初扫与全量都选中向零衰减 WD 3.2。向初值衰减把 WD 从 3.2 扩到 6.4，种子 42 只改善 0.000007。</p>
 <blockquote class="cs-answer"><p><strong>Answer</strong>　<strong>向零衰减 WD 3.2 的改善最大。</strong> 相比不衰减，平均降低约 0.00063。将 WD 加倍后回退，向初值衰减的最优点则仍在上边界。</p>
-</blockquote></div></details><h4 id="2冻结输出头或主体能否保护已有知识">（2）冻结输出头或主体能否保护已有知识？</h4>
-<details class="cs-reveal"><summary>查看解答</summary><div class="cs-evidence"><p>冻结输出头的 NLL 为 1.230061 / 1.230103，略高于全量微调。冻结主体只更新 19,456 个嵌入与输出参数，初扫 LR 0.001 得 1.238734 / 1.238722，扩至 0.004 后两个种子分别改善 0.000619、0.000622。若只够三次探索，冻结主体时更值得给较大 LR 留一档。</p>
+</blockquote><h4 id="2冻结输出头或主体能否保护已有知识">（2）冻结输出头或主体能否保护已有知识？</h4>
+<p>冻结输出头的 NLL 为 1.230061 / 1.230103，略高于全量微调。冻结主体只更新 19,456 个嵌入与输出参数，初扫 LR 0.001 得 1.238734 / 1.238722，扩至 0.004 后两个种子分别改善 0.000619、0.000622。若只够三次探索，冻结主体时更值得给较大 LR 留一档。</p>
 <blockquote class="cs-answer"><p><strong>Answer</strong>　<strong>两种冻结都没有超过全量微调。</strong> 冻结主体的双种子均值高出 0.00818。即便用最好的向零衰减，16 轮均值 1.22930 仍略高于 <a href="#p4a">4 轮全量微调</a> 的 1.22880。</p>
-</blockquote></div></details><span id="p4d" class="cs-anchor"></span>
+</blockquote><span id="p4d" class="cs-anchor"></span>
 <h3 id="p4d-从头训练有效的-dropout-能迁移吗"><strong>P4d</strong> 从头训练有效的 dropout 能迁移吗</h3>
 <blockquote class="cs-question"><p><strong>Description</strong>　将 P2 的注意力 dropout 迁移到相关 DNA 微调。固定 3 万条、16 轮、WD 0，分别为 15% 与 5% 调 LR。哪种比例能稳定超过无 dropout 对照？</p>
 </blockquote><h4 id="1最初选用的-15-能否改善全量微调">（1）最初选用的 15% 能否改善全量微调？</h4>
-<details class="cs-reveal"><summary>查看实测与解答 · 1 张表</summary><div class="cs-evidence"><p>最后把 P2 中有效的随机正则化带回微调。原计划只用 15% 注意力 dropout，在三档 LR 中选优，两个种子都输给了不加 dropout 的基线。这个设计能检验 15%，却无法判断较弱的扰动能否保留更多预训练知识。于是再用完全相同的三档 LR 测试 5%，并为入选点补做第二个种子。</p>
+<p>最后把 P2 中有效的随机正则化带回微调。原计划只用 15% 注意力 dropout，在三档 LR 中选优，两个种子都输给了不加 dropout 的基线。这个设计能检验 15%，却无法判断较弱的扰动能否保留更多预训练知识。于是再用完全相同的三档 LR 测试 5%，并为入选点补做第二个种子。</p>
 <p>先用种子 42 为每个比例单独选 LR，再用种子 43 复测。下表前三列为种子 42 的验证 NLL，最后一列以同种子的无 dropout 全量微调为基线。</p>
 <div class="table-wrap"><div class="table-scroll" role="region" aria-label="数据表格"><table class="md-table">
 <thead>
@@ -2566,10 +2553,10 @@ body[data-wiki=article] .blog-next a.site-next:only-child {text-align:end}
 </tbody>
 </table></div></div>
 <blockquote class="cs-answer"><p><strong>Answer</strong>　<strong>15% dropout 在两次训练中都让损失升高。</strong> 即使选中 LR 0.0001，仍分别高出 0.001404、0.001275。这只能说明该比例在给定网格中的表现。</p>
-</blockquote></div></details><h4 id="2换成从头训练时最好的-5-呢">（2）换成从头训练时最好的 5% 呢？</h4>
-<details class="cs-reveal"><summary>查看解答</summary><div class="cs-evidence"><p>与初扫的 15% 入选点相比，加入 5% 后，两个种子分别降低 0.00162、0.00146。图 10 中，5% dropout 与基线使用相同的 LR 0.00001，平均降低 0.00020，约为向零衰减收益的三分之一。这个 LR 位于最低档，不能确定继续减小是否更好。若只能用三次训练探索，可先固定已选好的全量微调 LR 比较两种比例，再把第三次留给表现较好的比例调整 LR。这样能直接检验比例的影响，却不能保证两个比例都已充分调参。<a href="#sources">微调复算</a></p>
+</blockquote><h4 id="2换成从头训练时最好的-5-呢">（2）换成从头训练时最好的 5% 呢？</h4>
+<p>与初扫的 15% 入选点相比，加入 5% 后，两个种子分别降低 0.00162、0.00146。图 10 中，5% dropout 与基线使用相同的 LR 0.00001，平均降低 0.00020，约为向零衰减收益的三分之一。这个 LR 位于最低档，不能确定继续减小是否更好。若只能用三次训练探索，可先固定已选好的全量微调 LR 比较两种比例，再把第三次留给表现较好的比例调整 LR。这样能直接检验比例的影响，却不能保证两个比例都已充分调参。<a href="#sources">微调复算</a></p>
 <blockquote class="cs-answer"><p><strong>Answer</strong>　<strong>5% dropout 的小幅收益在两个种子上都出现了。</strong> 比不加 dropout 分别低 0.000212、0.000190。最优 LR 仍在下边界，尚未验证更小的取值。</p>
-</blockquote></div></details><h2 id="结论">结论</h2>
+</blockquote><h2 id="结论">结论</h2>
 <p>回到开头的问题，反复读同一批样本时，多读几轮、改变架构、改进正则化各有适用条件。预算有限时，先查最优点是否落在搜索边界，再用不同种子检验小差距。若已有相关预训练权重，优先把训练预算用在早期轮数和微调 LR 上。这里 4 轮全量微调已经超过所有 16 轮适配方案。</p>
 <h2 id="附录-实验明细与复算">附录　实验明细与复算</h2>
 <span id="appendix" class="cs-anchor"></span>
@@ -5154,60 +5141,20 @@ function mountOutline(host, pane, visit) {
 
 </script><script>(() => {
   'use strict';
-  const article = document.querySelector('article[data-cs]');
-  const all = Array.from(article.querySelectorAll('details.cs-reveal'));
-  const button = document.querySelector('[data-cs-toggle]');
-  const update = () => {
-    if (!button) return;
-    const open = all.every(e => e.open);
-    button.setAttribute('aria-pressed', String(open));
-    button.textContent = open ? '收起全部解答' : '展开全部解答';
-  };
-  if (button && all.length) {
-    button.hidden = false;
-    button.addEventListener('click', () => {
-      const open = !all.every(e => e.open);
-      for (const detail of all) detail.open = open;
-      update();
-    });
-    article.addEventListener('toggle', update, true);
-    update();
-  }
-  // Preserve the report's fragment names. Never expand an answer merely by
-  // following a question or a table-of-contents link.
-  function receive(hash) {
-    if (!hash || hash.length < 2) return;
+  // Only the attachment list in the guide is expandable. All report content is plain HTML.
+  function locate(hash) {
+    if (!hash || !hash.startsWith('#materials-')) return;
     let target;
     try { target = document.getElementById(decodeURIComponent(hash.slice(1))); } catch { return; }
-    if (!target) return;
-    const parent = target.closest('details.cs-files,details.cs-reveal');
-    if (parent && !parent.open) parent.open = true;
-    if (target.matches('.cs-anchor')) {
-      while (target.nextElementSibling && target.matches('.cs-anchor')) target = target.nextElementSibling;
-    }
-    const requested = target.matches('[id^="g1-"],[id^="g2-"]');
-    if (requested && target.nextElementSibling?.matches('.cs-reveal')) target.nextElementSibling.open = true;
-    if (parent || requested) {
-      requestAnimationFrame(() => target.scrollIntoView({block:'start', behavior:'instant'}));
-    }
+    if (!target?.matches('details.cs-files')) return;
+    target.open = true;
+    requestAnimationFrame(() => target.scrollIntoView({block:'start',behavior:'instant'}));
   }
-  window.addEventListener('hashchange', () => receive(location.hash));
+  window.addEventListener('hashchange', () => locate(location.hash));
   document.addEventListener('click', e => {
-    const link = e.target.closest('a[href^="#"]');
-    if (!link || e.ctrlKey || e.shiftKey || e.altKey || e.metaKey) return;
-    receive(link.getAttribute('href'));
-  }, true);
-  receive(location.hash);
-  let printState;
-  window.addEventListener('beforeprint', () => {
-    if (printState) return;
-    printState = all.map(e => e.open);
-    for (const e of all) e.open = true;
+    const a = e.target.closest('a[href^="#materials-"]');
+    if (a && !e.metaKey && !e.ctrlKey && !e.altKey && !e.shiftKey) locate(a.hash);
   });
-  window.addEventListener('afterprint', () => {
-    if (!printState) return;
-    all.forEach((e, i) => { e.open = printState[i]; });
-    printState = null;
-  });
+  locate(location.hash);
 })();
 </script></body></html>

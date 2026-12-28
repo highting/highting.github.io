@@ -1617,7 +1617,7 @@ body[data-wiki=article] .reading-page .prose[data-cs] .math:has(>.katex-source) 
 .cs-quick [hidden] {display:none}
 body[data-wiki=article] .cs-quick {margin:14px 0 22px}
 body[data-wiki=article] .reading-page .prose[data-cs] > h2:first-child {margin-top:20px}
-.cs-quick :focus-visible, .cs-assets :focus-visible, .prose .cs-reveal summary:focus-visible {
+.cs-quick :focus-visible, .cs-assets :focus-visible {
   outline:2px solid var(--wk-link);outline-offset:3px
 }
 .cs-anchor {display:block; height:0; margin:0; padding:0; scroll-margin-top:24px}
@@ -1629,54 +1629,41 @@ body[data-wiki=article] .reading-page .cs-assets h2 {font-family:var(--wk-title,
 .cs-assets li {padding:4px 0}
 .cs-files {border:0; border-top:1px solid var(--wk-rule); background:none; padding:0; margin:0}
 .cs-files summary {color:var(--wk-link); padding:10px 0; cursor:pointer; font:550 16px/1.5 var(--wk-sans,sans-serif)}
-.cs-files summary::-webkit-details-marker,.cs-reveal summary::-webkit-details-marker {display:none}
 body[data-wiki=article] .reading-page .prose[data-cs] :is(.cs-question,.cs-answer) {
-  display:flow-root; background:none; border:0; border-left:2px solid var(--wk-rule);
-  border-radius:0; color:inherit; font:inherit; padding:0 0 0 16px; margin:14px 0;
+  display:flow-root; box-sizing:border-box; background:none; border:0;
+  color:inherit; font:inherit; margin:1em auto; padding:0;
   break-inside:avoid; overflow-wrap:anywhere;
 }
-body[data-wiki=article] .reading-page .prose[data-cs] .cs-question {
-  border-color:color-mix(in srgb,var(--wk-link) 53%,var(--wk-paper))
+body[data-wiki=article] .reading-page .prose[data-cs] .cs-answer {
+  clear:both; border:1px solid var(--wk-rule);
+  border-color:color-mix(in srgb,var(--wk-link) 34%,var(--wk-paper));
+  border-radius:8px; padding:.8em 1em; margin:1.2em auto 1.6em;
 }
 body[data-wiki=article] .reading-page .prose[data-cs] :is(.cs-question,.cs-answer) > p {
   margin:0; color:inherit; font:inherit; text-indent:0;
 }
 .cs-question > p > strong:first-child,.cs-answer > p > strong:first-child {
-  color:var(--wk-muted); font:550 .83em/1.5 var(--wk-sans,sans-serif);
+  color:var(--wk-muted); font:550 .86em/1.5 var(--wk-sans,sans-serif);
 }
-body[data-wiki=article] .reading-page .prose[data-cs] details.cs-reveal {
-  margin:8px auto 22px; padding:0; border:0; border-radius:0;
-  background:none; color:var(--wk-ink); overflow:visible; font:inherit;
+.cs-answer > p > strong:first-child {color:var(--wk-link); font-weight:600}
+@media (max-width:560px) {
+  body[data-wiki=article] .reading-page .prose[data-cs] .cs-answer {padding:.72em .78em}
 }
-body[data-wiki=article] .reading-page .prose[data-cs] details.cs-finding {margin:0; font:inherit}
-body[data-wiki=article] .reading-page .prose[data-cs] details.cs-reveal > summary {
-  display:flex; align-items:baseline; gap:9px; width:fit-content; max-width:100%;
-  margin:0; padding:2px 0; background:transparent; border:0; list-style:none; cursor:pointer;
-  color:var(--wk-link); font:450 15px/1.6 var(--wk-sans,sans-serif); text-indent:0;
-}
-body[data-wiki=article] .reading-page .prose[data-cs] details.cs-finding > summary {font-size:14px; white-space:nowrap; padding:0}
-body[data-wiki=article] .reading-page .prose[data-cs] details.cs-reveal > summary::before {
-  content:""; display:block; box-sizing:border-box; width:7px; height:7px; flex:none;
-  border:0; border-top:1.5px solid currentColor; border-right:1.5px solid currentColor;
-  transform:translateY(-2px) rotate(45deg);
-}
-body[data-wiki=article] .reading-page .prose[data-cs] details.cs-reveal[open] > summary::before {transform:translateY(-4px) rotate(135deg)}
-body[data-wiki=article] .reading-page .prose[data-cs] details.cs-reveal > summary:hover {text-decoration:underline; text-underline-offset:4px}
-.cs-evidence {display:flow-root; min-width:0; overflow-wrap:anywhere}
-.cs-finding .cs-evidence {margin-top:6px; text-align:left}
-.cs-evidence > :first-child {margin-top:14px}
-.cs-evidence > p {font:inherit; margin:1em 0}
+@media print { .prose[data-cs] .cs-answer {border:1px solid #8d99a5; padding:10pt} }
 .prose[data-cs] .md-table [align=right] {text-align:right;font-variant-numeric:tabular-nums}
 .prose[data-cs] .md-table [align=center] {text-align:center}
 body[data-wiki=article] .reading-page .prose[data-cs] .cs-roadmap {min-width:0; width:100%}
 .cs-roadmap th,.cs-roadmap td {text-align:left;vertical-align:top; white-space:normal; overflow-wrap:anywhere}
 .cs-roadmap th:first-child {width:26%}
-.cs-roadmap th:nth-child(2) {width:23%; min-width:110px}
-.cs-roadmap:has(.cs-finding[open]) th:nth-child(2) {width:42%}
+.cs-roadmap th:nth-child(2) {width:42%; min-width:110px}
 [data-cs=guide] .cs-roadmap th:first-child {width:7%}
 [data-cs=guide] .cs-roadmap th:nth-child(2) {width:34%}
 [data-cs=guide] .cs-roadmap th:nth-child(3) {min-width:110px}
 .cs-roadmap td a {display:inline-block}
+/* Reserve a proportional image box even before the lazy source is decoded. */
+body[data-wiki=article] .reading-page .prose[data-cs] figure.wk-thumb .figure-trigger > img {
+  width:100%; height:auto; object-fit:contain;
+}
 .cs-strip,.cs-plates {
   display:grid; align-items:start; clear:both; margin:20px 0;
   grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr)); gap:22px;
@@ -1700,7 +1687,7 @@ body[data-wiki=article] .reading-page .prose[data-cs] {container-type:inline-siz
 body[data-wiki=article] .reading-page .prose[data-cs] :is(pre,.equation,.table-scroll) {max-width:100%; overflow:auto}
 body[data-wiki=article] .reading-page .prose[data-cs] pre {white-space:pre; font-size:14px; line-height:1.65}
 @container (min-width:42em) {
-  body[data-wiki=article] .reading-page .prose[data-cs] :is(.cs-evidence,[data-cs]) > figure.wk-thumb:has(+ :is(p,blockquote)) {
+  body[data-wiki=article] .reading-page .prose[data-cs] > figure.wk-thumb:has(+ p:not([class])) {
     float:right; width:min(39%,390px); margin:8px 0 16px 24px;
   }
 }
@@ -1713,12 +1700,12 @@ body[data-wiki=article] .reading-page .prose[data-cs] pre {white-space:pre; font
   .cs-roadmap tbody tr {display:flex; flex-direction:column; gap:4px; border-bottom:1px solid var(--wk-rule); padding:12px 0}
   body[data-wiki=article] .reading-page .prose .cs-roadmap tbody tr > td {padding:0; border:0;background:transparent}
   .cs-roadmap td:first-child {font-weight:650}
-  .cs-roadmap td:has(.cs-finding) {order:3}
+  .cs-roadmap td.cs-result-cell {order:3}
 }
 @media print {
-  .cs-quick, .cs-reveal > summary, .cs-assets {display:none!important}
+  .cs-quick, .cs-assets {display:none!important}
   .cs-strip,.cs-plates {display:block}
-  .cs-plate, .cs-reveal figure {break-inside:avoid}
+  .cs-plate, .prose[data-cs] figure {break-inside:avoid}
 }
 body[data-wiki=article] .reading-page .document .cs-course {
   padding:9px 0; margin:12px 0 8px; border-block:1px solid var(--wk-rule);
@@ -1806,7 +1793,7 @@ body[data-wiki=article] .blog-next a.site-next:only-child {text-align:end}
   setAppearance(prefs);
   setMode(prefs, false);
 })();</script><div class="reader-dock" role="group" aria-label="阅读设置" hidden><div class="reader-menu paper-controls"><button class="reader-menu-toggle paper-toggle" type="button" data-paper-toggle aria-expanded="false" aria-controls="craft-paper-menu">配色</button><div id="craft-paper-menu" class="reader-menu-options" role="group" aria-label="配色" hidden><button type="button" data-paper-option="white" aria-pressed="true"><span class="paper-swatch paper-swatch-white" aria-hidden="true"></span><span>白色</span><span class="reader-selection-mark" aria-hidden="true">✓</span></button><button type="button" data-paper-option="cream" aria-pressed="false"><span class="paper-swatch paper-swatch-cream" aria-hidden="true"></span><span>米色</span><span class="reader-selection-mark" aria-hidden="true">✓</span></button><button type="button" data-paper-option="dark" aria-pressed="false"><span class="paper-swatch paper-swatch-dark" aria-hidden="true"></span><span>深色</span><span class="reader-selection-mark" aria-hidden="true">✓</span></button></div></div></div><div class="reading-page" tabindex="0" role="region" aria-label="文章阅读区"><main class="document"><nav class="blog-navigation" aria-label="站点"><a class="blog-brand" href="../index.html" title="CS312">CS312</a>
-<a href="../index.html#posts"><span aria-hidden="true">← </span>返回目录</a></nav><header class="masthead"><nav class="site-trail" aria-label="当前位置"><a href="../../../../index.html?category=all#posts">研究笔记</a><span class="trail-separator" aria-hidden="true">›</span><a href="../../index.html">CS312 课程学习</a><span class="trail-separator" aria-hidden="true">›</span><a href="../index.html#posts">实验报告</a><span class="trail-separator" aria-hidden="true">›</span><span aria-current="page">A5</span></nav><div class="reading-controls"><p class="eyebrow"><span data-tone="1">模型架构</span></p></div><h1><span class="cs-series">CS312 A5 实验报告<span class="cs-separator">｜</span></span>把模型容量用在哪里</h1></header><nav class="cs-quick cs-course" aria-label="关联课程"><a href="../../lect09/index.html" title="架构 2（表达力）：深度与宽度、低秩瓶颈与复杂性边界">第 09 讲</a><a href="../../a5/index.html">A5 作业与测验</a></nav><nav class="cs-quick" aria-label="本篇资料"><button type="button" hidden data-cs-toggle aria-pressed="false">展开全部解答</button><a href="../guide/index.html#materials-a5">实验数据</a></nav><p class="cs-note">公开版附实测数据表，复算命令对应本地实验环境。训练脚本和原始日志未随文发布。</p><article class="prose" data-cs="a5"><h2 id="阅读导航">阅读导航</h2>
+<a href="../index.html#posts"><span aria-hidden="true">← </span>返回目录</a></nav><header class="masthead"><nav class="site-trail" aria-label="当前位置"><a href="../../../../index.html?category=all#posts">研究笔记</a><span class="trail-separator" aria-hidden="true">›</span><a href="../../index.html">CS312 课程学习</a><span class="trail-separator" aria-hidden="true">›</span><a href="../index.html#posts">实验报告</a><span class="trail-separator" aria-hidden="true">›</span><span aria-current="page">A5</span></nav><div class="reading-controls"><p class="eyebrow"><span data-tone="1">模型架构</span></p></div><h1><span class="cs-series">CS312 A5 实验报告<span class="cs-separator">｜</span></span>把模型容量用在哪里</h1></header><nav class="cs-quick cs-course" aria-label="关联课程"><a href="../../lect09/index.html" title="架构 2（表达力）：深度与宽度、低秩瓶颈与复杂性边界">第 09 讲</a><a href="../../a5/index.html">A5 作业与测验</a></nav><nav class="cs-quick" aria-label="本篇资料"><a href="../guide/index.html#materials-a5">实验数据</a></nav><p class="cs-note">公开版附实测数据表，复算命令对应本地实验环境。训练脚本和原始日志未随文发布。</p><article class="prose" data-cs="a5"><h2 id="阅读导航">阅读导航</h2>
 <span id="contents" class="cs-anchor"></span>
 <p>同样多的训练数据，应该多加几层、加宽输出、增加专家，还是反复使用已有层？每题先看课程建议的训练次数能回答什么，再用全部实测检查结论。<a href="#budget">实验预算</a> · <a href="#appendix">数据与复算</a></p>
 <div class="table-wrap"><div class="table-scroll" role="region" aria-label="数据表格"><table class="md-table cs-roadmap">
@@ -1820,27 +1807,27 @@ body[data-wiki=article] .blog-next a.site-next:only-child {text-align:end}
 <tbody>
 <tr>
 <td><a href="#p1">P1 深度和宽度</a></td>
-<td><details class="cs-reveal cs-finding"><summary>查看发现</summary><div class="cs-evidence"><div>约 223 PFLOP 时加深低 0.0038，差距小于 d8 的种子极差。</div></div></details></td>
+<td class="cs-result-cell">约 223 PFLOP 时加深低 0.0038，差距小于 d8 的种子极差。</td>
 <td><a href="#p1a">a 预算</a> · <a href="#p1b">b 极端形状</a></td>
 </tr>
 <tr>
 <td><a href="#p2">P2 输出瓶颈</a></td>
-<td><details class="cs-reveal cs-finding"><summary>查看发现</summary><div class="cs-evidence"><div>20 次已找到完整头下最好的复制分支。扩到 60 次只再降 0.0014。</div></div></details></td>
+<td class="cs-result-cell">20 次已找到完整头下最好的复制分支。扩到 60 次只再降 0.0014。</td>
 <td><a href="#p21">梯度</a> · <a href="#spam">复制</a> · <a href="#p22">三种改进</a></td>
 </tr>
 <tr>
 <td><a href="#p3">P3 专家路由</a></td>
-<td><details class="cs-reveal cs-finding"><summary>查看发现</summary><div class="cs-evidence"><div>40 次和 67 次都选分位数均衡。只看辅助损失时，最佳系数从 0.001 改为 0.01。</div></div></details></td>
+<td class="cs-result-cell">40 次和 67 次都选分位数均衡。只看辅助损失时，最佳系数从 0.001 改为 0.01。</td>
 <td><a href="#p3a">a 基线</a> · <a href="#p3b">b 均衡</a> · <a href="#p3c">c 自拟路由</a></td>
 </tr>
 <tr>
 <td><a href="#p4">P4 循环共享</a></td>
-<td><details class="cs-reveal cs-finding"><summary>查看发现</summary><div class="cs-evidence"><div>双干预下，18 轮从落后 6 轮 0.0109 变为领先 0.0028，计算量却是 2.42 倍。</div></div></details></td>
+<td class="cs-result-cell">双干预下，18 轮从落后 6 轮 0.0109 变为领先 0.0028，计算量却是 2.42 倍。</td>
 <td><a href="#p4a">a 容量</a> · <a href="#p4b">b 信号</a> · <a href="#p4c">c 推理</a> · <a href="#p4d">d 深循环</a> · <a href="#p4e">e 切换</a></td>
 </tr>
 <tr>
 <td><a href="#p5">P5 预测题</a></td>
-<td><details class="cs-reveal cs-finding"><summary>查看发现</summary><div class="cs-evidence"><div>只保留最近 128 个词元，哪种路由的预测损失增加得更少？</div></div></details></td>
+<td class="cs-result-cell">只保留最近 128 个词元，哪种路由的预测损失增加得更少？</td>
 <td><a href="#p5a">a 预测</a> · <a href="#p5b">b 揭晓</a> · <a href="#p5repeat">扩样</a></td>
 </tr>
 </tbody>
@@ -1917,17 +1904,17 @@ C_{\rm eq}(L)=C_0\left(\frac{A}{L-L_\infty}\right)^{1/\alpha}." xmlns="http://ww
 <h3 id="p1a-从-d8-出发多出的计算量应该买什么"><strong>P1a</strong> 从 d8 出发，多出的计算量应该买什么？</h3>
 <blockquote class="cs-question"><p><strong>Description</strong>　用公开结果画出每种形状的最低末次损失与训练计算量。先固定宽度或深度比较扩展收益，再讨论走向极端的局限。若宽深比必须固定，各预算下选哪一档？</p>
 </blockquote><h4 id="1只加深或只加宽哪条路更划算">（1）只加深或只加宽，哪条路更划算？</h4>
-<details class="cs-reveal"><summary>查看实测与解答 · 1 张图</summary><div class="cs-evidence"><figure class="wk-thumb" id="fig-doc-2-cs-2"><div class="figure-media"><div class="figure-trigger" role="img" aria-label="76 种形状和 d8 的两条扩展路径"><img src="../images/A5/md_figures/shape.png" width="1961" height="669" loading="lazy" decoding="async" alt="76 种形状和 d8 的两条扩展路径"></div><button type="button" class="figure-zoom" aria-label="放大：76 种形状和 d8 的两条扩展路径" title="放大图形">↗</button></div><figcaption>76 种形状和 d8 的两条扩展路径</figcaption></figure><p><strong>图 1　加深和加宽在 d8 附近很接近。</strong> 左图汇总 370 次训练，彩线连接深度 4–10、宽深比 ρ 固定的 35 种形状，灰点为补充形状。右图放大起点附近的两条路径。点为各形状所有可用 LR 和种子中的最低值，线段只连接实测点。每种形状有 1–9 次机会。</p>
+<figure class="wk-thumb" id="fig-doc-2-cs-2"><div class="figure-media"><div class="figure-trigger" role="img" aria-label="76 种形状和 d8 的两条扩展路径"><img src="../images/A5/md_figures/shape.png" width="1961" height="669" loading="lazy" decoding="async" alt="76 种形状和 d8 的两条扩展路径"></div><button type="button" class="figure-zoom" aria-label="放大：76 种形状和 d8 的两条扩展路径" title="放大图形">↗</button></div><figcaption>76 种形状和 d8 的两条扩展路径</figcaption></figure><p><strong>图 1　加深和加宽在 d8 附近很接近。</strong> 左图汇总 370 次训练，彩线连接深度 4–10、宽深比 ρ 固定的 35 种形状，灰点为补充形状。右图放大起点附近的两条路径。点为各形状所有可用 LR 和种子中的最低值，线段只连接实测点。每种形状有 1–9 次机会。</p>
 <p>从 8×512 的 2.9262 出发，10×512 用 186.5 PFLOP 得到 2.8969，8×576 用 185.4 得到 2.8981。再加一档，12×512 用 222.3 得到 2.8715，8×640 用 223.5 得到 2.8753。更大预算下，22×512 和 8×1024 分别用 401 和 526 PFLOP 得到 2.8094 和 2.8044，计算量已不匹配。</p>
 <blockquote class="cs-answer"><p><strong>Answer</strong>　<strong>在两档相近的计算量下，加深略占优。</strong> 损失分别低 0.0012 和 0.0038，都小于 d8 同 LR 三个种子的极差 0.0055。</p>
-</blockquote></div></details><h4 id="2固定学习率和种子优势还在吗">（2）固定学习率和种子，优势还在吗？</h4>
-<details class="cs-reveal"><summary>查看解答</summary><div class="cs-evidence"><p>76 种形状中 6 种只有一次记录，另有一种有 9 次。直接比最低值会奖励试得多的模型。只取种子 42、LR 0.003，约 223 PFLOP 时深、宽两组分别是 2.8715 和 2.8796，差距扩大到 0.0081。原因是宽模型原本能从 LR 0.0045 获益。</p>
+</blockquote><h4 id="2固定学习率和种子优势还在吗">（2）固定学习率和种子，优势还在吗？</h4>
+<p>76 种形状中 6 种只有一次记录，另有一种有 9 次。直接比最低值会奖励试得多的模型。只取种子 42、LR 0.003，约 223 PFLOP 时深、宽两组分别是 2.8715 和 2.8796，差距扩大到 0.0081。原因是宽模型原本能从 LR 0.0045 获益。</p>
 <blockquote class="cs-answer"><p><strong>Answer</strong>　<strong>加深仍领先，但优势大小取决于能否各自调参。</strong> 零新增训练时，先配对相同 LR 和种子，再看各自最低值，能把这两种影响分开。</p>
-</blockquote></div></details><h4 id="3无限深和无限宽哪个极限更好">（3）无限深和无限宽，哪个极限更好？</h4>
-<details class="cs-reveal"><summary>查看解答</summary><div class="cs-evidence"><p>两条路理论上都能表达很广的函数族，但固定宽度继续加深会拉长串行依赖，固定深度继续加宽则让块内矩阵开销随宽度平方增长。</p>
+</blockquote><h4 id="3无限深和无限宽哪个极限更好">（3）无限深和无限宽，哪个极限更好？</h4>
+<p>两条路理论上都能表达很广的函数族，但固定宽度继续加深会拉长串行依赖，固定深度继续加宽则让块内矩阵开销随宽度平方增长。</p>
 <blockquote class="cs-answer"><p><strong>Answer</strong>　<strong>现有数据无法判定哪个极限更好。</strong> 有限的数据和更新步数下，理论表达能力不能决定哪一条路更容易训练。</p>
-</blockquote></div></details><h4 id="4固定宽深比时预算会改变选择吗">（4）固定宽深比时，预算会改变选择吗？</h4>
-<details class="cs-reveal"><summary>查看实测与解答 · 1 张表</summary><div class="cs-evidence"><p>在各曲线覆盖区间内，对损失按计算量的对数线性插值。下表是估计值，空格表示该档不覆盖预算。</p>
+</blockquote><h4 id="4固定宽深比时预算会改变选择吗">（4）固定宽深比时，预算会改变选择吗？</h4>
+<p>在各曲线覆盖区间内，对损失按计算量的对数线性插值。下表是估计值，空格表示该档不覆盖预算。</p>
 <div class="table-wrap"><div class="table-scroll" role="region" aria-label="数据表格"><table class="md-table">
 <thead>
 <tr>
@@ -1991,10 +1978,10 @@ C_{\rm eq}(L)=C_0\left(\frac{A}{L-L_\infty}\right)^{1/\alpha}." xmlns="http://ww
 </tbody>
 </table></div></div>
 <blockquote class="cs-answer"><p><strong>Answer</strong>　<strong>d8 附近选 64，小预算选 32，大预算选 128。</strong> 这些选择受限于深度只扫到 10。600 PFLOP 没有 ρ=64 的实测夹点，无法证明 128 已经反超它。</p>
-</blockquote></div></details><span id="p1b" class="cs-anchor"></span>
+</blockquote><span id="p1b" class="cs-anchor"></span>
 <h3 id="p1b-约-3460-万参数下极深和极宽谁更好"><strong>P1b</strong> 约 3460 万参数下，极深和极宽谁更好？</h3>
 <blockquote class="cs-question"><p><strong>Description</strong>　固定 LR 0.003、种子 42，将 1 层宽网络和 62 层窄网络与同条件 d8 对照。极端之间谁更好？和局部扩展趋势一致吗？</p>
-</blockquote><details class="cs-reveal"><summary>查看实测与解答 · 1 张表</summary><div class="cs-evidence"><div class="table-wrap"><div class="table-scroll" role="region" aria-label="数据表格"><table class="md-table">
+</blockquote><div class="table-wrap"><div class="table-scroll" role="region" aria-label="数据表格"><table class="md-table">
 <thead>
 <tr>
 <th>深度 × 宽度</th>
@@ -2029,7 +2016,7 @@ C_{\rm eq}(L)=C_0\left(\frac{A}{L-L_\infty}\right)^{1/\alpha}." xmlns="http://ww
 </tbody>
 </table></div></div>
 <blockquote class="cs-answer"><p><strong>Answer</strong>　<strong>深窄比浅宽低 0.4151，但两种极端都不如 d8。</strong> 方向与局部加深略占优一致。深窄比浅宽多用了约 84% 计算量，损失仍比 d8 高 0.0856。注意力矩阵乘法随 <span class="math"><span class="katex-source" data-katex-tex="DW" data-katex-display="false"><math aria-label="DW" xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>D</mi><mi>W</mi></mrow></math></span></span> 增长，所以匹配参数量仍会留下很大的成本差异。两个极端都只试过一档 LR。<a href="#public">公开数据和拟合</a></p>
-</blockquote></div></details><span id="p2" class="cs-anchor"></span>
+</blockquote><span id="p2" class="cs-anchor"></span>
 <h2 id="p2-隐藏状态能传给词表多少信息">P2 隐藏状态能传给词表多少信息</h2>
 <p>P1 改变宽度时连主干也变了。现在只问最后一步会不会限制模型。词表有 4096 个词，隐藏状态却只有 512 维。把不同上下文的 <span class="math"><span class="katex-source" data-katex-tex="z=Wh" data-katex-display="false"><math aria-label="z=Wh" xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>z</mi><mo>&#x0003D;</mo><mi>W</mi><mi>h</mi></mrow></math></span></span> 排成矩阵，线性头的秩最多为 512，取对数概率时每行减去一个归一化常数，秩最多升到 513。这就是 Softmax 瓶颈。</p>
 <p>固定 d8 主干，把输出矩阵改写为 <span class="math"><span class="katex-source" data-katex-tex="W_r=A_{4096\times r}B_{r\times512}" data-katex-display="false"><math aria-label="W_r=A_{4096\times r}B_{r\times512}" xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>W</mi><mi>r</mi></msub><mo>&#x0003D;</mo><msub><mi>A</mi><mrow><mn>4096</mn><mo>&#x000D7;</mo><mi>r</mi></mrow></msub><msub><mi>B</mi><mrow><mi>r</mi><mo>&#x000D7;</mo><mn>512</mn></mrow></msub></mrow></math></span></span>。先看 <span class="math"><span class="katex-source" data-katex-tex="r=32,64,128,256" data-katex-display="false"><math aria-label="r=32,64,128,256" xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>r</mi><mo>&#x0003D;</mo><mn>32</mn><mo>&#x0002C;</mo><mn>64</mn><mo>&#x0002C;</mo><mn>128</mn><mo>&#x0002C;</mo><mn>256</mn></mrow></math></span></span> 和完整头的梯度，再用简单的复制任务区分表达限制和学习难度，最后比较三种改进。<strong>预算内</strong>给四种方法各五档秩统一用 LR 0.003，共 20 次，包含自训 d8。<strong>全量</strong>每格再试高低两档，共 60 次。公开 d8 用于 P1 和效率参照，自训 d8 让各输出头在同一数据副本上比较。</p>
@@ -2037,24 +2024,24 @@ C_{\rm eq}(L)=C_0\left(\frac{A}{L-L_\infty}\right)^{1/\alpha}." xmlns="http://ww
 <h3 id="p21-怎样测量输出头的瓶颈"><strong>P2.1</strong> 怎样测量输出头的瓶颈？</h3>
 <blockquote class="cs-question"><p><strong>Description</strong>　在相同验证位置上，输出头的列空间能接收多少损失梯度？它比同维数的独立随机子空间抓住了更多梯度吗？再用 SpamLang 的确定性复制任务检验，窄模型是否仍然难学。</p>
 </blockquote><h4 id="1有多少梯度落在输出头列空间之外">（1）有多少梯度落在输出头列空间之外？</h4>
-<details class="cs-reveal"><summary>查看实测与解答 · 1 张图</summary><div class="cs-evidence"><p>按讲义采用 Godey 与 Artzi 的测量。每个位置令 <span class="math"><span class="katex-source" data-katex-tex="g_t=\mathrm{softmax}(z_t)-e_{x_{t+1}}" data-katex-display="false"><math aria-label="g_t=\mathrm{softmax}(z_t)-e_{x_{t+1}}" xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>g</mi><mi>t</mi></msub><mo>&#x0003D;</mo><mrow><mi mathvariant="normal">s</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">f</mi><mi mathvariant="normal">t</mi><mi mathvariant="normal">m</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">x</mi></mrow><mo stretchy="false">&#x00028;</mo><msub><mi>z</mi><mi>t</mi></msub><mo stretchy="false">&#x00029;</mo><mo>&#x02212;</mo><msub><mi>e</mi><mrow><msub><mi>x</mi><mrow><mi>t</mi><mo>&#x0002B;</mo><mn>1</mn></mrow></msub></mrow></msub></mrow></math></span></span>。对权重 <span class="math"><span class="katex-source" data-katex-tex="W_r=U\Sigma V^T" data-katex-display="false"><math aria-label="W_r=U\Sigma V^T" xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>W</mi><mi>r</mi></msub><mo>&#x0003D;</mo><mi>U</mi><mi>&#x003A3;</mi><msup><mi>V</mi><mi>T</mi></msup></mrow></math></span></span> 作奇异值分解，分解头最多保留 <span class="math"><span class="katex-source" data-katex-tex="r" data-katex-display="false"><math aria-label="r" xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>r</mi></mrow></math></span></span> 个有效左奇异向量。固定输出头时，隐藏状态的变化只能改变列空间里的 logits，因此看正交分量的能量占比</p>
+<p>按讲义采用 Godey 与 Artzi 的测量。每个位置令 <span class="math"><span class="katex-source" data-katex-tex="g_t=\mathrm{softmax}(z_t)-e_{x_{t+1}}" data-katex-display="false"><math aria-label="g_t=\mathrm{softmax}(z_t)-e_{x_{t+1}}" xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>g</mi><mi>t</mi></msub><mo>&#x0003D;</mo><mrow><mi mathvariant="normal">s</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">f</mi><mi mathvariant="normal">t</mi><mi mathvariant="normal">m</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">x</mi></mrow><mo stretchy="false">&#x00028;</mo><msub><mi>z</mi><mi>t</mi></msub><mo stretchy="false">&#x00029;</mo><mo>&#x02212;</mo><msub><mi>e</mi><mrow><msub><mi>x</mi><mrow><mi>t</mi><mo>&#x0002B;</mo><mn>1</mn></mrow></msub></mrow></msub></mrow></math></span></span>。对权重 <span class="math"><span class="katex-source" data-katex-tex="W_r=U\Sigma V^T" data-katex-display="false"><math aria-label="W_r=U\Sigma V^T" xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>W</mi><mi>r</mi></msub><mo>&#x0003D;</mo><mi>U</mi><mi>&#x003A3;</mi><msup><mi>V</mi><mi>T</mi></msup></mrow></math></span></span> 作奇异值分解，分解头最多保留 <span class="math"><span class="katex-source" data-katex-tex="r" data-katex-display="false"><math aria-label="r" xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>r</mi></mrow></math></span></span> 个有效左奇异向量。固定输出头时，隐藏状态的变化只能改变列空间里的 logits，因此看正交分量的能量占比</p>
 <div class="equation" data-copy-tex="E_r=\frac{\sum_t\lVert g_t-UU^Tg_t\rVert_2^2}{\sum_t\lVert g_t\rVert_2^2}."><span class="katex-source" data-katex-tex="E_r=\frac{\sum_t\lVert g_t-UU^Tg_t\rVert_2^2}{\sum_t\lVert g_t\rVert_2^2}." data-katex-display="true"><math aria-label="E_r=\frac{\sum_t\lVert g_t-UU^Tg_t\rVert_2^2}{\sum_t\lVert g_t\rVert_2^2}." xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><msub><mi>E</mi><mi>r</mi></msub><mo>&#x0003D;</mo><mfrac><mrow><msub><mo>&#x02211;</mo><mi>t</mi></msub><mo>&#x02016;</mo><msub><mi>g</mi><mi>t</mi></msub><mo>&#x02212;</mo><mi>U</mi><msup><mi>U</mi><mi>T</mi></msup><msub><mi>g</mi><mi>t</mi></msub><msubsup><mo>&#x02016;</mo><mn>2</mn><mn>2</mn></msubsup></mrow><mrow><msub><mo>&#x02211;</mo><mi>t</mi></msub><mo>&#x02016;</mo><msub><mi>g</mi><mi>t</mi></msub><msubsup><mo>&#x02016;</mo><mn>2</mn><mn>2</mn></msubsup></mrow></mfrac><mo>&#x0002E;</mo></mrow></math></span></div><figure class="wk-thumb" id="fig-doc-3-cs-3"><div class="figure-media"><div class="figure-trigger" role="img" aria-label="线性头秩与列空间外梯度能量"><img src="../images/A5/md_figures/energy.png" width="1961" height="550" loading="lazy" decoding="async" alt="线性头秩与列空间外梯度能量"></div><button type="button" class="figure-zoom" aria-label="放大：线性头秩与列空间外梯度能量" title="放大图形">↗</button></div><figcaption>线性头秩与列空间外梯度能量</figcaption></figure><p><strong>图 2　完整头仍有 87.65% 的梯度能量位于列空间之外。</strong> 对 <span class="math"><span class="katex-source" data-katex-tex="g=p-e_y" data-katex-display="false"><math aria-label="g=p-e_y" xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>g</mi><mo>&#x0003D;</mo><mi>p</mi><mo>&#x02212;</mo><msub><mi>e</mi><mi>y</mi></msub></mrow></math></span></span>，用奇异值大于最大值 <span class="math"><span class="katex-source" data-katex-tex="10^{-5}" data-katex-display="false"><math aria-label="10^{-5}" xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mn>10</mn><mrow><mo>&#x02212;</mo><mn>5</mn></mrow></msup></mrow></math></span></span> 倍的左奇异向量组成 <span class="math"><span class="katex-source" data-katex-tex="U" data-katex-display="false"><math aria-label="U" xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>U</mi></mrow></math></span></span>。先汇总全部位置的平方范数，再算 <span class="math"><span class="katex-source" data-katex-tex="1-\sum\|U^Tg\|^2/\sum\|g\|^2" data-katex-display="false"><math aria-label="1-\sum\|U^Tg\|^2/\sum\|g\|^2" xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>1</mn><mo>&#x02212;</mo><mo>&#x02211;</mo><mo fence="false" stretchy="false">&#x02016;</mo><msup><mi>U</mi><mi>T</mi></msup><mi>g</mi><msup><mo fence="false" stretchy="false">&#x02016;</mo><mn>2</mn></msup><mo>&#x0002F;</mo><mo>&#x02211;</mo><mo fence="false" stretchy="false">&#x02016;</mo><mi>g</mi><msup><mo fence="false" stretchy="false">&#x02016;</mo><mn>2</mn></msup></mrow></math></span></span>。虚线为 <span class="math"><span class="katex-source" data-katex-tex="1-r/4096" data-katex-display="false"><math aria-label="1-r/4096" xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>1</mn><mo>&#x02212;</mo><mi>r</mi><mo>&#x0002F;</mo><mn>4096</mn></mrow></math></span></span>。五组均选中 LR 0.003。</p>
 <p>两种预算选中了相同的五个普通头，图 2 可共用。秩从 32 到 512 逐次翻倍，实测依次为 99.44%、98.71%、97.13%、93.90%、87.65%，与随机参照最多相差约 0.28 个百分点。</p>
 <blockquote class="cs-answer"><p><strong>Answer</strong>　<strong>完整头仍有 87.65% 的梯度能量落在列空间外，与随机子空间相近。</strong> 头越窄，能经固定线性头传回的方向越少。但输出矩阵本身也会更新，不能把这个比例解释成不可学习的损失。</p>
-</blockquote></div></details><span id="spam" class="cs-anchor"></span>
+</blockquote><span id="spam" class="cs-anchor"></span>
 <h4 id="2只复制上一个符号扩大词表还会影响学习吗">（2）只复制上一个符号，扩大词表还会影响学习吗？</h4>
-<details class="cs-reveal"><summary>查看实测与解答 · 1 张图</summary><div class="cs-evidence"><p>SpamLang 每条序列独立均匀抽一个符号，重复 64 次。例如第一项是 37，后面每一项都必定是 37。用一层四头模型，比较固定宽 64 时扩大词表和固定词表 4096 时加宽的影响。</p>
+<p>SpamLang 每条序列独立均匀抽一个符号，重复 64 次。例如第一项是 37，后面每一项都必定是 37。用一层四头模型，比较固定宽 64 时扩大词表和固定词表 4096 时加宽的影响。</p>
 <figure class="wk-thumb" id="fig-doc-4-cs-4"><div class="figure-media"><div class="figure-trigger" role="img" aria-label="SpamLang 固定宽度与固定词表的验证曲线"><img src="../images/A5/md_figures/spam.png" width="1961" height="669" loading="lazy" decoding="async" alt="SpamLang 固定宽度与固定词表的验证曲线"></div><button type="button" class="figure-zoom" aria-label="放大：SpamLang 固定宽度与固定词表的验证曲线" title="放大图形">↗</button></div><figcaption>SpamLang 固定宽度与固定词表的验证曲线</figcaption></figure><p><strong>图 3　大词表下，加宽显著加快复制规则的学习。</strong> 每条曲线训练 102400 条序列，批量 128，LR 0.001，更新 800 步，在独立的 2048 条序列上验证。虚线是均匀猜测的损失 <span class="math"><span class="katex-source" data-katex-tex="\log V" data-katex-display="false"><math aria-label="\log V" xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>log</mi><mi>V</mi></mrow></math></span></span>。左图虚线与对应曲线同色，右图共用一条参照线。</p>
 <p>宽 64 时，词表 256、1024、4096 的末值分别为 <span class="math"><span class="katex-source" data-katex-tex="7.80\times10^{-6}" data-katex-display="false"><math aria-label="7.80\times10^{-6}" xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>7.80</mn><mo>&#x000D7;</mo><msup><mn>10</mn><mrow><mo>&#x02212;</mo><mn>6</mn></mrow></msup></mrow></math></span></span>、0.00112、0.32452。每个符号平均只有 400、100、25 次独立抽取，重复 64 次不会增加这个数。</p>
 <blockquote class="cs-answer"><p><strong>Answer</strong>　<strong>大词表让窄模型更难学准复制规则。</strong> 词表 4096 时，损失 0.32452 已远低于均匀猜测，但离确定性预测的零损失仍有距离。</p>
-</blockquote></div></details><h4 id="3词表固定为-4096-时加宽能挽救复制任务吗">（3）词表固定为 4096 时，加宽能挽救复制任务吗？</h4>
-<details class="cs-reveal"><summary>查看解答</summary><div class="cs-evidence"><p>看图 3 右侧。词表 4096 下，宽度升至 128、256、512 后，末值降至 0.00539、0.0000184、0.00000094。</p>
+</blockquote><h4 id="3词表固定为-4096-时加宽能挽救复制任务吗">（3）词表固定为 4096 时，加宽能挽救复制任务吗？</h4>
+<p>看图 3 右侧。词表 4096 下，宽度升至 128、256、512 后，末值降至 0.00539、0.0000184、0.00000094。</p>
 <blockquote class="cs-answer"><p><strong>Answer</strong>　<strong>能，宽度增到 128 时损失已从 0.32452 降到 0.00539。</strong> 低秩也能让每个符号在自己的方向上得分最高。有限样本和步数下的学习困难，不能直接归因于表达能力不足。</p>
-</blockquote></div></details><h4 id="4换成小词表加宽还有同样大的收益吗">（4）换成小词表，加宽还有同样大的收益吗？</h4>
-<details class="cs-reveal"><summary>查看实测与解答 · 1 张图</summary><div class="cs-evidence"><figure class="wk-thumb" id="fig-doc-5-cs-5"><div class="figure-media"><div class="figure-trigger" role="img" aria-label="SpamLang 六次短训与十二次完整交叉网格"><img src="../images/A5/md_figures/spam-grid.png" width="1961" height="567" loading="lazy" decoding="async" alt="SpamLang 六次短训与十二次完整交叉网格"></div><button type="button" class="figure-zoom" aria-label="放大：SpamLang 六次短训与十二次完整交叉网格" title="放大图形">↗</button></div><figcaption>SpamLang 六次短训与十二次完整交叉网格</figcaption></figure><p><strong>图 3b　加宽的绝对收益取决于词表。</strong> 方框为图 3 的六次预算内短训，补齐其余六格后得到全量网格。各格是第 800 步验证损失，颜色按对数映射，星号为全图最低值。数字中的 e−6 表示乘以 <span class="math"><span class="katex-source" data-katex-tex="10^{-6}" data-katex-display="false"><math aria-label="10^{-6}" xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mn>10</mn><mrow><mo>&#x02212;</mo><mn>6</mn></mrow></msup></mrow></math></span></span>。</p>
+</blockquote><h4 id="4换成小词表加宽还有同样大的收益吗">（4）换成小词表，加宽还有同样大的收益吗？</h4>
+<figure class="wk-thumb" id="fig-doc-5-cs-5"><div class="figure-media"><div class="figure-trigger" role="img" aria-label="SpamLang 六次短训与十二次完整交叉网格"><img src="../images/A5/md_figures/spam-grid.png" width="1961" height="567" loading="lazy" decoding="async" alt="SpamLang 六次短训与十二次完整交叉网格"></div><button type="button" class="figure-zoom" aria-label="放大：SpamLang 六次短训与十二次完整交叉网格" title="放大图形">↗</button></div><figcaption>SpamLang 六次短训与十二次完整交叉网格</figcaption></figure><p><strong>图 3b　加宽的绝对收益取决于词表。</strong> 方框为图 3 的六次预算内短训，补齐其余六格后得到全量网格。各格是第 800 步验证损失，颜色按对数映射，星号为全图最低值。数字中的 e−6 表示乘以 <span class="math"><span class="katex-source" data-katex-tex="10^{-6}" data-katex-display="false"><math aria-label="10^{-6}" xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mn>10</mn><mrow><mo>&#x02212;</mo><mn>6</mn></mrow></msup></mrow></math></span></span>。</p>
 <p>六次已能说明扩大词表会拖慢窄模型，也能说明加宽能挽救大词表。它们只沿一行一列取点，无法判断小词表是否同样受益。全量把宽度从 64 提到 512 后，词表 256 只降低约 <span class="math"><span class="katex-source" data-katex-tex="7.78\times10^{-6}" data-katex-display="false"><math aria-label="7.78\times10^{-6}" xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>7.78</mn><mo>&#x000D7;</mo><msup><mn>10</mn><mrow><mo>&#x02212;</mo><mn>6</mn></mrow></msup></mrow></math></span></span>，词表 4096 降低约 0.32452。</p>
 <blockquote class="cs-answer"><p><strong>Answer</strong>　<strong>小词表的绝对收益小得多。</strong> 若仍只能短训六次，可把词表 4096、宽 256 的中间点换成词表 256、宽 512，保留两条主趋势并凑齐四角，代价是少观察一档过渡宽度。</p>
-</blockquote></div></details><span id="p22" class="cs-anchor"></span>
+</blockquote><span id="p22" class="cs-anchor"></span>
 <h3 id="p22-哪种方法最能缓解输出瓶颈"><strong>P2.2</strong> 哪种方法最能缓解输出瓶颈？</h3>
 <blockquote class="cs-question"><p><strong>Description</strong>　在完整头和四档低秩头上，分别混合四个 Softmax（MoS）、用 <span class="math"><span class="katex-source" data-katex-tex="z+\log\sigma(z)" data-katex-display="false"><math aria-label="z+\log\sigma(z)" xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>z</mi><mo>&#x0002B;</mo><mi>log</mi><mi>&#x003C3;</mi><mo stretchy="false">&#x00028;</mo><mi>z</mi><mo stretchy="false">&#x00029;</mo></mrow></math></span></span> 代替原 logits（Sigsoftmax），或增加前缀复制分支（CPLM）。各方法能把损失降低多少？换算成普通头，相当于把秩提高到多少？</p>
 </blockquote><p>先看同一主干、同一秩下的损失，再分别解释三种方法。按普通头损失对 <span class="math"><span class="katex-source" data-katex-tex="\log_2 r" data-katex-display="false"><math aria-label="\log_2 r" xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>log</mi><mn>2</mn></msub><mi>r</mi></mrow></math></span></span> 分段线性反插，范围外只标方向。等效秩表示达到同样损失所需的普通头宽度，并不代表新方法的矩阵秩。</p>
@@ -2114,18 +2101,18 @@ C_{\rm eq}(L)=C_0\left(\frac{A}{L-L_\infty}\right)^{1/\alpha}." xmlns="http://ww
 </tbody>
 </table></div></div>
 <h4 id="1混合四个-softmax-能换来多大的等效秩">（1）混合四个 Softmax 能换来多大的等效秩？</h4>
-<details class="cs-reveal"><summary>查看解答</summary><div class="cs-evidence"><p>MoS 让四个低秩头各给一份分布，再由 <span class="math"><span class="katex-source" data-katex-tex="\pi(h)=\mathrm{softmax}(Gh)" data-katex-display="false"><math aria-label="\pi(h)=\mathrm{softmax}(Gh)" xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003C0;</mi><mo stretchy="false">&#x00028;</mo><mi>h</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mrow><mi mathvariant="normal">s</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">f</mi><mi mathvariant="normal">t</mi><mi mathvariant="normal">m</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">x</mi></mrow><mo stretchy="false">&#x00028;</mo><mi>G</mi><mi>h</mi><mo stretchy="false">&#x00029;</mo></mrow></math></span></span> 决定混合比例，<span class="math"><span class="katex-source" data-katex-tex="p(y\mid h)=\sum_{j=1}^{4}\pi_j(h)\,\mathrm{softmax}(A_{j,r}B_{j,r}h)_y" data-katex-display="false"><math aria-label="p(y\mid h)=\sum_{j=1}^{4}\pi_j(h)\,\mathrm{softmax}(A_{j,r}B_{j,r}h)_y" xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>p</mi><mo stretchy="false">&#x00028;</mo><mi>y</mi><mo>&#x02223;</mo><mi>h</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><msubsup><mo>&#x02211;</mo><mrow><mi>j</mi><mo>&#x0003D;</mo><mn>1</mn></mrow><mrow><mn>4</mn></mrow></msubsup><msub><mi>&#x003C0;</mi><mi>j</mi></msub><mo stretchy="false">&#x00028;</mo><mi>h</mi><mo stretchy="false">&#x00029;</mo><mspace width="0.167em" /><mrow><mi mathvariant="normal">s</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">f</mi><mi mathvariant="normal">t</mi><mi mathvariant="normal">m</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">x</mi></mrow><mo stretchy="false">&#x00028;</mo><msub><mi>A</mi><mrow><mi>j</mi><mo>&#x0002C;</mo><mi>r</mi></mrow></msub><msub><mi>B</mi><mrow><mi>j</mi><mo>&#x0002C;</mo><mi>r</mi></mrow></msub><mi>h</mi><msub><mo stretchy="false">&#x00029;</mo><mi>y</mi></msub></mrow></math></span></span>。</p>
+<p>MoS 让四个低秩头各给一份分布，再由 <span class="math"><span class="katex-source" data-katex-tex="\pi(h)=\mathrm{softmax}(Gh)" data-katex-display="false"><math aria-label="\pi(h)=\mathrm{softmax}(Gh)" xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003C0;</mi><mo stretchy="false">&#x00028;</mo><mi>h</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mrow><mi mathvariant="normal">s</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">f</mi><mi mathvariant="normal">t</mi><mi mathvariant="normal">m</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">x</mi></mrow><mo stretchy="false">&#x00028;</mo><mi>G</mi><mi>h</mi><mo stretchy="false">&#x00029;</mo></mrow></math></span></span> 决定混合比例，<span class="math"><span class="katex-source" data-katex-tex="p(y\mid h)=\sum_{j=1}^{4}\pi_j(h)\,\mathrm{softmax}(A_{j,r}B_{j,r}h)_y" data-katex-display="false"><math aria-label="p(y\mid h)=\sum_{j=1}^{4}\pi_j(h)\,\mathrm{softmax}(A_{j,r}B_{j,r}h)_y" xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>p</mi><mo stretchy="false">&#x00028;</mo><mi>y</mi><mo>&#x02223;</mo><mi>h</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><msubsup><mo>&#x02211;</mo><mrow><mi>j</mi><mo>&#x0003D;</mo><mn>1</mn></mrow><mrow><mn>4</mn></mrow></msubsup><msub><mi>&#x003C0;</mi><mi>j</mi></msub><mo stretchy="false">&#x00028;</mo><mi>h</mi><mo stretchy="false">&#x00029;</mo><mspace width="0.167em" /><mrow><mi mathvariant="normal">s</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">f</mi><mi mathvariant="normal">t</mi><mi mathvariant="normal">m</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">x</mi></mrow><mo stretchy="false">&#x00028;</mo><msub><mi>A</mi><mrow><mi>j</mi><mo>&#x0002C;</mo><mi>r</mi></mrow></msub><msub><mi>B</mi><mrow><mi>j</mi><mo>&#x0002C;</mo><mi>r</mi></mrow></msub><mi>h</mi><msub><mo stretchy="false">&#x00029;</mo><mi>y</mi></msub></mrow></math></span></span>。</p>
 <blockquote class="cs-answer"><p><strong>Answer</strong>　<strong>MoS 在秩 32–128 时约相当于普通头的 2–2.5 倍秩。</strong> 秩 32 时损失从 3.2645 降到 3.0824，等效秩约 80。完整头下多用 18.0% 训练计算量，仅下降 0.0044。</p>
-</blockquote></div></details><h4 id="2只给-logits-加上-sigsoftmax-非线性够吗">（2）只给 logits 加上 Sigsoftmax 非线性够吗？</h4>
-<details class="cs-reveal"><summary>查看解答</summary><div class="cs-evidence"><p>Sigsoftmax 保留同一线性头，只在归一化前加非线性。秩 32 时，验证损失从普通头的 3.2645 升到 3.2741。完整头下也从 2.9265 升到 2.9289。</p>
+</blockquote><h4 id="2只给-logits-加上-sigsoftmax-非线性够吗">（2）只给 logits 加上 Sigsoftmax 非线性够吗？</h4>
+<p>Sigsoftmax 保留同一线性头，只在归一化前加非线性。秩 32 时，验证损失从普通头的 3.2645 升到 3.2741。完整头下也从 2.9265 升到 2.9289。</p>
 <blockquote class="cs-answer"><p><strong>Answer</strong>　<strong>五档秩都没有改善。</strong> 即使在差距较小的秩 128，等效秩也只有约 126。这个结论限于本次三档 LR。</p>
-</blockquote></div></details><h4 id="3增加前缀复制路径什么时候比-mos-更好">（3）增加前缀复制路径，什么时候比 MoS 更好？</h4>
-<details class="cs-reveal"><summary>查看解答</summary><div class="cs-evidence"><p>CPLM 让预测还可以走一条指向前缀的路径，例如同一个名字已出现三次，就把三处的注意力概率相加。具体地，指针同时给所有 <span class="math"><span class="katex-source" data-katex-tex="i\le t" data-katex-display="false"><math aria-label="i\le t" xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>i</mi><mo>&#x02264;</mo><mi>t</mi></mrow></math></span></span> 和一个空槽评分。<span class="math"><span class="katex-source" data-katex-tex="m_t(y)=\sum_{i\le t:x_i=y}a_{ti}" data-katex-display="false"><math aria-label="m_t(y)=\sum_{i\le t:x_i=y}a_{ti}" xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>m</mi><mi>t</mi></msub><mo stretchy="false">&#x00028;</mo><mi>y</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><msub><mo>&#x02211;</mo><mrow><mi>i</mi><mo>&#x02264;</mo><mi>t</mi><mi>:</mi><msub><mi>x</mi><mi>i</mi></msub><mo>&#x0003D;</mo><mi>y</mi></mrow></msub><msub><mi>a</mi><mrow><mi>t</mi><mi>i</mi></mrow></msub></mrow></math></span></span>，<span class="math"><span class="katex-source" data-katex-tex="c_t" data-katex-display="false"><math aria-label="c_t" xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>c</mi><mi>t</mi></msub></mrow></math></span></span> 是词表与复制选项共同归一化后的复制概率，<span class="math"><span class="katex-source" data-katex-tex="a_{t\varnothing}" data-katex-display="false"><math aria-label="a_{t\varnothing}" xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>a</mi><mrow><mi>t</mi><mo>&#x02205;</mo></mrow></msub></mrow></math></span></span> 为落入空槽的概率。最终 <span class="math"><span class="katex-source" data-katex-tex="p(y)=(1-c_t+c_ta_{t\varnothing})p_{\rm LM}(y)+c_tm_t(y)" data-katex-display="false"><math aria-label="p(y)=(1-c_t+c_ta_{t\varnothing})p_{\rm LM}(y)+c_tm_t(y)" xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>p</mi><mo stretchy="false">&#x00028;</mo><mi>y</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x02212;</mo><msub><mi>c</mi><mi>t</mi></msub><mo>&#x0002B;</mo><msub><mi>c</mi><mi>t</mi></msub><msub><mi>a</mi><mrow><mi>t</mi><mo>&#x02205;</mo></mrow></msub><mo stretchy="false">&#x00029;</mo><msub><mi>p</mi><mrow><mi mathvariant="normal">L</mi><mi mathvariant="normal">M</mi></mrow></msub><mo stretchy="false">&#x00028;</mo><mi>y</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0002B;</mo><msub><mi>c</mi><mi>t</mi></msub><msub><mi>m</mi><mi>t</mi></msub><mo stretchy="false">&#x00028;</mo><mi>y</mi><mo stretchy="false">&#x00029;</mo></mrow></math></span></span>。空槽把质量送回词表，低秩限制只施加在词表分支，指针和输入保持 512 维。</p>
+</blockquote><h4 id="3增加前缀复制路径什么时候比-mos-更好">（3）增加前缀复制路径，什么时候比 MoS 更好？</h4>
+<p>CPLM 让预测还可以走一条指向前缀的路径，例如同一个名字已出现三次，就把三处的注意力概率相加。具体地，指针同时给所有 <span class="math"><span class="katex-source" data-katex-tex="i\le t" data-katex-display="false"><math aria-label="i\le t" xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>i</mi><mo>&#x02264;</mo><mi>t</mi></mrow></math></span></span> 和一个空槽评分。<span class="math"><span class="katex-source" data-katex-tex="m_t(y)=\sum_{i\le t:x_i=y}a_{ti}" data-katex-display="false"><math aria-label="m_t(y)=\sum_{i\le t:x_i=y}a_{ti}" xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>m</mi><mi>t</mi></msub><mo stretchy="false">&#x00028;</mo><mi>y</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><msub><mo>&#x02211;</mo><mrow><mi>i</mi><mo>&#x02264;</mo><mi>t</mi><mi>:</mi><msub><mi>x</mi><mi>i</mi></msub><mo>&#x0003D;</mo><mi>y</mi></mrow></msub><msub><mi>a</mi><mrow><mi>t</mi><mi>i</mi></mrow></msub></mrow></math></span></span>，<span class="math"><span class="katex-source" data-katex-tex="c_t" data-katex-display="false"><math aria-label="c_t" xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>c</mi><mi>t</mi></msub></mrow></math></span></span> 是词表与复制选项共同归一化后的复制概率，<span class="math"><span class="katex-source" data-katex-tex="a_{t\varnothing}" data-katex-display="false"><math aria-label="a_{t\varnothing}" xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>a</mi><mrow><mi>t</mi><mo>&#x02205;</mo></mrow></msub></mrow></math></span></span> 为落入空槽的概率。最终 <span class="math"><span class="katex-source" data-katex-tex="p(y)=(1-c_t+c_ta_{t\varnothing})p_{\rm LM}(y)+c_tm_t(y)" data-katex-display="false"><math aria-label="p(y)=(1-c_t+c_ta_{t\varnothing})p_{\rm LM}(y)+c_tm_t(y)" xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>p</mi><mo stretchy="false">&#x00028;</mo><mi>y</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mo stretchy="false">&#x00028;</mo><mn>1</mn><mo>&#x02212;</mo><msub><mi>c</mi><mi>t</mi></msub><mo>&#x0002B;</mo><msub><mi>c</mi><mi>t</mi></msub><msub><mi>a</mi><mrow><mi>t</mi><mo>&#x02205;</mo></mrow></msub><mo stretchy="false">&#x00029;</mo><msub><mi>p</mi><mrow><mi mathvariant="normal">L</mi><mi mathvariant="normal">M</mi></mrow></msub><mo stretchy="false">&#x00028;</mo><mi>y</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0002B;</mo><msub><mi>c</mi><mi>t</mi></msub><msub><mi>m</mi><mi>t</mi></msub><mo stretchy="false">&#x00028;</mo><mi>y</mi><mo stretchy="false">&#x00029;</mo></mrow></math></span></span>。空槽把质量送回词表，低秩限制只施加在词表分支，指针和输入保持 512 维。</p>
 <blockquote class="cs-answer"><p><strong>Answer</strong>　<strong>从秩 256 开始，CPLM 的损失低于 MoS。</strong> 完整头下，CPLM 多用 3.8% 训练计算量换来 0.0173 的下降。已有足够词表宽度时，直接回看前缀更划算。</p>
-</blockquote></div></details><h4 id="4从-20-次扩到-60-次各档赢家会变吗">（4）从 20 次扩到 60 次，各档赢家会变吗？</h4>
-<details class="cs-reveal"><summary>查看解答</summary><div class="cs-evidence"><p><strong>20 次的选择。</strong> 同用 LR 0.003，秩 32 时 MoS 从普通头的 3.2645 降至 3.0824，秩 256 起 CPLM 领先。完整头下 CPLM 为 2.9106，优于 MoS 的 2.9221 和普通头的 2.9265。仅凭这 20 次，尚不知道复制路径的优势能否经受各自调参。</p>
+</blockquote><h4 id="4从-20-次扩到-60-次各档赢家会变吗">（4）从 20 次扩到 60 次，各档赢家会变吗？</h4>
+<p><strong>20 次的选择。</strong> 同用 LR 0.003，秩 32 时 MoS 从普通头的 3.2645 降至 3.0824，秩 256 起 CPLM 领先。完整头下 CPLM 为 2.9106，优于 MoS 的 2.9221 和普通头的 2.9265。仅凭这 20 次，尚不知道复制路径的优势能否经受各自调参。</p>
 <blockquote class="cs-answer"><p><strong>Answer</strong>　<strong>多做 40 次后，五档的赢家都没变。</strong> 完整 CPLM 又降低 0.0014，但最低点在 LR 上界且只有一个种子。若严格维持自训对照和 20 格覆盖，20 次没有剩余名额。若优先检验完整头的 LR 敏感性，可按题意复用公开 d8，把省下的一次用于完整 CPLM 的高档 LR，同时明确公开对照和自训数据副本可能不完全相同。<a href="#heads">输出数据</a></p>
-</blockquote></div></details><span id="p3" class="cs-anchor"></span>
+</blockquote><span id="p3" class="cs-anchor"></span>
 <h2 id="p3-存四套专家每次只用一套">P3 存四套专家，每次只用一套</h2>
 <p>增加输出分支会增加计算。换到前馈层，可以把每层的一个 SwiGLU 换成四个同尺寸专家，只让每个 token 使用其中一个。这样注意力、深度、宽度和数据量都不变，主要增加存储。</p>
 <p>这种稀疏模型在实现中还要分派和收集 token，吞吐不一定接近稠密模型，所以按题意比较 FLOP。先问随便选一个专家是否已经够好，再看哪些约束能帮助模型学会选择，最后检验自拟路由。</p>
@@ -2134,7 +2121,7 @@ C_{\rm eq}(L)=C_0\left(\frac{A}{L-L_\infty}\right)^{1/\alpha}." xmlns="http://ww
 <h3 id="p3a-路由必须靠学习吗"><strong>P3a</strong> 路由必须靠学习吗？</h3>
 <blockquote class="cs-question"><p><strong>Description</strong>　比较稠密模型、随机分派、冻结随机评分、学习路由和四专家全开。把合并权重固定为 1 后，学习路由还有优势吗？计入全开的额外成本后，应选哪种方案？</p>
 </blockquote><h4 id="1随机分派冻结评分和学习评分谁的损失最低">（1）随机分派、冻结评分和学习评分，谁的损失最低？</h4>
-<details class="cs-reveal"><summary>查看实测与解答 · 1 张表</summary><div class="cs-evidence"><p>对分数 <span class="math"><span class="katex-source" data-katex-tex="s" data-katex-display="false"><math aria-label="s" xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>s</mi></mrow></math></span></span> 计算 <span class="math"><span class="katex-source" data-katex-tex="p=\mathrm{softmax}(s)" data-katex-display="false"><math aria-label="p=\mathrm{softmax}(s)" xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>p</mi><mo>&#x0003D;</mo><mrow><mi mathvariant="normal">s</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">f</mi><mi mathvariant="normal">t</mi><mi mathvariant="normal">m</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">x</mi></mrow><mo stretchy="false">&#x00028;</mo><mi>s</mi><mo stretchy="false">&#x00029;</mo></mrow></math></span></span>，取 <span class="math"><span class="katex-source" data-katex-tex="e=\arg\max_j p_j" data-katex-display="false"><math aria-label="e=\arg\max_j p_j" xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>e</mi><mo>&#x0003D;</mo><mo>arg</mo><msub><mo>max</mo><mi>j</mi></msub><msub><mi>p</mi><mi>j</mi></msub></mrow></math></span></span>。学习路由输出 <span class="math"><span class="katex-source" data-katex-tex="4p_eE_e(x)" data-katex-display="false"><math aria-label="4p_eE_e(x)" xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>4</mn><msub><mi>p</mi><mi>e</mi></msub><msub><mi>E</mi><mi>e</mi></msub><mo stretchy="false">&#x00028;</mo><mi>x</mi><mo stretchy="false">&#x00029;</mo></mrow></math></span></span>，乘 4 让均匀概率下的权重为 1。冻结组只固定随机评分矩阵，专家和主干仍能学习。随机组每次等概率抽一个专家，权重为 1。再让硬选择也用单位权重，就能检验去掉经 <span class="math"><span class="katex-source" data-katex-tex="p_e" data-katex-display="false"><math aria-label="p_e" xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>p</mi><mi>e</mi></msub></mrow></math></span></span> 传回的任务梯度会怎样。</p>
+<p>对分数 <span class="math"><span class="katex-source" data-katex-tex="s" data-katex-display="false"><math aria-label="s" xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>s</mi></mrow></math></span></span> 计算 <span class="math"><span class="katex-source" data-katex-tex="p=\mathrm{softmax}(s)" data-katex-display="false"><math aria-label="p=\mathrm{softmax}(s)" xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>p</mi><mo>&#x0003D;</mo><mrow><mi mathvariant="normal">s</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">f</mi><mi mathvariant="normal">t</mi><mi mathvariant="normal">m</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">x</mi></mrow><mo stretchy="false">&#x00028;</mo><mi>s</mi><mo stretchy="false">&#x00029;</mo></mrow></math></span></span>，取 <span class="math"><span class="katex-source" data-katex-tex="e=\arg\max_j p_j" data-katex-display="false"><math aria-label="e=\arg\max_j p_j" xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>e</mi><mo>&#x0003D;</mo><mo>arg</mo><msub><mo>max</mo><mi>j</mi></msub><msub><mi>p</mi><mi>j</mi></msub></mrow></math></span></span>。学习路由输出 <span class="math"><span class="katex-source" data-katex-tex="4p_eE_e(x)" data-katex-display="false"><math aria-label="4p_eE_e(x)" xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>4</mn><msub><mi>p</mi><mi>e</mi></msub><msub><mi>E</mi><mi>e</mi></msub><mo stretchy="false">&#x00028;</mo><mi>x</mi><mo stretchy="false">&#x00029;</mo></mrow></math></span></span>，乘 4 让均匀概率下的权重为 1。冻结组只固定随机评分矩阵，专家和主干仍能学习。随机组每次等概率抽一个专家，权重为 1。再让硬选择也用单位权重，就能检验去掉经 <span class="math"><span class="katex-source" data-katex-tex="p_e" data-katex-display="false"><math aria-label="p_e" xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>p</mi><mi>e</mi></msub></mrow></math></span></span> 传回的任务梯度会怎样。</p>
 <p><strong>预算内</strong>，单选中固定随机评分最低，为 2.8959。普通学习路由为 2.9040，硬选择单位权重为 2.9508，均匀随机分派为 3.0838。<strong>全量</strong>补高档后，后两者各降 0.0019、0.0033，仍落后于稠密模型。下表报告全量各自选出的配置和诊断。</p>
 <div class="table-wrap"><div class="table-scroll" role="region" aria-label="数据表格"><table class="md-table">
 <thead>
@@ -2207,13 +2194,13 @@ C_{\rm eq}(L)=C_0\left(\frac{A}{L-L_\infty}\right)^{1/\alpha}." xmlns="http://ww
 </table></div></div>
 <p><strong>表中诊断</strong>　各层先汇总 128 条序列的四个专家分派比例，计算总体标准差除以均值，再跨层平均。熵除以 <span class="math"><span class="katex-source" data-katex-tex="\log4" data-katex-display="false"><math aria-label="\log4" xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>log</mi><mn>4</mn></mrow></math></span></span>，最大概率和熵均对 token、层平均。随机选择没有可解释的评分分布。全开时每个专家都被选中，CV 必为零。稠密存储 34.61 百万参数，专家模型约 100.69 百万，单选每次激活约 34.63 百万。</p>
 <blockquote class="cs-answer"><p><strong>Answer</strong>　<strong>单选中，冻结随机评分最低。</strong> 学习和冻结路由都按 <span class="math"><span class="katex-source" data-katex-tex="4p_e" data-katex-display="false"><math aria-label="4p_e" xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>4</mn><msub><mi>p</mi><mi>e</mi></msub></mrow></math></span></span> 加权，其中 <span class="math"><span class="katex-source" data-katex-tex="e" data-katex-display="false"><math aria-label="e" xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>e</mi></mrow></math></span></span> 是最高分专家。冻结评分仍允许主干改变送给路由器的表示，损失比随机分派低 0.1847，也略优于普通学习评分。随机分配几乎完美均衡却表现最差，说明稳定地把相似输入交给同一专家可能有价值，但没有直接测量专家分工。</p>
-</blockquote></div></details><h4 id="2把选中的专家权重改成-1会怎样">（2）把选中的专家权重改成 1，会怎样？</h4>
-<details class="cs-reveal"><summary>查看解答</summary><div class="cs-evidence"><p>同样采用硬选择，保留概率加权时为 2.9040，改成单位权重后为 2.9489。硬选择本身不能传回常规任务梯度，去掉概率权重后，这条学习路径也消失了。</p>
+</blockquote><h4 id="2把选中的专家权重改成-1会怎样">（2）把选中的专家权重改成 1，会怎样？</h4>
+<p>同样采用硬选择，保留概率加权时为 2.9040，改成单位权重后为 2.9489。硬选择本身不能传回常规任务梯度，去掉概率权重后，这条学习路径也消失了。</p>
 <blockquote class="cs-answer"><p><strong>Answer</strong>　<strong>单位权重使损失高了 0.0449。</strong> 两组按各自最优 LR 比较，不能把全部差值精确归因于梯度路径。</p>
-</blockquote></div></details><h4 id="3四个专家全开额外计算值得吗">（3）四个专家全开，额外计算值得吗？</h4>
-<details class="cs-reveal"><summary>查看解答</summary><div class="cs-evidence"><p>全开按四个概率加权，损失最低，但训练成本是稠密 d8 的 2.62 倍。P1 中 22×512 的稠密模型用 401.0 PFLOP 已达 2.8094。</p>
+</blockquote><h4 id="3四个专家全开额外计算值得吗">（3）四个专家全开，额外计算值得吗？</h4>
+<p>全开按四个概率加权，损失最低，但训练成本是稠密 d8 的 2.62 倍。P1 中 22×512 的稠密模型用 401.0 PFLOP 已达 2.8094。</p>
 <blockquote class="cs-answer"><p><strong>Answer</strong>　<strong>全开的损失最低，但相近计算量下没有胜过扩大的稠密模型。</strong> 前者为 2.8252，后者为 2.8094。两批数据的来源差异仍需考虑。</p>
-</blockquote></div></details><span id="p3b" class="cs-anchor"></span>
+</blockquote><span id="p3b" class="cs-anchor"></span>
 <h3 id="p3b-负载越均衡验证损失越低吗"><strong>P3b</strong> 负载越均衡，验证损失越低吗？</h3>
 <blockquote class="cs-question"><p><strong>Description</strong>　分别改变负载惩罚、路由输入归一化、训练噪声、专家初始化和分位数偏置，再组合这些改动。哪些改动能降低验证损失？负载、归一化熵和平均最大概率能否解释这种变化？</p>
 </blockquote><p>负载 CV 描述实际分派，计算方式是各专家负载比例的总体标准差除以均值。归一化熵和平均最大概率分别为 <span class="math"><span class="katex-source" data-katex-tex="\mathbb E_t[-\sum_e p_{t,e}\log p_{t,e}]/\log4" data-katex-display="false"><math aria-label="\mathbb E_t[-\sum_e p_{t,e}\log p_{t,e}]/\log4" xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi mathvariant="double-struck">E</mi><mi>t</mi></msub><mo stretchy="false">[</mo><mo>&#x02212;</mo><msub><mo>&#x02211;</mo><mi>e</mi></msub><msub><mi>p</mi><mrow><mi>t</mi><mo>&#x0002C;</mo><mi>e</mi></mrow></msub><mi>log</mi><msub><mi>p</mi><mrow><mi>t</mi><mo>&#x0002C;</mo><mi>e</mi></mrow></msub><mo stretchy="false">]</mo><mo>&#x0002F;</mo><mi>log</mi><mn>4</mn></mrow></math></span></span> 与 <span class="math"><span class="katex-source" data-katex-tex="\mathbb E_t[\max_e p_{t,e}]" data-katex-display="false"><math aria-label="\mathbb E_t[\max_e p_{t,e}]" xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi mathvariant="double-struck">E</mi><mi>t</mi></msub><mo stretchy="false">[</mo><msub><mo>max</mo><mi>e</mi></msub><msub><mi>p</mi><mrow><mi>t</mi><mo>&#x0002C;</mo><mi>e</mi></mrow></msub><mo stretchy="false">]</mo></mrow></math></span></span>，用来描述单个 token 的评分有多集中。</p>
@@ -2321,30 +2308,30 @@ C_{\rm eq}(L)=C_0\left(\frac{A}{L-L_\infty}\right)^{1/\alpha}." xmlns="http://ww
 </tbody>
 </table></div></div>
 <h4 id="1辅助均衡损失的系数该选多大">（1）辅助均衡损失的系数该选多大？</h4>
-<details class="cs-reveal"><summary>查看解答</summary><div class="cs-evidence"><p>如果总选中几个专家，空闲专家很难得到训练。可以按 Switch Transformer 的做法加辅助项 <span class="math"><span class="katex-source" data-katex-tex="4\lambda\sum_e f_e\bar p_e" data-katex-display="false"><math aria-label="4\lambda\sum_e f_e\bar p_e" xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>4</mn><mi>&#x003BB;</mi><msub><mo>&#x02211;</mo><mi>e</mi></msub><msub><mi>f</mi><mi>e</mi></msub><msub><mover><mi>p</mi><mo stretchy="true">&#x000AF;</mo></mover><mi>e</mi></msub></mrow></math></span></span>，用不反传的分派比例 <span class="math"><span class="katex-source" data-katex-tex="f_e" data-katex-display="false"><math aria-label="f_e" xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>f</mi><mi>e</mi></msub></mrow></math></span></span> 配合平均概率 <span class="math"><span class="katex-source" data-katex-tex="\bar p_e" data-katex-display="false"><math aria-label="\bar p_e" xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mover><mi>p</mi><mo stretchy="true">&#x000AF;</mo></mover><mi>e</mi></msub></mrow></math></span></span>。</p>
+<p>如果总选中几个专家，空闲专家很难得到训练。可以按 Switch Transformer 的做法加辅助项 <span class="math"><span class="katex-source" data-katex-tex="4\lambda\sum_e f_e\bar p_e" data-katex-display="false"><math aria-label="4\lambda\sum_e f_e\bar p_e" xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>4</mn><mi>&#x003BB;</mi><msub><mo>&#x02211;</mo><mi>e</mi></msub><msub><mi>f</mi><mi>e</mi></msub><msub><mover><mi>p</mi><mo stretchy="true">&#x000AF;</mo></mover><mi>e</mi></msub></mrow></math></span></span>，用不反传的分派比例 <span class="math"><span class="katex-source" data-katex-tex="f_e" data-katex-display="false"><math aria-label="f_e" xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>f</mi><mi>e</mi></msub></mrow></math></span></span> 配合平均概率 <span class="math"><span class="katex-source" data-katex-tex="\bar p_e" data-katex-display="false"><math aria-label="\bar p_e" xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mover><mi>p</mi><mo stretchy="true">&#x000AF;</mo></mover><mi>e</mi></msub></mrow></math></span></span>。</p>
 <p>系数 0.01 换用 LR 0.006，损失下降 0.0108，从比 0.001 差 0.0090 变为好 0.0018。继续把系数增至 0.1，CV 又降了一半，损失却升了 0.0162。</p>
 <blockquote class="cs-answer"><p><strong>Answer</strong>　<strong>预算内选 0.001，全量选 0.01。</strong> 继续增大系数虽然更均衡，却不再降低验证损失。最优系数依赖 LR。</p>
-</blockquote></div></details><h4 id="2只归一化路由输入有用吗">（2）只归一化路由输入有用吗？</h4>
-<details class="cs-reveal"><summary>查看解答</summary><div class="cs-evidence"><p>只在路由投影前做 RMSNorm，专家仍接收原输入。单独归一化后损失为 2.8934，负载 CV 为 0.845。再加均衡系数 0.01，CV 降到 0.042，损失为 2.8914。</p>
+</blockquote><h4 id="2只归一化路由输入有用吗">（2）只归一化路由输入有用吗？</h4>
+<p>只在路由投影前做 RMSNorm，专家仍接收原输入。单独归一化后损失为 2.8934，负载 CV 为 0.845。再加均衡系数 0.01，CV 降到 0.042，损失为 2.8914。</p>
 <blockquote class="cs-answer"><p><strong>Answer</strong>　<strong>单用归一化优于普通学习路由，但与均衡惩罚叠加没有胜过单用惩罚。</strong> 后者为 2.8834。单次结果还不足以说明两项改动相互抵消。</p>
-</blockquote></div></details><h4 id="3训练时给评分加噪声验证时会怎样">（3）训练时给评分加噪声，验证时会怎样？</h4>
-<details class="cs-reveal"><summary>查看解答</summary><div class="cs-evidence"><p>在选人前给评分加零均值高斯噪声，验证时关闭。在相同 LR 0.003 下，噪声标准差从 0.05 增至 0.2，损失从 2.8912 降至 2.8871，平均最大概率从 0.665 升至 0.770。固定系数 0.0005，噪声从 0.1 增至 0.4，验证时的归一化熵从 0.718 降至 0.369，平均最大概率从 0.582 升至 0.799。路由在关闭噪声后更倾向于单个专家，但最果断的一档也没有得到最低损失。</p>
+</blockquote><h4 id="3训练时给评分加噪声验证时会怎样">（3）训练时给评分加噪声，验证时会怎样？</h4>
+<p>在选人前给评分加零均值高斯噪声，验证时关闭。在相同 LR 0.003 下，噪声标准差从 0.05 增至 0.2，损失从 2.8912 降至 2.8871，平均最大概率从 0.665 升至 0.770。固定系数 0.0005，噪声从 0.1 增至 0.4，验证时的归一化熵从 0.718 降至 0.369，平均最大概率从 0.582 升至 0.799。路由在关闭噪声后更倾向于单个专家，但最果断的一档也没有得到最低损失。</p>
 <blockquote class="cs-answer"><p><strong>Answer</strong>　<strong>适量噪声有益，但更集中的评分不保证更低损失。</strong> 噪声 0.2 在两档基础扫描中较好，不能直接外推为所有均衡系数下的最优值。</p>
-</blockquote></div></details><h4 id="4让四个专家从相同权重出发能防止负载失衡吗">（4）让四个专家从相同权重出发，能防止负载失衡吗？</h4>
-<details class="cs-reveal"><summary>查看解答</summary><div class="cs-evidence"><p>四个专家从同一组 MLP 权重出发再独立学习，排除初始函数不同的影响。单用同初始化时损失为 2.8955，负载 CV 达到 1.044。叠加分位数后，CV 从单用分位数的 0.038 降至 0.025，损失却从 2.8783 升至 2.8836。</p>
+</blockquote><h4 id="4让四个专家从相同权重出发能防止负载失衡吗">（4）让四个专家从相同权重出发，能防止负载失衡吗？</h4>
+<p>四个专家从同一组 MLP 权重出发再独立学习，排除初始函数不同的影响。单用同初始化时损失为 2.8955，负载 CV 达到 1.044。叠加分位数后，CV 从单用分位数的 0.038 降至 0.025，损失却从 2.8783 升至 2.8836。</p>
 <blockquote class="cs-answer"><p><strong>Answer</strong>　<strong>相同初始化不能保证均衡，也没有进一步改善分位数路由的损失。</strong> 初始函数相同，后续每个专家收到的样本仍会不同。</p>
-</blockquote></div></details><h4 id="5用上一更新的分位数调偏置优势能跨种子复现吗">（5）用上一更新的分位数调偏置，优势能跨种子复现吗？</h4>
-<details class="cs-reveal"><summary>查看解答</summary><div class="cs-evidence"><p>分位数法沿用苏剑林和 Marin 讨论的思路。每次更新汇总有效批量内所有微批，按上一步估出的分位数偏置调整下一步选人，不对偏置求梯度。合并权重、概率熵和最大概率仍用无偏置分数。</p>
+</blockquote><h4 id="5用上一更新的分位数调偏置优势能跨种子复现吗">（5）用上一更新的分位数调偏置，优势能跨种子复现吗？</h4>
+<p>分位数法沿用苏剑林和 Marin 讨论的思路。每次更新汇总有效批量内所有微批，按上一步估出的分位数偏置调整下一步选人，不对偏置求梯度。合并权重、概率熵和最大概率仍用无偏置分数。</p>
 <p>对种子 42、7、123，普通路由的均值和样本标准差为 2.9120 ± 0.0079，分位数为 2.8940 ± 0.0166。三对均为分位数更低，但种子 7 只低 0.0011。两组使用各自最优 LR。统一固定 0.003 时，种子 42 的结果为 2.9248 和 2.9041，方向一致。</p>
 <blockquote class="cs-answer"><p><strong>Answer</strong>　<strong>三个种子都支持分位数路由，平均损失低约 0.018。</strong> 分位数的 CV 高于最强惩罚，损失却更低。各自选出的 LR 不同，且种子 7 的差距很小。</p>
-</blockquote></div></details><h4 id="6均衡惩罚与噪声组合能超过分位数路由吗">（6）均衡惩罚与噪声组合，能超过分位数路由吗？</h4>
-<details class="cs-reveal"><summary>查看实测与解答 · 1 张图</summary><div class="cs-evidence"><figure class="wk-thumb" id="fig-doc-7-cs-7"><div class="figure-media"><div class="figure-trigger" role="img" aria-label="固定学习率时负载均衡和训练噪声对验证损失和专家负载的影响"><img src="../images/A5/md_figures/noise.png" width="1961" height="635" loading="lazy" decoding="async" alt="固定学习率时负载均衡和训练噪声对验证损失和专家负载的影响"></div><button type="button" class="figure-zoom" aria-label="放大：固定学习率时负载均衡和训练噪声对验证损失和专家负载的影响" title="放大图形">↗</button></div><figcaption>固定学习率时负载均衡和训练噪声对验证损失和专家负载的影响</figcaption></figure><p><strong>图 5　验证损失最低和负载最均衡出现在不同组合。</strong> 固定 LR 0.003、种子 42，左图为 1000 条序列的末次验证损失，右图为同一检查点在前 128 条上的专家负载 CV。两图各自着色，星号标出各图最低值。训练时在选人前对评分加独立高斯噪声，验证时关闭。</p>
+</blockquote><h4 id="6均衡惩罚与噪声组合能超过分位数路由吗">（6）均衡惩罚与噪声组合，能超过分位数路由吗？</h4>
+<figure class="wk-thumb" id="fig-doc-7-cs-7"><div class="figure-media"><div class="figure-trigger" role="img" aria-label="固定学习率时负载均衡和训练噪声对验证损失和专家负载的影响"><img src="../images/A5/md_figures/noise.png" width="1961" height="635" loading="lazy" decoding="async" alt="固定学习率时负载均衡和训练噪声对验证损失和专家负载的影响"></div><button type="button" class="figure-zoom" aria-label="放大：固定学习率时负载均衡和训练噪声对验证损失和专家负载的影响" title="放大图形">↗</button></div><figcaption>固定学习率时负载均衡和训练噪声对验证损失和专家负载的影响</figcaption></figure><p><strong>图 5　验证损失最低和负载最均衡出现在不同组合。</strong> 固定 LR 0.003、种子 42，左图为 1000 条序列的末次验证损失，右图为同一检查点在前 128 条上的专家负载 CV。两图各自着色，星号标出各图最低值。训练时在选人前对评分加独立高斯噪声，验证时关闭。</p>
 <p>同 LR 下，均衡系数 0.0005 单用为 2.9167，噪声 0.2 单用为 2.8871，两者合用降至 2.8795。保持噪声不变，把系数增至 0.01，CV 从 0.472 降至 0.042，损失却升到 2.8910。</p>
 <blockquote class="cs-answer"><p><strong>Answer</strong>　<strong>两种预算选出的单选第一名都是分位数。</strong> 第二名却从单用 0.001 惩罚变为图 5 的 0.0005 配噪声 0.2，与第一名仅差 0.0012。组合只测了一个 LR 和一个种子，不能把这点差异当成确定的胜负。</p>
-</blockquote></div></details><span id="p3c" class="cs-anchor"></span>
+</blockquote><span id="p3c" class="cs-anchor"></span>
 <h3 id="p3c-约束评分尺度能否改善路由"><strong>P3c</strong> 约束评分尺度能否改善路由？</h3>
 <blockquote class="cs-question"><p><strong>Description</strong>　提出自己的路由改动，预测评分和负载会怎样变化。保持其他条件一致，验证损失与三项路由诊断是否符合预测？</p>
-</blockquote><details class="cs-reveal"><summary>查看实测与解答 · 1 张表</summary><div class="cs-evidence"><p>在每层加入 <span class="math"><span class="katex-source" data-katex-tex="0.001\,\mathbb E[(\log\sum_e\exp s_e)^2]" data-katex-display="false"><math aria-label="0.001\,\mathbb E[(\log\sum_e\exp s_e)^2]" xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>0.001</mn><mspace width="0.167em" /><mi mathvariant="double-struck">E</mi><mo stretchy="false">[</mo><mo stretchy="false">&#x00028;</mo><mi>log</mi><msub><mo>&#x02211;</mo><mi>e</mi></msub><mi>exp</mi><msub><mi>s</mi><mi>e</mi></msub><msup><mo stretchy="false">&#x00029;</mo><mn>2</mn></msup><mo stretchy="false">]</mo></mrow></math></span></span>。预期评分归一化常数受限后，过度集中的概率会减少。该约束也能通过整体平移评分而减小，因此未必会改善实际分派。</p>
+</blockquote><p>在每层加入 <span class="math"><span class="katex-source" data-katex-tex="0.001\,\mathbb E[(\log\sum_e\exp s_e)^2]" data-katex-display="false"><math aria-label="0.001\,\mathbb E[(\log\sum_e\exp s_e)^2]" xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>0.001</mn><mspace width="0.167em" /><mi mathvariant="double-struck">E</mi><mo stretchy="false">[</mo><mo stretchy="false">&#x00028;</mo><mi>log</mi><msub><mo>&#x02211;</mo><mi>e</mi></msub><mi>exp</mi><msub><mi>s</mi><mi>e</mi></msub><msup><mo stretchy="false">&#x00029;</mo><mn>2</mn></msup><mo stretchy="false">]</mo></mrow></math></span></span>。预期评分归一化常数受限后，过度集中的概率会减少。该约束也能通过整体平移评分而减小，因此未必会改善实际分派。</p>
 <div class="table-wrap"><div class="table-scroll" role="region" aria-label="数据表格"><table class="md-table">
 <thead>
 <tr>
@@ -2374,7 +2361,7 @@ C_{\rm eq}(L)=C_0\left(\frac{A}{L-L_\infty}\right)^{1/\alpha}." xmlns="http://ww
 </table></div></div>
 <p><strong>预算内</strong>，LR 0.0015 时概率变平，损失低 0.0038，差值小于普通路由跨种子的标准差。LR 0.003 时也从 2.9248 降到 2.9015。<strong>全量</strong>补上 0.006 后，惩罚组反而从 2.9443 升到 3.0197。</p>
 <blockquote class="cs-answer"><p><strong>Answer</strong>　<strong>低档和中心档有改善，高档反而更差。</strong> 自拟惩罚只测了一个系数，不能把它当成跨 LR 稳定有效的办法。</p>
-</blockquote></div></details><p>如果仍有 40 次，与其给每个控制组都补低档，可把随机分派、单位权重和全开三组的低档换成三个均衡系数的高档。这样仍保留全部路由和复种对照，也能检验系数排序是否依赖 LR。代价是三个控制组只能回答固定 LR 下的问题。<a href="#routers">路由明细</a></p>
+</blockquote><p>如果仍有 40 次，与其给每个控制组都补低档，可把随机分派、单位权重和全开三组的低档换成三个均衡系数的高档。这样仍保留全部路由和复种对照，也能检验系数排序是否依赖 LR。代价是三个控制组只能回答固定 LR 下的问题。<a href="#routers">路由明细</a></p>
 <span id="p4" class="cs-anchor"></span>
 <h2 id="p4-重复执行一层能省下多少参数">P4 重复执行一层能省下多少参数</h2>
 <p>MoE 增加存储以保持单次计算。循环模型反过来减少独立权重。固定一个首块和一个尾块，中间用 <span class="math"><span class="katex-source" data-katex-tex="6/R" data-katex-display="false"><math aria-label="6/R" xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>6</mn><mo>&#x0002F;</mo><mi>R</mi></mrow></math></span></span> 个块组成核心，循环 <span class="math"><span class="katex-source" data-katex-tex="R" data-katex-display="false"><math aria-label="R" xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>R</mi></mrow></math></span></span> 轮。总共仍执行八个块，默认不额外加外层残差。</p>
@@ -2385,7 +2372,7 @@ C_{\rm eq}(L)=C_0\left(\frac{A}{L-L_\infty}\right)^{1/\alpha}." xmlns="http://ww
 <h3 id="p4a-同样执行八个块共享多少合适"><strong>P4a</strong> 同样执行八个块，共享多少合适？</h3>
 <blockquote class="cs-question"><p><strong>Description</strong>　首尾各保留一个独立块，中间六次调用分成 1、2、3、6 轮。各组分别调 LR 后，存储、损失和计算量怎样变化？固定检查点再改变推理轮数会怎样？</p>
 </blockquote><h4 id="1减少独立块能省多少存储">（1）减少独立块，能省多少存储？</h4>
-<details class="cs-reveal"><summary>查看实测与解答 · 1 张表</summary><div class="cs-evidence"><p>预算内三种共享方式都试了三档 LR，稠密对照只有 P2 的中心档。全量给稠密对照补上高低两档后仍选原值，下面四组的排序和损失完全相同。</p>
+<p>预算内三种共享方式都试了三档 LR，稠密对照只有 P2 的中心档。全量给稠密对照补上高低两档后仍选原值，下面四组的排序和损失完全相同。</p>
 <div class="table-wrap"><div class="table-scroll" role="region" aria-label="数据表格"><table class="md-table">
 <thead>
 <tr>
@@ -2434,14 +2421,14 @@ C_{\rm eq}(L)=C_0\left(\frac{A}{L-L_\infty}\right)^{1/\alpha}." xmlns="http://ww
 </table></div></div>
 <p>四组均用 150.75 PFLOP 训练，每条推理为 83.75 GFLOP。若要节省约三分之一存储，R=2 的代价是增加约 0.049 损失。压缩至 R=6 后，剩余参数只有原来的 45%，重复计算没有完全替代独立层。</p>
 <blockquote class="cs-answer"><p><strong>Answer</strong>　<strong>要省约三分之一存储，可选两轮共享。</strong> 损失从 2.9265 升至 2.9758。进一步压到六轮共享，省下 55% 参数，损失却增加 0.1221。</p>
-</blockquote></div></details><h4 id="2固定两轮共享的权重改变推理轮数划算吗">（2）固定两轮共享的权重，改变推理轮数划算吗？</h4>
-<details class="cs-reveal"><summary>查看解答</summary><div class="cs-evidence"><p>R=2 的检查点改跑 1、2、3 轮时，推理分别要 53.96、83.75、113.55 GFLOP，对应诊断损失 3.3132、2.9308、2.9833。</p>
+</blockquote><h4 id="2固定两轮共享的权重改变推理轮数划算吗">（2）固定两轮共享的权重，改变推理轮数划算吗？</h4>
+<p>R=2 的检查点改跑 1、2、3 轮时，推理分别要 53.96、83.75、113.55 GFLOP，对应诊断损失 3.3132、2.9308、2.9833。</p>
 <blockquote class="cs-answer"><p><strong>Answer</strong>　<strong>两轮最低，多跑一轮既费计算又提高了损失。</strong> 这三个数来自相同的 128 条诊断序列，不与上表的 1000 条验证损失直接比较。<a href="#p4c">更多推理轮数</a></p>
-</blockquote></div></details><span id="p4b" class="cs-anchor"></span>
+</blockquote><span id="p4b" class="cs-anchor"></span>
 <h3 id="p4b-在循环边界怎样保留输入信号"><strong>P4b</strong> 在循环边界怎样保留输入信号？</h3>
 <blockquote class="cs-question"><p><strong>Description</strong>　对比 d8 和六次共享的逐轮激活、梯度、相对残差更新。分别在边界做归一化、重新注入首块输出，或同时执行两者。哪种组合最好？结果对注入强度敏感吗？</p>
 </blockquote><h4 id="1共享对激活梯度和相对更新有什么影响">（1）共享对激活、梯度和相对更新有什么影响？</h4>
-<details class="cs-reveal"><summary>查看实测与解答 · 1 张图、1 张表</summary><div class="cs-evidence"><p>两者同时使用时，边界输出为 <span class="math"><span class="katex-source" data-katex-tex="B(h)=\mathrm{RMSNorm}(h)+\alpha h_0" data-katex-display="false"><math aria-label="B(h)=\mathrm{RMSNorm}(h)+\alpha h_0" xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>B</mi><mo stretchy="false">&#x00028;</mo><mi>h</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mrow><mi mathvariant="normal">R</mi><mi mathvariant="normal">M</mi><mi mathvariant="normal">S</mi><mi mathvariant="normal">N</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">m</mi></mrow><mo stretchy="false">&#x00028;</mo><mi>h</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0002B;</mo><mi>&#x003B1;</mi><msub><mi>h</mi><mn>0</mn></msub></mrow></math></span></span>，<span class="math"><span class="katex-source" data-katex-tex="h_0" data-katex-display="false"><math aria-label="h_0" xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>h</mi><mn>0</mn></msub></mrow></math></span></span> 是首块输出，表中 <span class="math"><span class="katex-source" data-katex-tex="\alpha=1" data-katex-display="false"><math aria-label="\alpha=1" xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003B1;</mi><mo>&#x0003D;</mo><mn>1</mn></mrow></math></span></span>。每轮末尾都执行，包括进入尾块前。</p>
+<p>两者同时使用时，边界输出为 <span class="math"><span class="katex-source" data-katex-tex="B(h)=\mathrm{RMSNorm}(h)+\alpha h_0" data-katex-display="false"><math aria-label="B(h)=\mathrm{RMSNorm}(h)+\alpha h_0" xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>B</mi><mo stretchy="false">&#x00028;</mo><mi>h</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0003D;</mo><mrow><mi mathvariant="normal">R</mi><mi mathvariant="normal">M</mi><mi mathvariant="normal">S</mi><mi mathvariant="normal">N</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">m</mi></mrow><mo stretchy="false">&#x00028;</mo><mi>h</mi><mo stretchy="false">&#x00029;</mo><mo>&#x0002B;</mo><mi>&#x003B1;</mi><msub><mi>h</mi><mn>0</mn></msub></mrow></math></span></span>，<span class="math"><span class="katex-source" data-katex-tex="h_0" data-katex-display="false"><math aria-label="h_0" xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msub><mi>h</mi><mn>0</mn></msub></mrow></math></span></span> 是首块输出，表中 <span class="math"><span class="katex-source" data-katex-tex="\alpha=1" data-katex-display="false"><math aria-label="\alpha=1" xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003B1;</mi><mo>&#x0003D;</mo><mn>1</mn></mrow></math></span></span>。每轮末尾都执行，包括进入尾块前。</p>
 <figure class="wk-thumb" id="fig-doc-8-cs-8"><div class="figure-media"><div class="figure-trigger" role="img" aria-label="五种模型六个中间块的信号变化"><img src="../images/A5/md_figures/signals.png" width="1961" height="619" loading="lazy" decoding="async" alt="五种模型六个中间块的信号变化"></div><button type="button" class="figure-zoom" aria-label="放大：五种模型六个中间块的信号变化" title="放大图形">↗</button></div><figcaption>五种模型六个中间块的信号变化</figcaption></figure><p><strong>图 6　单独归一化时，核心块的输出尺度异常大。</strong> 横轴按执行顺序对齐 d8 中间六层与共享模型六次调用。纵轴均为对数，取 128 条验证序列的均值。各点在边界变换前测量，梯度为损失对块输出的梯度，相对更新为输出与输入之差的 RMS 除以输入 RMS。每种设计取各自最低损失的 LR。</p>
 <div class="table-wrap"><div class="table-scroll" role="region" aria-label="数据表格"><table class="md-table">
 <thead>
@@ -2498,34 +2485,34 @@ C_{\rm eq}(L)=C_0\left(\frac{A}{L-L_\infty}\right)^{1/\alpha}." xmlns="http://ww
 </tbody>
 </table></div></div>
 <blockquote class="cs-answer"><p><strong>Answer</strong>　<strong>共享模型的末轮激活和相对更新更小，梯度却更大。</strong> 对照表中 d8 和恒等共享，第六次更新相对输入的大小从 0.568 降至 0.241，梯度 RMS 从 2.64 升至 4.03（均乘以 10⁻⁶）。</p>
-</blockquote></div></details><h4 id="2只归一化只注入和同时使用哪一种最好">（2）只归一化、只注入和同时使用，哪一种最好？</h4>
-<details class="cs-reveal"><summary>查看解答</summary><div class="cs-evidence"><p><strong>预算内</strong>表中五组已经选中与全量相同的检查点。仅归一化时，低档和中心为 6.6531、6.8746，<strong>全量</strong>补测高档仍为 6.8747，数值有限但训练效果很差。</p>
+</blockquote><h4 id="2只归一化只注入和同时使用哪一种最好">（2）只归一化、只注入和同时使用，哪一种最好？</h4>
+<p><strong>预算内</strong>表中五组已经选中与全量相同的检查点。仅归一化时，低档和中心为 6.6531、6.8746，<strong>全量</strong>补测高档仍为 6.8747，数值有限但训练效果很差。</p>
 <blockquote class="cs-answer"><p><strong>Answer</strong>　<strong>归一化和首块注入一起用最好，损失为 2.9919。</strong> 只注入为 3.0222，只归一化的三档都超过 6.65。重新提供首块输出后，核心无需仅靠归一化后的状态保留原始信息。这是一种解释，尚未单独验证因果。</p>
-</blockquote></div></details><h4 id="3注入强度从-0-到-2哪一档合适">（3）注入强度从 0 到 2，哪一档合适？</h4>
-<details class="cs-reveal"><summary>查看解答</summary><div class="cs-evidence"><p>把注入减半后，预算内最低为 3.0143。全量补 LR 0.006 降至 3.0032，仍比强度 1 高 0.0113。若统一固定 LR 0.003，加归一化并令 <span class="math"><span class="katex-source" data-katex-tex="\alpha" data-katex-display="false"><math aria-label="\alpha" xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003B1;</mi></mrow></math></span></span> 依次为 0、0.5、1、2，得到 6.8746、3.0143、3.0030、3.0090。</p>
+</blockquote><h4 id="3注入强度从-0-到-2哪一档合适">（3）注入强度从 0 到 2，哪一档合适？</h4>
+<p>把注入减半后，预算内最低为 3.0143。全量补 LR 0.006 降至 3.0032，仍比强度 1 高 0.0113。若统一固定 LR 0.003，加归一化并令 <span class="math"><span class="katex-source" data-katex-tex="\alpha" data-katex-display="false"><math aria-label="\alpha" xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>&#x003B1;</mi></mrow></math></span></span> 依次为 0、0.5、1、2，得到 6.8746、3.0143、3.0030、3.0090。</p>
 <blockquote class="cs-answer"><p><strong>Answer</strong>　<strong>固定 LR 0.003，四档中强度 1 最好。</strong> 强度 2 没有同样完整的 LR 扫描，不能断言它在所有 LR 下都落后。</p>
-</blockquote></div></details><h4 id="4较强注入下归一化还会改变信号吗">（4）较强注入下，归一化还会改变信号吗？</h4>
-<details class="cs-reveal"><summary>查看解答</summary><div class="cs-evidence"><p>固定 LR 0.003、注入强度 2，可以单独看归一化有什么作用。第六轮的激活 RMS 从 20.28 降到 10.93，梯度 RMS 从 <span class="math"><span class="katex-source" data-katex-tex="2.45\times10^{-6}" data-katex-display="false"><math aria-label="2.45\times10^{-6}" xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>2.45</mn><mo>&#x000D7;</mo><msup><mn>10</mn><mrow><mo>&#x02212;</mo><mn>6</mn></mrow></msup></mrow></math></span></span> 升到 <span class="math"><span class="katex-source" data-katex-tex="3.03\times10^{-6}" data-katex-display="false"><math aria-label="3.03\times10^{-6}" xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>3.03</mn><mo>&#x000D7;</mo><msup><mn>10</mn><mrow><mo>&#x02212;</mo><mn>6</mn></mrow></msup></mrow></math></span></span>，相对更新从 0.239 升到 4.589，损失从 3.0261 降到 3.0090。</p>
+</blockquote><h4 id="4较强注入下归一化还会改变信号吗">（4）较强注入下，归一化还会改变信号吗？</h4>
+<p>固定 LR 0.003、注入强度 2，可以单独看归一化有什么作用。第六轮的激活 RMS 从 20.28 降到 10.93，梯度 RMS 从 <span class="math"><span class="katex-source" data-katex-tex="2.45\times10^{-6}" data-katex-display="false"><math aria-label="2.45\times10^{-6}" xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>2.45</mn><mo>&#x000D7;</mo><msup><mn>10</mn><mrow><mo>&#x02212;</mo><mn>6</mn></mrow></msup></mrow></math></span></span> 升到 <span class="math"><span class="katex-source" data-katex-tex="3.03\times10^{-6}" data-katex-display="false"><math aria-label="3.03\times10^{-6}" xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>3.03</mn><mo>&#x000D7;</mo><msup><mn>10</mn><mrow><mo>&#x02212;</mo><mn>6</mn></mrow></msup></mrow></math></span></span>，相对更新从 0.239 升到 4.589，损失从 3.0261 降到 3.0090。</p>
 <blockquote class="cs-answer"><p><strong>Answer</strong>　<strong>激活尺度变小，梯度和相对更新增大，损失也降低了。</strong> 相对更新用输入尺度作分母，归一化会直接改变这个分母，因此不能把比值增大直接解释为模型学得更多。</p>
-</blockquote></div></details><h4 id="5换种子后双干预还有效吗">（5）换种子后，双干预还有效吗？</h4>
-<details class="cs-reveal"><summary>查看解答</summary><div class="cs-evidence"><p>按各自优胜 LR 复种，六次共享为 3.0566 ± 0.0080，双干预为 2.9933 ± 0.0021。</p>
+</blockquote><h4 id="5换种子后双干预还有效吗">（5）换种子后，双干预还有效吗？</h4>
+<p>按各自优胜 LR 复种，六次共享为 3.0566 ± 0.0080，双干预为 2.9933 ± 0.0021。</p>
 <blockquote class="cs-answer"><p><strong>Answer</strong>　<strong>三个种子都改善，平均损失降低约 0.0633。</strong> 这是两组各自调 LR 后的比较。</p>
-</blockquote></div></details><span id="p4c" class="cs-anchor"></span>
+</blockquote><span id="p4c" class="cs-anchor"></span>
 <h3 id="p4c-推理时多转几轮是否有用"><strong>P4c</strong> 推理时多转几轮是否有用？</h3>
 <blockquote class="cs-question"><p><strong>Description</strong>　固定训练权重，在 1、2、3、6、9、12、18 轮下重新评估。最低损失出现在哪一档？边界改动能否提高对额外循环的容忍度？</p>
 </blockquote><h4 id="1五个代表性检查点各适合跑几轮">（1）五个代表性检查点各适合跑几轮？</h4>
-<details class="cs-reveal"><summary>查看实测与解答 · 1 张图</summary><div class="cs-evidence"><p>这项测试只需前向计算，课程允许复用权重。图 7 的前四行两种预算都能测。第五行的 18 轮双干预在预算内用 LR 0.003，跑 12、18 轮分别为 2.9634、2.9585。全量改用 LR 0.006 后分别为 2.9553、2.9488，最低点仍在 18 轮。</p>
+<p>这项测试只需前向计算，课程允许复用权重。图 7 的前四行两种预算都能测。第五行的 18 轮双干预在预算内用 LR 0.003，跑 12、18 轮分别为 2.9634、2.9585。全量改用 LR 0.006 后分别为 2.9553、2.9488，最低点仍在 18 轮。</p>
 <figure class="wk-thumb" id="fig-doc-9-cs-9"><div class="figure-media"><div class="figure-trigger" role="img" aria-label="五个检查点在七种推理轮数下的损失"><img src="../images/A5/md_figures/passes.png" width="1961" height="626" loading="lazy" decoding="async" alt="五个检查点在七种推理轮数下的损失"></div><button type="button" class="figure-zoom" aria-label="放大：五个检查点在七种推理轮数下的损失" title="放大图形">↗</button></div><figcaption>五个检查点在七种推理轮数下的损失</figcaption></figure><p><strong>图 7　五个检查点都在训练轮数处最低。</strong> 每行固定一次训练，方框标出该行最小值。颜色跨行共用，数值为前 128 条验证序列的 FP32 损失。双干预为归一化和强度 1 的首块注入。R=2、3、6 的每轮分别执行 3、2、1 个块，横轴相同不保证成本相同。</p>
 <p>单块核心从 6 轮改为 9、18 轮，推理从 83.75 增至 113.55、202.94 GFLOP。普通共享损失从 3.0034 升到 3.0953、3.7231，双干预只从 2.9507 升到 2.9587、2.9636。</p>
 <blockquote class="cs-answer"><p><strong>Answer</strong>　<strong>五组在各自训练轮数处最低。</strong> 双干预提高了对额外轮数的容忍度，却没有让多算的结果超过训练轮数。</p>
-</blockquote></div></details><h4 id="2九个追加配置是否有例外">（2）九个追加配置是否有例外？</h4>
-<details class="cs-reveal"><summary>查看解答</summary><div class="cs-evidence"><p>另测九个追加配置，八个在训练轮数处最低。唯一例外是只加归一化、训练 18 轮的模型。它在 2–18 轮的六个测点上损失均约为 6.877737，极差小于 <span class="math"><span class="katex-source" data-katex-tex="5\times10^{-8}" data-katex-display="false"><math aria-label="5\times10^{-8}" xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>5</mn><mo>&#x000D7;</mo><msup><mn>10</mn><mrow><mo>&#x02212;</mo><mn>8</mn></mrow></msup></mrow></math></span></span>。</p>
+</blockquote><h4 id="2九个追加配置是否有例外">（2）九个追加配置是否有例外？</h4>
+<p>另测九个追加配置，八个在训练轮数处最低。唯一例外是只加归一化、训练 18 轮的模型。它在 2–18 轮的六个测点上损失均约为 6.877737，极差小于 <span class="math"><span class="katex-source" data-katex-tex="5\times10^{-8}" data-katex-display="false"><math aria-label="5\times10^{-8}" xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>5</mn><mo>&#x000D7;</mo><msup><mn>10</mn><mrow><mo>&#x02212;</mo><mn>8</mn></mrow></msup></mrow></math></span></span>。</p>
 <blockquote class="cs-answer"><p><strong>Answer</strong>　<strong>只有单独归一化的 18 轮模型在第 2 轮数值最低。</strong> 这组训练本身效果很差，几个轮数几乎没有差别，不能据此推荐提前退出。</p>
-</blockquote></div></details><span id="p4d" class="cs-anchor"></span>
+</blockquote><span id="p4d" class="cs-anchor"></span>
 <h3 id="p4d-固定三个独立块能否靠深循环继续获益"><strong>P4d</strong> 固定三个独立块，能否靠深循环继续获益？</h3>
 <blockquote class="cs-question"><p><strong>Description</strong>　固定首块、单块核心和尾块。先用较短循环估计 18 次核心调用的损失，再用实际 20 层执行深度检验。外推准确吗？怎样改进循环边界才能降低损失？</p>
 </blockquote><h4 id="1短循环能准确预测-18-轮损失吗">（1）短循环能准确预测 18 轮损失吗？</h4>
-<details class="cs-reveal"><summary>查看实测与解答 · 1 张表</summary><div class="cs-evidence"><div class="table-wrap"><div class="table-scroll" role="region" aria-label="数据表格"><table class="md-table">
+<div class="table-wrap"><div class="table-scroll" role="region" aria-label="数据表格"><table class="md-table">
 <thead>
 <tr>
 <th>核心轮数</th>
@@ -2593,12 +2580,12 @@ C_{\rm eq}(L)=C_0\left(\frac{A}{L-L_\infty}\right)^{1/\alpha}." xmlns="http://ww
 </table></div></div>
 <p>只用前六列，按 <span class="math"><span class="katex-source" data-katex-tex="L=a+b\log R" data-katex-display="false"><math aria-label="L=a+b\log R" xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mi>L</mi><mo>&#x0003D;</mo><mi>a</mi><mo>&#x0002B;</mo><mi>b</mi><mi>log</mi><mi>R</mi></mrow></math></span></span> 做最小二乘，事后留出 18 轮做检验。预算内预测 3.0298，低估 0.0333。全量只改变了第一列，预测 3.0306，仍低估 0.0324。</p>
 <blockquote class="cs-answer"><p><strong>Answer</strong>　<strong>两次外推都偏乐观。</strong> 18 轮实测为 3.0631。六轮以后曲线已转平，继续按前期降幅外推会高估收益。</p>
-</blockquote></div></details><h4 id="2同样使用归一化和首块注入20-层执行深度值得吗">（2）同样使用归一化和首块注入，20 层执行深度值得吗？</h4>
-<details class="cs-reveal"><summary>查看解答</summary><div class="cs-evidence"><p>预算内给 18 轮加归一化和强度 1 的注入，损失从 3.0631 降至 3.0028，仍比六轮双干预的 2.9919 高 0.0109。此时六轮试过高档，18 轮没有。统一 LR 0.003 时两者其实只差 0.00025，18 轮略低。</p>
+</blockquote><h4 id="2同样使用归一化和首块注入20-层执行深度值得吗">（2）同样使用归一化和首块注入，20 层执行深度值得吗？</h4>
+<p>预算内给 18 轮加归一化和强度 1 的注入，损失从 3.0631 降至 3.0028，仍比六轮双干预的 2.9919 高 0.0109。此时六轮试过高档，18 轮没有。统一 LR 0.003 时两者其实只差 0.00025，18 轮略低。</p>
 <p><strong>全量补上高档后</strong>，18 轮双干预达到 <strong>2.9891</strong>，比六轮双干预低 0.0028，计算量却增至 2.42 倍。</p>
 <blockquote class="cs-answer"><p><strong>Answer</strong>　<strong>只看最低损失选 18 轮，考虑成本优先六轮。</strong> 18 轮优胜点位于 LR 上界且没有复种，其优势还小于六轮双干预三个种子的极差 0.0038。</p>
-</blockquote></div></details><h4 id="318-轮时归一化怎样改变不同注入强度的效果">（3）18 轮时，归一化怎样改变不同注入强度的效果？</h4>
-<details class="cs-reveal"><summary>查看实测与解答 · 1 张表</summary><div class="cs-evidence"><p>在 18 轮、LR 0.003 下，单独归一化为 6.8746，仅注入强度 1 为 3.0167，两者合用为 3.0028。合用时把强度改为 0.5、2 得到 3.0008、2.9992。其他强度未同样调 LR，无法确定 1 是最优强度。</p>
+</blockquote><h4 id="318-轮时归一化怎样改变不同注入强度的效果">（3）18 轮时，归一化怎样改变不同注入强度的效果？</h4>
+<p>在 18 轮、LR 0.003 下，单独归一化为 6.8746，仅注入强度 1 为 3.0167，两者合用为 3.0028。合用时把强度改为 0.5、2 得到 3.0008、2.9992。其他强度未同样调 LR，无法确定 1 是最优强度。</p>
 <p>下表固定 LR 0.003，比较第 18 轮核心输出。</p>
 <div class="table-wrap"><div class="table-scroll" role="region" aria-label="数据表格"><table class="md-table">
 <thead>
@@ -2663,11 +2650,11 @@ C_{\rm eq}(L)=C_0\left(\frac{A}{L-L_\infty}\right)^{1/\alpha}." xmlns="http://ww
 </tbody>
 </table></div></div>
 <blockquote class="cs-answer"><p><strong>Answer</strong>　<strong>加入归一化后，三档激活 RMS 都低于 10，梯度更大。</strong> 仅注入时，随着强度翻倍，激活不断放大，末轮更新只占输入的约 5.5%。双干预下三档损失很接近，只有强度 1 补齐了 LR 扫描。</p>
-</blockquote></div></details><span id="p4e" class="cs-anchor"></span>
+</blockquote><span id="p4e" class="cs-anchor"></span>
 <h3 id="p4e-先共享后分化还是先独立后压缩"><strong>P4e</strong> 先共享后分化，还是先独立后压缩？</h3>
 <blockquote class="cs-question"><p><strong>Description</strong>　在第 4688 次更新后双向切换，保留首尾块和边界，重置 Adam。另设两组只重置优化器的对照。与各自对照相比，先共享再分化和先独立再压缩各有什么代价？</p>
 </blockquote><h4 id="1把一个共享块复制成六份后半程能追上独立层吗">（1）把一个共享块复制成六份，后半程能追上独立层吗？</h4>
-<details class="cs-reveal"><summary>查看实测与解答 · 1 张表</summary><div class="cs-evidence"><p>预算内四组均固定 LR 0.003，全量再试八次后，四组仍各自选中这一档。下表先看由共享出发的两组，再看独立层出发的两组。</p>
+<p>预算内四组均固定 LR 0.003，全量再试八次后，四组仍各自选中这一档。下表先看由共享出发的两组，再看独立层出发的两组。</p>
 <div class="table-wrap"><div class="table-scroll" role="region" aria-label="数据表格"><table class="md-table">
 <thead>
 <tr>
@@ -2711,13 +2698,13 @@ C_{\rm eq}(L)=C_0\left(\frac{A}{L-L_\infty}\right)^{1/\alpha}." xmlns="http://ww
 </table></div></div>
 <p>将一个共享块复制六份，切换前后的损失同为 3.2226。后半程各层独立学习，比继续共享低 0.0726，但比全程独立高 0.0493。</p>
 <blockquote class="cs-answer"><p><strong>Answer</strong>　<strong>复制后能改善已有共享模型，但没能追上全程独立训练。</strong> 手头若已有共享权重且允许增加存储，复制后续训可以保留原来的函数。</p>
-</blockquote></div></details><h4 id="2把六个独立块逐参数平均能直接压缩成一个共享块吗">（2）把六个独立块逐参数平均，能直接压缩成一个共享块吗？</h4>
-<details class="cs-reveal"><summary>查看解答</summary><div class="cs-evidence"><p>按上表最后两行，逐参数平均使损失从 3.1124 升到 5.1911，切换当下升高 2.0788。继续训练后降到 3.1028，最终仍比全程共享高 0.0541。</p>
+</blockquote><h4 id="2把六个独立块逐参数平均能直接压缩成一个共享块吗">（2）把六个独立块逐参数平均，能直接压缩成一个共享块吗？</h4>
+<p>按上表最后两行，逐参数平均使损失从 3.1124 升到 5.1911，切换当下升高 2.0788。继续训练后降到 3.1028，最终仍比全程共享高 0.0541。</p>
 <blockquote class="cs-answer"><p><strong>Answer</strong>　<strong>能减少存储，但直接平均的损失代价较大。</strong> 仅重置 Adam 的对照没有出现瞬时跃升，单靠优化器重置解释不了这次退化。</p>
-</blockquote></div></details><h4 id="3同样-40-次怎样让深度比较更公平">（3）同样 40 次，怎样让深度比较更公平？</h4>
-<details class="cs-reveal"><summary>查看解答</summary><div class="cs-evidence"><p>P4d 中最关心的 18 轮双干预缺少高档 LR，最浅两组却各有两个候选。四个切换对照在补齐 LR 后，最低点都没有改变。</p>
+</blockquote><h4 id="3同样-40-次怎样让深度比较更公平">（3）同样 40 次，怎样让深度比较更公平？</h4>
+<p>P4d 中最关心的 18 轮双干预缺少高档 LR，最浅两组却各有两个候选。四个切换对照在补齐 LR 后，最低点都没有改变。</p>
 <blockquote class="cs-answer"><p><strong>Answer</strong>　<strong>优先让关键深度和注入强度成对比较相同 LR。</strong> 保留四个中点切换对照和四次复种，把单块核心 1 轮、2 轮的两个低档改给 18 轮双干预与六轮半强度的高档。代价是最浅两组只测中心档，对外推起点的把握会变弱。<a href="#loops">循环数据</a></p>
-</blockquote></div></details><span id="p5" class="cs-anchor"></span>
+</blockquote><span id="p5" class="cs-anchor"></span>
 <h2 id="p5-缩短前缀对哪种路由影响更大">P5 缩短前缀对哪种路由影响更大</h2>
 <p>讲义最后要求自拟一道能客观判分的容量预测题。另开新方向可用约 5–10 次训练，也可直接复用检查点。P3 的分位数路由在完整序列上更好，截掉大部分上下文后，负载均衡能不能让它少受影响？</p>
 <p>本题两种预算都不新增训练。普通和分位数两组的三档 LR，以及按胜出 LR 训练的种子 7、123，全在 P3 的 40 次内。封存题目只看种子 42 的前 128 条。扩样和复种改变的是评估范围，模型选择与封存判分保持不变。</p>
@@ -2725,12 +2712,12 @@ C_{\rm eq}(L)=C_0\left(\frac{A}{L-L_\infty}\right)^{1/\alpha}." xmlns="http://ww
 <h3 id="p5a-截短前缀哪种路由的损失增量更小"><strong>P5a</strong> 截短前缀，哪种路由的损失增量更小？</h3>
 <blockquote class="cs-question"><p><strong>Description</strong>　两个 8 层宽 512 的模型，每层有四个完整 SwiGLU 专家，按最高分选择一个，以 <span class="math"><span class="katex-source" data-katex-tex="4p_e" data-katex-display="false"><math aria-label="4p_e" xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><mn>4</mn><msub><mi>p</mi><mi>e</mi></msub></mrow></math></span></span> 合并。A 使用普通学习路由，B 使用分位数均衡。训练 60 万条长度 1024 的 DCLM 序列，种子 42，批量 64，AdamW 权重衰减 0.1，梯度裁剪 1，预热 1% 后线性衰减。各自在 0.003、0.0015、0.006 中选末次验证损失最低的一次，同分取先列者。对前 128 条验证序列，在原位置用最后 128 个或全部 1023 个前缀 token 预测同一第 1024 个 token。用 FP32 计算平均负对数似然，短前缀减长前缀，哪组增量较小？两组相差不超过 <span class="math"><span class="katex-source" data-katex-tex="10^{-6}" data-katex-display="false"><math aria-label="10^{-6}" xmlns="http://www.w3.org/1998/Math/MathML" display="inline"><mrow><msup><mn>10</mn><mrow><mo>&#x02212;</mo><mn>6</mn></mrow></msup></mrow></math></span></span> nat 则选 C。</p>
 </blockquote><p>先用 P3b 的诊断形成预测。普通学习路由与分位数路由的实测负载 CV 分别为 0.580 和 0.038。这个指标描述专家分派，不直接测量上下文敏感性。</p>
-<details class="cs-reveal"><summary>查看事前预测</summary><div class="cs-evidence"><blockquote class="cs-answer"><p><strong>Answer</strong>　<strong>封存预测选 B。</strong> 缩短前缀会改变隐藏状态，分配更均匀可能使模型少依赖少数专家。这个推测还需要同一批目标的配对损失检验。</p>
-</blockquote></div></details><span id="p5b" class="cs-anchor"></span>
+<blockquote class="cs-answer"><p><strong>Answer</strong>　<strong>封存预测选 B。</strong> 缩短前缀会改变隐藏状态，分配更均匀可能使模型少依赖少数专家。这个推测还需要同一批目标的配对损失检验。</p>
+</blockquote><span id="p5b" class="cs-anchor"></span>
 <h3 id="p5b-实测结果支持封存预测吗"><strong>P5b</strong> 实测结果支持封存预测吗？</h3>
 <blockquote class="cs-question"><p><strong>Description</strong>　先用相同的 128 个目标和原始判分规则检验预测，给出可执行代码和改动。额外目标和复种结果是否支持原题的答案？两部分结果分开报告。</p>
 </blockquote><h4 id="1怎样保证两次预测只改变前缀长度">（1）怎样保证两次预测只改变前缀长度？</h4>
-<details class="cs-reveal"><summary>查看解答</summary><div class="cs-evidence"><p>在普通的单次前向验证中，用下面的改动替代整段平均。两个模型复用同一批序列，输入为一维 token 张量，模型处于 FP32 评估模式。<span class="cs-archive-ref" title="仅限本地归档，公开版提供实验步骤和汇总数据">完整配对判分代码</span>只需 Python 标准库。</p>
+<p>在普通的单次前向验证中，用下面的改动替代整段平均。两个模型复用同一批序列，输入为一维 token 张量，模型处于 FP32 评估模式。<span class="cs-archive-ref" title="仅限本地归档，公开版提供实验步骤和汇总数据">完整配对判分代码</span>只需 Python 标准库。</p>
 <pre><code class="language-diff">- loss = causal_lm_loss(model(tokens[None]), tokens[None])
 + losses = {}
 + for length in (128, 1023):
@@ -2741,8 +2728,8 @@ C_{\rm eq}(L)=C_0\left(\frac{A}{L-L_\infty}\right)^{1/\alpha}." xmlns="http://ww
 +         logits[:, -1].float(), tokens[1023:1024]).item()
 + delta = losses[128] - losses[1023]
 </code></pre><blockquote class="cs-answer"><p><strong>Answer</strong>　<strong>两次预测都保留原始位置并指向同一个第 1024 个 token。</strong> 先逐条算短前缀损失减长前缀损失，再比较两个模型的平均增量。</p>
-</blockquote></div></details><h4 id="2封存的-128-个目标应选哪个答案">（2）封存的 128 个目标应选哪个答案？</h4>
-<details class="cs-reveal"><summary>查看实测与解答 · 1 张表</summary><div class="cs-evidence"><div class="table-wrap"><div class="table-scroll" role="region" aria-label="数据表格"><table class="md-table">
+</blockquote><h4 id="2封存的-128-个目标应选哪个答案">（2）封存的 128 个目标应选哪个答案？</h4>
+<div class="table-wrap"><div class="table-scroll" role="region" aria-label="数据表格"><table class="md-table">
 <thead>
 <tr>
 <th>路由</th>
@@ -2771,9 +2758,9 @@ C_{\rm eq}(L)=C_0\left(\frac{A}{L-L_\infty}\right)^{1/\alpha}." xmlns="http://ww
 </table></div></div>
 <p>两组前缀较长时只差 0.00356，缩短后差距扩大到 0.03504。逐条计算 A 增量减 B 增量，均值为 0.03148 nat，标准误为 0.05851，只有 64 条为正。</p>
 <blockquote class="cs-answer"><p><strong>Answer</strong>　<strong>按封存规则选 B，与预测一致。</strong> 分位数路由的平均增量小 0.03148 nat，但这个差值小于一个标准误，值得换一批目标检验。</p>
-</blockquote></div></details><span id="p5repeat" class="cs-anchor"></span>
+</blockquote><span id="p5repeat" class="cs-anchor"></span>
 <h4 id="3剩余-872-个目标也支持原答案吗">（3）剩余 872 个目标也支持原答案吗？</h4>
-<details class="cs-reveal"><summary>查看实测与解答 · 1 张表</summary><div class="cs-evidence"><p>同一对检查点重测前 128 条，四列共 512 个负对数似然与封存记录逐值一致。另用同一验证集的后 872 条检验。为便于比较，表中同时列出完整验证集和两个复种的结果。</p>
+<p>同一对检查点重测前 128 条，四列共 512 个负对数似然与封存记录逐值一致。另用同一验证集的后 872 条检验。为便于比较，表中同时列出完整验证集和两个复种的结果。</p>
 <div class="table-wrap"><div class="table-scroll" role="region" aria-label="数据表格"><table class="md-table">
 <thead>
 <tr>
@@ -2835,14 +2822,14 @@ C_{\rm eq}(L)=C_0\left(\frac{A}{L-L_\infty}\right)^{1/\alpha}." xmlns="http://ww
 </tbody>
 </table></div></div>
 <blockquote class="cs-answer"><p><strong>Answer</strong>　<strong>后 872 条改为 A 占优，原预测未推广到其余目标。</strong> 种子 42 下，普通路由的增量比另一组小 0.1380 nat。原题的 128 条和判分不变。</p>
-</blockquote></div></details><h4 id="4换成另外两个模型种子方向还一致吗">（4）换成另外两个模型种子，方向还一致吗？</h4>
-<details class="cs-reveal"><summary>查看解答</summary><div class="cs-evidence"><p>为检验这种变化是否只出现在种子 42，另外用已有的种子 7、123 检查点复测，沿用 A 的 LR 0.0015 与 B 的 LR 0.006，不重新选模型。</p>
+</blockquote><h4 id="4换成另外两个模型种子方向还一致吗">（4）换成另外两个模型种子，方向还一致吗？</h4>
+<p>为检验这种变化是否只出现在种子 42，另外用已有的种子 7、123 检查点复测，沿用 A 的 LR 0.0015 与 B 的 LR 0.006，不重新选模型。</p>
 <p>表中标准误为逐条配对差的样本标准差除以样本量平方根，只描述当前检查点下的样本波动。完整验证集包含原题样本，三个种子也复用同一批目标，不能当成 3000 个独立目标。这批序列曾用于选择 LR，扩样仅检验同一验证集内的稳定性。</p>
 <blockquote class="cs-answer"><p><strong>Answer</strong>　<strong>三个种子各自看完整验证集，普通路由的平均增量都更小。</strong> P3 的负载更均衡、整段验证损失更低，都不能推出截短前缀时代价</p>
-</blockquote></div></details><h4 id="5若仍只测-128-条可以怎样改进抽样">（5）若仍只测 128 条，可以怎样改进抽样？</h4>
-<details class="cs-reveal"><summary>查看解答</summary><div class="cs-evidence"><p>封存题目只取验证集开头一段。补测其余目标就能看到方向反转，说明样本范围会影响本题的判断。</p>
+</blockquote><h4 id="5若仍只测-128-条可以怎样改进抽样">（5）若仍只测 128 条，可以怎样改进抽样？</h4>
+<p>封存题目只取验证集开头一段。补测其余目标就能看到方向反转，说明样本范围会影响本题的判断。</p>
 <blockquote class="cs-answer"><p><strong>Answer</strong>　<strong>可以在看结果前按序列位置分层抽取，覆盖全部 1000 条。</strong> 能否减小误差尚未另测。若允许增加评估次数，优先复用现有权重测完其余目标。</p>
-</blockquote></div></details><p><a href="#paired">配对数据</a> · <a href="#contents">返回导航</a></p>
+</blockquote><p><a href="#paired">配对数据</a> · <a href="#contents">返回导航</a></p>
 <span id="appendix" class="cs-anchor"></span>
 <h2 id="附录-实验明细与复算">附录　实验明细与复算</h2>
 <span id="selection" class="cs-anchor"></span>
@@ -5394,60 +5381,20 @@ function mountOutline(host, pane, visit) {
 
 </script><script>(() => {
   'use strict';
-  const article = document.querySelector('article[data-cs]');
-  const all = Array.from(article.querySelectorAll('details.cs-reveal'));
-  const button = document.querySelector('[data-cs-toggle]');
-  const update = () => {
-    if (!button) return;
-    const open = all.every(e => e.open);
-    button.setAttribute('aria-pressed', String(open));
-    button.textContent = open ? '收起全部解答' : '展开全部解答';
-  };
-  if (button && all.length) {
-    button.hidden = false;
-    button.addEventListener('click', () => {
-      const open = !all.every(e => e.open);
-      for (const detail of all) detail.open = open;
-      update();
-    });
-    article.addEventListener('toggle', update, true);
-    update();
-  }
-  // Preserve the report's fragment names. Never expand an answer merely by
-  // following a question or a table-of-contents link.
-  function receive(hash) {
-    if (!hash || hash.length < 2) return;
+  // Only the attachment list in the guide is expandable. All report content is plain HTML.
+  function locate(hash) {
+    if (!hash || !hash.startsWith('#materials-')) return;
     let target;
     try { target = document.getElementById(decodeURIComponent(hash.slice(1))); } catch { return; }
-    if (!target) return;
-    const parent = target.closest('details.cs-files,details.cs-reveal');
-    if (parent && !parent.open) parent.open = true;
-    if (target.matches('.cs-anchor')) {
-      while (target.nextElementSibling && target.matches('.cs-anchor')) target = target.nextElementSibling;
-    }
-    const requested = target.matches('[id^="g1-"],[id^="g2-"]');
-    if (requested && target.nextElementSibling?.matches('.cs-reveal')) target.nextElementSibling.open = true;
-    if (parent || requested) {
-      requestAnimationFrame(() => target.scrollIntoView({block:'start', behavior:'instant'}));
-    }
+    if (!target?.matches('details.cs-files')) return;
+    target.open = true;
+    requestAnimationFrame(() => target.scrollIntoView({block:'start',behavior:'instant'}));
   }
-  window.addEventListener('hashchange', () => receive(location.hash));
+  window.addEventListener('hashchange', () => locate(location.hash));
   document.addEventListener('click', e => {
-    const link = e.target.closest('a[href^="#"]');
-    if (!link || e.ctrlKey || e.shiftKey || e.altKey || e.metaKey) return;
-    receive(link.getAttribute('href'));
-  }, true);
-  receive(location.hash);
-  let printState;
-  window.addEventListener('beforeprint', () => {
-    if (printState) return;
-    printState = all.map(e => e.open);
-    for (const e of all) e.open = true;
+    const a = e.target.closest('a[href^="#materials-"]');
+    if (a && !e.metaKey && !e.ctrlKey && !e.altKey && !e.shiftKey) locate(a.hash);
   });
-  window.addEventListener('afterprint', () => {
-    if (!printState) return;
-    all.forEach((e, i) => { e.open = printState[i]; });
-    printState = null;
-  });
+  locate(location.hash);
 })();
 </script></body></html>

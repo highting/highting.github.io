@@ -1594,7 +1594,7 @@ body[data-wiki=article] .reading-page .prose[data-cs] .math:has(>.katex-source) 
 .cs-quick [hidden] {display:none}
 body[data-wiki=article] .cs-quick {margin:14px 0 22px}
 body[data-wiki=article] .reading-page .prose[data-cs] > h2:first-child {margin-top:20px}
-.cs-quick :focus-visible, .cs-assets :focus-visible, .prose .cs-reveal summary:focus-visible {
+.cs-quick :focus-visible, .cs-assets :focus-visible {
   outline:2px solid var(--wk-link);outline-offset:3px
 }
 .cs-anchor {display:block; height:0; margin:0; padding:0; scroll-margin-top:24px}
@@ -1606,54 +1606,41 @@ body[data-wiki=article] .reading-page .cs-assets h2 {font-family:var(--wk-title,
 .cs-assets li {padding:4px 0}
 .cs-files {border:0; border-top:1px solid var(--wk-rule); background:none; padding:0; margin:0}
 .cs-files summary {color:var(--wk-link); padding:10px 0; cursor:pointer; font:550 16px/1.5 var(--wk-sans,sans-serif)}
-.cs-files summary::-webkit-details-marker,.cs-reveal summary::-webkit-details-marker {display:none}
 body[data-wiki=article] .reading-page .prose[data-cs] :is(.cs-question,.cs-answer) {
-  display:flow-root; background:none; border:0; border-left:2px solid var(--wk-rule);
-  border-radius:0; color:inherit; font:inherit; padding:0 0 0 16px; margin:14px 0;
+  display:flow-root; box-sizing:border-box; background:none; border:0;
+  color:inherit; font:inherit; margin:1em auto; padding:0;
   break-inside:avoid; overflow-wrap:anywhere;
 }
-body[data-wiki=article] .reading-page .prose[data-cs] .cs-question {
-  border-color:color-mix(in srgb,var(--wk-link) 53%,var(--wk-paper))
+body[data-wiki=article] .reading-page .prose[data-cs] .cs-answer {
+  clear:both; border:1px solid var(--wk-rule);
+  border-color:color-mix(in srgb,var(--wk-link) 34%,var(--wk-paper));
+  border-radius:8px; padding:.8em 1em; margin:1.2em auto 1.6em;
 }
 body[data-wiki=article] .reading-page .prose[data-cs] :is(.cs-question,.cs-answer) > p {
   margin:0; color:inherit; font:inherit; text-indent:0;
 }
 .cs-question > p > strong:first-child,.cs-answer > p > strong:first-child {
-  color:var(--wk-muted); font:550 .83em/1.5 var(--wk-sans,sans-serif);
+  color:var(--wk-muted); font:550 .86em/1.5 var(--wk-sans,sans-serif);
 }
-body[data-wiki=article] .reading-page .prose[data-cs] details.cs-reveal {
-  margin:8px auto 22px; padding:0; border:0; border-radius:0;
-  background:none; color:var(--wk-ink); overflow:visible; font:inherit;
+.cs-answer > p > strong:first-child {color:var(--wk-link); font-weight:600}
+@media (max-width:560px) {
+  body[data-wiki=article] .reading-page .prose[data-cs] .cs-answer {padding:.72em .78em}
 }
-body[data-wiki=article] .reading-page .prose[data-cs] details.cs-finding {margin:0; font:inherit}
-body[data-wiki=article] .reading-page .prose[data-cs] details.cs-reveal > summary {
-  display:flex; align-items:baseline; gap:9px; width:fit-content; max-width:100%;
-  margin:0; padding:2px 0; background:transparent; border:0; list-style:none; cursor:pointer;
-  color:var(--wk-link); font:450 15px/1.6 var(--wk-sans,sans-serif); text-indent:0;
-}
-body[data-wiki=article] .reading-page .prose[data-cs] details.cs-finding > summary {font-size:14px; white-space:nowrap; padding:0}
-body[data-wiki=article] .reading-page .prose[data-cs] details.cs-reveal > summary::before {
-  content:""; display:block; box-sizing:border-box; width:7px; height:7px; flex:none;
-  border:0; border-top:1.5px solid currentColor; border-right:1.5px solid currentColor;
-  transform:translateY(-2px) rotate(45deg);
-}
-body[data-wiki=article] .reading-page .prose[data-cs] details.cs-reveal[open] > summary::before {transform:translateY(-4px) rotate(135deg)}
-body[data-wiki=article] .reading-page .prose[data-cs] details.cs-reveal > summary:hover {text-decoration:underline; text-underline-offset:4px}
-.cs-evidence {display:flow-root; min-width:0; overflow-wrap:anywhere}
-.cs-finding .cs-evidence {margin-top:6px; text-align:left}
-.cs-evidence > :first-child {margin-top:14px}
-.cs-evidence > p {font:inherit; margin:1em 0}
+@media print { .prose[data-cs] .cs-answer {border:1px solid #8d99a5; padding:10pt} }
 .prose[data-cs] .md-table [align=right] {text-align:right;font-variant-numeric:tabular-nums}
 .prose[data-cs] .md-table [align=center] {text-align:center}
 body[data-wiki=article] .reading-page .prose[data-cs] .cs-roadmap {min-width:0; width:100%}
 .cs-roadmap th,.cs-roadmap td {text-align:left;vertical-align:top; white-space:normal; overflow-wrap:anywhere}
 .cs-roadmap th:first-child {width:26%}
-.cs-roadmap th:nth-child(2) {width:23%; min-width:110px}
-.cs-roadmap:has(.cs-finding[open]) th:nth-child(2) {width:42%}
+.cs-roadmap th:nth-child(2) {width:42%; min-width:110px}
 [data-cs=guide] .cs-roadmap th:first-child {width:7%}
 [data-cs=guide] .cs-roadmap th:nth-child(2) {width:34%}
 [data-cs=guide] .cs-roadmap th:nth-child(3) {min-width:110px}
 .cs-roadmap td a {display:inline-block}
+/* Reserve a proportional image box even before the lazy source is decoded. */
+body[data-wiki=article] .reading-page .prose[data-cs] figure.wk-thumb .figure-trigger > img {
+  width:100%; height:auto; object-fit:contain;
+}
 .cs-strip,.cs-plates {
   display:grid; align-items:start; clear:both; margin:20px 0;
   grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr)); gap:22px;
@@ -1677,7 +1664,7 @@ body[data-wiki=article] .reading-page .prose[data-cs] {container-type:inline-siz
 body[data-wiki=article] .reading-page .prose[data-cs] :is(pre,.equation,.table-scroll) {max-width:100%; overflow:auto}
 body[data-wiki=article] .reading-page .prose[data-cs] pre {white-space:pre; font-size:14px; line-height:1.65}
 @container (min-width:42em) {
-  body[data-wiki=article] .reading-page .prose[data-cs] :is(.cs-evidence,[data-cs]) > figure.wk-thumb:has(+ :is(p,blockquote)) {
+  body[data-wiki=article] .reading-page .prose[data-cs] > figure.wk-thumb:has(+ p:not([class])) {
     float:right; width:min(39%,390px); margin:8px 0 16px 24px;
   }
 }
@@ -1690,12 +1677,12 @@ body[data-wiki=article] .reading-page .prose[data-cs] pre {white-space:pre; font
   .cs-roadmap tbody tr {display:flex; flex-direction:column; gap:4px; border-bottom:1px solid var(--wk-rule); padding:12px 0}
   body[data-wiki=article] .reading-page .prose .cs-roadmap tbody tr > td {padding:0; border:0;background:transparent}
   .cs-roadmap td:first-child {font-weight:650}
-  .cs-roadmap td:has(.cs-finding) {order:3}
+  .cs-roadmap td.cs-result-cell {order:3}
 }
 @media print {
-  .cs-quick, .cs-reveal > summary, .cs-assets {display:none!important}
+  .cs-quick, .cs-assets {display:none!important}
   .cs-strip,.cs-plates {display:block}
-  .cs-plate, .cs-reveal figure {break-inside:avoid}
+  .cs-plate, .prose[data-cs] figure {break-inside:avoid}
 }
 body[data-wiki=article] .reading-page .document .cs-course {
   padding:9px 0; margin:12px 0 8px; border-block:1px solid var(--wk-rule);
@@ -1783,14 +1770,14 @@ body[data-wiki=article] .blog-next a.site-next:only-child {text-align:end}
   setAppearance(prefs);
   setMode(prefs, false);
 })();</script><div class="reader-dock" role="group" aria-label="阅读设置" hidden><div class="reader-menu paper-controls"><button class="reader-menu-toggle paper-toggle" type="button" data-paper-toggle aria-expanded="false" aria-controls="craft-paper-menu">配色</button><div id="craft-paper-menu" class="reader-menu-options" role="group" aria-label="配色" hidden><button type="button" data-paper-option="white" aria-pressed="true"><span class="paper-swatch paper-swatch-white" aria-hidden="true"></span><span>白色</span><span class="reader-selection-mark" aria-hidden="true">✓</span></button><button type="button" data-paper-option="cream" aria-pressed="false"><span class="paper-swatch paper-swatch-cream" aria-hidden="true"></span><span>米色</span><span class="reader-selection-mark" aria-hidden="true">✓</span></button><button type="button" data-paper-option="dark" aria-pressed="false"><span class="paper-swatch paper-swatch-dark" aria-hidden="true"></span><span>深色</span><span class="reader-selection-mark" aria-hidden="true">✓</span></button></div></div></div><div class="reading-page" tabindex="0" role="region" aria-label="文章阅读区"><main class="document"><nav class="blog-navigation" aria-label="站点"><a class="blog-brand" href="../index.html" title="CS312">CS312</a>
-<a href="../index.html#posts"><span aria-hidden="true">← </span>返回目录</a></nav><header class="masthead"><nav class="site-trail" aria-label="当前位置"><a href="../../../../index.html?category=all#posts">研究笔记</a><span class="trail-separator" aria-hidden="true">›</span><a href="../../index.html">CS312 课程学习</a><span class="trail-separator" aria-hidden="true">›</span><a href="../index.html#posts">实验报告</a><span class="trail-separator" aria-hidden="true">›</span><span aria-current="page">导读与数据</span></nav><div class="reading-controls"><p class="eyebrow"><span data-tone="0">报告导读</span></p></div><h1>CS312 实验报告</h1></header><nav class="cs-quick" aria-label="本篇资料"><button type="button" hidden data-cs-toggle aria-pressed="false">展开全部解答</button><a href="#materials">实验数据</a></nav><article class="prose" data-cs="guide"><p>把学习率调低后，验证损失降了一点。换个随机种子还会赢吗？A1 从这类调参问题出发，先量出训练本身的波动。若改动确实有效，A2 接着问，能否在小模型上选好参数，再用到更大的模型上？A3 沿着训练轨迹观察损失和曲率，解释为什么终点表现接近的模型，沿途可能很不一样。</p>
+<a href="../index.html#posts"><span aria-hidden="true">← </span>返回目录</a></nav><header class="masthead"><nav class="site-trail" aria-label="当前位置"><a href="../../../../index.html?category=all#posts">研究笔记</a><span class="trail-separator" aria-hidden="true">›</span><a href="../../index.html">CS312 课程学习</a><span class="trail-separator" aria-hidden="true">›</span><a href="../index.html#posts">实验报告</a><span class="trail-separator" aria-hidden="true">›</span><span aria-current="page">导读与数据</span></nav><div class="reading-controls"><p class="eyebrow"><span data-tone="0">报告导读</span></p></div><h1>CS312 实验报告</h1></header><nav class="cs-quick" aria-label="本篇资料"><a href="#materials">实验数据</a></nav><article class="prose" data-cs="guide"><p>把学习率调低后，验证损失降了一点。换个随机种子还会赢吗？A1 从这类调参问题出发，先量出训练本身的波动。若改动确实有效，A2 接着问，能否在小模型上选好参数，再用到更大的模型上？A3 沿着训练轨迹观察损失和曲率，解释为什么终点表现接近的模型，沿途可能很不一样。</p>
 <p>接下来把调参时固定的模型结构也放开。A4 比较 Transformer 和 RNN 怎样把信号传到更深的层和更远的位置，A5 再问，计算量相近时，把参数用在深度、宽度还是专家上更合算？到了 A6，限制变成了可用的训练样本，重点转向模型在新数据上的表现。A7 把这个问题带到强化学习中，检验拿到更多奖励的策略是否真的走得更远、到得了终点。</p>
 <h2 id="怎样对照题面和实测结果">怎样对照题面和实测结果</h2>
 <p>按<strong>粗体题号</strong>找到原题，先读 <strong>Description</strong> 中的实验条件和问题，再看 <strong>Answer</strong> 中的结论与证据。一个分题包含多组比较时，可以直接跳到对应的小标题，例如 A1 P1b 的<a href="../a1/index.html#p1b-lr-warmup">学习率 × 预热比例</a>或<a href="../a1/index.html#p1b-lr-gbs">学习率 × 批量大小</a>，就地查看图表和解答。</p>
 <p>读同一道题时，先看<strong>题面建议的训练次数</strong>够回答什么，再看<strong>全量实验</strong>增加了哪些配置、随机种子或验证样本，原先的判断是否还成立。题面没有指定次数时，以该题列出的比较条件为准。</p>
 <p>五步短训和长训分开看。换种子重新训练要另计一次，复用已有结果或对同一模型多测一批样本不增加训练次数。全量已包含可复用的原方案结果，两边的次数不能直接相加。</p>
-<details class="cs-reveal"><summary>查看 A5 的抽样对照示例</summary><div class="cs-evidence"><p>例如，A5 的自拟预测题考察缩短上下文后，两种路由的损失各增加多少。先用种子 42 的前 128 条样本判分，分位数均衡路由受影响较小。扩到 1000 条再看，三个种子下都是普通学习路由受影响较小。原题的答案保留下来，扩样结果则说明它能推广多远。</p>
-</div></details><h2 id="报告与分题导航">报告与分题导航</h2>
+<p>例如，A5 的自拟预测题考察缩短上下文后，两种路由的损失各增加多少。先用种子 42 的前 128 条样本判分，分位数均衡路由受影响较小。扩到 1000 条再看，三个种子下都是普通学习路由受影响较小。原题的答案保留下来，扩样结果则说明它能推广多远。</p>
+<h2 id="报告与分题导航">报告与分题导航</h2>
 <div class="table-wrap"><div class="table-scroll" role="region" aria-label="数据表格"><table class="md-table cs-roadmap">
 <thead>
 <tr>
@@ -1804,43 +1791,43 @@ body[data-wiki=article] .blog-next a.site-next:only-child {text-align:end}
 <tr>
 <td><a href="../a1/index.html">A1</a></td>
 <td>哪两个超参数最值得一起调？</td>
-<td><details class="cs-reveal cs-finding"><summary>查看发现</summary><div class="cs-evidence"><div>新增 20 次训练、复用 9 个配置，批量 32 配 10% 预热最低（2.9137）。热图从 48 格扩到 296 格后，学习率 0.006 配 30% 预热反超（2.9102）。同一配置可占多格，格数不等于训练次数。</div></div></details></td>
+<td class="cs-result-cell">新增 20 次训练、复用 9 个配置，批量 32 配 10% 预热最低（2.9137）。热图从 48 格扩到 296 格后，学习率 0.006 配 30% 预热反超（2.9102）。同一配置可占多格，格数不等于训练次数。</td>
 <td><a href="../a1/index.html#p1b">P1b 双项联调</a></td>
 </tr>
 <tr>
 <td><a href="../a2/index.html">A2</a></td>
 <td>还剩五次训练，怎样检查学习率的搜索范围？</td>
-<td><details class="cs-reveal cs-finding"><summary>查看发现</summary><div class="cs-evidence"><div>讲义建议约 166 次，<a href="../a2/index.html#a2-budget">原方案 161 次、全量 226 次</a>（五步短训 51→84 次，长训 110→142 次）。事后从全量中选两次查宽度、三次查深度，就能看到千层模型上 CompleteP 反超标准 μP。</div></div></details></td>
+<td class="cs-result-cell">讲义建议约 166 次，<a href="../a2/index.html#a2-budget">原方案 161 次、全量 226 次</a>（五步短训 51→84 次，长训 110→142 次）。事后从全量中选两次查宽度、三次查深度，就能看到千层模型上 CompleteP 反超标准 μP。</td>
 <td><a href="../a2/index.html#five-more">P4.1 五次如何分配</a></td>
 </tr>
 <tr>
 <td><a href="../a3/index.html">A3</a></td>
 <td>训练越接近稳定边缘，验证损失就越低吗？</td>
-<td><details class="cs-reveal cs-finding"><summary>查看发现</summary><div class="cs-evidence"><div>P3 从 22 组扩到 33 组，大批量始终更接近稳定边缘。加入权重衰减 0.2 后，批量 32 的平均损失却从低于批量 128 变为高于它。</div></div></details></td>
+<td class="cs-result-cell">P3 从 22 组扩到 33 组，大批量始终更接近稳定边缘。加入权重衰减 0.2 后，批量 32 的平均损失却从低于批量 128 变为高于它。</td>
 <td><a href="../a3/index.html#p3c">P3c 稳定边缘</a></td>
 </tr>
 <tr>
 <td><a href="../a4/index.html">A4</a></td>
 <td>不同深度的信号该怎样混合？</td>
-<td><details class="cs-reveal cs-finding"><summary>查看发现</summary><div class="cs-evidence"><div>40 次训练中，d8 选全路由，RNN 选各半混合。扩到 49 次，两者的最佳方案不变，但高学习率让 RNN 的全路由反超稀疏路由。</div></div></details></td>
+<td class="cs-result-cell">40 次训练中，d8 选全路由，RNN 选各半混合。扩到 49 次，两者的最佳方案不变，但高学习率让 RNN 的全路由反超稀疏路由。</td>
 <td><a href="../a4/index.html#p3compare">P3 深度路由</a></td>
 </tr>
 <tr>
 <td><a href="../a5/index.html">A5</a></td>
 <td>怎样把输入分给不同专家？</td>
-<td><details class="cs-reveal cs-finding"><summary>查看发现</summary><div class="cs-evidence"><div>40 次训练和全量 67 次都选出分位数均衡。若只看辅助损失法，扩展搜索后最佳系数从 0.001 变为 0.01。</div></div></details></td>
+<td class="cs-result-cell">40 次训练和全量 67 次都选出分位数均衡。若只看辅助损失法，扩展搜索后最佳系数从 0.001 变为 0.01。</td>
 <td><a href="../a5/index.html#p3b">P3b 负载均衡</a></td>
 </tr>
 <tr>
 <td><a href="../a6/index.html">A6</a></td>
 <td>扩大搜索带来的改善，换个种子还能复现吗？</td>
-<td><details class="cs-reveal cs-finding"><summary>查看发现</summary><div class="cs-evidence"><div>已核验 229 次训练，初扫和全量入选配置均完成 36/36 组复测。两轮选出不同配置的 13 组中，换到种子 43 后，10 组仍有改善，3 组排序反转。取两个种子的均值，只有 1 组反转。</div></div></details></td>
+<td class="cs-result-cell">已核验 229 次训练，初扫和全量入选配置均完成 36/36 组复测。两轮选出不同配置的 13 组中，换到种子 43 后，10 组仍有改善，3 组排序反转。取两个种子的均值，只有 1 组反转。</td>
 <td><a href="../a6/index.html#paired">配对复测</a></td>
 </tr>
 <tr>
 <td><a href="../a7/index.html">A7</a></td>
 <td>换参考策略后，哪档 KL 约束最有利于到达终点？</td>
-<td><details class="cs-reveal cs-finding"><summary>查看发现</summary><div class="cs-evidence"><div>课程脚本起步调用 339 次，全量实测 781 次训练。固定学习率时，18 次微调共用参考策略以系数 0.1 最好，改为每个种子各用一份后以 0.3 最好。种子 0 的 6 次同起点重复对照计入训练次数，不增加独立种子数。</div></div></details></td>
+<td class="cs-result-cell">课程脚本起步调用 339 次，全量实测 781 次训练。固定学习率时，18 次微调共用参考策略以系数 0.1 最好，改为每个种子各用一份后以 0.3 最好。种子 0 的 6 次同起点重复对照计入训练次数，不增加独立种子数。</td>
 <td><a href="../a7/index.html#p4b">P4b 参考策略与 KL</a></td>
 </tr>
 </tbody>
@@ -4273,60 +4260,20 @@ function mountOutline(host, pane, visit) {
 
 </script><script>(() => {
   'use strict';
-  const article = document.querySelector('article[data-cs]');
-  const all = Array.from(article.querySelectorAll('details.cs-reveal'));
-  const button = document.querySelector('[data-cs-toggle]');
-  const update = () => {
-    if (!button) return;
-    const open = all.every(e => e.open);
-    button.setAttribute('aria-pressed', String(open));
-    button.textContent = open ? '收起全部解答' : '展开全部解答';
-  };
-  if (button && all.length) {
-    button.hidden = false;
-    button.addEventListener('click', () => {
-      const open = !all.every(e => e.open);
-      for (const detail of all) detail.open = open;
-      update();
-    });
-    article.addEventListener('toggle', update, true);
-    update();
-  }
-  // Preserve the report's fragment names. Never expand an answer merely by
-  // following a question or a table-of-contents link.
-  function receive(hash) {
-    if (!hash || hash.length < 2) return;
+  // Only the attachment list in the guide is expandable. All report content is plain HTML.
+  function locate(hash) {
+    if (!hash || !hash.startsWith('#materials-')) return;
     let target;
     try { target = document.getElementById(decodeURIComponent(hash.slice(1))); } catch { return; }
-    if (!target) return;
-    const parent = target.closest('details.cs-files,details.cs-reveal');
-    if (parent && !parent.open) parent.open = true;
-    if (target.matches('.cs-anchor')) {
-      while (target.nextElementSibling && target.matches('.cs-anchor')) target = target.nextElementSibling;
-    }
-    const requested = target.matches('[id^="g1-"],[id^="g2-"]');
-    if (requested && target.nextElementSibling?.matches('.cs-reveal')) target.nextElementSibling.open = true;
-    if (parent || requested) {
-      requestAnimationFrame(() => target.scrollIntoView({block:'start', behavior:'instant'}));
-    }
+    if (!target?.matches('details.cs-files')) return;
+    target.open = true;
+    requestAnimationFrame(() => target.scrollIntoView({block:'start',behavior:'instant'}));
   }
-  window.addEventListener('hashchange', () => receive(location.hash));
+  window.addEventListener('hashchange', () => locate(location.hash));
   document.addEventListener('click', e => {
-    const link = e.target.closest('a[href^="#"]');
-    if (!link || e.ctrlKey || e.shiftKey || e.altKey || e.metaKey) return;
-    receive(link.getAttribute('href'));
-  }, true);
-  receive(location.hash);
-  let printState;
-  window.addEventListener('beforeprint', () => {
-    if (printState) return;
-    printState = all.map(e => e.open);
-    for (const e of all) e.open = true;
+    const a = e.target.closest('a[href^="#materials-"]');
+    if (a && !e.metaKey && !e.ctrlKey && !e.altKey && !e.shiftKey) locate(a.hash);
   });
-  window.addEventListener('afterprint', () => {
-    if (!printState) return;
-    all.forEach((e, i) => { e.open = printState[i]; });
-    printState = null;
-  });
+  locate(location.hash);
 })();
 </script></body></html>
