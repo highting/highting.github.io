@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-CN"><head><!-- reader-wiki:1 --><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="generator" content="personal-content-craft/1"><title>CS312 A4 实验报告｜Transformer 和 RNN 怎样把信号传得更远 · CS312</title><link rel="icon" href="data:,"><meta name="description" content="沿网络深度追踪每一层从哪里读取信号，再截去部分前缀，观察两类模型怎样利用早先读到的信息。"><style>:root{
+<html lang="zh-CN"><head><!-- reader-wiki:1 --><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="generator" content="personal-content-craft/1"><title>CS312 A4 实验报告｜Transformer 和 RNN 怎样把信号传得更远 · CS312</title><link rel="icon" type="image/png" href="../../../../reader-assets/roxy-icon.png"><meta name="description" content="沿网络深度追踪每一层从哪里读取信号，再截去部分前缀，观察两类模型怎样利用早先读到的信息。"><style>:root{
   color-scheme:light;
   --paper:#ffffff;
   --surface:#f7f9fc;
@@ -1022,6 +1022,43 @@ body[data-layout=unified] .blog-navigation + .masthead > .reading-controls {disp
 }
 @media print {.blog-navigation, .blog-next, .blog-home {display:none}}
 </style><style>
+.reader-guide {
+  width:100%; aspect-ratio:500/196; min-width:0; position:relative; z-index:3;
+  pointer-events:none; color:var(--ink,#182438); font:400 14px/1.6 var(--sans,system-ui,sans-serif);
+}
+.reader-guide .guide-image {
+  display:block; width:100%; height:100%; max-width:none; user-select:none; pointer-events:none
+}
+.reader-guide button {font:inherit; border:0; cursor:pointer; background:none; color:var(--blue,#235eaa); padding:0}
+.reader-guide .guide-trigger {
+  position:absolute; inset:5% auto auto 10%; width:18%; height:89%; min-width:0;
+  pointer-events:auto; border-radius:8px; touch-action:manipulation
+}
+.reader-guide .guide-trigger:disabled {cursor:default; pointer-events:none}
+.reader-guide .guide-hint {
+  position:absolute; left:34%; top:43%; line-height:1.5; color:var(--muted,#4b5563);
+  font-size:13px; white-space:nowrap; border-bottom:1px dotted currentColor; pointer-events:auto; cursor:pointer;
+}
+.reader-guide .guide-trigger:disabled + .guide-hint,
+.reader-guide[data-motion=cast] .guide-hint,
+.reader-guide .guide-trigger[aria-expanded=true] + .guide-hint,
+.reader-guide .guide-pick[hidden] {display:none}
+.reader-guide .guide-hint:hover,.reader-guide .guide-trigger:is(:hover,:focus-visible) + .guide-hint {
+  color:var(--blue,#235eaa)
+}
+.reader-guide .guide-pick {
+  position:absolute; z-index:5; top:calc(100% + 4px); left:0; pointer-events:auto;
+  box-sizing:border-box; width:min(314px,100vw - 40px); max-height:min(55dvh,350px); overflow:auto;
+  padding:16px 18px; border:1px solid var(--rule,var(--line,#dce3ed)); border-radius:10px;
+  box-shadow:0 8px 26px #102b4d1a; background:var(--paper,white); overflow-wrap:anywhere
+}
+.reader-guide .guide-pick a {display:block; color:var(--blue,#235eaa); font-size:16px; font-weight:600; text-decoration:none}
+.reader-guide .guide-pick p {margin:6px 0 0; color:var(--muted,#4b5563); font-size:14px}
+.reader-guide .guide-pick button {margin-top:10px; min-height:28px}
+.reader-guide .guide-pick :is(a,button):hover {text-decoration:underline; text-underline-offset:.2em}
+.reader-guide :is(a,button):focus-visible {outline:2px solid var(--blue,#235eaa); outline-offset:3px}
+@media print {.reader-guide {display:none}}
+
 @media screen {
 /* Each rail reserves space only on its own side. */
 html:has(body[data-wiki]) { background:#fff; scrollbar-gutter:auto; scroll-padding-top:16px }
@@ -1396,6 +1433,116 @@ body[data-wiki=article][data-wk-left] > :is(.reader-block-action,.reader-copy)[d
 .wk-outline button[aria-expanded="true"]::before { transform: translateY(-2px) rotate(45deg); }
 .wk-outline :focus-visible { outline: 2px solid var(--wk-accent); outline-offset: -2px; }
 
+body[data-wiki] {
+  --wk-roxy-clear: 108px;
+  --wk-roxy-height: min(218px, 48dvh);
+}
+body[data-wiki][data-wk-compact] {
+  --wk-roxy-clear: 94px;
+  --wk-roxy-height: min(184px, 48dvh);
+}
+@media (max-width: 940px) {
+  body[data-wiki][data-wk-compact] {
+    --wk-roxy-clear: 84px;
+    --wk-roxy-height: min(164px, 48dvh);
+  }
+}
+@media (width < 700px) {
+  body[data-wiki][data-wk-compact] {
+    --wk-roxy-clear: 64px;
+    --wk-roxy-height: min(122px, 48dvh);
+  }
+}
+.wk-companion {
+  --ink: var(--wk-ink);
+  --blue: var(--wk-link);
+  --paper: var(--wk-paper);
+  --rule: var(--wk-rule);
+  --muted: var(--wk-muted);
+  position: fixed;
+  z-index: 15;
+  right: 4px;
+  bottom: 0;
+  width: calc(var(--wk-roxy-height) * 500 / 196);
+  pointer-events: none;
+}
+/* Mirror only the artwork. Resting poses start at x=53 on a 500px canvas.
+   Keep the button anchored to x=50…140 and allow casts to reach x=0. */
+.wk-companion .guide-image {
+  transform: translateX(10%) scaleX(-1);
+  transition: transform 140ms ease-out;
+}
+.wk-companion .reader-guide:is([data-action=wind], [data-action=dance]) .guide-image {
+  transform: translateX(0) scaleX(-1);
+}
+.wk-companion .guide-trigger { left: auto; right: 0; }
+.wk-companion .reader-guide[hidden], .wk-companion .guide-hint { display: none; }
+.wk-companion, .wk-companion :is(.reader-guide, .guide-image, .guide-trigger) {
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+}
+.wk-companion .guide-pick {
+  position: fixed;
+  left: auto !important; /* guide.js writes a left offset for its original inline layout */
+  right: 16px;
+  top: auto;
+  bottom: var(--wk-roxy-height);
+  max-height: min(350px, 100dvh - var(--wk-roxy-height) - 16px);
+  overscroll-behavior: contain;
+  border-radius: 4px;
+}
+body[data-wiki] .wk-roxy-toggle {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  flex: none;
+  height: 34px;
+  padding: 0;
+  font: inherit;
+  color: var(--wk-link);
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+  pointer-events: auto;
+}
+body[data-wiki] .wk-roxy-toggle:is(:hover, :focus-visible) > span:last-child {
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+body[data-wiki] .wk-roxy-toggle:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+.wk-roxy-toggle > span:first-child {
+  position: relative;
+  width: 14px;
+  height: 10px;
+  border: 1.5px solid currentColor;
+  border-radius: 80% 15%;
+  transform: rotate(45deg);
+}
+.wk-roxy-toggle > span:first-child::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: currentColor;
+}
+.wk-roxy-toggle[aria-expanded="false"] > span:first-child::after {
+  content: "";
+  position: absolute;
+  top: calc(50% - 1px);
+  left: 50%;
+  transform: translateX(-50%);
+  width: 21px;
+  height: 2px;
+  background: currentColor;
+  box-shadow: 0 1px var(--wk-paper);
+}
+
 @media screen {
   body[data-wiki=article] .reading-page .wk-thumb-flow {
     container-type:inline-size;
@@ -1615,159 +1762,7 @@ body[data-wiki=article] .blog-next a.site-next:only-child {text-align:end}
   body[data-wiki=article] .document .masthead .site-trail time {font-size:12px;margin-left:0}
 }
 @media print {.site-trail {display:none}}
-</style><!-- device-style:start --><style id="device-roxy-style">.reader-guide {
-  width:100%; aspect-ratio:500/196; min-width:0; position:relative; z-index:3;
-  pointer-events:none; color:var(--ink,#182438); font:400 14px/1.6 var(--sans,system-ui,sans-serif);
-}
-.reader-guide .guide-image {
-  display:block; width:100%; height:100%; max-width:none; user-select:none; pointer-events:none
-}
-.reader-guide button {font:inherit; border:0; cursor:pointer; background:none; color:var(--blue,#235eaa); padding:0}
-.reader-guide .guide-trigger {
-  position:absolute; inset:5% auto auto 10%; width:18%; height:89%; min-width:0;
-  pointer-events:auto; border-radius:8px; touch-action:manipulation
-}
-.reader-guide .guide-trigger:disabled {cursor:default; pointer-events:none}
-.reader-guide .guide-hint {
-  position:absolute; left:34%; top:43%; line-height:1.5; color:var(--muted,#4b5563);
-  font-size:13px; white-space:nowrap; border-bottom:1px dotted currentColor; pointer-events:auto; cursor:pointer;
-}
-.reader-guide .guide-trigger:disabled + .guide-hint,
-.reader-guide[data-motion=cast] .guide-hint,
-.reader-guide .guide-trigger[aria-expanded=true] + .guide-hint,
-.reader-guide .guide-pick[hidden] {display:none}
-.reader-guide .guide-hint:hover,.reader-guide .guide-trigger:is(:hover,:focus-visible) + .guide-hint {
-  color:var(--blue,#235eaa)
-}
-.reader-guide .guide-pick {
-  position:absolute; z-index:5; top:calc(100% + 4px); left:0; pointer-events:auto;
-  box-sizing:border-box; width:min(314px,100vw - 40px); max-height:min(55dvh,350px); overflow:auto;
-  padding:16px 18px; border:1px solid var(--rule,var(--line,#dce3ed)); border-radius:10px;
-  box-shadow:0 8px 26px #102b4d1a; background:var(--paper,white); overflow-wrap:anywhere
-}
-.reader-guide .guide-pick a {display:block; color:var(--blue,#235eaa); font-size:16px; font-weight:600; text-decoration:none}
-.reader-guide .guide-pick p {margin:6px 0 0; color:var(--muted,#4b5563); font-size:14px}
-.reader-guide .guide-pick button {margin-top:10px; min-height:28px}
-.reader-guide .guide-pick :is(a,button):hover {text-decoration:underline; text-underline-offset:.2em}
-.reader-guide :is(a,button):focus-visible {outline:2px solid var(--blue,#235eaa); outline-offset:3px}
-@media print {.reader-guide {display:none}}
-
-body[data-wiki] {
-  --wk-roxy-clear: 108px;
-  --wk-roxy-height: min(218px, 48dvh);
-}
-body[data-wiki][data-wk-compact] {
-  --wk-roxy-clear: 94px;
-  --wk-roxy-height: min(184px, 48dvh);
-}
-@media (max-width: 940px) {
-  body[data-wiki][data-wk-compact] {
-    --wk-roxy-clear: 84px;
-    --wk-roxy-height: min(164px, 48dvh);
-  }
-}
-@media (width < 700px) {
-  body[data-wiki][data-wk-compact] {
-    --wk-roxy-clear: 64px;
-    --wk-roxy-height: min(122px, 48dvh);
-  }
-}
-.wk-companion {
-  --ink: var(--wk-ink);
-  --blue: var(--wk-link);
-  --paper: var(--wk-paper);
-  --rule: var(--wk-rule);
-  --muted: var(--wk-muted);
-  position: fixed;
-  z-index: 15;
-  right: 4px;
-  bottom: 0;
-  width: calc(var(--wk-roxy-height) * 500 / 196);
-  pointer-events: none;
-}
-/* Mirror only the artwork. Resting poses start at x=53 on a 500px canvas.
-   Keep the button anchored to x=50…140 and allow casts to reach x=0. */
-.wk-companion .guide-image {
-  transform: translateX(10%) scaleX(-1);
-  transition: transform 140ms ease-out;
-}
-.wk-companion .reader-guide:is([data-action=wind], [data-action=dance]) .guide-image {
-  transform: translateX(0) scaleX(-1);
-}
-.wk-companion .guide-trigger { left: auto; right: 0; }
-.wk-companion .reader-guide[hidden], .wk-companion .guide-hint { display: none; }
-.wk-companion, .wk-companion :is(.reader-guide, .guide-image, .guide-trigger) {
-  background: transparent;
-  border: 0;
-  box-shadow: none;
-}
-.wk-companion .guide-pick {
-  position: fixed;
-  left: auto !important; /* guide.js writes a left offset for its original inline layout */
-  right: 16px;
-  top: auto;
-  bottom: var(--wk-roxy-height);
-  max-height: min(350px, 100dvh - var(--wk-roxy-height) - 16px);
-  overscroll-behavior: contain;
-  border-radius: 4px;
-}
-body[data-wiki] .wk-roxy-toggle {
-  box-sizing: border-box;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
-  flex: none;
-  height: 34px;
-  padding: 0;
-  font: inherit;
-  color: var(--wk-link);
-  background: transparent;
-  border: 0;
-  cursor: pointer;
-  pointer-events: auto;
-}
-body[data-wiki] .wk-roxy-toggle:is(:hover, :focus-visible) > span:last-child {
-  text-decoration: underline;
-  text-underline-offset: .2em;
-}
-body[data-wiki] .wk-roxy-toggle:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
-.wk-roxy-toggle > span:first-child {
-  position: relative;
-  width: 14px;
-  height: 10px;
-  border: 1.5px solid currentColor;
-  border-radius: 80% 15%;
-  transform: rotate(45deg);
-}
-.wk-roxy-toggle > span:first-child::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  margin: auto;
-  width: 5px;
-  height: 5px;
-  border-radius: 50%;
-  background: currentColor;
-}
-.wk-roxy-toggle[aria-expanded="false"] > span:first-child::after {
-  content: "";
-  position: absolute;
-  top: calc(50% - 1px);
-  left: 50%;
-  transform: translateX(-50%);
-  width: 21px;
-  height: 2px;
-  background: currentColor;
-  box-shadow: 0 1px var(--wk-paper);
-}
-
-body[data-wiki] .wk-actions .device-roxy {white-space:normal;text-align:left;line-height:1.4}
-body[data-wiki] .wk-actions .device-roxy[hidden] {display:none}
-.device-roxy-note {font-size:12px;line-height:1.5;color:var(--wk-muted)}
-.device-roxy-note:empty {display:none}
-@media(prefers-reduced-motion:reduce){.wk-companion .guide-image{transition:none}}
-</style><!-- device-style:end --></head>
+</style></head>
 <body data-paper="white" data-kind="article" data-layout="unified"><script>(() => {
   const body = document.body;
   const key = 'reader.wiki.appearance.1';
@@ -4280,7 +4275,200 @@ z_t=\sigma(W_zx_t+U_zh_{t-1}+b_z)." xmlns="http://www.w3.org/1998/Math/MathML" d
     link.click();
   };
 })();
-</script><script>
+</script><!-- roxy:shared:start --><div class="reader-guide" data-motion="still">
+<img class="guide-image" width="500" height="196" alt="" src="../../../../reader-assets/still.png">
+<button type="button" class="guide-trigger" disabled aria-label="随机读一篇" title="随机读一篇" aria-expanded="false"></button>
+<span aria-hidden="true" class="guide-hint">随机读一篇</span>
+<div class="guide-pick" hidden>
+<div aria-live="polite"><a></a><p></p></div>
+<button type="button">换一篇</button>
+</div></div><script>(() => {
+  'use strict';
+  const root = document.querySelector('.reader-guide');
+  if (!root) return;
+  const image = root.querySelector('.guide-image');
+  const trigger = root.querySelector('.guide-trigger');
+  const hint = root.querySelector('.guide-hint');
+  const panel = root.querySelector('.guide-pick');
+  const link = panel.querySelector('a');
+  const description = panel.querySelector('p');
+  const more = panel.querySelector('button');
+  const clips = {still:image.getAttribute('src'), idle:'../../../../reader-assets/idle.webp', wave:'../../../../reader-assets/wave.webp',
+    wind:'../../../../reader-assets/cast.webp', angry:'../../../../reader-assets/angry.webp', dance:'../../../../reader-assets/dance.webp'};
+  const durations = {wind:2440, angry:2440, dance:11200};
+  let remaining = [], lastAction;
+  image.addEventListener('load', () => {
+    if (!root.dataset.action) return;
+    lastAction = root.dataset.action;
+    // Allow the whole clip to play even when loading a large shared file.
+    timer = setTimeout(rest, durations[lastAction]);
+  });
+  // An exported single page may travel without the collection's optional clips.
+  image.addEventListener('error', () => {
+    const failed = root.dataset.action || root.dataset.motion;
+    if (failed === 'still') return;
+    delete clips[failed];
+    if (root.dataset.action) cast();
+    else rest();
+  });
+  const motion = matchMedia('screen and (prefers-reduced-motion: no-preference)');
+  let visible = true, away = false, timer, hoverTimer, previous;
+  const active = () => motion.matches && visible && !document.hidden && !away;
+  function play(name, duration, action) {
+    clearTimeout(timer);
+    clearTimeout(hoverTimer);
+    if (!active() || !clips[action || name]) name = 'still';
+    if (root.dataset.motion !== name || root.dataset.action !== action) {
+      root.dataset.motion = name;
+      if (name === 'cast') root.dataset.action = action;
+      else delete root.dataset.action;
+      image.src = clips[root.dataset.action || name];
+    }
+    if (duration && name !== 'still') timer = setTimeout(rest, duration);
+  }
+  function rest() { play('idle'); }
+  function greet() {
+    if (panel.hidden && ['idle', 'still'].includes(root.dataset.motion) && clips.wave) play('wave', 1020);
+  }
+  function cast() {
+    if (!active()) return;
+    if (!remaining.length) remaining = Object.keys(durations).filter(action => clips[action]);
+    if (!remaining.length) return rest();
+    const pool = remaining.length > 1 ? remaining.filter(action => action !== lastAction) : remaining;
+    const action = pool[Math.floor(Math.random() * pool.length)];
+    remaining.splice(remaining.indexOf(action), 1);
+    play('cast', 0, action);
+  }
+  trigger.addEventListener('pointerenter', event => {
+    if (event.pointerType !== 'touch') hoverTimer = setTimeout(greet, 160);
+  });
+  trigger.addEventListener('pointerleave', () => clearTimeout(hoverTimer));
+  trigger.addEventListener('focus', () => { if (trigger.matches(':focus-visible')) greet(); });
+  function syncPlayback() {
+    if (!active() || root.dataset.motion === 'still') rest();
+  }
+  motion.addEventListener('change', syncPlayback);
+  document.addEventListener('visibilitychange', syncPlayback);
+  window.addEventListener('pagehide', () => { away = true; syncPlayback(); });
+  window.addEventListener('pageshow', () => { away = false; syncPlayback(); });
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(entries => {
+      const next = entries[entries.length - 1].isIntersecting;
+      if (next !== visible) { visible = next; syncPlayback(); }
+    }).observe(trigger);
+  }
+
+  // Re-read the visible list so a filter, an empty result or a single article all work.
+  function choices() {
+    const items = document.querySelectorAll(
+      '.track .card:not(.nested-only) h3 a[href],.track .entry-list[open] .entry-link,.blog-list li[data-category] > a[href],' +
+      '.lessons .lesson-card[href],.lessons .lesson-main h3 a[href]');
+    return [...items].filter(a => {
+      if (a.closest('[hidden],[inert]') || !a.getClientRects().length) return false;
+      const href = a.getAttribute('href').trim();
+      if (!href || href.startsWith('#')) return false;
+      try { return ['http:', 'https:', 'file:'].includes(new URL(href, 'https://local.invalid/').protocol); }
+      catch { return false; }
+    });
+  }
+  function position() {
+    if (panel.hidden) return;
+    panel.style.left = '0px';
+    const bounds = panel.getBoundingClientRect();
+    const limit = document.documentElement.clientWidth - 16 - bounds.width;
+    panel.style.left = (Math.max(16, Math.min(bounds.left, limit)) - bounds.left) + 'px';
+    if (bounds.top < 0 || bounds.bottom > innerHeight) {
+      panel.scrollIntoView({block:'nearest', inline:'nearest', behavior:'instant'});
+    }
+  }
+  function close() {
+    panel.hidden = true;
+    trigger.setAttribute('aria-expanded','false');
+  }
+  function sync() {
+    close();
+    const hasItems = choices().length > 0;
+    const name = hasItems ? '随机读一篇' : '播放动作';
+    trigger.disabled = !hasItems && !motion.matches;
+    trigger.title = name;
+    trigger.setAttribute('aria-label',name);
+    hint.textContent = name;
+  }
+  function pick() {
+    const items = choices();
+    if (!items.length) return close();
+    const pool = items.length > 1 ? items.filter(a => a !== previous) : items;
+    const item = pool[Math.floor(Math.random() * pool.length)];
+    previous = item;
+    const row = item.closest('.card,li');
+    link.setAttribute('href', item.getAttribute('href'));
+    link.textContent = (item.querySelector('h2,h3,.entry-title') || item).textContent.trim();
+    description.textContent = (row.querySelector('.lesson-coverage,.entry-info') || row.querySelector('p:not(.links)'))?.textContent.trim() || '';
+    description.hidden = !description.textContent;
+    more.hidden = items.length < 2;
+    panel.hidden = false;
+    trigger.setAttribute('aria-expanded','true');
+    panel.scrollTop = 0;
+    position();
+    link.focus({preventScroll:true});
+  }
+  trigger.addEventListener('click', () => {
+    if (root.dataset.motion !== 'cast') cast();
+    if (panel.hidden) pick();
+    else close();
+  });
+  more.addEventListener('click', pick);
+  hint.addEventListener('click', () => trigger.click());
+  document.addEventListener('reader:filter', sync);
+  window.addEventListener('resize', position);
+  for (const event of ['focusin','click']) {
+    document.addEventListener(event, e => { if (!panel.hidden && !root.contains(e.target)) close(); });
+  }
+  document.addEventListener('keydown', e => {
+    if (!e.isComposing && e.key === 'Escape' && !panel.hidden) {
+      e.preventDefault();
+      trigger.focus({preventScroll:true});
+      close();
+    }
+  }, true);
+  motion.addEventListener('change', () => {
+    if (!choices().length) sync();
+  });
+  sync();
+  rest();
+})();
+</script><script>// Migrate the former browser-only visibility choice without reading the image pack.
+(() => {
+  const key = 'reader.wiki.roxy';
+  const done = 'reader.wiki.roxy.checked';
+  const dbName = 'reader.roxy.device.v1';
+  async function migrate() {
+    if (localStorage.getItem(key) !== null || sessionStorage.getItem(done) || !globalThis.indexedDB) return;
+    if (indexedDB.databases && !(await indexedDB.databases()).some(db => db.name === dbName)) {
+      sessionStorage.setItem(done,'1');
+      return;
+    }
+    const open = indexedDB.open(dbName);
+    open.onupgradeneeded = () => open.transaction.abort();
+    open.onsuccess = () => {
+      const db = open.result;
+      try {
+        if (!db.objectStoreNames.contains('device')) return;
+        const current = db.transaction('device','readonly').objectStore('device').get('visible');
+        current.onsuccess = () => {
+          try {
+            const control = document.querySelector('.wk-roxy-toggle');
+            if (current.result === false && localStorage.getItem(key) === null &&
+                control?.getAttribute('aria-expanded') === 'true') control.click();
+            sessionStorage.setItem(done, '1');
+          } catch {}
+        };
+      } finally { db.close(); }
+    };
+  }
+  migrate().catch(() => {});
+})();
+</script><!-- roxy:shared:end --><script>
 (() => {
   'use strict';
   const meta = {"kind": "article", "purpose": "blog"};
@@ -4527,7 +4715,48 @@ function mountOutline(host, pane, visit) {
   return {focus, sync};
 }
 
-  // Text-only guide area.
+  function mountCompanion() {
+  const body = document.body;
+  const guide = body.querySelector('.reader-guide');
+  const actions = body.querySelector('.wk-actions');
+  const dock = document.createElement('div');
+  dock.className = 'wk-companion wk-ui';
+  body.append(dock);
+  dock.append(guide);
+  guide.id = 'wk-roxy';
+
+  const toggle = document.createElement('button');
+  toggle.type = 'button';
+  toggle.className = 'wk-roxy-toggle wk-ui';
+  toggle.setAttribute('aria-controls', guide.id);
+  toggle.innerHTML = '<span aria-hidden="true"></span><span></span>';
+  actions.append(toggle);
+  const key = 'reader.wiki.roxy';
+  function show(visible) {
+    body.dataset.wkRoxy = visible ? 'on' : 'off';
+    guide.hidden = !visible;
+    toggle.title = visible ? '隐藏 Roxy' : '显示 Roxy';
+    toggle.lastElementChild.textContent = toggle.title;
+    toggle.setAttribute('aria-label', toggle.title);
+    toggle.setAttribute('aria-expanded', String(visible));
+    if (!visible) {
+      guide.querySelector('.guide-pick').hidden = true;
+      guide.querySelector('.guide-trigger').setAttribute('aria-expanded', 'false');
+    }
+  }
+  function restore() {
+    try { show(localStorage.getItem(key) !== 'off'); }
+    catch { show(!guide.hidden); }
+  }
+  toggle.addEventListener('click', () => {
+    show(guide.hidden);
+    try { localStorage.setItem(key, body.dataset.wkRoxy); } catch {}
+  });
+  restore();
+  window.addEventListener('pageshow', event => { if (event.persisted) restore(); });
+  window.addEventListener('storage', event => { if (event.key === key) show(event.newValue !== 'off'); });
+}
+
 
   const body = document.body;
   const pane = document.querySelector('body > .reading-page');
@@ -4607,7 +4836,7 @@ function mountOutline(host, pane, visit) {
   });
   // A tab keeps the same portrait when a page is copied without its asset folder.
   const favicon = document.querySelector('link[rel=icon]');
-  const fallback = "";
+  const fallback = "data:image/png;base64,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";
   if (favicon && fallback) {
     const check = new Image();
     check.onerror = () => { favicon.href = fallback; };
@@ -4962,350 +5191,4 @@ function mountOutline(host, pane, visit) {
     printState = null;
   });
 })();
-</script><!-- device-script:start --><script>
-(() => {
-  'use strict';
-  const actions = document.querySelector('.wk-actions');
-  if (!actions || document.querySelector('.reader-guide')) return;
-  const button = document.createElement('button');
-  button.className = 'device-roxy';
-  button.type = 'button';
-  button.textContent = '加载本机 Roxy';
-  button.disabled = true;
-  const file = document.createElement('input');
-  file.type = 'file';
-  file.accept = '.json,application/json';
-  file.hidden = true;
-  const note = document.createElement('small');
-  note.className = 'device-roxy-note';
-  note.setAttribute('role','status');
-  actions.append(button, file, note);
-  const dbName = 'reader.roxy.device.v1';
-  const channel = 'BroadcastChannel' in window ? new BroadcastChannel(dbName) : null;
-  let db, current, busy = false;
-  const help = '选择本机 JSON 角色包。仅保存在此浏览器，本站各页可用，不上传。';
-  const storageError = '无法访问本机存储，请检查浏览器的网站数据权限。';
-  function transaction(mode, operation) {
-    return new Promise((resolve,reject) => {
-      const tx = db.transaction('device', mode);
-      tx.onabort = () => reject(tx.error);
-      const read = operation(tx.objectStore('device'));
-      tx.oncomplete = () => resolve(read?.result);
-    });
-  }
-  async function validate(bytes) {
-    if (!(bytes instanceof ArrayBuffer) || bytes.byteLength !== 3927926) throw Error();
-    const hash = new Uint8Array(await crypto.subtle.digest('SHA-256', bytes));
-    if (Array.from(hash,x => x.toString(16).padStart(2,'0')).join('') !== '45df6319bafb84809846849887a30acb248714bf13e73f33fff02fbe1bd3e38f') throw Error();
-    // The exact file fingerprint covers all seven keys, formats, lengths and image bytes.
-    return JSON.parse(new TextDecoder().decode(bytes));
-  }
-  function persistVisibility(visible) {
-    transaction('readwrite', store => store.put(visible,'visible'))
-      .then(() => channel?.postMessage('visibility'))
-      .catch(() => { note.textContent = storageError; });
-  }
-  function mount(pack, visible) {
-    const urls = {};
-    for (const [name, value] of Object.entries(pack)) {
-      if (name === 'icon') continue;
-      const data = Uint8Array.from(atob(value), c => c.charCodeAt(0));
-      urls[name] = URL.createObjectURL(new Blob([data], {type:name === 'still' ? 'image/png' : 'image/webp'}));
-    }
-    const icon = document.head.querySelector('link[rel="icon"]');
-    const original = icon?.getAttribute('href');
-    if (icon) icon.href = 'data:' + 'image/png;base64,' + pack.icon;
-    const abort = new AbortController();
-    const listen = (target,type,handler,capture=false) =>
-      target.addEventListener(type,handler,{capture,signal:abort.signal});
-    let observer, stop;
-    const template = document.createElement('template');
-    template.innerHTML = "<div class=\"reader-guide\" data-motion=\"still\">\n<img class=\"guide-image\" width=\"500\" height=\"196\" alt=\"\">\n<button type=\"button\" class=\"guide-trigger\" disabled aria-label=\"随机读一篇\" title=\"随机读一篇\" aria-expanded=\"false\"></button>\n<span aria-hidden=\"true\" class=\"guide-hint\">随机读一篇</span>\n<div class=\"guide-pick\" hidden>\n<div aria-live=\"polite\"><a></a><p></p></div>\n<button type=\"button\">换一篇</button>\n</div></div>";
-    template.content.querySelector('img').src = urls.still;
-    document.body.append(template.content);
-    function mountCompanion() {
-  const body = document.body;
-  const guide = body.querySelector('.reader-guide');
-  const actions = body.querySelector('.wk-actions');
-  const dock = document.createElement('div');
-  dock.className = 'wk-companion wk-ui';
-  body.append(dock);
-  dock.append(guide);
-  guide.id = 'wk-roxy';
-
-  const toggle = document.createElement('button');
-  toggle.type = 'button';
-  toggle.className = 'wk-roxy-toggle wk-ui';
-  toggle.setAttribute('aria-controls', guide.id);
-  toggle.innerHTML = '<span aria-hidden="true"></span><span></span>';
-  actions.append(toggle);
-
-  function show(visible) {
-    body.dataset.wkRoxy = visible ? 'on' : 'off';
-    guide.hidden = !visible;
-    toggle.title = visible ? '隐藏 Roxy' : '显示 Roxy';
-    toggle.lastElementChild.textContent = toggle.title;
-    toggle.setAttribute('aria-label', toggle.title);
-    toggle.setAttribute('aria-expanded', String(visible));
-    if (!visible) {
-      guide.querySelector('.guide-pick').hidden = true;
-      guide.querySelector('.guide-trigger').setAttribute('aria-expanded', 'false');
-    }
-  }
-
-  show(visible);
-  toggle.addEventListener('click', () => {
-    show(guide.hidden);
-    persistVisibility(!guide.hidden);
-  });
-  return {dock, toggle, show};
-}
-
-    const ui = mountCompanion();
-    (() => {
-  'use strict';
-  const root = document.querySelector('.reader-guide');
-  if (!root) return;
-  const image = root.querySelector('.guide-image');
-  const trigger = root.querySelector('.guide-trigger');
-  const hint = root.querySelector('.guide-hint');
-  const panel = root.querySelector('.guide-pick');
-  const link = panel.querySelector('a');
-  const description = panel.querySelector('p');
-  const more = panel.querySelector('button');
-  const clips = {still:image.getAttribute('src'), idle:urls.idle, wave:urls.wave,
-    wind:urls.cast, angry:urls.angry, dance:urls.dance};
-  const durations = {wind:2440, angry:2440, dance:11200};
-  let remaining = [], lastAction;
-  image.addEventListener('load', () => {
-    if (!root.dataset.action) return;
-    lastAction = root.dataset.action;
-    // Allow the whole clip to play even when loading a large shared file.
-    timer = setTimeout(rest, durations[lastAction]);
-  });
-  // An exported single page may travel without the collection's optional clips.
-  image.addEventListener('error', () => {
-    const failed = root.dataset.action || root.dataset.motion;
-    if (failed === 'still') return;
-    delete clips[failed];
-    if (root.dataset.action) cast();
-    else rest();
-  });
-  const motion = matchMedia('screen and (prefers-reduced-motion: no-preference)');
-  let visible = true, away = false, timer, hoverTimer, previous;
-  const active = () => motion.matches && visible && !document.hidden && !away;
-  function play(name, duration, action) {
-    clearTimeout(timer);
-    clearTimeout(hoverTimer);
-    if (!active() || !clips[action || name]) name = 'still';
-    if (root.dataset.motion !== name || root.dataset.action !== action) {
-      root.dataset.motion = name;
-      if (name === 'cast') root.dataset.action = action;
-      else delete root.dataset.action;
-      image.src = clips[root.dataset.action || name];
-    }
-    if (duration && name !== 'still') timer = setTimeout(rest, duration);
-  }
-  function rest() { play('idle'); }
-  function greet() {
-    if (panel.hidden && ['idle', 'still'].includes(root.dataset.motion) && clips.wave) play('wave', 1020);
-  }
-  function cast() {
-    if (!active()) return;
-    if (!remaining.length) remaining = Object.keys(durations).filter(action => clips[action]);
-    if (!remaining.length) return rest();
-    const pool = remaining.length > 1 ? remaining.filter(action => action !== lastAction) : remaining;
-    const action = pool[Math.floor(Math.random() * pool.length)];
-    remaining.splice(remaining.indexOf(action), 1);
-    play('cast', 0, action);
-  }
-  trigger.addEventListener('pointerenter', event => {
-    if (event.pointerType !== 'touch') hoverTimer = setTimeout(greet, 160);
-  });
-  trigger.addEventListener('pointerleave', () => clearTimeout(hoverTimer));
-  trigger.addEventListener('focus', () => { if (trigger.matches(':focus-visible')) greet(); });
-  function syncPlayback() {
-    if (!active() || root.dataset.motion === 'still') rest();
-  }
-  listen(motion, 'change', syncPlayback);
-  listen(document, 'visibilitychange', syncPlayback);
-  listen(window, 'pagehide', () => { away = true; syncPlayback(); });
-  listen(window, 'pageshow', () => { away = false; syncPlayback(); });
-  if ('IntersectionObserver' in window) {
-    observer = new IntersectionObserver(entries => {
-      const next = entries[entries.length - 1].isIntersecting;
-      if (next !== visible) { visible = next; syncPlayback(); }
-    }); observer.observe(trigger);
-  }
-
-  // Re-read the visible list so a filter, an empty result or a single article all work.
-  function choices() {
-    const items = document.querySelectorAll(
-      '.track .card:not(.nested-only) h3 a[href],.track .entry-list[open] .entry-link,.blog-list li[data-category] > a[href],' +
-      '.lessons .lesson-card[href],.lessons .lesson-main h3 a[href]');
-    return [...items].filter(a => {
-      if (a.closest('[hidden],[inert]') || !a.getClientRects().length) return false;
-      const href = a.getAttribute('href').trim();
-      if (!href || href.startsWith('#')) return false;
-      try { return ['http:', 'https:', 'file:'].includes(new URL(href, 'https://local.invalid/').protocol); }
-      catch { return false; }
-    });
-  }
-  function position() {
-    if (panel.hidden) return;
-    panel.style.left = '0px';
-    const bounds = panel.getBoundingClientRect();
-    const limit = document.documentElement.clientWidth - 16 - bounds.width;
-    panel.style.left = (Math.max(16, Math.min(bounds.left, limit)) - bounds.left) + 'px';
-    if (bounds.top < 0 || bounds.bottom > innerHeight) {
-      panel.scrollIntoView({block:'nearest', inline:'nearest', behavior:'instant'});
-    }
-  }
-  function close() {
-    panel.hidden = true;
-    trigger.setAttribute('aria-expanded','false');
-  }
-  function sync() {
-    close();
-    const hasItems = choices().length > 0;
-    const name = hasItems ? '随机读一篇' : '播放动作';
-    trigger.disabled = !hasItems && !motion.matches;
-    trigger.title = name;
-    trigger.setAttribute('aria-label',name);
-    hint.textContent = name;
-  }
-  function pick() {
-    const items = choices();
-    if (!items.length) return close();
-    const pool = items.length > 1 ? items.filter(a => a !== previous) : items;
-    const item = pool[Math.floor(Math.random() * pool.length)];
-    previous = item;
-    const row = item.closest('.card,li');
-    link.setAttribute('href', item.getAttribute('href'));
-    link.textContent = (item.querySelector('h2,h3,.entry-title') || item).textContent.trim();
-    description.textContent = (row.querySelector('.lesson-coverage,.entry-info') || row.querySelector('p:not(.links)'))?.textContent.trim() || '';
-    description.hidden = !description.textContent;
-    more.hidden = items.length < 2;
-    panel.hidden = false;
-    trigger.setAttribute('aria-expanded','true');
-    panel.scrollTop = 0;
-    position();
-    link.focus({preventScroll:true});
-  }
-  trigger.addEventListener('click', () => {
-    if (root.dataset.motion !== 'cast') cast();
-    if (panel.hidden) pick();
-    else close();
-  });
-  more.addEventListener('click', pick);
-  hint.addEventListener('click', () => trigger.click());
-  listen(document, 'reader:filter', sync);
-  listen(window, 'resize', position);
-  for (const event of ['focusin','click']) {
-    listen(document, event, e => { if (!panel.hidden && !root.contains(e.target)) close(); });
-  }
-  listen(document, 'keydown', e => {
-    if (!e.isComposing && e.key === 'Escape' && !panel.hidden) {
-      e.preventDefault();
-      trigger.focus({preventScroll:true});
-      close();
-    }
-  }, true);
-  listen(motion, 'change', () => {
-    if (!choices().length) sync();
-  });
-  sync();
-  rest();
-  stop = () => {
-    away = true;
-    clearTimeout(timer);
-    clearTimeout(hoverTimer);
-    observer?.disconnect();
-    abort.abort();
-    image.removeAttribute('src');
-  };
-})();
-
-    actions.append(button, file, note);
-    button.textContent = '移除本机 Roxy';
-    note.textContent = '';
-    current = {show:ui.show, remove() {
-      stop();
-      if (icon) {
-        if (original === null) icon.removeAttribute('href');
-        else icon.setAttribute('href',original);
-      }
-      ui.dock.remove();
-      ui.toggle.remove();
-      for (const url of Object.values(urls)) URL.revokeObjectURL(url);
-      document.body.dataset.wkRoxy = 'off';
-      button.textContent = '加载本机 Roxy';
-      note.textContent = help;
-      current = null;
-    }};
-  }
-  async function restore() {
-    const [bytes, visible] = await Promise.all(['pack','visible'].map(
-      k => transaction('readonly',store => store.get(k))));
-    if (!bytes) {
-      current?.remove();
-      note.textContent = help;
-    } else if (current) current.show(visible !== false);
-    else {
-      try { mount(await validate(bytes),visible !== false); }
-      catch { note.textContent = '本机角色包已失效，请重新选择。'; }
-    }
-  }
-  async function run(operation) {
-    if (busy) return;
-    busy = button.disabled = true;
-    try { await operation(); }
-    catch { note.textContent = storageError; }
-    finally { busy = false; button.disabled = !db; }
-  }
-  button.onclick = () => {
-    if (!current) return file.click();
-    if (!confirm('从此浏览器移除本站保存的 Roxy 和显示设置？本机 JSON 文件会保留。')) return;
-    run(async () => {
-      await transaction('readwrite', store => store.clear());
-      current.remove();
-      channel?.postMessage('removed');
-    });
-  };
-  file.onchange = () => {
-    const item = file.files[0];
-    file.value = '';
-    if (!item) return;
-    run(async () => {
-      let bytes, pack;
-      try {
-        if (!/\.json$/i.test(item.name) || !['','application/json','text/json'].includes(item.type)
-            || item.size !== 3927926) throw Error();
-        bytes = await item.arrayBuffer();
-        pack = await validate(bytes);
-      } catch {
-        note.textContent = '文件不匹配。请选择本站配套的完整 JSON 角色包。';
-        return;
-      }
-      await transaction('readwrite', store => {
-        store.put(bytes,'pack');
-        store.put(true,'visible');
-      });
-      mount(pack,true);
-      channel?.postMessage('loaded');
-    });
-  };
-  run(async () => {
-    if (!window.crypto?.subtle) throw Error();
-    db = await new Promise((resolve,reject) => {
-      const req = indexedDB.open(dbName,1);
-      req.onupgradeneeded = () => req.result.createObjectStore('device');
-      req.onsuccess = () => resolve(req.result);
-      req.onerror = () => reject(req.error);
-    });
-    await restore();
-    if (channel) channel.onmessage = () => run(restore);
-    addEventListener('pageshow', event => { if (event.persisted) run(restore); });
-  });
-})();
-</script><!-- device-script:end --></body></html>
+</script></body></html>
