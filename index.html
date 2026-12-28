@@ -730,13 +730,11 @@ body[data-wiki] .wk-roxy-toggle:focus-visible { outline: 2px solid currentColor;
 
 }
 @media print {.wk-ui{display:none!important}}
-</style><style>body[data-wiki=blog] .blog-intro h1:has(.site-avatar) {
-  display:flex;align-items:center;gap:.3em;min-width:0;
+</style><style>body[data-wiki] :is(.blog-intro,.hero-title) h1 > .reader-glyph {
+  width:.85em; height:.85em; margin:0 .32em 0 0; display:inline-block;
+  vertical-align:-.04em; stroke:currentColor; stroke-width:1.5; opacity:.87;
 }
-body[data-wiki=blog] .blog-intro .site-avatar {
-  flex:none;display:inline-block;width:1.18em;height:1.18em;object-fit:contain;
-  background:none;border:0;box-shadow:none;vertical-align:middle;
-}
+@media print {body[data-wiki] :is(.blog-intro,.hero-title) h1 > .reader-glyph {display:none}}
 </style></head>
 <body data-paper="white"><script>(() => {
   const body = document.body;
@@ -791,7 +789,7 @@ body[data-wiki=blog] .blog-intro .site-avatar {
 <div id="palette" role="group" aria-label="配色" hidden>
 <button data-value="white">白色</button><button data-value="cream">米色</button><button data-value="dark">深色</button>
 </div></div></nav></header>
-<main><div class="blog-hero"><div class="blog-intro"><h1><img class="site-avatar" width="44" height="44" alt="" aria-hidden="true" src="reader-assets/roxy-icon.png">研究笔记</h1>
+<main><div class="blog-hero"><div class="blog-intro"><h1>研究笔记</h1>
 <p>从一个具体问题出发，用可以复算的例子理解模型、数据和实验。</p></div></div>
 <section id="posts" class="blog-illustrated" aria-label="文章" tabindex="-1">
 <div class="blog-tools" hidden><div role="group" aria-label="文章分类">
@@ -1322,6 +1320,8 @@ body[data-wiki=blog] .blog-intro .site-avatar {
   const purpose = document.querySelector('[data-purpose]') ? 'samples'
     : meta.purpose === 'article' && document.querySelector('nav[aria-label="课程翻页"]') ? 'lesson' : meta.purpose;
   const book = readerGlyph(purpose);
+  const heading = document.querySelector('.blog-intro h1,.hero-title h1');
+  if (heading && !heading.querySelector('.reader-glyph')) heading.insertAdjacentHTML('afterbegin', book);
     const key = 'reader.wiki.appearance.1';
   const system = matchMedia('(prefers-color-scheme: dark)');
   const defaults = {tone:'auto', intensity:48, size:17, measure:760};

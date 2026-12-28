@@ -730,13 +730,11 @@ body[data-wiki] .wk-roxy-toggle:focus-visible { outline: 2px solid currentColor;
 
 }
 @media print {.wk-ui{display:none!important}}
-</style><style>body[data-wiki=blog] .blog-intro h1:has(.site-avatar) {
-  display:flex;align-items:center;gap:.3em;min-width:0;
+</style><style>body[data-wiki] :is(.blog-intro,.hero-title) h1 > .reader-glyph {
+  width:.85em; height:.85em; margin:0 .32em 0 0; display:inline-block;
+  vertical-align:-.04em; stroke:currentColor; stroke-width:1.5; opacity:.87;
 }
-body[data-wiki=blog] .blog-intro .site-avatar {
-  flex:none;display:inline-block;width:1.18em;height:1.18em;object-fit:contain;
-  background:none;border:0;box-shadow:none;vertical-align:middle;
-}
+@media print {body[data-wiki] :is(.blog-intro,.hero-title) h1 > .reader-glyph {display:none}}
 </style><style>.cs-series {display:block; font:500 15px/1.6 var(--wk-title,serif); color:var(--wk-muted); letter-spacing:normal; margin-bottom:7px}
 .cs-separator {position:absolute; clip-path:inset(50%); width:1px; height:1px; overflow:hidden}
 body[data-wiki=article] .reading-page .prose[data-cs] .katex-source {position:relative}
@@ -954,7 +952,7 @@ body[data-wiki=article] .blog-next a.site-next:only-child {text-align:end}
 <div id="palette" role="group" aria-label="配色" hidden>
 <button data-value="white">白色</button><button data-value="cream">米色</button><button data-value="dark">深色</button>
 </div></div></nav></header>
-<main><nav class="site-trail" aria-label="当前位置"><a href="../../../index.html?category=all#posts">研究笔记</a><span class="trail-separator" aria-hidden="true">›</span><a href="../index.html">CS312 课程学习</a><span class="trail-separator" aria-hidden="true">›</span><span aria-current="page">实验报告</span></nav><div class="blog-hero"><div class="blog-intro"><h1><img class="site-avatar" width="44" height="44" alt="" aria-hidden="true" src="../../../reader-assets/roxy-icon.png">CS312 实验报告</h1>
+<main><nav class="site-trail" aria-label="当前位置"><a href="../../../index.html?category=all#posts">研究笔记</a><span class="trail-separator" aria-hidden="true">›</span><a href="../index.html">CS312 课程学习</a><span class="trail-separator" aria-hidden="true">›</span><span aria-current="page">实验报告</span></nav><div class="blog-hero"><div class="blog-intro"><h1>CS312 实验报告</h1>
 <p>从一次学习率调整，到机器人能否走到终点。按课程的七个单元查看实验设置、事前预测和测量结果。</p><nav class="cs-quick" aria-label="报告导读"><a href="guide/index.html">怎样对照题面和实测结果</a><a href="guide/index.html#materials">实验数据</a></nav></div></div>
 <section id="posts" class="blog-illustrated" aria-label="文章" tabindex="-1">
 <div class="blog-tools" hidden><div role="group" aria-label="文章分类">
@@ -1394,7 +1392,7 @@ body[data-wiki=article] .blog-next a.site-next:only-child {text-align:end}
 </script><!-- roxy:shared:end --><script>
 (() => {
   'use strict';
-  const meta = {"kind": "blog", "purpose": "blog"};
+  const meta = {"kind": "blog", "purpose": "figure"};
   function readerGlyph(kind) {
   // These interface signs identify the page function. The tab uses the shared portrait.
   const signs = {
@@ -1503,6 +1501,8 @@ body[data-wiki=article] .blog-next a.site-next:only-child {text-align:end}
   const purpose = document.querySelector('[data-purpose]') ? 'samples'
     : meta.purpose === 'article' && document.querySelector('nav[aria-label="课程翻页"]') ? 'lesson' : meta.purpose;
   const book = readerGlyph(purpose);
+  const heading = document.querySelector('.blog-intro h1,.hero-title h1');
+  if (heading && !heading.querySelector('.reader-glyph')) heading.insertAdjacentHTML('afterbegin', book);
     const key = 'reader.wiki.appearance.1';
   const system = matchMedia('(prefers-color-scheme: dark)');
   const defaults = {tone:'auto', intensity:48, size:17, measure:760};

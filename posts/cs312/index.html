@@ -770,6 +770,11 @@ body[data-wiki] .wk-roxy-toggle:focus-visible { outline: 2px solid currentColor;
 
 }
 @media print {.wk-ui{display:none!important}}
+</style><style>body[data-wiki] :is(.blog-intro,.hero-title) h1 > .reader-glyph {
+  width:.85em; height:.85em; margin:0 .32em 0 0; display:inline-block;
+  vertical-align:-.04em; stroke:currentColor; stroke-width:1.5; opacity:.87;
+}
+@media print {body[data-wiki] :is(.blog-intro,.hero-title) h1 > .reader-glyph {display:none}}
 </style><style data-site-route>/* The hierarchy is available when the encyclopedia sidebar is closed. */
 .site-trail {
   display:flex; flex-wrap:wrap; align-items:baseline; gap:3px 10px;
@@ -1367,6 +1372,8 @@ body[data-wiki=article] .blog-next a.site-next:only-child {text-align:end}
   const purpose = document.querySelector('[data-purpose]') ? 'samples'
     : meta.purpose === 'article' && document.querySelector('nav[aria-label="课程翻页"]') ? 'lesson' : meta.purpose;
   const book = readerGlyph(purpose);
+  const heading = document.querySelector('.blog-intro h1,.hero-title h1');
+  if (heading && !heading.querySelector('.reader-glyph')) heading.insertAdjacentHTML('afterbegin', book);
     const key = 'reader.wiki.appearance.1';
   const system = matchMedia('(prefers-color-scheme: dark)');
   const defaults = {tone:'auto', intensity:48, size:17, measure:760};
