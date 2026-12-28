@@ -424,6 +424,16 @@ body[data-wiki=article][data-wk-left] > :is(.reader-block-action,.reader-copy)[d
   body[data-wiki] .wk-outline > ul {flex:none;max-height:none;overflow:visible}
 }
 
+/* Loaded only for the three index layouts, after the shared reader defaults. */
+body[data-wiki] {
+  --wk-sans:"Noto Sans SC","Noto Sans CJK SC","Source Han Sans SC","PingFang SC","Hiragino Sans GB","DengXian",system-ui,sans-serif;
+  --sans:var(--wk-sans);
+}
+body[data-wiki] .wk-cap strong,
+body[data-wiki] .wk-options legend,
+body[data-wiki] .wk-tone button[aria-pressed=true],
+body[data-wiki] .wk-options :is(.wk-size,.wk-measure) button[aria-pressed=true] {font-weight:550}
+
 body[data-wiki=blog] .blog-navigation {display:none}
 body[data-wiki=blog] > main {
   width:100%; max-width:none; margin-inline:0; padding:clamp(32px,4.4vw,70px) 0 64px;
@@ -431,11 +441,11 @@ body[data-wiki=blog] > main {
 }
 body[data-wiki=blog] .blog-hero {display:block;padding:0 0 24px}
 body[data-wiki=blog] .blog-hero h1 {
-  font:700 clamp(34px,3.5vw,50px)/1.18 var(--wk-title);
-  color:var(--wk-ink); letter-spacing:-.035em; text-wrap:balance;
+  font:580 clamp(30px,2.75vw,40px)/1.32 var(--wk-title);
+  color:var(--wk-ink); letter-spacing:normal; text-wrap:balance;
 }
 body[data-wiki=blog] .blog-hero p {
-  margin:12px 0 0; font:400 clamp(16px,1.25vw,19px)/1.6 var(--wk-sans);
+  margin:12px 0 0; font:400 clamp(16px,1.16vw,18px)/1.6 var(--wk-sans);
   color:var(--wk-muted); text-wrap:pretty;
 }
 body[data-wiki=blog] .blog-tools {display:block}
@@ -467,17 +477,17 @@ body[data-wiki=blog] .blog-list a {
 }
 body[data-wiki=blog] .blog-list a > div {grid-area:entry; min-width:0}
 body[data-wiki=blog] .blog-list .blog-category {
-  grid-area:category; font:600 13px/1.45 var(--wk-sans);color:var(--wk-link);
+  grid-area:category; font:500 13px/1.45 var(--wk-sans);color:var(--wk-link);
 }
 body[data-wiki=blog] .blog-category::before {display:none}
 body[data-wiki=blog] .blog-list .blog-stamp {
-  grid-area:stamp; align-self:center; padding:0; font:450 13px/1.45 var(--wk-sans);
+  grid-area:stamp; align-self:center; padding:0; font:400 13px/1.45 var(--wk-sans);
   color:var(--wk-muted); font-variant-numeric:tabular-nums;
 }
 body[data-wiki=blog] .blog-list a > svg {grid-area:arrow; color:var(--wk-muted);width:19px}
 body[data-wiki=blog] .blog-list h2 {
-  color:var(--wk-ink); font:650 calc(var(--reader-size) + 6px)/1.4 var(--wk-title);
-  letter-spacing:-.022em; text-wrap:pretty;
+  color:var(--wk-ink); font:520 calc(var(--reader-size) + 5px)/1.45 var(--wk-title);
+  letter-spacing:normal; text-wrap:pretty;
 }
 body[data-wiki=blog] .blog-list p {
   margin:7px 0 0; color:var(--wk-muted);
@@ -493,14 +503,13 @@ body[data-wiki=blog] .wk-blog-topics button {
 }
 body[data-wiki=blog] .wk-blog-topics button:hover {background:color-mix(in srgb,var(--wk-ink) 6%,transparent)}
 body[data-wiki=blog] .wk-blog-topics button[aria-pressed=true] {
-  color:var(--wk-accent);font-weight:600;background:color-mix(in srgb,var(--wk-link) 11%,transparent);
+  color:var(--wk-accent);font-weight:550;background:color-mix(in srgb,var(--wk-link) 11%,transparent);
 }
 .wk-blog-links {margin-top:18px; border-top:1px solid var(--wk-rule); padding:14px 10px;display:grid;gap:10px}
 .wk-blog-links a {color:var(--wk-link);text-decoration:none}
 .wk-blog-links a:hover {text-decoration:underline}
 @container (max-width:550px) {
   body[data-wiki=blog] .blog-hero {padding-bottom:20px}
-  body[data-wiki=blog] .blog-hero h1 {font-size:32px}
   body[data-wiki=blog] .blog-list {margin-top:22px}
   body[data-wiki=blog] .blog-list a {
     grid-template-areas:"category stamp arrow" "entry entry entry"; gap:8px 12px; padding:21px 0;
