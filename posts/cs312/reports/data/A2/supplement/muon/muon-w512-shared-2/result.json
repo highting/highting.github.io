@@ -1,0 +1,17 @@
+{
+  "name": "muon-w512-shared-2",
+  "validation_loss": 3.15769,
+  "completed_steps": 2344,
+  "data_sequences_used": 150000,
+  "optimizer": "muon",
+  "auxiliary_lr": 0.0003,
+  "momentum": 0.95,
+  "hidden_lr": 0.02,
+  "elapsed_seconds": 807.3232173398137,
+  "spec": {
+    "width": 512,
+    "depth": 8,
+    "mode": "baseline",
+    "lr": 0.02
+  }
+}

@@ -1,0 +1,155 @@
+{
+  "width-2560-kaiming-lr0": {
+    "name": "width-2560-kaiming-lr0",
+    "final_val_loss": 7.246124655008316,
+    "steps": 5,
+    "spec": {
+      "kind": "width",
+      "width": 2560,
+      "depth": 2,
+      "policy": "kaiming",
+      "lr": 0.00025
+    },
+    "resources": {
+      "elapsed_seconds": 46.57198651880026,
+      "peak_allocated_bytes": 7018997248,
+      "peak_reserved_bytes": 8621391872
+    }
+  },
+  "width-5120-kaiming-lr0": {
+    "name": "width-5120-kaiming-lr0",
+    "final_val_loss": 8.029457345604897,
+    "steps": 5,
+    "spec": {
+      "kind": "width",
+      "width": 5120,
+      "depth": 2,
+      "policy": "kaiming",
+      "lr": 0.00025
+    },
+    "resources": {
+      "elapsed_seconds": 142.537085570395,
+      "peak_allocated_bytes": 20071679488,
+      "peak_reserved_bytes": 23458742272
+    }
+  },
+  "depth-2-shared-lr2": {
+    "name": "depth-2-shared-lr2",
+    "final_val_loss": 8.281853899359703,
+    "steps": 5,
+    "spec": {
+      "kind": "depth",
+      "width": 64,
+      "depth": 2,
+      "policy": "shared",
+      "lr": 0.002
+    },
+    "resources": {
+      "elapsed_seconds": 6.341529935598373,
+      "peak_allocated_bytes": 631401472,
+      "peak_reserved_bytes": 692060160
+    }
+  },
+  "depth-100-mup-lr2": {
+    "name": "depth-100-mup-lr2",
+    "final_val_loss": 7.999974243342876,
+    "steps": 5,
+    "spec": {
+      "kind": "depth",
+      "width": 64,
+      "depth": 100,
+      "policy": "mup",
+      "lr": 0.002
+    },
+    "resources": {
+      "elapsed_seconds": 168.07076410204172,
+      "peak_allocated_bytes": 725330944,
+      "peak_reserved_bytes": 861929472
+    }
+  },
+  "depth-100-depth_mup-lr2": {
+    "name": "depth-100-depth_mup-lr2",
+    "final_val_loss": 8.162806823849678,
+    "steps": 5,
+    "spec": {
+      "kind": "depth",
+      "width": 64,
+      "depth": 100,
+      "policy": "depth_mup",
+      "lr": 0.002
+    },
+    "resources": {
+      "elapsed_seconds": 161.74711387604475,
+      "peak_allocated_bytes": 725330944,
+      "peak_reserved_bytes": 861929472
+    }
+  },
+  "depth-100-completep-lr2": {
+    "name": "depth-100-completep-lr2",
+    "final_val_loss": 8.203192427754402,
+    "steps": 5,
+    "spec": {
+      "kind": "depth",
+      "width": 64,
+      "depth": 100,
+      "policy": "completep",
+      "lr": 0.002
+    },
+    "resources": {
+      "elapsed_seconds": 160.6125238314271,
+      "peak_allocated_bytes": 725330944,
+      "peak_reserved_bytes": 861929472
+    }
+  },
+  "depth-1000-mup-lr2": {
+    "name": "depth-1000-mup-lr2",
+    "final_val_loss": 8.043608620762825,
+    "steps": 5,
+    "spec": {
+      "kind": "depth",
+      "width": 64,
+      "depth": 1000,
+      "policy": "mup",
+      "lr": 0.002
+    },
+    "resources": {
+      "elapsed_seconds": 1646.319125391543,
+      "peak_allocated_bytes": 1587948544,
+      "peak_reserved_bytes": 1757413376
+    }
+  },
+  "depth-1000-depth_mup-lr2": {
+    "name": "depth-1000-depth_mup-lr2",
+    "final_val_loss": 8.211755067110062,
+    "steps": 5,
+    "spec": {
+      "kind": "depth",
+      "width": 64,
+      "depth": 1000,
+      "policy": "depth_mup",
+      "lr": 0.002
+    },
+    "resources": {
+      "elapsed_seconds": 1601.616292978637,
+      "peak_allocated_bytes": 1587948544,
+      "peak_reserved_bytes": 1757413376
+    }
+  },
+  "depth-1000-completep-lr2": {
+    "name": "depth-1000-completep-lr2",
+    "final_val_loss": 8.244384244084358,
+    "steps": 5,
+    "spec": {
+      "kind": "depth",
+      "width": 64,
+      "depth": 1000,
+      "policy": "completep",
+      "lr": 0.002
+    },
+    "resources": {
+      "elapsed_seconds": 1612.46581962239,
+      "peak_allocated_bytes": 1587948544,
+      "peak_reserved_bytes": 1757413376
+    }
+  }
+}

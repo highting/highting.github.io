@@ -1,0 +1,40 @@
+{
+  "name": "width-2560-kaiming",
+  "points": [
+    {
+      "name": "width-2560-kaiming-0.000125",
+      "final_val_loss": 7.147447220981121,
+      "steps": 5,
+      "spec": {
+        "kind": "width",
+        "width": 2560,
+        "depth": 2,
+        "policy": "kaiming",
+        "lr": 0.000125
+      },
+      "resources": {
+        "elapsed_seconds": 45.017294093966484,
+        "peak_allocated_bytes": 7018997248,
+        "peak_reserved_bytes": 8621391872
+      }
+    }
+  ],
+  "prior": {
+    "name": "width-2560-kaiming-lr0",
+    "final_val_loss": 7.246124655008316,
+    "steps": 5,
+    "spec": {
+      "kind": "width",
+      "width": 2560,
+      "depth": 2,
+      "policy": "kaiming",
+      "lr": 0.00025
+    },
+    "resources": {
+      "elapsed_seconds": 46.57198651880026,
+      "peak_allocated_bytes": 7018997248,
+      "peak_reserved_bytes": 8621391872
+    }
+  },
+  "old_logit_rms": 1.1604867943275092
+}

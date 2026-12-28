@@ -1,0 +1,23 @@
+{
+  "name": "width-2560-kaiming-extra",
+  "points": [
+    {
+      "name": "width-2560-kaiming-extra-0",
+      "final_val_loss": 7.415487714111805,
+      "steps": 5,
+      "spec": {
+        "kind": "width",
+        "width": 2560,
+        "depth": 2,
+        "policy": "kaiming",
+        "lr": 6.25e-05
+      },
+      "resources": {
+        "elapsed_seconds": 53.11830750107765,
+        "peak_allocated_bytes": 7018997248,
+        "peak_reserved_bytes": 8621391872
+      }
+    }
+  ],
+  "previous_loss": 7.147447220981121
+}

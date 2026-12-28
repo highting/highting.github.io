@@ -1,0 +1,17 @@
+{
+  "name": "muon-w1024-baseline-edge1",
+  "validation_loss": 3.083924,
+  "completed_steps": 2344,
+  "data_sequences_used": 150000,
+  "optimizer": "muon",
+  "auxiliary_lr": 0.0003,
+  "momentum": 0.95,
+  "hidden_lr": 0.08,
+  "elapsed_seconds": 1853.2019256430212,
+  "spec": {
+    "width": 1024,
+    "depth": 8,
+    "mode": "baseline",
+    "lr": 0.08
+  }
+}
