@@ -427,6 +427,7 @@ body[data-wiki=article][data-wk-left] > :is(.reader-block-action,.reader-copy)[d
 /* Loaded only for the three index layouts, after the shared reader defaults. */
 body[data-wiki] {
   --wk-sans:"Noto Sans SC","Noto Sans CJK SC","Source Han Sans SC","PingFang SC","Hiragino Sans GB","DengXian",system-ui,sans-serif;
+  --wk-title:"Noto Serif SC","Noto Serif CJK SC","Source Han Serif SC","Songti SC","STSong","SimSun",serif;
   --sans:var(--wk-sans);
 }
 body[data-wiki] .wk-cap strong,
@@ -441,7 +442,7 @@ body[data-wiki=blog] > main {
 }
 body[data-wiki=blog] .blog-hero {display:block;padding:0 0 24px}
 body[data-wiki=blog] .blog-hero h1 {
-  font:580 clamp(30px,2.75vw,40px)/1.32 var(--wk-title);
+  font:630 clamp(30px,2.75vw,40px)/1.32 var(--wk-title);
   color:var(--wk-ink); letter-spacing:normal; text-wrap:balance;
 }
 body[data-wiki=blog] .blog-hero p {
@@ -486,7 +487,7 @@ body[data-wiki=blog] .blog-list .blog-stamp {
 }
 body[data-wiki=blog] .blog-list a > svg {grid-area:arrow; color:var(--wk-muted);width:19px}
 body[data-wiki=blog] .blog-list h2 {
-  color:var(--wk-ink); font:520 calc(var(--reader-size) + 5px)/1.45 var(--wk-title);
+  color:var(--wk-ink); font:580 calc(var(--reader-size) + 5px)/1.45 var(--wk-title);
   letter-spacing:normal; text-wrap:pretty;
 }
 body[data-wiki=blog] .blog-list p {

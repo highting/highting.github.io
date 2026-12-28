@@ -1405,6 +1405,13 @@ body[data-wiki=article][data-wk-left] > :is(.reader-block-action,.reader-copy)[d
     top:calc(100% + 5px);right:0;width:30px;height:30px;
     opacity:1;transform:none;box-shadow:none;border-radius:3px;color:var(--wk-link);
   }
+  /* Keep the preview and its own control above adjacent thumbnail buttons. */
+  body[data-wiki=article] .reading-page .prose figure.wk-thumb .figure-media.figure-hover-active {
+    z-index:4;
+  }
+  body[data-wiki=article] .reading-page .prose figure.wk-thumb .figure-hover-active .figure-zoom {
+    transform:translate(var(--zoom-x),var(--zoom-y));
+  }
   body[data-wiki=article] .reading-page .prose figure.wk-thumb figcaption {
     margin:5px 0 0;padding:3px 35px 2px 3px;min-height:30px;border:0;
     color:var(--wk-ink);font-size:14px;line-height:1.5;overflow-wrap:anywhere;
@@ -3850,9 +3857,15 @@ export WANDB_MODE=offline
       (viewport?.offsetTop || 0) + (viewport?.height || window.innerHeight)) - 8;
     return {left, right, top, bottom};
   }
-  function fitHover(box) {
+  function fitHover(box, button) {
     const bounds = hoverBounds();
     if (!box.width || !box.height) return null;
+    if (button) {
+      const column = button.closest('.prose').getBoundingClientRect();
+      bounds.left = Math.max(bounds.left, column.left);
+      bounds.right = Math.min(bounds.right, column.right);
+      bounds.bottom -= button.offsetHeight;
+    }
     const centerX = (box.left + box.right) / 2, centerY = (box.top + box.bottom) / 2;
     // A zoomed image can extend past the text column into the controls' gutter.
     const dock = controls.getBoundingClientRect();
@@ -3861,7 +3874,8 @@ export WANDB_MODE=offline
          {...bounds, top:Math.max(bounds.top, dock.bottom + 8)}]
       : [bounds];
     const candidates = available.map(area => {
-      const scale = Math.min(1.45, (area.right - area.left) / box.width, (area.bottom - area.top) / box.height);
+      const limit = button ? Math.min(2.4, 760 / box.width) : 1.45;
+      const scale = Math.min(limit, (area.right - area.left) / box.width, (area.bottom - area.top) / box.height);
       const x = Math.max(area.left + box.width * scale / 2, Math.min(centerX, area.right - box.width * scale / 2));
       const y = Math.max(area.top + box.height * scale / 2, Math.min(centerY, area.bottom - box.height * scale / 2));
       return {scale, x:x - centerX, y:y - centerY};
@@ -3873,6 +3887,13 @@ export WANDB_MODE=offline
   }
   function prepareHover(state) {
     const box = state.image.getBoundingClientRect();
+    // Wiki figures are mounted after the reader starts. Their media can be
+    // narrower than the trigger (especially for a height-limited portrait).
+    state.thumbButton = state.media.closest('body[data-wiki=article] figure.wk-thumb') && state.button;
+    if (state.thumbButton) {
+      state.media.classList.toggle('figure-hover-ready', !!(hoverQuery.matches && fitHover(box, state.thumbButton)));
+      return;
+    }
     const width = state.trigger.clientWidth * .85;
     const height = box.width ? width * box.height / box.width : 0;
     // Eligibility depends on space alone, even when the figure is far offscreen.
@@ -3904,10 +3925,20 @@ export WANDB_MODE=offline
   }
   function showHover(state) {
     const box = state.image.getBoundingClientRect();
-    const target = fitHover(box);
+    const target = fitHover(box, state.thumbButton);
     if (!target) return closeHover();
-    state.media.style.setProperty('--zoom-x', `${target.x + box.width * (target.scale - 1) / 2}px`);
-    state.media.style.setProperty('--zoom-y', `${target.y - box.height * (target.scale - 1) / 2}px`);
+    const dx = box.width * (target.scale - 1) / 2, dy = box.height * (target.scale - 1) / 2;
+    let zoomX = target.x + dx, zoomY = target.y - dy;
+    if (state.thumbButton) {
+      // Don't move a sliver at the viewport edge out from under the pointer.
+      if (pointer.y < box.top + target.y - dy || pointer.y > box.bottom + target.y + dy ||
+          pointer.x < box.left + target.x - dx || pointer.x > box.right + target.x + dx) return closeHover();
+      const button = state.button.getBoundingClientRect();
+      zoomX += box.right - button.right;
+      zoomY = box.bottom + target.y + dy - button.top;
+    }
+    state.media.style.setProperty('--zoom-x', `${zoomX}px`);
+    state.media.style.setProperty('--zoom-y', `${zoomY}px`);
     state.media.style.setProperty('--figure-hover-x', `${target.x}px`);
     state.media.style.setProperty('--figure-hover-y', `${target.y}px`);
     state.media.style.setProperty('--figure-hover-scale', String(target.scale));
