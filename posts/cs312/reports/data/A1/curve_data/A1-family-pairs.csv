@@ -1,0 +1,842 @@
+family,reference,change
+P1a l adjacent,lr0001,lr0003
+P1a l adjacent,lr0003,lr001
+P1a l adjacent,lr001,mild_d8
+P1a l adjacent,mild_d8,baseline
+P1a l adjacent,baseline,p2c_lr006_d8
+P1a l adjacent,p2c_lr006_d8,lr009
+P1a l adjacent,lr009,lr01
+P1a l adjacent,lr01,grid_0p027_64_0p01_0p1_linear
+P1a l adjacent,grid_0p027_64_0p01_0p1_linear,scale_hot_d8
+P1a b adjacent,bs16,bs32
+P1a b adjacent,bs32,baseline
+P1a b adjacent,baseline,bs128
+P1a b adjacent,bs128,bs256
+P1a w adjacent,warmup0,wu003
+P1a w adjacent,wu003,baseline
+P1a w adjacent,baseline,wu03
+P1a w adjacent,wu03,grid_0p003_64_0p05_0p1_linear
+P1a w adjacent,grid_0p003_64_0p05_0p1_linear,warmup10
+P1a w adjacent,warmup10,grid_0p003_64_0p2_0p1_linear
+P1a w adjacent,grid_0p003_64_0p2_0p1_linear,warmup30
+P1a w adjacent,warmup30,p1b_wu50
+P1a d adjacent,wd0,wd003
+P1a d adjacent,wd003,baseline
+P1a d adjacent,baseline,wd03
+P1a d adjacent,wd03,wd05
+P1a d adjacent,wd05,wd1
+P1b LR_GBS l 0.003 to 0.006,bs16,grid_0p006_16_0p01_0p1_linear
+P1b LR_GBS l 0.003 to 0.006,bs32,grid_0p006_32_0p01_0p1_linear
+P1b LR_GBS l 0.003 to 0.006,baseline,p2c_lr006_d8
+P1b LR_GBS l 0.003 to 0.006,bs128,grid_0p006_128_0p01_0p1_linear
+P1b LR_GBS l 0.003 to 0.006,bs256,grid_0p006_256_0p01_0p1_linear
+P1b LR_WU w 0.01 to 0.1,lr0001,grid_0p0001_64_0p1_0p1_linear
+P1b LR_WU w 0.01 to 0.1,lr0003,grid_0p0003_64_0p1_0p1_linear
+P1b LR_WU w 0.01 to 0.1,lr001,pair_lo_w10
+P1b LR_WU w 0.01 to 0.1,mild_d8,grid_0p0015_64_0p1_0p1_linear
+P1b LR_WU w 0.01 to 0.1,baseline,warmup10
+P1b LR_WU w 0.01 to 0.1,p2c_lr006_d8,grid_0p006_64_0p1_0p1_linear
+P1b LR_WU w 0.01 to 0.1,lr009,pair_hi_w10
+P1b LR_WU w 0.01 to 0.1,lr01,grid_0p01_64_0p1_0p1_linear
+P1b LR_WU w 0.01 to 0.1,scale_hot_d8,grid_0p03_64_0p1_0p1_linear
+P1b LR_WD d 0.1 to 0.3,lr0001,grid_0p0001_64_0p01_0p3_linear
+P1b LR_WD d 0.1 to 0.3,lr0003,grid_0p0003_64_0p01_0p3_linear
+P1b LR_WD d 0.1 to 0.3,lr001,pair_lo_wd30
+P1b LR_WD d 0.1 to 0.3,mild_d8,grid_0p0015_64_0p01_0p3_linear
+P1b LR_WD d 0.1 to 0.3,baseline,wd03
+P1b LR_WD d 0.1 to 0.3,p2c_lr006_d8,grid_0p006_64_0p01_0p3_linear
+P1b LR_WD d 0.1 to 0.3,lr009,pair_hi_wd30
+P1b LR_WD d 0.1 to 0.3,lr01,grid_0p01_64_0p01_0p3_linear
+P1b LR_WD d 0.1 to 0.3,scale_hot_d8,grid_0p03_64_0p01_0p3_linear
+P1b GBS_WU w 0.01 to 0.1,bs16,p1b_b16_wu10
+P1b GBS_WU w 0.01 to 0.1,bs32,pair_b32_w10
+P1b GBS_WU w 0.01 to 0.1,baseline,warmup10
+P1b GBS_WU w 0.01 to 0.1,bs128,pair_b128_w10
+P1b GBS_WU w 0.01 to 0.1,bs256,grid_0p003_256_0p1_0p1_linear
+P1b GBS_WD d 0.1 to 0.3,bs16,p1b_b16_wd30
+P1b GBS_WD d 0.1 to 0.3,bs32,pair_b32_wd30
+P1b GBS_WD d 0.1 to 0.3,baseline,wd03
+P1b GBS_WD d 0.1 to 0.3,bs128,pair_b128_wd30
+P1b GBS_WD d 0.1 to 0.3,bs256,grid_0p003_256_0p01_0p3_linear
+P1b WU_WD d 0.1 to 0.3,warmup0,pair_w0_wd30
+P1b WU_WD d 0.1 to 0.3,wu003,grid_0p003_64_0p003_0p3_linear
+P1b WU_WD d 0.1 to 0.3,baseline,wd03
+P1b WU_WD d 0.1 to 0.3,wu03,p1b_wu3_wd30
+P1b WU_WD d 0.1 to 0.3,warmup10,pair_w10_wd30
+P1b WU_WD d 0.1 to 0.3,warmup30,p1b_wu30_wd30
+P1b WU_WD d 0.1 to 0.3,p1b_wu50,p1b_wu50_wd30
+P1b full lb adjacent l,grid_0p0001_16_0p01_0p1_linear,grid_0p0003_16_0p01_0p1_linear
+P1b full lb adjacent l,grid_0p0003_16_0p01_0p1_linear,p1b_lr1_b16
+P1b full lb adjacent l,p1b_lr1_b16,grid_0p0015_16_0p01_0p1_linear
+P1b full lb adjacent l,grid_0p0015_16_0p01_0p1_linear,bs16
+P1b full lb adjacent l,bs16,grid_0p006_16_0p01_0p1_linear
+P1b full lb adjacent l,grid_0p006_16_0p01_0p1_linear,p1b_lr9_b16
+P1b full lb adjacent l,p1b_lr9_b16,grid_0p01_16_0p01_0p1_linear
+P1b full lb adjacent l,grid_0p01_16_0p01_0p1_linear,grid_0p03_16_0p01_0p1_linear
+P1b full lb adjacent l,grid_0p0001_32_0p01_0p1_linear,grid_0p0003_32_0p01_0p1_linear
+P1b full lb adjacent l,grid_0p0003_32_0p01_0p1_linear,pair_lo_b32
+P1b full lb adjacent l,pair_lo_b32,grid_0p0015_32_0p01_0p1_linear
+P1b full lb adjacent l,grid_0p0015_32_0p01_0p1_linear,bs32
+P1b full lb adjacent l,bs32,grid_0p006_32_0p01_0p1_linear
+P1b full lb adjacent l,grid_0p006_32_0p01_0p1_linear,pair_hi_b32
+P1b full lb adjacent l,pair_hi_b32,grid_0p01_32_0p01_0p1_linear
+P1b full lb adjacent l,grid_0p01_32_0p01_0p1_linear,grid_0p03_32_0p01_0p1_linear
+P1b full lb adjacent l,lr0001,lr0003
+P1b full lb adjacent l,lr0003,lr001
+P1b full lb adjacent l,lr001,mild_d8
+P1b full lb adjacent l,mild_d8,baseline
+P1b full lb adjacent l,baseline,p2c_lr006_d8
+P1b full lb adjacent l,p2c_lr006_d8,lr009
+P1b full lb adjacent l,lr009,lr01
+P1b full lb adjacent l,lr01,grid_0p027_64_0p01_0p1_linear
+P1b full lb adjacent l,grid_0p027_64_0p01_0p1_linear,scale_hot_d8
+P1b full lb adjacent l,grid_0p0001_128_0p01_0p1_linear,grid_0p0003_128_0p01_0p1_linear
+P1b full lb adjacent l,grid_0p0003_128_0p01_0p1_linear,pair_lo_b128
+P1b full lb adjacent l,pair_lo_b128,grid_0p0015_128_0p01_0p1_linear
+P1b full lb adjacent l,grid_0p0015_128_0p01_0p1_linear,bs128
+P1b full lb adjacent l,bs128,grid_0p006_128_0p01_0p1_linear
+P1b full lb adjacent l,grid_0p006_128_0p01_0p1_linear,pair_hi_b128
+P1b full lb adjacent l,pair_hi_b128,grid_0p01_128_0p01_0p1_linear
+P1b full lb adjacent l,grid_0p01_128_0p01_0p1_linear,grid_0p03_128_0p01_0p1_linear
+P1b full lb adjacent l,grid_0p0001_256_0p01_0p1_linear,grid_0p0003_256_0p01_0p1_linear
+P1b full lb adjacent l,grid_0p0003_256_0p01_0p1_linear,grid_0p001_256_0p01_0p1_linear
+P1b full lb adjacent l,grid_0p001_256_0p01_0p1_linear,grid_0p0015_256_0p01_0p1_linear
+P1b full lb adjacent l,grid_0p0015_256_0p01_0p1_linear,bs256
+P1b full lb adjacent l,bs256,grid_0p006_256_0p01_0p1_linear
+P1b full lb adjacent l,grid_0p006_256_0p01_0p1_linear,grid_0p009_256_0p01_0p1_linear
+P1b full lb adjacent l,grid_0p009_256_0p01_0p1_linear,grid_0p01_256_0p01_0p1_linear
+P1b full lb adjacent l,grid_0p01_256_0p01_0p1_linear,grid_0p03_256_0p01_0p1_linear
+P1b full lb adjacent b,grid_0p0001_16_0p01_0p1_linear,grid_0p0001_32_0p01_0p1_linear
+P1b full lb adjacent b,grid_0p0001_32_0p01_0p1_linear,lr0001
+P1b full lb adjacent b,lr0001,grid_0p0001_128_0p01_0p1_linear
+P1b full lb adjacent b,grid_0p0001_128_0p01_0p1_linear,grid_0p0001_256_0p01_0p1_linear
+P1b full lb adjacent b,grid_0p0003_16_0p01_0p1_linear,grid_0p0003_32_0p01_0p1_linear
+P1b full lb adjacent b,grid_0p0003_32_0p01_0p1_linear,lr0003
+P1b full lb adjacent b,lr0003,grid_0p0003_128_0p01_0p1_linear
+P1b full lb adjacent b,grid_0p0003_128_0p01_0p1_linear,grid_0p0003_256_0p01_0p1_linear
+P1b full lb adjacent b,p1b_lr1_b16,pair_lo_b32
+P1b full lb adjacent b,pair_lo_b32,lr001
+P1b full lb adjacent b,lr001,pair_lo_b128
+P1b full lb adjacent b,pair_lo_b128,grid_0p001_256_0p01_0p1_linear
+P1b full lb adjacent b,grid_0p0015_16_0p01_0p1_linear,grid_0p0015_32_0p01_0p1_linear
+P1b full lb adjacent b,grid_0p0015_32_0p01_0p1_linear,mild_d8
+P1b full lb adjacent b,mild_d8,grid_0p0015_128_0p01_0p1_linear
+P1b full lb adjacent b,grid_0p0015_128_0p01_0p1_linear,grid_0p0015_256_0p01_0p1_linear
+P1b full lb adjacent b,bs16,bs32
+P1b full lb adjacent b,bs32,baseline
+P1b full lb adjacent b,baseline,bs128
+P1b full lb adjacent b,bs128,bs256
+P1b full lb adjacent b,grid_0p006_16_0p01_0p1_linear,grid_0p006_32_0p01_0p1_linear
+P1b full lb adjacent b,grid_0p006_32_0p01_0p1_linear,p2c_lr006_d8
+P1b full lb adjacent b,p2c_lr006_d8,grid_0p006_128_0p01_0p1_linear
+P1b full lb adjacent b,grid_0p006_128_0p01_0p1_linear,grid_0p006_256_0p01_0p1_linear
+P1b full lb adjacent b,p1b_lr9_b16,pair_hi_b32
+P1b full lb adjacent b,pair_hi_b32,lr009
+P1b full lb adjacent b,lr009,pair_hi_b128
+P1b full lb adjacent b,pair_hi_b128,grid_0p009_256_0p01_0p1_linear
+P1b full lb adjacent b,grid_0p01_16_0p01_0p1_linear,grid_0p01_32_0p01_0p1_linear
+P1b full lb adjacent b,grid_0p01_32_0p01_0p1_linear,lr01
+P1b full lb adjacent b,lr01,grid_0p01_128_0p01_0p1_linear
+P1b full lb adjacent b,grid_0p01_128_0p01_0p1_linear,grid_0p01_256_0p01_0p1_linear
+P1b full lb adjacent b,grid_0p03_16_0p01_0p1_linear,grid_0p03_32_0p01_0p1_linear
+P1b full lb adjacent b,grid_0p03_32_0p01_0p1_linear,scale_hot_d8
+P1b full lb adjacent b,scale_hot_d8,grid_0p03_128_0p01_0p1_linear
+P1b full lb adjacent b,grid_0p03_128_0p01_0p1_linear,grid_0p03_256_0p01_0p1_linear
+P1b full lw adjacent l,grid_0p0001_64_0p0_0p1_linear,grid_0p0003_64_0p0_0p1_linear
+P1b full lw adjacent l,grid_0p0003_64_0p0_0p1_linear,pair_lo_w0
+P1b full lw adjacent l,pair_lo_w0,grid_0p0015_64_0p0_0p1_linear
+P1b full lw adjacent l,grid_0p0015_64_0p0_0p1_linear,warmup0
+P1b full lw adjacent l,warmup0,grid_0p006_64_0p0_0p1_linear
+P1b full lw adjacent l,grid_0p006_64_0p0_0p1_linear,pair_hi_w0
+P1b full lw adjacent l,pair_hi_w0,grid_0p01_64_0p0_0p1_linear
+P1b full lw adjacent l,grid_0p01_64_0p0_0p1_linear,grid_0p027_64_0p0_0p1_linear
+P1b full lw adjacent l,grid_0p027_64_0p0_0p1_linear,grid_0p03_64_0p0_0p1_linear
+P1b full lw adjacent l,grid_0p0001_64_0p003_0p1_linear,grid_0p0003_64_0p003_0p1_linear
+P1b full lw adjacent l,grid_0p0003_64_0p003_0p1_linear,grid_0p001_64_0p003_0p1_linear
+P1b full lw adjacent l,grid_0p001_64_0p003_0p1_linear,grid_0p0015_64_0p003_0p1_linear
+P1b full lw adjacent l,grid_0p0015_64_0p003_0p1_linear,wu003
+P1b full lw adjacent l,wu003,grid_0p006_64_0p003_0p1_linear
+P1b full lw adjacent l,grid_0p006_64_0p003_0p1_linear,grid_0p009_64_0p003_0p1_linear
+P1b full lw adjacent l,grid_0p009_64_0p003_0p1_linear,grid_0p01_64_0p003_0p1_linear
+P1b full lw adjacent l,grid_0p01_64_0p003_0p1_linear,grid_0p027_64_0p003_0p1_linear
+P1b full lw adjacent l,grid_0p027_64_0p003_0p1_linear,grid_0p03_64_0p003_0p1_linear
+P1b full lw adjacent l,lr0001,lr0003
+P1b full lw adjacent l,lr0003,lr001
+P1b full lw adjacent l,lr001,mild_d8
+P1b full lw adjacent l,mild_d8,baseline
+P1b full lw adjacent l,baseline,p2c_lr006_d8
+P1b full lw adjacent l,p2c_lr006_d8,lr009
+P1b full lw adjacent l,lr009,lr01
+P1b full lw adjacent l,lr01,grid_0p027_64_0p01_0p1_linear
+P1b full lw adjacent l,grid_0p027_64_0p01_0p1_linear,scale_hot_d8
+P1b full lw adjacent l,grid_0p0001_64_0p03_0p1_linear,grid_0p0003_64_0p03_0p1_linear
+P1b full lw adjacent l,grid_0p0003_64_0p03_0p1_linear,p1b_lr1_wu3
+P1b full lw adjacent l,p1b_lr1_wu3,grid_0p0015_64_0p03_0p1_linear
+P1b full lw adjacent l,grid_0p0015_64_0p03_0p1_linear,wu03
+P1b full lw adjacent l,wu03,grid_0p006_64_0p03_0p1_linear
+P1b full lw adjacent l,grid_0p006_64_0p03_0p1_linear,p1b_lr9_wu3
+P1b full lw adjacent l,p1b_lr9_wu3,grid_0p01_64_0p03_0p1_linear
+P1b full lw adjacent l,grid_0p01_64_0p03_0p1_linear,grid_0p027_64_0p03_0p1_linear
+P1b full lw adjacent l,grid_0p027_64_0p03_0p1_linear,grid_0p03_64_0p03_0p1_linear
+P1b full lw adjacent l,grid_0p0001_64_0p05_0p1_linear,grid_0p0003_64_0p05_0p1_linear
+P1b full lw adjacent l,grid_0p0003_64_0p05_0p1_linear,grid_0p001_64_0p05_0p1_linear
+P1b full lw adjacent l,grid_0p001_64_0p05_0p1_linear,grid_0p0015_64_0p05_0p1_linear
+P1b full lw adjacent l,grid_0p0015_64_0p05_0p1_linear,grid_0p003_64_0p05_0p1_linear
+P1b full lw adjacent l,grid_0p003_64_0p05_0p1_linear,grid_0p006_64_0p05_0p1_linear
+P1b full lw adjacent l,grid_0p006_64_0p05_0p1_linear,warm_9_5
+P1b full lw adjacent l,warm_9_5,grid_0p01_64_0p05_0p1_linear
+P1b full lw adjacent l,grid_0p01_64_0p05_0p1_linear,warm_27_5
+P1b full lw adjacent l,warm_27_5,grid_0p03_64_0p05_0p1_linear
+P1b full lw adjacent l,grid_0p0001_64_0p1_0p1_linear,grid_0p0003_64_0p1_0p1_linear
+P1b full lw adjacent l,grid_0p0003_64_0p1_0p1_linear,pair_lo_w10
+P1b full lw adjacent l,pair_lo_w10,grid_0p0015_64_0p1_0p1_linear
+P1b full lw adjacent l,grid_0p0015_64_0p1_0p1_linear,warmup10
+P1b full lw adjacent l,warmup10,grid_0p006_64_0p1_0p1_linear
+P1b full lw adjacent l,grid_0p006_64_0p1_0p1_linear,pair_hi_w10
+P1b full lw adjacent l,pair_hi_w10,grid_0p01_64_0p1_0p1_linear
+P1b full lw adjacent l,grid_0p01_64_0p1_0p1_linear,grid_0p027_64_0p1_0p1_linear
+P1b full lw adjacent l,grid_0p027_64_0p1_0p1_linear,grid_0p03_64_0p1_0p1_linear
+P1b full lw adjacent l,grid_0p0001_64_0p2_0p1_linear,grid_0p0003_64_0p2_0p1_linear
+P1b full lw adjacent l,grid_0p0003_64_0p2_0p1_linear,grid_0p001_64_0p2_0p1_linear
+P1b full lw adjacent l,grid_0p001_64_0p2_0p1_linear,grid_0p0015_64_0p2_0p1_linear
+P1b full lw adjacent l,grid_0p0015_64_0p2_0p1_linear,grid_0p003_64_0p2_0p1_linear
+P1b full lw adjacent l,grid_0p003_64_0p2_0p1_linear,grid_0p006_64_0p2_0p1_linear
+P1b full lw adjacent l,grid_0p006_64_0p2_0p1_linear,grid_0p009_64_0p2_0p1_linear
+P1b full lw adjacent l,grid_0p009_64_0p2_0p1_linear,grid_0p01_64_0p2_0p1_linear
+P1b full lw adjacent l,grid_0p01_64_0p2_0p1_linear,warm_27_20
+P1b full lw adjacent l,warm_27_20,grid_0p03_64_0p2_0p1_linear
+P1b full lw adjacent l,grid_0p0001_64_0p3_0p1_linear,grid_0p0003_64_0p3_0p1_linear
+P1b full lw adjacent l,grid_0p0003_64_0p3_0p1_linear,p1b_lr1_wu30
+P1b full lw adjacent l,p1b_lr1_wu30,grid_0p0015_64_0p3_0p1_linear
+P1b full lw adjacent l,grid_0p0015_64_0p3_0p1_linear,warmup30
+P1b full lw adjacent l,warmup30,grid_0p006_64_0p3_0p1_linear
+P1b full lw adjacent l,grid_0p006_64_0p3_0p1_linear,p1b_lr9_wu30
+P1b full lw adjacent l,p1b_lr9_wu30,grid_0p01_64_0p3_0p1_linear
+P1b full lw adjacent l,grid_0p01_64_0p3_0p1_linear,grid_0p027_64_0p3_0p1_linear
+P1b full lw adjacent l,grid_0p027_64_0p3_0p1_linear,grid_0p03_64_0p3_0p1_linear
+P1b full lw adjacent l,grid_0p0001_64_0p5_0p1_linear,grid_0p0003_64_0p5_0p1_linear
+P1b full lw adjacent l,grid_0p0003_64_0p5_0p1_linear,p1b_lr1_wu50
+P1b full lw adjacent l,p1b_lr1_wu50,grid_0p0015_64_0p5_0p1_linear
+P1b full lw adjacent l,grid_0p0015_64_0p5_0p1_linear,p1b_wu50
+P1b full lw adjacent l,p1b_wu50,grid_0p006_64_0p5_0p1_linear
+P1b full lw adjacent l,grid_0p006_64_0p5_0p1_linear,p1b_lr9_wu50
+P1b full lw adjacent l,p1b_lr9_wu50,grid_0p01_64_0p5_0p1_linear
+P1b full lw adjacent l,grid_0p01_64_0p5_0p1_linear,grid_0p027_64_0p5_0p1_linear
+P1b full lw adjacent l,grid_0p027_64_0p5_0p1_linear,grid_0p03_64_0p5_0p1_linear
+P1b full lw adjacent w,grid_0p0001_64_0p0_0p1_linear,grid_0p0001_64_0p003_0p1_linear
+P1b full lw adjacent w,grid_0p0001_64_0p003_0p1_linear,lr0001
+P1b full lw adjacent w,lr0001,grid_0p0001_64_0p03_0p1_linear
+P1b full lw adjacent w,grid_0p0001_64_0p03_0p1_linear,grid_0p0001_64_0p05_0p1_linear
+P1b full lw adjacent w,grid_0p0001_64_0p05_0p1_linear,grid_0p0001_64_0p1_0p1_linear
+P1b full lw adjacent w,grid_0p0001_64_0p1_0p1_linear,grid_0p0001_64_0p2_0p1_linear
+P1b full lw adjacent w,grid_0p0001_64_0p2_0p1_linear,grid_0p0001_64_0p3_0p1_linear
+P1b full lw adjacent w,grid_0p0001_64_0p3_0p1_linear,grid_0p0001_64_0p5_0p1_linear
+P1b full lw adjacent w,grid_0p0003_64_0p0_0p1_linear,grid_0p0003_64_0p003_0p1_linear
+P1b full lw adjacent w,grid_0p0003_64_0p003_0p1_linear,lr0003
+P1b full lw adjacent w,lr0003,grid_0p0003_64_0p03_0p1_linear
+P1b full lw adjacent w,grid_0p0003_64_0p03_0p1_linear,grid_0p0003_64_0p05_0p1_linear
+P1b full lw adjacent w,grid_0p0003_64_0p05_0p1_linear,grid_0p0003_64_0p1_0p1_linear
+P1b full lw adjacent w,grid_0p0003_64_0p1_0p1_linear,grid_0p0003_64_0p2_0p1_linear
+P1b full lw adjacent w,grid_0p0003_64_0p2_0p1_linear,grid_0p0003_64_0p3_0p1_linear
+P1b full lw adjacent w,grid_0p0003_64_0p3_0p1_linear,grid_0p0003_64_0p5_0p1_linear
+P1b full lw adjacent w,pair_lo_w0,grid_0p001_64_0p003_0p1_linear
+P1b full lw adjacent w,grid_0p001_64_0p003_0p1_linear,lr001
+P1b full lw adjacent w,lr001,p1b_lr1_wu3
+P1b full lw adjacent w,p1b_lr1_wu3,grid_0p001_64_0p05_0p1_linear
+P1b full lw adjacent w,grid_0p001_64_0p05_0p1_linear,pair_lo_w10
+P1b full lw adjacent w,pair_lo_w10,grid_0p001_64_0p2_0p1_linear
+P1b full lw adjacent w,grid_0p001_64_0p2_0p1_linear,p1b_lr1_wu30
+P1b full lw adjacent w,p1b_lr1_wu30,p1b_lr1_wu50
+P1b full lw adjacent w,grid_0p0015_64_0p0_0p1_linear,grid_0p0015_64_0p003_0p1_linear
+P1b full lw adjacent w,grid_0p0015_64_0p003_0p1_linear,mild_d8
+P1b full lw adjacent w,mild_d8,grid_0p0015_64_0p03_0p1_linear
+P1b full lw adjacent w,grid_0p0015_64_0p03_0p1_linear,grid_0p0015_64_0p05_0p1_linear
+P1b full lw adjacent w,grid_0p0015_64_0p05_0p1_linear,grid_0p0015_64_0p1_0p1_linear
+P1b full lw adjacent w,grid_0p0015_64_0p1_0p1_linear,grid_0p0015_64_0p2_0p1_linear
+P1b full lw adjacent w,grid_0p0015_64_0p2_0p1_linear,grid_0p0015_64_0p3_0p1_linear
+P1b full lw adjacent w,grid_0p0015_64_0p3_0p1_linear,grid_0p0015_64_0p5_0p1_linear
+P1b full lw adjacent w,warmup0,wu003
+P1b full lw adjacent w,wu003,baseline
+P1b full lw adjacent w,baseline,wu03
+P1b full lw adjacent w,wu03,grid_0p003_64_0p05_0p1_linear
+P1b full lw adjacent w,grid_0p003_64_0p05_0p1_linear,warmup10
+P1b full lw adjacent w,warmup10,grid_0p003_64_0p2_0p1_linear
+P1b full lw adjacent w,grid_0p003_64_0p2_0p1_linear,warmup30
+P1b full lw adjacent w,warmup30,p1b_wu50
+P1b full lw adjacent w,grid_0p006_64_0p0_0p1_linear,grid_0p006_64_0p003_0p1_linear
+P1b full lw adjacent w,grid_0p006_64_0p003_0p1_linear,p2c_lr006_d8
+P1b full lw adjacent w,p2c_lr006_d8,grid_0p006_64_0p03_0p1_linear
+P1b full lw adjacent w,grid_0p006_64_0p03_0p1_linear,grid_0p006_64_0p05_0p1_linear
+P1b full lw adjacent w,grid_0p006_64_0p05_0p1_linear,grid_0p006_64_0p1_0p1_linear
+P1b full lw adjacent w,grid_0p006_64_0p1_0p1_linear,grid_0p006_64_0p2_0p1_linear
+P1b full lw adjacent w,grid_0p006_64_0p2_0p1_linear,grid_0p006_64_0p3_0p1_linear
+P1b full lw adjacent w,grid_0p006_64_0p3_0p1_linear,grid_0p006_64_0p5_0p1_linear
+P1b full lw adjacent w,pair_hi_w0,grid_0p009_64_0p003_0p1_linear
+P1b full lw adjacent w,grid_0p009_64_0p003_0p1_linear,lr009
+P1b full lw adjacent w,lr009,p1b_lr9_wu3
+P1b full lw adjacent w,p1b_lr9_wu3,warm_9_5
+P1b full lw adjacent w,warm_9_5,pair_hi_w10
+P1b full lw adjacent w,pair_hi_w10,grid_0p009_64_0p2_0p1_linear
+P1b full lw adjacent w,grid_0p009_64_0p2_0p1_linear,p1b_lr9_wu30
+P1b full lw adjacent w,p1b_lr9_wu30,p1b_lr9_wu50
+P1b full lw adjacent w,grid_0p01_64_0p0_0p1_linear,grid_0p01_64_0p003_0p1_linear
+P1b full lw adjacent w,grid_0p01_64_0p003_0p1_linear,lr01
+P1b full lw adjacent w,lr01,grid_0p01_64_0p03_0p1_linear
+P1b full lw adjacent w,grid_0p01_64_0p03_0p1_linear,grid_0p01_64_0p05_0p1_linear
+P1b full lw adjacent w,grid_0p01_64_0p05_0p1_linear,grid_0p01_64_0p1_0p1_linear
+P1b full lw adjacent w,grid_0p01_64_0p1_0p1_linear,grid_0p01_64_0p2_0p1_linear
+P1b full lw adjacent w,grid_0p01_64_0p2_0p1_linear,grid_0p01_64_0p3_0p1_linear
+P1b full lw adjacent w,grid_0p01_64_0p3_0p1_linear,grid_0p01_64_0p5_0p1_linear
+P1b full lw adjacent w,grid_0p027_64_0p0_0p1_linear,grid_0p027_64_0p003_0p1_linear
+P1b full lw adjacent w,grid_0p027_64_0p003_0p1_linear,grid_0p027_64_0p01_0p1_linear
+P1b full lw adjacent w,grid_0p027_64_0p01_0p1_linear,grid_0p027_64_0p03_0p1_linear
+P1b full lw adjacent w,grid_0p027_64_0p03_0p1_linear,warm_27_5
+P1b full lw adjacent w,warm_27_5,grid_0p027_64_0p1_0p1_linear
+P1b full lw adjacent w,grid_0p027_64_0p1_0p1_linear,warm_27_20
+P1b full lw adjacent w,warm_27_20,grid_0p027_64_0p3_0p1_linear
+P1b full lw adjacent w,grid_0p027_64_0p3_0p1_linear,grid_0p027_64_0p5_0p1_linear
+P1b full lw adjacent w,grid_0p03_64_0p0_0p1_linear,grid_0p03_64_0p003_0p1_linear
+P1b full lw adjacent w,grid_0p03_64_0p003_0p1_linear,scale_hot_d8
+P1b full lw adjacent w,scale_hot_d8,grid_0p03_64_0p03_0p1_linear
+P1b full lw adjacent w,grid_0p03_64_0p03_0p1_linear,grid_0p03_64_0p05_0p1_linear
+P1b full lw adjacent w,grid_0p03_64_0p05_0p1_linear,grid_0p03_64_0p1_0p1_linear
+P1b full lw adjacent w,grid_0p03_64_0p1_0p1_linear,grid_0p03_64_0p2_0p1_linear
+P1b full lw adjacent w,grid_0p03_64_0p2_0p1_linear,grid_0p03_64_0p3_0p1_linear
+P1b full lw adjacent w,grid_0p03_64_0p3_0p1_linear,grid_0p03_64_0p5_0p1_linear
+P1b full ld adjacent l,grid_0p0001_64_0p01_0p0_linear,grid_0p0003_64_0p01_0p0_linear
+P1b full ld adjacent l,grid_0p0003_64_0p01_0p0_linear,pair_lo_wd0
+P1b full ld adjacent l,pair_lo_wd0,grid_0p0015_64_0p01_0p0_linear
+P1b full ld adjacent l,grid_0p0015_64_0p01_0p0_linear,wd0
+P1b full ld adjacent l,wd0,grid_0p006_64_0p01_0p0_linear
+P1b full ld adjacent l,grid_0p006_64_0p01_0p0_linear,pair_hi_wd0
+P1b full ld adjacent l,pair_hi_wd0,grid_0p01_64_0p01_0p0_linear
+P1b full ld adjacent l,grid_0p01_64_0p01_0p0_linear,grid_0p03_64_0p01_0p0_linear
+P1b full ld adjacent l,grid_0p0001_64_0p01_0p03_linear,grid_0p0003_64_0p01_0p03_linear
+P1b full ld adjacent l,grid_0p0003_64_0p01_0p03_linear,grid_0p001_64_0p01_0p03_linear
+P1b full ld adjacent l,grid_0p001_64_0p01_0p03_linear,grid_0p0015_64_0p01_0p03_linear
+P1b full ld adjacent l,grid_0p0015_64_0p01_0p03_linear,wd003
+P1b full ld adjacent l,wd003,grid_0p006_64_0p01_0p03_linear
+P1b full ld adjacent l,grid_0p006_64_0p01_0p03_linear,grid_0p009_64_0p01_0p03_linear
+P1b full ld adjacent l,grid_0p009_64_0p01_0p03_linear,grid_0p01_64_0p01_0p03_linear
+P1b full ld adjacent l,grid_0p01_64_0p01_0p03_linear,grid_0p03_64_0p01_0p03_linear
+P1b full ld adjacent l,lr0001,lr0003
+P1b full ld adjacent l,lr0003,lr001
+P1b full ld adjacent l,lr001,mild_d8
+P1b full ld adjacent l,mild_d8,baseline
+P1b full ld adjacent l,baseline,p2c_lr006_d8
+P1b full ld adjacent l,p2c_lr006_d8,lr009
+P1b full ld adjacent l,lr009,lr01
+P1b full ld adjacent l,lr01,grid_0p027_64_0p01_0p1_linear
+P1b full ld adjacent l,grid_0p027_64_0p01_0p1_linear,scale_hot_d8
+P1b full ld adjacent l,grid_0p0001_64_0p01_0p3_linear,grid_0p0003_64_0p01_0p3_linear
+P1b full ld adjacent l,grid_0p0003_64_0p01_0p3_linear,pair_lo_wd30
+P1b full ld adjacent l,pair_lo_wd30,grid_0p0015_64_0p01_0p3_linear
+P1b full ld adjacent l,grid_0p0015_64_0p01_0p3_linear,wd03
+P1b full ld adjacent l,wd03,grid_0p006_64_0p01_0p3_linear
+P1b full ld adjacent l,grid_0p006_64_0p01_0p3_linear,pair_hi_wd30
+P1b full ld adjacent l,pair_hi_wd30,grid_0p01_64_0p01_0p3_linear
+P1b full ld adjacent l,grid_0p01_64_0p01_0p3_linear,grid_0p03_64_0p01_0p3_linear
+P1b full ld adjacent l,grid_0p0001_64_0p01_0p5_linear,grid_0p0003_64_0p01_0p5_linear
+P1b full ld adjacent l,grid_0p0003_64_0p01_0p5_linear,p1b_lr1_wd50
+P1b full ld adjacent l,p1b_lr1_wd50,grid_0p0015_64_0p01_0p5_linear
+P1b full ld adjacent l,grid_0p0015_64_0p01_0p5_linear,wd05
+P1b full ld adjacent l,wd05,grid_0p006_64_0p01_0p5_linear
+P1b full ld adjacent l,grid_0p006_64_0p01_0p5_linear,p1b_lr9_wd50
+P1b full ld adjacent l,p1b_lr9_wd50,grid_0p01_64_0p01_0p5_linear
+P1b full ld adjacent l,grid_0p01_64_0p01_0p5_linear,grid_0p03_64_0p01_0p5_linear
+P1b full ld adjacent l,grid_0p0001_64_0p01_1p0_linear,grid_0p0003_64_0p01_1p0_linear
+P1b full ld adjacent l,grid_0p0003_64_0p01_1p0_linear,grid_0p001_64_0p01_1p0_linear
+P1b full ld adjacent l,grid_0p001_64_0p01_1p0_linear,grid_0p0015_64_0p01_1p0_linear
+P1b full ld adjacent l,grid_0p0015_64_0p01_1p0_linear,wd1
+P1b full ld adjacent l,wd1,grid_0p006_64_0p01_1p0_linear
+P1b full ld adjacent l,grid_0p006_64_0p01_1p0_linear,grid_0p009_64_0p01_1p0_linear
+P1b full ld adjacent l,grid_0p009_64_0p01_1p0_linear,grid_0p01_64_0p01_1p0_linear
+P1b full ld adjacent l,grid_0p01_64_0p01_1p0_linear,grid_0p03_64_0p01_1p0_linear
+P1b full ld adjacent d,grid_0p0001_64_0p01_0p0_linear,grid_0p0001_64_0p01_0p03_linear
+P1b full ld adjacent d,grid_0p0001_64_0p01_0p03_linear,lr0001
+P1b full ld adjacent d,lr0001,grid_0p0001_64_0p01_0p3_linear
+P1b full ld adjacent d,grid_0p0001_64_0p01_0p3_linear,grid_0p0001_64_0p01_0p5_linear
+P1b full ld adjacent d,grid_0p0001_64_0p01_0p5_linear,grid_0p0001_64_0p01_1p0_linear
+P1b full ld adjacent d,grid_0p0003_64_0p01_0p0_linear,grid_0p0003_64_0p01_0p03_linear
+P1b full ld adjacent d,grid_0p0003_64_0p01_0p03_linear,lr0003
+P1b full ld adjacent d,lr0003,grid_0p0003_64_0p01_0p3_linear
+P1b full ld adjacent d,grid_0p0003_64_0p01_0p3_linear,grid_0p0003_64_0p01_0p5_linear
+P1b full ld adjacent d,grid_0p0003_64_0p01_0p5_linear,grid_0p0003_64_0p01_1p0_linear
+P1b full ld adjacent d,pair_lo_wd0,grid_0p001_64_0p01_0p03_linear
+P1b full ld adjacent d,grid_0p001_64_0p01_0p03_linear,lr001
+P1b full ld adjacent d,lr001,pair_lo_wd30
+P1b full ld adjacent d,pair_lo_wd30,p1b_lr1_wd50
+P1b full ld adjacent d,p1b_lr1_wd50,grid_0p001_64_0p01_1p0_linear
+P1b full ld adjacent d,grid_0p0015_64_0p01_0p0_linear,grid_0p0015_64_0p01_0p03_linear
+P1b full ld adjacent d,grid_0p0015_64_0p01_0p03_linear,mild_d8
+P1b full ld adjacent d,mild_d8,grid_0p0015_64_0p01_0p3_linear
+P1b full ld adjacent d,grid_0p0015_64_0p01_0p3_linear,grid_0p0015_64_0p01_0p5_linear
+P1b full ld adjacent d,grid_0p0015_64_0p01_0p5_linear,grid_0p0015_64_0p01_1p0_linear
+P1b full ld adjacent d,wd0,wd003
+P1b full ld adjacent d,wd003,baseline
+P1b full ld adjacent d,baseline,wd03
+P1b full ld adjacent d,wd03,wd05
+P1b full ld adjacent d,wd05,wd1
+P1b full ld adjacent d,grid_0p006_64_0p01_0p0_linear,grid_0p006_64_0p01_0p03_linear
+P1b full ld adjacent d,grid_0p006_64_0p01_0p03_linear,p2c_lr006_d8
+P1b full ld adjacent d,p2c_lr006_d8,grid_0p006_64_0p01_0p3_linear
+P1b full ld adjacent d,grid_0p006_64_0p01_0p3_linear,grid_0p006_64_0p01_0p5_linear
+P1b full ld adjacent d,grid_0p006_64_0p01_0p5_linear,grid_0p006_64_0p01_1p0_linear
+P1b full ld adjacent d,pair_hi_wd0,grid_0p009_64_0p01_0p03_linear
+P1b full ld adjacent d,grid_0p009_64_0p01_0p03_linear,lr009
+P1b full ld adjacent d,lr009,pair_hi_wd30
+P1b full ld adjacent d,pair_hi_wd30,p1b_lr9_wd50
+P1b full ld adjacent d,p1b_lr9_wd50,grid_0p009_64_0p01_1p0_linear
+P1b full ld adjacent d,grid_0p01_64_0p01_0p0_linear,grid_0p01_64_0p01_0p03_linear
+P1b full ld adjacent d,grid_0p01_64_0p01_0p03_linear,lr01
+P1b full ld adjacent d,lr01,grid_0p01_64_0p01_0p3_linear
+P1b full ld adjacent d,grid_0p01_64_0p01_0p3_linear,grid_0p01_64_0p01_0p5_linear
+P1b full ld adjacent d,grid_0p01_64_0p01_0p5_linear,grid_0p01_64_0p01_1p0_linear
+P1b full ld adjacent d,grid_0p03_64_0p01_0p0_linear,grid_0p03_64_0p01_0p03_linear
+P1b full ld adjacent d,grid_0p03_64_0p01_0p03_linear,scale_hot_d8
+P1b full ld adjacent d,scale_hot_d8,grid_0p03_64_0p01_0p3_linear
+P1b full ld adjacent d,grid_0p03_64_0p01_0p3_linear,grid_0p03_64_0p01_0p5_linear
+P1b full ld adjacent d,grid_0p03_64_0p01_0p5_linear,grid_0p03_64_0p01_1p0_linear
+P1b full bw adjacent b,grid_0p003_16_0p0_0p1_linear,pair_b32_w0
+P1b full bw adjacent b,pair_b32_w0,warmup0
+P1b full bw adjacent b,warmup0,pair_b128_w0
+P1b full bw adjacent b,pair_b128_w0,grid_0p003_256_0p0_0p1_linear
+P1b full bw adjacent b,grid_0p003_16_0p003_0p1_linear,grid_0p003_32_0p003_0p1_linear
+P1b full bw adjacent b,grid_0p003_32_0p003_0p1_linear,wu003
+P1b full bw adjacent b,wu003,grid_0p003_128_0p003_0p1_linear
+P1b full bw adjacent b,grid_0p003_128_0p003_0p1_linear,grid_0p003_256_0p003_0p1_linear
+P1b full bw adjacent b,bs16,bs32
+P1b full bw adjacent b,bs32,baseline
+P1b full bw adjacent b,baseline,bs128
+P1b full bw adjacent b,bs128,bs256
+P1b full bw adjacent b,p1b_b16_wu3,p1b_b32_wu3
+P1b full bw adjacent b,p1b_b32_wu3,wu03
+P1b full bw adjacent b,wu03,grid_0p003_128_0p03_0p1_linear
+P1b full bw adjacent b,grid_0p003_128_0p03_0p1_linear,grid_0p003_256_0p03_0p1_linear
+P1b full bw adjacent b,p1b_b16_wu10,pair_b32_w10
+P1b full bw adjacent b,pair_b32_w10,warmup10
+P1b full bw adjacent b,warmup10,pair_b128_w10
+P1b full bw adjacent b,pair_b128_w10,grid_0p003_256_0p1_0p1_linear
+P1b full bw adjacent b,p1b_b16_wu30,p1b_b32_wu30
+P1b full bw adjacent b,p1b_b32_wu30,warmup30
+P1b full bw adjacent b,warmup30,grid_0p003_128_0p3_0p1_linear
+P1b full bw adjacent b,grid_0p003_128_0p3_0p1_linear,grid_0p003_256_0p3_0p1_linear
+P1b full bw adjacent b,p1b_b16_wu50,p1b_b32_wu50
+P1b full bw adjacent b,p1b_b32_wu50,p1b_wu50
+P1b full bw adjacent b,p1b_wu50,grid_0p003_128_0p5_0p1_linear
+P1b full bw adjacent b,grid_0p003_128_0p5_0p1_linear,grid_0p003_256_0p5_0p1_linear
+P1b full bw adjacent w,grid_0p003_16_0p0_0p1_linear,grid_0p003_16_0p003_0p1_linear
+P1b full bw adjacent w,grid_0p003_16_0p003_0p1_linear,bs16
+P1b full bw adjacent w,bs16,p1b_b16_wu3
+P1b full bw adjacent w,p1b_b16_wu3,p1b_b16_wu10
+P1b full bw adjacent w,p1b_b16_wu10,p1b_b16_wu30
+P1b full bw adjacent w,p1b_b16_wu30,p1b_b16_wu50
+P1b full bw adjacent w,pair_b32_w0,grid_0p003_32_0p003_0p1_linear
+P1b full bw adjacent w,grid_0p003_32_0p003_0p1_linear,bs32
+P1b full bw adjacent w,bs32,p1b_b32_wu3
+P1b full bw adjacent w,p1b_b32_wu3,pair_b32_w10
+P1b full bw adjacent w,pair_b32_w10,p1b_b32_wu30
+P1b full bw adjacent w,p1b_b32_wu30,p1b_b32_wu50
+P1b full bw adjacent w,warmup0,wu003
+P1b full bw adjacent w,wu003,baseline
+P1b full bw adjacent w,baseline,wu03
+P1b full bw adjacent w,wu03,grid_0p003_64_0p05_0p1_linear
+P1b full bw adjacent w,grid_0p003_64_0p05_0p1_linear,warmup10
+P1b full bw adjacent w,warmup10,grid_0p003_64_0p2_0p1_linear
+P1b full bw adjacent w,grid_0p003_64_0p2_0p1_linear,warmup30
+P1b full bw adjacent w,warmup30,p1b_wu50
+P1b full bw adjacent w,pair_b128_w0,grid_0p003_128_0p003_0p1_linear
+P1b full bw adjacent w,grid_0p003_128_0p003_0p1_linear,bs128
+P1b full bw adjacent w,bs128,grid_0p003_128_0p03_0p1_linear
+P1b full bw adjacent w,grid_0p003_128_0p03_0p1_linear,pair_b128_w10
+P1b full bw adjacent w,pair_b128_w10,grid_0p003_128_0p3_0p1_linear
+P1b full bw adjacent w,grid_0p003_128_0p3_0p1_linear,grid_0p003_128_0p5_0p1_linear
+P1b full bw adjacent w,grid_0p003_256_0p0_0p1_linear,grid_0p003_256_0p003_0p1_linear
+P1b full bw adjacent w,grid_0p003_256_0p003_0p1_linear,bs256
+P1b full bw adjacent w,bs256,grid_0p003_256_0p03_0p1_linear
+P1b full bw adjacent w,grid_0p003_256_0p03_0p1_linear,grid_0p003_256_0p1_0p1_linear
+P1b full bw adjacent w,grid_0p003_256_0p1_0p1_linear,grid_0p003_256_0p3_0p1_linear
+P1b full bw adjacent w,grid_0p003_256_0p3_0p1_linear,grid_0p003_256_0p5_0p1_linear
+P1b full bd adjacent b,grid_0p003_16_0p01_0p0_linear,pair_b32_wd0
+P1b full bd adjacent b,pair_b32_wd0,wd0
+P1b full bd adjacent b,wd0,pair_b128_wd0
+P1b full bd adjacent b,pair_b128_wd0,grid_0p003_256_0p01_0p0_linear
+P1b full bd adjacent b,grid_0p003_16_0p01_0p03_linear,grid_0p003_32_0p01_0p03_linear
+P1b full bd adjacent b,grid_0p003_32_0p01_0p03_linear,wd003
+P1b full bd adjacent b,wd003,grid_0p003_128_0p01_0p03_linear
+P1b full bd adjacent b,grid_0p003_128_0p01_0p03_linear,grid_0p003_256_0p01_0p03_linear
+P1b full bd adjacent b,bs16,bs32
+P1b full bd adjacent b,bs32,baseline
+P1b full bd adjacent b,baseline,bs128
+P1b full bd adjacent b,bs128,bs256
+P1b full bd adjacent b,p1b_b16_wd30,pair_b32_wd30
+P1b full bd adjacent b,pair_b32_wd30,wd03
+P1b full bd adjacent b,wd03,pair_b128_wd30
+P1b full bd adjacent b,pair_b128_wd30,grid_0p003_256_0p01_0p3_linear
+P1b full bd adjacent b,p1b_b16_wd50,p1b_b32_wd50
+P1b full bd adjacent b,p1b_b32_wd50,wd05
+P1b full bd adjacent b,wd05,grid_0p003_128_0p01_0p5_linear
+P1b full bd adjacent b,grid_0p003_128_0p01_0p5_linear,grid_0p003_256_0p01_0p5_linear
+P1b full bd adjacent b,grid_0p003_16_0p01_1p0_linear,grid_0p003_32_0p01_1p0_linear
+P1b full bd adjacent b,grid_0p003_32_0p01_1p0_linear,wd1
+P1b full bd adjacent b,wd1,grid_0p003_128_0p01_1p0_linear
+P1b full bd adjacent b,grid_0p003_128_0p01_1p0_linear,grid_0p003_256_0p01_1p0_linear
+P1b full bd adjacent d,grid_0p003_16_0p01_0p0_linear,grid_0p003_16_0p01_0p03_linear
+P1b full bd adjacent d,grid_0p003_16_0p01_0p03_linear,bs16
+P1b full bd adjacent d,bs16,p1b_b16_wd30
+P1b full bd adjacent d,p1b_b16_wd30,p1b_b16_wd50
+P1b full bd adjacent d,p1b_b16_wd50,grid_0p003_16_0p01_1p0_linear
+P1b full bd adjacent d,pair_b32_wd0,grid_0p003_32_0p01_0p03_linear
+P1b full bd adjacent d,grid_0p003_32_0p01_0p03_linear,bs32
+P1b full bd adjacent d,bs32,pair_b32_wd30
+P1b full bd adjacent d,pair_b32_wd30,p1b_b32_wd50
+P1b full bd adjacent d,p1b_b32_wd50,grid_0p003_32_0p01_1p0_linear
+P1b full bd adjacent d,wd0,wd003
+P1b full bd adjacent d,wd003,baseline
+P1b full bd adjacent d,baseline,wd03
+P1b full bd adjacent d,wd03,wd05
+P1b full bd adjacent d,wd05,wd1
+P1b full bd adjacent d,pair_b128_wd0,grid_0p003_128_0p01_0p03_linear
+P1b full bd adjacent d,grid_0p003_128_0p01_0p03_linear,bs128
+P1b full bd adjacent d,bs128,pair_b128_wd30
+P1b full bd adjacent d,pair_b128_wd30,grid_0p003_128_0p01_0p5_linear
+P1b full bd adjacent d,grid_0p003_128_0p01_0p5_linear,grid_0p003_128_0p01_1p0_linear
+P1b full bd adjacent d,grid_0p003_256_0p01_0p0_linear,grid_0p003_256_0p01_0p03_linear
+P1b full bd adjacent d,grid_0p003_256_0p01_0p03_linear,bs256
+P1b full bd adjacent d,bs256,grid_0p003_256_0p01_0p3_linear
+P1b full bd adjacent d,grid_0p003_256_0p01_0p3_linear,grid_0p003_256_0p01_0p5_linear
+P1b full bd adjacent d,grid_0p003_256_0p01_0p5_linear,grid_0p003_256_0p01_1p0_linear
+P1b full wd adjacent w,pair_w0_wd0,grid_0p003_64_0p003_0p0_linear
+P1b full wd adjacent w,grid_0p003_64_0p003_0p0_linear,wd0
+P1b full wd adjacent w,wd0,grid_0p003_64_0p03_0p0_linear
+P1b full wd adjacent w,grid_0p003_64_0p03_0p0_linear,pair_w10_wd0
+P1b full wd adjacent w,pair_w10_wd0,grid_0p003_64_0p3_0p0_linear
+P1b full wd adjacent w,grid_0p003_64_0p3_0p0_linear,grid_0p003_64_0p5_0p0_linear
+P1b full wd adjacent w,grid_0p003_64_0p0_0p03_linear,grid_0p003_64_0p003_0p03_linear
+P1b full wd adjacent w,grid_0p003_64_0p003_0p03_linear,wd003
+P1b full wd adjacent w,wd003,grid_0p003_64_0p03_0p03_linear
+P1b full wd adjacent w,grid_0p003_64_0p03_0p03_linear,grid_0p003_64_0p1_0p03_linear
+P1b full wd adjacent w,grid_0p003_64_0p1_0p03_linear,grid_0p003_64_0p3_0p03_linear
+P1b full wd adjacent w,grid_0p003_64_0p3_0p03_linear,grid_0p003_64_0p5_0p03_linear
+P1b full wd adjacent w,warmup0,wu003
+P1b full wd adjacent w,wu003,baseline
+P1b full wd adjacent w,baseline,wu03
+P1b full wd adjacent w,wu03,grid_0p003_64_0p05_0p1_linear
+P1b full wd adjacent w,grid_0p003_64_0p05_0p1_linear,warmup10
+P1b full wd adjacent w,warmup10,grid_0p003_64_0p2_0p1_linear
+P1b full wd adjacent w,grid_0p003_64_0p2_0p1_linear,warmup30
+P1b full wd adjacent w,warmup30,p1b_wu50
+P1b full wd adjacent w,pair_w0_wd30,grid_0p003_64_0p003_0p3_linear
+P1b full wd adjacent w,grid_0p003_64_0p003_0p3_linear,wd03
+P1b full wd adjacent w,wd03,p1b_wu3_wd30
+P1b full wd adjacent w,p1b_wu3_wd30,pair_w10_wd30
+P1b full wd adjacent w,pair_w10_wd30,p1b_wu30_wd30
+P1b full wd adjacent w,p1b_wu30_wd30,p1b_wu50_wd30
+P1b full wd adjacent w,grid_0p003_64_0p0_0p5_linear,grid_0p003_64_0p003_0p5_linear
+P1b full wd adjacent w,grid_0p003_64_0p003_0p5_linear,wd05
+P1b full wd adjacent w,wd05,p1b_wu3_wd50
+P1b full wd adjacent w,p1b_wu3_wd50,p1b_wu10_wd50
+P1b full wd adjacent w,p1b_wu10_wd50,p1b_wu30_wd50
+P1b full wd adjacent w,p1b_wu30_wd50,p1b_wu50_wd50
+P1b full wd adjacent w,grid_0p003_64_0p0_1p0_linear,grid_0p003_64_0p003_1p0_linear
+P1b full wd adjacent w,grid_0p003_64_0p003_1p0_linear,wd1
+P1b full wd adjacent w,wd1,grid_0p003_64_0p03_1p0_linear
+P1b full wd adjacent w,grid_0p003_64_0p03_1p0_linear,grid_0p003_64_0p1_1p0_linear
+P1b full wd adjacent w,grid_0p003_64_0p1_1p0_linear,grid_0p003_64_0p3_1p0_linear
+P1b full wd adjacent w,grid_0p003_64_0p3_1p0_linear,grid_0p003_64_0p5_1p0_linear
+P1b full wd adjacent d,pair_w0_wd0,grid_0p003_64_0p0_0p03_linear
+P1b full wd adjacent d,grid_0p003_64_0p0_0p03_linear,warmup0
+P1b full wd adjacent d,warmup0,pair_w0_wd30
+P1b full wd adjacent d,pair_w0_wd30,grid_0p003_64_0p0_0p5_linear
+P1b full wd adjacent d,grid_0p003_64_0p0_0p5_linear,grid_0p003_64_0p0_1p0_linear
+P1b full wd adjacent d,grid_0p003_64_0p003_0p0_linear,grid_0p003_64_0p003_0p03_linear
+P1b full wd adjacent d,grid_0p003_64_0p003_0p03_linear,wu003
+P1b full wd adjacent d,wu003,grid_0p003_64_0p003_0p3_linear
+P1b full wd adjacent d,grid_0p003_64_0p003_0p3_linear,grid_0p003_64_0p003_0p5_linear
+P1b full wd adjacent d,grid_0p003_64_0p003_0p5_linear,grid_0p003_64_0p003_1p0_linear
+P1b full wd adjacent d,wd0,wd003
+P1b full wd adjacent d,wd003,baseline
+P1b full wd adjacent d,baseline,wd03
+P1b full wd adjacent d,wd03,wd05
+P1b full wd adjacent d,wd05,wd1
+P1b full wd adjacent d,grid_0p003_64_0p03_0p0_linear,grid_0p003_64_0p03_0p03_linear
+P1b full wd adjacent d,grid_0p003_64_0p03_0p03_linear,wu03
+P1b full wd adjacent d,wu03,p1b_wu3_wd30
+P1b full wd adjacent d,p1b_wu3_wd30,p1b_wu3_wd50
+P1b full wd adjacent d,p1b_wu3_wd50,grid_0p003_64_0p03_1p0_linear
+P1b full wd adjacent d,pair_w10_wd0,grid_0p003_64_0p1_0p03_linear
+P1b full wd adjacent d,grid_0p003_64_0p1_0p03_linear,warmup10
+P1b full wd adjacent d,warmup10,pair_w10_wd30
+P1b full wd adjacent d,pair_w10_wd30,p1b_wu10_wd50
+P1b full wd adjacent d,p1b_wu10_wd50,grid_0p003_64_0p1_1p0_linear
+P1b full wd adjacent d,grid_0p003_64_0p3_0p0_linear,grid_0p003_64_0p3_0p03_linear
+P1b full wd adjacent d,grid_0p003_64_0p3_0p03_linear,warmup30
+P1b full wd adjacent d,warmup30,p1b_wu30_wd30
+P1b full wd adjacent d,p1b_wu30_wd30,p1b_wu30_wd50
+P1b full wd adjacent d,p1b_wu30_wd50,grid_0p003_64_0p3_1p0_linear
+P1b full wd adjacent d,grid_0p003_64_0p5_0p0_linear,grid_0p003_64_0p5_0p03_linear
+P1b full wd adjacent d,grid_0p003_64_0p5_0p03_linear,p1b_wu50
+P1b full wd adjacent d,p1b_wu50,p1b_wu50_wd30
+P1b full wd adjacent d,p1b_wu50_wd30,p1b_wu50_wd50
+P1b full wd adjacent d,p1b_wu50_wd50,grid_0p003_64_0p5_1p0_linear
+P1c linear l adjacent,lr0001,lr0003
+P1c linear l adjacent,lr0003,lr001
+P1c linear l adjacent,lr001,mild_d8
+P1c linear l adjacent,mild_d8,baseline
+P1c linear l adjacent,baseline,p2c_lr006_d8
+P1c linear l adjacent,p2c_lr006_d8,lr009
+P1c linear l adjacent,lr009,lr01
+P1c linear l adjacent,lr01,grid_0p027_64_0p01_0p1_linear
+P1c linear l adjacent,grid_0p027_64_0p01_0p1_linear,scale_hot_d8
+P1c linear b adjacent,bs16,bs32
+P1c linear b adjacent,bs32,baseline
+P1c linear b adjacent,baseline,bs128
+P1c linear b adjacent,bs128,bs256
+P1c linear w adjacent,warmup0,wu003
+P1c linear w adjacent,wu003,baseline
+P1c linear w adjacent,baseline,wu03
+P1c linear w adjacent,wu03,grid_0p003_64_0p05_0p1_linear
+P1c linear w adjacent,grid_0p003_64_0p05_0p1_linear,warmup10
+P1c linear w adjacent,warmup10,grid_0p003_64_0p2_0p1_linear
+P1c linear w adjacent,grid_0p003_64_0p2_0p1_linear,warmup30
+P1c linear w adjacent,warmup30,p1b_wu50
+P1c linear d adjacent,wd0,wd003
+P1c linear d adjacent,wd003,baseline
+P1c linear d adjacent,baseline,wd03
+P1c linear d adjacent,wd03,wd05
+P1c linear d adjacent,wd05,wd1
+P1c cos l adjacent,grid_0p0001_64_0p01_0p1_cos,grid_0p0003_64_0p01_0p1_cos
+P1c cos l adjacent,grid_0p0003_64_0p01_0p1_cos,cos_lo
+P1c cos l adjacent,cos_lo,grid_0p0015_64_0p01_0p1_cos
+P1c cos l adjacent,grid_0p0015_64_0p01_0p1_cos,cos
+P1c cos l adjacent,cos,grid_0p006_64_0p01_0p1_cos
+P1c cos l adjacent,grid_0p006_64_0p01_0p1_cos,cos_hi
+P1c cos l adjacent,cos_hi,grid_0p01_64_0p01_0p1_cos
+P1c cos l adjacent,grid_0p01_64_0p01_0p1_cos,grid_0p027_64_0p01_0p1_cos
+P1c cos l adjacent,grid_0p027_64_0p01_0p1_cos,grid_0p03_64_0p01_0p1_cos
+P1c cos b adjacent,p1c_cos_b16,cos_b32
+P1c cos b adjacent,cos_b32,cos
+P1c cos b adjacent,cos,cos_b128
+P1c cos b adjacent,cos_b128,grid_0p003_256_0p01_0p1_cos
+P1c cos w adjacent,cos_w0,grid_0p003_64_0p003_0p1_cos
+P1c cos w adjacent,grid_0p003_64_0p003_0p1_cos,cos
+P1c cos w adjacent,cos,grid_0p003_64_0p03_0p1_cos
+P1c cos w adjacent,grid_0p003_64_0p03_0p1_cos,grid_0p003_64_0p05_0p1_cos
+P1c cos w adjacent,grid_0p003_64_0p05_0p1_cos,cos_w10
+P1c cos w adjacent,cos_w10,grid_0p003_64_0p2_0p1_cos
+P1c cos w adjacent,grid_0p003_64_0p2_0p1_cos,p1c_cos_wu30
+P1c cos w adjacent,p1c_cos_wu30,grid_0p003_64_0p5_0p1_cos
+P1c cos d adjacent,cos_wd0,grid_0p003_64_0p01_0p03_cos
+P1c cos d adjacent,grid_0p003_64_0p01_0p03_cos,cos
+P1c cos d adjacent,cos,cos_wd30
+P1c cos d adjacent,cos_wd30,p1c_cos_wd05
+P1c cos d adjacent,p1c_cos_wd05,grid_0p003_64_0p01_1p0_cos
+P1c wsd0.2 l adjacent,grid_0p0001_64_0p01_0p1_wsd0p2,grid_0p0003_64_0p01_0p1_wsd0p2
+P1c wsd0.2 l adjacent,grid_0p0003_64_0p01_0p1_wsd0p2,wsd_lo
+P1c wsd0.2 l adjacent,wsd_lo,grid_0p0015_64_0p01_0p1_wsd0p2
+P1c wsd0.2 l adjacent,grid_0p0015_64_0p01_0p1_wsd0p2,wsd
+P1c wsd0.2 l adjacent,wsd,grid_0p006_64_0p01_0p1_wsd0p2
+P1c wsd0.2 l adjacent,grid_0p006_64_0p01_0p1_wsd0p2,wsd_hi
+P1c wsd0.2 l adjacent,wsd_hi,grid_0p01_64_0p01_0p1_wsd0p2
+P1c wsd0.2 l adjacent,grid_0p01_64_0p01_0p1_wsd0p2,grid_0p027_64_0p01_0p1_wsd0p2
+P1c wsd0.2 l adjacent,grid_0p027_64_0p01_0p1_wsd0p2,grid_0p03_64_0p01_0p1_wsd0p2
+P1c wsd0.2 b adjacent,grid_0p003_16_0p01_0p1_wsd0p2,wsd_b32
+P1c wsd0.2 b adjacent,wsd_b32,wsd
+P1c wsd0.2 b adjacent,wsd,wsd_b128
+P1c wsd0.2 b adjacent,wsd_b128,grid_0p003_256_0p01_0p1_wsd0p2
+P1c wsd0.2 w adjacent,wsd_w0,grid_0p003_64_0p003_0p1_wsd0p2
+P1c wsd0.2 w adjacent,grid_0p003_64_0p003_0p1_wsd0p2,wsd
+P1c wsd0.2 w adjacent,wsd,grid_0p003_64_0p03_0p1_wsd0p2
+P1c wsd0.2 w adjacent,grid_0p003_64_0p03_0p1_wsd0p2,grid_0p003_64_0p05_0p1_wsd0p2
+P1c wsd0.2 w adjacent,grid_0p003_64_0p05_0p1_wsd0p2,wsd_w10
+P1c wsd0.2 w adjacent,wsd_w10,grid_0p003_64_0p2_0p1_wsd0p2
+P1c wsd0.2 w adjacent,grid_0p003_64_0p2_0p1_wsd0p2,p1c_wsd_wu30
+P1c wsd0.2 w adjacent,p1c_wsd_wu30,grid_0p003_64_0p5_0p1_wsd0p2
+P1c wsd0.2 d adjacent,wsd_wd0,grid_0p003_64_0p01_0p03_wsd0p2
+P1c wsd0.2 d adjacent,grid_0p003_64_0p01_0p03_wsd0p2,wsd
+P1c wsd0.2 d adjacent,wsd,wsd_wd30
+P1c wsd0.2 d adjacent,wsd_wd30,grid_0p003_64_0p01_0p5_wsd0p2
+P1c wsd0.2 d adjacent,grid_0p003_64_0p01_0p5_wsd0p2,grid_0p003_64_0p01_1p0_wsd0p2
+P1c constant l adjacent,grid_0p0001_64_0p01_0p1_constant,p1c_const_lr0003
+P1c constant l adjacent,p1c_const_lr0003,const_lo
+P1c constant l adjacent,const_lo,grid_0p0015_64_0p01_0p1_constant
+P1c constant l adjacent,grid_0p0015_64_0p01_0p1_constant,scale_const_d8
+P1c constant l adjacent,scale_const_d8,grid_0p006_64_0p01_0p1_constant
+P1c constant l adjacent,grid_0p006_64_0p01_0p1_constant,const_hi
+P1c constant l adjacent,const_hi,grid_0p01_64_0p01_0p1_constant
+P1c constant l adjacent,grid_0p01_64_0p01_0p1_constant,grid_0p027_64_0p01_0p1_constant
+P1c constant l adjacent,grid_0p027_64_0p01_0p1_constant,grid_0p03_64_0p01_0p1_constant
+P1c constant b adjacent,grid_0p003_16_0p01_0p1_constant,const_b32
+P1c constant b adjacent,const_b32,scale_const_d8
+P1c constant b adjacent,scale_const_d8,const_b128
+P1c constant b adjacent,const_b128,p1c_const_b256
+P1c constant d adjacent,const_wd0,grid_0p003_64_0p01_0p03_constant
+P1c constant d adjacent,grid_0p003_64_0p01_0p03_constant,scale_const_d8
+P1c constant d adjacent,scale_const_d8,const_wd30
+P1c constant d adjacent,const_wd30,grid_0p003_64_0p01_0p5_constant
+P1c constant d adjacent,grid_0p003_64_0p01_0p5_constant,grid_0p003_64_0p01_1p0_constant
+P1c l 0.003 to 0.001,baseline,lr001
+P1c l 0.003 to 0.001,cos,cos_lo
+P1c l 0.003 to 0.001,wsd,wsd_lo
+P1c l 0.003 to 0.001,scale_const_d8,const_lo
+P1c b 64 to 32,baseline,bs32
+P1c b 64 to 32,cos,cos_b32
+P1c b 64 to 32,wsd,wsd_b32
+P1c b 64 to 32,scale_const_d8,const_b32
+P1c w 0 to 0.1,warmup0,warmup10
+P1c w 0 to 0.1,cos_w0,cos_w10
+P1c w 0 to 0.1,wsd_w0,wsd_w10
+P1c d 0.1 to 0.3,baseline,wd03
+P1c d 0.1 to 0.3,cos,cos_wd30
+P1c d 0.1 to 0.3,wsd,wsd_wd30
+P1c d 0.1 to 0.3,scale_const_d8,const_wd30
+P2 scale_const_d,scale_base_d4,scale_const_d4
+P2 scale_const_d,scale_base_d5,scale_const_d5
+P2 scale_const_d,scale_base_d6,scale_const_d6
+P2 scale_const_d,scale_base_d7,scale_const_d7
+P2 scale_const_d,baseline,scale_const_d8
+P2 scale_const_d,scale_base_d9,scale_const_d9
+P2 scale_drop_d,scale_base_d4,scale_drop_d4
+P2 scale_drop_d,scale_base_d5,scale_drop_d5
+P2 scale_drop_d,scale_base_d6,scale_drop_d6
+P2 scale_drop_d,scale_base_d7,scale_drop_d7
+P2 scale_drop_d,baseline,scale_drop_d8
+P2 scale_drop_d,scale_base_d9,scale_drop_d9
+P2 scale_hot_d,scale_base_d4,scale_hot_d4
+P2 scale_hot_d,scale_base_d5,scale_hot_d5
+P2 scale_hot_d,scale_base_d6,scale_hot_d6
+P2 scale_hot_d,scale_base_d7,scale_hot_d7
+P2 scale_hot_d,baseline,scale_hot_d8
+P2 scale_hot_d,scale_base_d9,scale_hot_d9
+P2 mild_d,scale_base_d4,mild_d4
+P2 mild_d,scale_base_d5,mild_d5
+P2 mild_d,scale_base_d6,mild_d6
+P2 mild_d,scale_base_d7,mild_d7
+P2 mild_d,baseline,mild_d8
+P2 mild_d,scale_base_d9,mild_d9
+P2 repeat8_d,scale_base_d4,repeat8_d4
+P2 repeat8_d,scale_base_d5,repeat8_d5
+P2 repeat8_d,scale_base_d6,repeat8_d6
+P2 repeat8_d,scale_base_d7,repeat8_d7
+P2 repeat8_d,baseline,repeat8_d8
+P2 repeat8_d,scale_base_d9,repeat8_d9
+P2 noqk_d,scale_base_d4,noqk_d4
+P2 noqk_d,scale_base_d5,noqk_d5
+P2 noqk_d,scale_base_d6,noqk_d6
+P2 noqk_d,scale_base_d7,noqk_d7
+P2 noqk_d,baseline,noqk_d8
+P2 noqk_d,scale_base_d9,noqk_d9
+P2 p2c_noqk_d,scale_base_d4,p2c_noqk_d4
+P2 p2c_noqk_d,scale_base_d5,p2c_noqk_d5
+P2 p2c_noqk_d,scale_base_d6,p2c_noqk_d6
+P2 p2c_noqk_d,scale_base_d7,p2c_noqk_d7
+P2 p2c_noqk_d,baseline,p2c_noqk_d8
+P2 p2c_noqk_d,scale_base_d9,p2c_noqk_d9
+P2 p2c_lr006_d,scale_base_d4,p2c_lr006_d4
+P2 p2c_lr006_d,scale_base_d5,p2c_lr006_d5
+P2 p2c_lr006_d,scale_base_d6,p2c_lr006_d6
+P2 p2c_lr006_d,scale_base_d7,p2c_lr006_d7
+P2 p2c_lr006_d,baseline,p2c_lr006_d8
+P2 p2c_lr006_d,scale_base_d9,p2c_lr006_d9
+P2 data mild_,data_37500,mild_37500
+P2 data mild_,data_75000,mild_75000
+P2 data mild_,data_150000,mild_150000
+P2 data mild_,data_300000,mild_300000
+P2 data mild_,baseline,mild_d8
+P2 data p2b_drop_,data_37500,p2b_drop_37500
+P2 data p2b_drop_,data_75000,p2b_drop_75000
+P2 data p2b_drop_,data_150000,p2b_drop_150000
+P2 data p2b_drop_,data_300000,p2b_drop_300000
+P2 data p2b_drop_,baseline,scale_drop_d8
+P2 data grid_hot_data_,data_37500,grid_hot_data_37500
+P2 data grid_hot_data_,data_75000,grid_hot_data_75000
+P2 data grid_hot_data_,data_150000,grid_hot_data_150000
+P2 data grid_hot_data_,data_300000,grid_hot_data_300000
+P2 data grid_hot_data_,baseline,scale_hot_d8
+P2 data cycle_,data_37500,cycle_37500
+P2 data cycle_,data_75000,cycle_75000
+P2 data cycle_,data_150000,cycle_150000
+P2 data cycle_,data_300000,cycle_300000
+P2 data cycle_,baseline,cycle_600000
+P3 seed_small_,seed_std_4,seed_small_4
+P3 seed_small_,seed_std_5,seed_small_5
+P3 seed_small_,seed_std_6,seed_small_6
+P3 seed_small_,seed_std_7,seed_small_7
+P3 seed_small_,seed_std_8,seed_small_8
+P3 seed_small_,seed_std_9,seed_small_9
+P3 seed_small_,seed_std_10,seed_small_10
+P3 seed_small_,seed_std_11,seed_small_11
+P3 seed_small_,seed_std_12,seed_small_12
+P3 seed_small_,seed_std_13,seed_small_13
+P3 seed_high_,seed_std_4,seed_high_4
+P3 seed_high_,seed_std_5,seed_high_5
+P3 seed_high_,seed_std_6,seed_high_6
+P3 seed_high_,seed_std_7,seed_high_7
+P3 seed_high_,seed_std_8,seed_high_8
+P3 seed_high_,seed_std_9,seed_high_9
+P3 seed_high_,seed_std_10,seed_high_10
+P3 seed_high_,seed_std_11,seed_high_11
+P3 seed_high_,seed_std_12,seed_high_12
+P3 seed_high_,seed_std_13,seed_high_13
+P3 larger,seed_std_4,larger4
+P3 larger,seed_std_5,larger5
+P3 larger,seed_std_6,larger6
+P3 larger,seed_std_7,larger7
+P3 larger,seed_std_8,larger8
+P3 larger,seed_std_9,larger9
+P3 larger,seed_std_10,larger10
+P3 larger,seed_std_11,larger11
+P3 larger,seed_std_12,larger12
+P3 larger,seed_std_13,larger13
+P3 longer,seed_std_4,longer4
+P3 longer,seed_std_5,longer5
+P3 longer,seed_std_6,longer6
+P3 longer,seed_std_7,longer7
+P3 longer,seed_std_8,longer8
+P3 longer,seed_std_9,longer9
+P3 longer,seed_std_10,longer10
+P3 longer,seed_std_11,longer11
+P3 longer,seed_std_12,longer12
+P3 longer,seed_std_13,longer13
+P4 std,pert_std_42_0,pert_std_42_1
+P4 std,pert_std_43_0,pert_std_43_1
+P4 std,pert_std_44_0,pert_std_44_1
+P4 std,pert_std_45_0,pert_std_45_1
+P4 std,pert_std_46_0,pert_std_46_1
+P4 high,pert_high_42_0,pert_high_42_1
+P4 high,pert_high_43_0,pert_high_43_1
+P4 high,pert_high_44_0,pert_high_44_1
+P4 high,pert_high_45_0,pert_high_45_1
+P4 high,pert_high_46_0,pert_high_46_1
+P4 step 1,pert_std_42_0,pert_std_42_1
+P4 step 1,pert_std_42_0,edit_1_16
+P4 step 1,pert_std_42_0,edit_1_256
+P4 step 2345,pert_std_42_0,edit_2345_1
+P4 step 2345,pert_std_42_0,edit_2345_16
+P4 step 2345,pert_std_42_0,edit_2345_256
+P4 step 4688,pert_std_42_0,edit_4688_1
+P4 step 4688,pert_std_42_0,edit_4688_16
+P4 step 4688,pert_std_42_0,edit_4688_256
+P4 step 8438,pert_std_42_0,edit_8438_1
+P4 step 8438,pert_std_42_0,edit_8438_16
+P4 step 8438,pert_std_42_0,edit_8438_256
+P4 step 9275,pert_std_42_0,edit_9275_1
+P4 step 9275,pert_std_42_0,edit_9275_16
+P4 step 9275,pert_std_42_0,edit_9275_256
+P5 beta1 adjacent,mom0,mom50
+P5 beta1 adjacent,mom50,baseline
+P5 beta1 adjacent,baseline,mom95
+P5 beta1 adjacent,mom95,mom98
+"P1c WD1 example A to B, B to C",wd1_a,wd1_b
+"P1c WD1 example A to B, B to C",wd1_b,wd1_c
+"P3 repeat same card, deterministic",card0,same_card
+"P3 repeat same card, deterministic",pert_std_42_0,det_again
+P6 wd off,probe_linear,probe_linear_wd0
+P6 wd off,scale_const_d8,const_wd0
+P7 beta1 .9 to .98,tail2,momentum_tail2
+P7 beta1 .9 to .98,tail5,momentum_tail5
+P7 beta1 .9 to .98,tail10,momentum_tail10
+P7 beta1 .9 to .98,wsd,momentum_tail20
+P7 beta1 .9 to .98,tail35,momentum_tail35
+P7 beta1 .9 to .98,tail50,momentum_tail50
+P7 beta1 .9 to .98,p1c_wsd_tail80,grid_momentum_tail80

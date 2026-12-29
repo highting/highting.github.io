@@ -1,0 +1,9 @@
+--- a/experiments/a1_basics/p5_loss_curve_augury.py
++++ b/experiments/a1_basics/p5_loss_curve_augury.py
+@@ -5,3 +5,5 @@
+ RUNS = [
+-    TrainConfig(),
++    TrainConfig(lr_schedule=f"wsd{p / 100}", beta1=beta)
++    for p in (2, 5, 10, 20, 35, 50)
++    for beta in (0.9, 0.98)
+ ]
