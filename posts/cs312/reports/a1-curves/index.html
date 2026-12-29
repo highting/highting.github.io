@@ -1726,6 +1726,67 @@ body[data-wiki=article] .blog-next a.site-next:only-child {text-align:end}
   body[data-wiki=article] .document .masthead .site-trail time {font-size:12px;margin-left:0}
 }
 @media print {.site-trail {display:none}}
+
+/* Keep each plot and its explanation together, even with the sidebars open. */
+body[data-wiki=article] .reading-page .prose[data-cs] .cs-strip:not(.cs-frames),
+body[data-wiki=article] .reading-page .prose[data-cs] .cs-plates {
+  grid-template-columns:repeat(auto-fit,minmax(min(100%,max(310px,45%)),1fr));
+}
+@media screen {
+  body[data-wiki=article] .reading-page .prose[data-cs] .cs-strip.site-comparison > figure:is(:first-child,:nth-child(4)) {
+    grid-column:1/-1;
+    max-width:560px;
+    margin-inline:auto;
+  }
+  .cs-plates > .cs-plate:has(> .cs-strip > figure + figure) {grid-column:1/-1}
+  .cs-plates > .cs-plate > .cs-strip.site-plot-strip {display:flex;flex-wrap:wrap}
+}
+.site-figure-pair {
+  clear:both;
+  display:flex;
+  flex-wrap:wrap;
+  align-items:start;
+  gap:1em;
+  margin-block:1.25em;
+}
+.site-figure-pair > div,
+body[data-wiki=article] .reading-page .prose[data-cs] .cs-plate .site-plot-strip > figure.wk-thumb {
+  flex:var(--plot-ratio,1) 1 0;
+  min-width:min(100%,260px);
+  overflow-wrap:anywhere;
+}
+/* Leave the thumbnail's two 5px insets and 1px borders out of the ratio. */
+.site-figure-pair > .site-plot:has(> figure.wk-thumb) {flex-basis:12px}
+body[data-wiki=article] .reading-page .prose .site-figure-pair > .site-plot > figure,
+body[data-wiki=article] .reading-page .prose .site-figure-pair > .site-plot > figure.wk-thumb {
+  float:none;
+  width:100%;
+  max-width:100%;
+  margin:0;
+}
+body[data-wiki=article] .reading-page .prose .site-figure-pair > div > p {margin:.6em 0 0}
+body[data-wiki=article] .reading-page .prose[data-cs] > figure.wk-thumb ~ :not(p) {clear:right}
+
+body[data-wiki] .reading-page .prose figure .figure-media button.figure-zoom {
+  opacity:0 !important;
+  pointer-events:none !important;
+}
+.figure-media:has(.figure-zoom:focus-visible) .figure-trigger {
+  outline:2px solid var(--wk-link,currentColor);
+  outline-offset:2px;
+}
+body[data-wiki] .reading-page .document .prose figure figcaption.site-caption {
+  padding:6px 2px 2px;
+  margin:4px auto 0;
+  color:var(--wk-ink);
+  font-size:14px;
+  line-height:1.6;
+  text-align:center;
+  text-wrap:pretty;
+  overflow-wrap:anywhere;
+}
+.site-caption .site-figure-number {font-weight:700;white-space:nowrap;margin-inline-end:.55em}
+.site-caption details {text-align:start}
 </style></head>
 <body data-paper="white" data-kind="article" data-layout="unified"><script>(() => {
   const body = document.body;
@@ -4441,5 +4502,109 @@ function mountOutline(host, pane, visit) {
     if (a && !e.metaKey && !e.ctrlKey && !e.altKey && !e.shiftKey) locate(a.hash);
   });
   locate(location.hash);
+})();
+</script><script data-site-pairs>(() => {
+  const next = node => {
+    let sibling = node.nextSibling;
+    while (sibling && (sibling.nodeType === 8 ||
+      (sibling.nodeType === 3 && !sibling.textContent.trim()))) sibling = sibling.nextSibling;
+    return sibling?.nodeType === 1 ? sibling : null;
+  };
+
+  function plot(node) {
+    if (!node?.matches('figure, p')) return null;
+    if (node.matches('p') && (node.textContent.trim() || node.querySelector('math, svg'))) return null;
+    const images = node.querySelectorAll('img, .figure-trigger > svg, :scope > svg');
+    if (images.length !== 1) return null;
+    const img = images[0];
+    const width = img.viewBox?.baseVal.width || Number(img.getAttribute('width')) || img.naturalWidth;
+    const height = img.viewBox?.baseVal.height || Number(img.getAttribute('height')) || img.naturalHeight;
+    if (!width || !height) return null;
+    return width / height;
+  }
+
+  function pairFigures() {
+    // A scan can have an overview before the matched plots and a trace after.
+    // Give those distinct figures their own rows without changing DOM order.
+    for (const strip of document.querySelectorAll('.cs-strip:not(.cs-frames)')) {
+      if (![3, 4].includes(strip.children.length)) continue;
+      const ratios = [...strip.children].map(plot);
+      if (!ratios.every(Boolean)) continue;
+      const [overview, a, b, trace] = ratios;
+      if (Math.abs(a / b - 1) > .05 || Math.abs(overview / a - 1) < .2 ||
+          (trace && Math.abs(trace / b - 1) < .2)) continue;
+      strip.classList.add('site-comparison');
+    }
+    for (const strip of document.querySelectorAll('.cs-plate > .cs-strip:not(.cs-frames)')) {
+      if (strip.children.length !== 2) continue;
+      const ratios = [...strip.children].map(plot);
+      if (!ratios.every(Boolean)) continue;
+      strip.classList.add('site-plot-strip');
+      ratios.forEach((ratio, i) => strip.children[i].style.setProperty('--plot-ratio', ratio));
+    }
+    const containers = ':is(.prose,.prose > section,.quiz-card,.predict)';
+    for (const left of document.querySelectorAll(containers + ' > :is(figure,p:has(img))')) {
+      const parent = left.parentElement;
+      if (!parent.matches(containers) || !['block', 'flow-root'].includes(getComputedStyle(parent).display)) continue;
+      const first = plot(left);
+      if (!first) continue;
+      let right = next(left);
+      let note = null;
+      // Report prose can describe a plot in a separate paragraph. Keep the
+      // paragraph in reading order and never cross a heading, anchor or answer.
+      if (parent.hasAttribute('data-cs') && left.matches('figure') &&
+          right?.matches('p:not([class],[id])') && !right.querySelector('img')) {
+        note = right;
+        right = next(note);
+      }
+      const second = plot(right);
+      if (!second || left.tagName !== right.tagName ||
+          Math.max(first, second) > 1.7 * Math.min(first, second)) continue;
+      const otherNote = note && next(right);
+      if (note && (!otherNote?.matches('p:not([class],[id])') || otherNote.querySelector('img'))) continue;
+      const row = document.createElement('div');
+      row.className = 'site-figure-pair';
+      left.before(row);
+      for (const [figure, paragraph] of [[left, note], [right, otherNote]]) {
+        const item = document.createElement('div');
+        item.className = 'site-plot';
+        item.style.setProperty('--plot-ratio', figure === left ? first : second);
+        row.append(item);
+        item.append(figure);
+        if (paragraph) item.append(paragraph);
+      }
+    }
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', pairFigures, {once:true});
+  else pairFigures();
+  // Embedded course figures may have no declared dimensions before decoding.
+  if (document.readyState !== 'complete') window.addEventListener('load', pairFigures, {once:true});
+})();
+
+(() => {
+  function captions() {
+    const names = new Map([['batch','批量扩展'],['noise','噪声与曲率'],['momentum','动量与调优']]);
+    document.querySelectorAll('article.prose figure > figcaption').forEach((caption, index) => {
+      if (caption.classList.contains('site-caption')) return;
+      caption.classList.add('site-caption');
+      const first = document.createTreeWalker(caption, NodeFilter.SHOW_TEXT).nextNode();
+      if (!first) return;
+      const label = document.createElement('strong');
+      label.className = 'site-figure-number';
+      const match = first.data.match(/^\s*((?:[A-Za-z][\w.-]*\s+)?图\s*\d+[a-zA-Z]?)(?:[：:]\s*|\s+|$)/);
+      if (match) {
+        label.textContent = match[1];
+        first.deleteData(0, match[0].length);
+        first.before(label);
+      } else {
+        label.textContent = '图 ' + (index + 1);
+        if (names.has(first.data)) first.data = names.get(first.data);
+        if (caption.closest('.cs-frames')) first.data = first.data.replace(/\s*·\s*[\d-]+\.jpg$/i, ' 处的画面');
+        caption.prepend(label);
+      }
+    });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', captions, {once:true});
+  else captions();
 })();
 </script></body></html>
