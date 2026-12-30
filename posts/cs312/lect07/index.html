@@ -1082,8 +1082,11 @@ body[data-wiki] .wk-panel {
   color:var(--wk-ink); font-size:14px; scrollbar-width:thin
 }
 body[data-wiki] > .wk-left {
-  left:var(--wk-edge);height:fit-content;max-height:50dvh
+  --wk-rail-top:38px;--wk-rail-bottom:24px;
+  left:var(--wk-edge);top:var(--wk-rail-top);bottom:var(--wk-rail-bottom);
+  height:fit-content;max-height:calc(100dvh - var(--wk-rail-top) - var(--wk-rail-bottom))
 }
+body[data-wiki][data-wk-compact] > .wk-left {--wk-rail-top:16px}
 body[data-wiki][data-wk-compact] .wk-symbol {display:none}
 body[data-wiki=blog] > .wk-left {overflow:auto;overscroll-behavior:contain}
 body[data-wiki=blog] .wk-left > .wk-blog-topics {overflow:visible;flex:none}
@@ -1149,7 +1152,7 @@ body[data-wiki] .wk-up {
   content:"";position:absolute;bottom:4px;inset-inline:3px;height:2px;
   background:linear-gradient(to right,var(--wk-link) var(--wk-progress),var(--wk-rule) var(--wk-progress))
 }
-body[data-wiki]:has(> .wk-up:not([hidden])) > .wk-left {bottom:64px}
+body[data-wiki]:has(> .wk-up:not([hidden])) > .wk-left {--wk-rail-bottom:68px}
 body[data-wiki][data-wk-broad] {
   --wk-edge:18px;--wk-side:clamp(164px,13vw,208px);--wk-gap:54px;
   --wk-before:84px;--wk-after:108px
@@ -1246,7 +1249,7 @@ body[data-wiki][data-wk-compact] .wk-cap {gap:4px}
 body[data-wiki][data-wk-compact] .wk-outline input {font-size:16px}
 body[data-wiki][data-wk-compact] .wk-tone button {min-height:42px}
 /* Keep the copy action beside progress, below the open chapter list. */
-body[data-wiki=article][data-wk-left] > .wk-left {bottom:68px}
+body[data-wiki=article][data-wk-left] > .wk-left {--wk-rail-bottom:68px}
 body[data-wiki=article][data-wk-left] > :is(.reader-block-action,.reader-copy)[data-copy-edge] {
   left:calc(var(--wk-edge) + var(--wk-side) - 42px)!important;
   top:auto!important;bottom:16px
@@ -1324,7 +1327,10 @@ body[data-wiki=article][data-wk-left] > :is(.reader-block-action,.reader-copy)[d
   padding-bottom: 12px;
 }
 .wk-outline li { position: relative; }
-.wk-outline li ul { margin-left: 15px; }
+.wk-outline li ul { margin-left: 15px; font-size: 14px; }
+.wk-outline li li ul { margin-left: 8px; font-size: 13px; }
+.wk-outline li li li:not(:has(> button)) > a { padding-left: 10px; }
+body[data-wk-compact] .wk-outline li ul { margin-left: 6px; }
 .wk-outline a {
   display: block;
   padding: 5px 4px 5px 25px;
@@ -1624,8 +1630,263 @@ body[data-wiki] .reading-page .document .prose figure figcaption.site-caption {
 }
 .site-caption .site-figure-number {font-weight:700;white-space:nowrap;margin-inline-end:.55em}
 .site-caption details {text-align:start}
-</style></head>
-<body data-paper="white" data-kind="article" data-layout="unified" class="has-toc"><script>(() => {
+</style><style data-blog-reading>body[data-blog-reading] article.prose :is(.blog-points,.blog-question,.blog-answer,.blog-analysis) {
+  scroll-margin-block-start: 2rem;
+  overflow-wrap: anywhere;
+}
+body[data-blog-reading] article.prose nav.blog-points {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .25em 1.1em;
+  margin-block: 1em 1.4em;
+  padding-block: .55em;
+  border-block: 1px solid var(--rule, #abbaca);
+  font: normal .91em/1.65 var(--wk-sans, system-ui);
+}
+body[data-blog-reading] article.prose .blog-points a {
+  max-width: 100%;
+  padding-block: .15em;
+  text-decoration: none;
+}
+body[data-blog-reading] article.prose .blog-points a:is(:hover,:focus-visible,[aria-current]) {
+  text-decoration: underline;
+  text-underline-offset: .23em;
+}
+body[data-blog-reading] article.prose .blog-points a[aria-current] {
+  font-weight: 650;
+}
+body[data-blog-reading] article.prose :is(.blog-point-back,.blog-jump) {
+  display: inline-block;
+  vertical-align: baseline;
+  margin-inline-start: 1em;
+  font: normal .84rem/1.85 var(--wk-sans, system-ui);
+  letter-spacing: normal;
+  white-space: nowrap;
+}
+body[data-blog-reading] article.prose :is(.blog-point-back,.blog-jump,.blog-point),
+body[data-blog-reading] article.prose :is(.blog-question,.blog-answer) > strong:first-child {
+  color: var(--wk-link, var(--accent, #1759ad));
+}
+body[data-blog-reading] article.prose .blog-question {
+  border-inline-start: 3px solid var(--wk-link, var(--accent, #1759ad));
+  padding-inline-start: .85em;
+}
+body[data-blog-reading] article.prose .blog-analysis {
+  margin-block: 1.35em .45em;
+}
+body[data-blog-reading] article.prose .blog-answer {
+  clear: both;
+  border: 1px solid var(--wk-link, var(--accent, #1759ad));
+  padding: .75em 1em;
+  margin-block: 1.35em;
+}
+@media print {
+  body[data-blog-reading] article.prose [data-blog-nav] { display: none !important; }
+}
+
+@media screen {
+  body[data-blog-reading] .reading-page article.prose figure.blog-figure {
+    --figure-height: calc(100vh / 3);
+    --figure-height: calc(100dvh / 3);
+    box-sizing: border-box;
+    float: none !important;
+    clear: both;
+    width: min(100%, var(--layout-text, 760px)) !important;
+    max-width: 100%;
+    margin: 1.3em auto !important;
+    padding: 0;
+    border: 0;
+    background: transparent;
+  }
+  body[data-blog-reading] .reading-page article.prose .blog-figure-row {
+    container-type: inline-size;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 22px;
+    max-width: var(--layout-text, 760px);
+    margin: 1.3em auto;
+    clear: both;
+  }
+  body[data-blog-reading] .reading-page article.prose .blog-figure-row > figure.blog-figure {
+    flex: 0 0 100%;
+    min-width: 0;
+    margin: 0 !important;
+  }
+  @container (min-width: 650px) {
+    body[data-blog-reading] .reading-page article.prose .blog-paired:not(:has(.blog-expanded)) > figure.blog-figure {
+      flex: var(--blog-ratio) 1 0%;
+      --blog-thumb: 100%;
+    }
+  }
+  body[data-blog-reading] .reading-page article.prose figure.blog-figure .figure-trigger > :is(img,svg) {
+    display: block;
+    width: min(var(--blog-thumb, min(86%, 560px)), calc(var(--figure-height) * var(--blog-ratio, 1))) !important;
+    height: auto;
+    max-height: var(--figure-height) !important;
+    margin: auto;
+    object-fit: contain;
+    touch-action: manipulation;
+    background: white;
+  }
+  body[data-blog-reading] .reading-page article.prose figure.blog-figure figcaption {
+    border: 0;
+    margin: 6px auto 0;
+    padding: 3px 38px 0 0;
+    min-height: 34px;
+    font-size: 14px;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+    color: var(--wk-ink, var(--ink));
+  }
+  body[data-blog-reading] .reading-page article.prose figure.blog-figure .figure-media .figure-zoom {
+    top: calc(100% + 6px);
+    right: 0;
+    opacity: 1;
+    width: 32px;
+    height: 32px;
+    touch-action: manipulation;
+    color: var(--wk-link, var(--accent));
+    transform: none;
+  }
+  body[data-blog-reading] .reading-page article.prose figure.blog-figure .figure-media:is(.figure-hover-active,.blog-hover) {
+    z-index: 5;
+  }
+  body[data-blog-reading] article.prose .blog-figure .blog-hover .figure-trigger > :is(img,svg) {
+    transform-origin: top left;
+    transform: var(--blog-hover);
+    box-shadow: var(--shadow-md);
+  }
+  body[data-blog-reading] .reading-page article.prose figure.blog-figure.blog-expanded {
+    --blog-thumb: 100%;
+    --figure-height: 62vh;
+    --figure-height: 62dvh;
+  }
+  body[data-blog-reading] .reading-page article.prose figure.blog-expanded .figure-trigger > :is(img,svg) {
+    cursor: zoom-out;
+    transition: none;
+    transform: none;
+    box-shadow: none;
+  }
+  body[data-blog-reading] .reading-page article.prose figure.blog-expanded .figure-zoom {
+    font-size: 0;
+  }
+  body[data-blog-reading] .reading-page article.prose figure.blog-expanded .figure-zoom::before {
+    content: '↙';
+    font-size: 18px;
+  }
+  body[data-blog-reading][data-layout=unified] #image-viewer[open] {
+    inset: 0;
+    margin: 0;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    max-height: none;
+    border: 0;
+    border-radius: 0;
+    grid-template-rows: minmax(0, 1fr);
+  }
+  body[data-blog-reading][data-layout=unified] #image-viewer .viewer-canvas {
+    padding: 0;
+    background: #17191c;
+  }
+  body[data-blog-reading][data-layout=unified] #image-viewer .viewer-head {
+    position: absolute;
+    z-index: 1;
+    top: max(8px, env(safe-area-inset-top));
+    right: max(8px, env(safe-area-inset-right));
+    max-width: calc(100% - 16px);
+    padding: 3px;
+    gap: 2px;
+    height: auto;
+    flex-wrap: nowrap;
+    background: rgb(23 25 28 / 89%);
+    border: 1px solid #ffffff30;
+    border-radius: 12px;
+  }
+  body[data-blog-reading] #image-viewer .viewer-label { display: none }
+  body[data-blog-reading][data-layout=unified] #image-viewer .viewer-tools {
+    order: 0;
+    flex: none;
+    gap: 2px;
+  }
+  body[data-blog-reading][data-layout=unified] #image-viewer .viewer-head button {
+    display: grid;
+    place-items: center;
+    min-width: 0;
+    width: clamp(32px, 12vw, 40px);
+    height: 40px;
+    padding: 0;
+    border: 0;
+    color: white;
+    background: transparent;
+    font: 18px/1 system-ui,sans-serif;
+  }
+  body[data-blog-reading][data-layout=unified] #image-viewer .viewer-head button.blog-fit {
+    width: 52px;
+    font-size: 13px;
+  }
+  body[data-blog-reading] #image-viewer output { width: auto; color: inherit }
+  body[data-blog-reading][data-layout=unified] #image-viewer .viewer-head button:is(:hover,:focus-visible) {
+    background: #ffffff30;
+  }
+  body[data-blog-reading] #image-viewer.blog-idle .viewer-head:not(:has(:focus-visible)) {
+    opacity: 0;
+    pointer-events: none;
+  }
+}
+@media print {
+  .blog-figure-row { display: contents }
+}
+
+#blog-preview, #blog-preview-tip {
+  position:fixed; z-index:2147483000; box-sizing:border-box; margin:0;
+  width:min(810px, calc(100% - 16px)); overflow:hidden; overflow-wrap:anywhere;
+  background:var(--wk-paper,var(--paper,#fff)); color:var(--wk-ink,var(--ink,#222));
+  border:1px solid var(--rule,#aaa); border-radius:12px; box-shadow:0 10px 36px #0003;
+  font:normal 16px/1.6 var(--wk-sans,system-ui); text-align:left;
+}
+#blog-preview:not([hidden]) {display:flex;flex-direction:column}
+#blog-preview[hidden], #blog-preview-tip[hidden], #blog-preview [hidden] {display:none}
+#blog-preview-tip {width:max-content; max-width:min(420px, calc(100% - 16px));padding:8px 12px;font-size:14px;pointer-events:none}
+#blog-preview .bp-head {display:flex;align-items:center;gap:10px;padding-left:14px;border-bottom:1px solid var(--rule,#aaa)}
+#bp-heading {flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#blog-preview .bp-original {display:flex;align-items:center;min-height:44px;color:var(--wk-link,var(--accent,#1759ad))}
+#blog-preview button,#blog-preview-zoom button {font:normal 24px system-ui;cursor:pointer;color:inherit;background:none;border:0;min-width:44px;min-height:44px}
+#blog-preview .bp-content {overflow:auto;overscroll-behavior:contain;padding:12px 14px;min-height:0}
+#blog-preview :is(p,figure,pre,blockquote,table) {margin:0 0 .8em}
+#blog-preview .bp-content > :last-child {margin-bottom:0}
+#blog-preview img {display:block;max-width:100%;width:auto;height:auto;margin:auto;cursor:zoom-in}
+#blog-preview figcaption {font-size:.9em;margin-top:6px;text-align:center}
+#blog-preview table {display:block;min-width:0;width:max-content;max-width:100%;overflow:auto;border-collapse:collapse}
+#blog-preview :is(td,th) {padding:.35em .55em;border:1px solid var(--rule,#aaa);white-space:nowrap}
+#blog-preview pre,#blog-preview pre code {white-space:pre;overflow:auto}
+#blog-preview math[display=block] {max-width:100%;overflow:auto;display:block math}
+#blog-preview-zoom {box-sizing:border-box;width:100%;max-width:none;height:100%;max-height:none;background:#141619;color:#fff;border:none;padding:0;margin:0}
+#blog-preview-zoom[open] {display:grid;grid-template-rows:auto minmax(0,1fr) auto}
+#blog-preview-zoom > :first-child {text-align:right}
+#blog-preview-zoom > :nth-child(2) {overflow:auto;overscroll-behavior:contain;cursor:grab}
+#blog-preview-zoom img {display:block;max-width:none;height:auto;margin:auto;user-select:none}
+#blog-preview-zoom p {text-align:center;padding:8px 14px;margin:0;max-height:18vh;overflow:auto}
+@media print {#blog-preview,#blog-preview-tip,#blog-preview-zoom {display:none!important}}
+
+.blog-reading:has(> .blog-stats > span:nth-child(3)) {
+  display:flex; flex-wrap:wrap; gap:0 12px;
+}
+.blog-stats:has(> span:nth-child(3)) {
+  display:inline-flex; flex-wrap:wrap; gap:0 1.2em;
+  min-width:0; max-width:100%; line-height:1.65; overflow:clip;
+}
+.blog-stats:has(> span:nth-child(3)) > span {
+  position:relative; white-space:nowrap;
+}
+/* Clip the separator to the left of the first item on a wrapped line. */
+.blog-stats:has(> span:nth-child(3)) > span + span::before {
+  content:"·"; position:absolute; right:100%; width:1.2em; text-align:center;
+}
+
+.blog-standalone-meta{margin:.6em 0 1.5em;color:var(--wk-muted,currentColor);font-size:.9em}</style></head>
+<body data-blog-reading="1" data-paper="white" data-kind="article" data-layout="unified" class="has-toc"><script>(() => {
   const body = document.body;
   const key = 'reader.wiki.appearance.1';
   const system = matchMedia('(prefers-color-scheme: dark)');
@@ -1667,7 +1928,7 @@ body[data-wiki] .reading-page .document .prose figure figcaption.site-caption {
   body.dataset.wiki = "article";
   setAppearance(prefs);
   setMode(prefs, false);
-})();</script><div class="reader-dock" role="group" aria-label="阅读设置" hidden><button type="button" class="toc-toggle" aria-controls="craft-toc" aria-expanded="false" aria-label="章节目录">目录</button><div class="reader-menu paper-controls"><button class="reader-menu-toggle paper-toggle" type="button" data-paper-toggle aria-expanded="false" aria-controls="craft-paper-menu">配色</button><div id="craft-paper-menu" class="reader-menu-options" role="group" aria-label="配色" hidden><button type="button" data-paper-option="white" aria-pressed="true"><span class="paper-swatch paper-swatch-white" aria-hidden="true"></span><span>白色</span><span class="reader-selection-mark" aria-hidden="true">✓</span></button><button type="button" data-paper-option="cream" aria-pressed="false"><span class="paper-swatch paper-swatch-cream" aria-hidden="true"></span><span>米色</span><span class="reader-selection-mark" aria-hidden="true">✓</span></button><button type="button" data-paper-option="dark" aria-pressed="false"><span class="paper-swatch paper-swatch-dark" aria-hidden="true"></span><span>深色</span><span class="reader-selection-mark" aria-hidden="true">✓</span></button></div></div></div><nav id="craft-toc" class="toc" aria-label="章节目录" hidden><div class="toc-head"><h2>目录</h2><button type="button" class="toc-close" data-toc-close aria-label="关闭章节目录">关闭</button></div><ol><li><a href="#resnet-empirics">1　从深层网络退化到残差连接</a></li><li><a href="#shortcut-experiments">2　直接修改捷径与归一化位置</a></li><li><a href="#paths">3　稳定训练后，所有层贡献相同吗？</a></li><li><a href="#signal-theory">4　跨深度追踪幅度和几何</a></li><li><a href="#variance-normalization">5　方差递推与归一化位置</a></li><li><a href="#norm-placement">6　Pre-LN、Post-LN 与无 BN 配方</a></li><li><a href="#skipless">7　动态等距：无需残差能否训练很深？</a></li><li><a href="#skipless-attention">8　无捷径 Transformer 的注意力坍缩与构造</a></li><li><a href="#mhc-attnres">9　多条残差流：HC 与 mHC</a></li><li><a href="#attention-residuals">10　Attention Residuals 与理论边界</a></li></ol></nav><div class="reading-page" tabindex="0" role="region" aria-label="文章阅读区"><main class="document"><header class="masthead"><nav class="site-trail" aria-label="当前位置"><a href="../../../index.html?category=all#posts">研究笔记</a><span class="trail-separator" aria-hidden="true">›</span><a href="../index.html">CS312 课程学习</a><span class="trail-separator" aria-hidden="true">›</span><a href="../index.html#unit-u4">单元 4</a><span class="trail-separator" aria-hidden="true">›</span><span aria-current="page">第 07 讲</span></nav><div class="reading-controls"><p class="eyebrow">技术阅读</p></div><h1>架构 1（深度）：信号传播、残差连接与 mHC</h1><p class="subtitle">Stanford CS 312 · Fall 2026 · 第 7 讲 · Tatsunori Hashimoto</p></header><article class="prose"><nav class="course-nav-top" aria-label="课程导航"><div class="course-nav-row"><div class="course-nav-links"><a href="../index.html">← 课程目录</a><span class="course-nav-pos">第 07 讲 · 单元 4 · 信号怎样穿过深层网络与长序列</span></div><div class="course-nav-links"><a href="../a4/index.html">作业：A4 &amp; Quiz 4 · Transformer 与 RNN 的训练稳定性</a><a href="#sources">本页参考资料 ↓</a></div></div></nav><nav class="study-nav" aria-label="单元学习" style="display:flex;flex-wrap:wrap;gap:.35em 1em;padding:.65em 0;font-size:.88em;font-weight:600;border-block:1px solid var(--rule)"><a href="../index.html">课程目录</a><span aria-current="page" style="padding:2px 7px;color:var(--ink)">第 07 讲</span><a href="../lect08/index.html">第 08 讲</a><a href="../a4/index.html">A4 作业与测验</a></nav><p class="lead">为什么把网络堆深后，训练误差反而可能升高？本讲先看残差网络的对照实验，再用激活方差、输入之间的相关性和端到端 Jacobian 解释信号如何穿过深层网络，最后用无跳连网络、超连接和 Attention Residuals 检验这些想法。实验结果来自公开课件及其引用论文。<a href="https://www.youtube.com/watch?v=QLb1KU19C0Y">课程录像</a></p>
+})();</script><div class="reader-dock" role="group" aria-label="阅读设置" hidden><button type="button" class="toc-toggle" aria-controls="craft-toc" aria-expanded="false" aria-label="章节目录">目录</button><div class="reader-menu paper-controls"><button class="reader-menu-toggle paper-toggle" type="button" data-paper-toggle aria-expanded="false" aria-controls="craft-paper-menu">配色</button><div id="craft-paper-menu" class="reader-menu-options" role="group" aria-label="配色" hidden><button type="button" data-paper-option="white" aria-pressed="true"><span class="paper-swatch paper-swatch-white" aria-hidden="true"></span><span>白色</span><span class="reader-selection-mark" aria-hidden="true">✓</span></button><button type="button" data-paper-option="cream" aria-pressed="false"><span class="paper-swatch paper-swatch-cream" aria-hidden="true"></span><span>米色</span><span class="reader-selection-mark" aria-hidden="true">✓</span></button><button type="button" data-paper-option="dark" aria-pressed="false"><span class="paper-swatch paper-swatch-dark" aria-hidden="true"></span><span>深色</span><span class="reader-selection-mark" aria-hidden="true">✓</span></button></div></div></div><nav id="craft-toc" class="toc" aria-label="章节目录" hidden><div class="toc-head"><h2>目录</h2><button type="button" class="toc-close" data-toc-close aria-label="关闭章节目录">关闭</button></div><ol><li><a href="#resnet-empirics">1　从深层网络退化到残差连接</a></li><li><a href="#shortcut-experiments">2　直接修改捷径与归一化位置</a></li><li><a href="#paths">3　稳定训练后，所有层贡献相同吗？</a></li><li><a href="#signal-theory">4　跨深度追踪幅度和几何</a></li><li><a href="#variance-normalization">5　方差递推与归一化位置</a></li><li><a href="#norm-placement">6　Pre-LN、Post-LN 与无 BN 配方</a></li><li><a href="#skipless">7　动态等距：无需残差能否训练很深？</a></li><li><a href="#skipless-attention">8　无捷径 Transformer 的注意力坍缩与构造</a></li><li><a href="#mhc-attnres">9　多条残差流：HC 与 mHC</a></li><li><a href="#attention-residuals">10　Attention Residuals 与理论边界</a></li></ol></nav><div class="reading-page" tabindex="0" role="region" aria-label="文章阅读区"><main class="document"><header class="masthead"><nav class="site-trail" aria-label="当前位置"><a href="../../../index.html?category=all#posts">研究笔记</a><span class="trail-separator" aria-hidden="true">›</span><a href="../index.html">CS312 课程学习</a><span class="trail-separator" aria-hidden="true">›</span><a href="../index.html#unit-u4">单元 4</a><span class="trail-separator" aria-hidden="true">›</span><span aria-current="page">第 07 讲</span></nav><div class="reading-controls"><p class="eyebrow">技术阅读</p></div><h1>架构 1（深度）：信号传播、残差连接与 mHC</h1><p class="subtitle">Stanford CS 312 · Fall 2026 · 第 7 讲 · Tatsunori Hashimoto</p></header><div class="blog-standalone-meta"><span class="blog-stats" title="按每分钟 300 字估算"><span>8,251 字</span> · <span>约 28 分钟</span></span></div><article class="prose"><nav class="course-nav-top" aria-label="课程导航"><div class="course-nav-row"><div class="course-nav-links"><a href="../index.html">← 课程目录</a><span class="course-nav-pos">第 07 讲 · 单元 4 · 信号怎样穿过深层网络与长序列</span></div><div class="course-nav-links"><a href="../a4/index.html">作业：A4 &amp; Quiz 4 · Transformer 与 RNN 的训练稳定性</a><a href="#sources">本页参考资料 ↓</a></div></div></nav><nav class="study-nav" aria-label="单元学习" style="display:flex;flex-wrap:wrap;gap:.35em 1em;padding:.65em 0;font-size:.88em;font-weight:600;border-block:1px solid var(--rule)"><a href="../index.html">课程目录</a><span aria-current="page" style="padding:2px 7px;color:var(--ink)">第 07 讲</span><a href="../lect08/index.html">第 08 讲</a><a href="../a4/index.html">A4 作业与测验</a></nav><p class="lead">为什么把网络堆深后，训练误差反而可能升高？本讲先看残差网络的对照实验，再用激活方差、输入之间的相关性和端到端 Jacobian 解释信号如何穿过深层网络，最后用无跳连网络、超连接和 Attention Residuals 检验这些想法。实验结果来自公开课件及其引用论文。<a href="https://www.youtube.com/watch?v=QLb1KU19C0Y">课程录像</a></p>
 
 <section><h2 id="resnet-empirics">1　从深层网络退化到残差连接</h2>
 <p>模型结构的效果依赖实现与任务。Shazeer 在去噪预训练与迁移学习设定下发现，GLU 变体可改善预训练困惑度和多项下游语言理解任务，实现简单且没有明显增加计算开销，但其效果原因尚未解释。Narang 等比较了一系列 Transformer 改动：各行运算量均为 11.1T，参数均为 223M，只有 24 层配置为 224M；SGLUE 是表中使用的指标名称。该组数值与<a href="https://aclanthology.org/2021.emnlp-main.465.pdf#page=7">论文原表</a>有差异；下表保留课程引用版本的数值。<a href="https://deep-learning-alchemy.github.io/assets/slides/lecture_07.pdf#page=3">课程资料</a></p>
@@ -4339,7 +4600,7 @@ function mountOutline(host, pane, visit) {
       // Leave section links to native fragment navigation, including Back.
       requestAnimationFrame(() => {
         if (filtering) {
-          if (parent) parent.open = true;
+          for (let owner = parent; owner; owner = owner.parent) owner.open = true;
           clear();
         }
         sync();
@@ -4350,20 +4611,60 @@ function mountOutline(host, pane, visit) {
   }
 
   const top = add(null, '开头');
-  let section;
-  // Short posts can have chapter anchors without a generated reader menu.
-  const menu = document.querySelector('body > .toc');
-  const headings = menu ? menu.querySelectorAll('a[href^="#"]') :
-    pane.querySelectorAll('.prose h2[id],.prose h3[id]');
-  const excluded = 'details,.quiz-card,.quiz,.quiz-answer,.answer,[hidden],[aria-hidden="true"],figure,table,nav,aside,svg';
-  for (const source of headings) {
-    const target = menu ? document.getElementById(source.getAttribute('href').slice(1)) : source;
-    if (!target?.id || !pane.contains(target) || target.closest(excluded)) continue;
-    if (!menu && !target.checkVisibility({visibilityProperty: true, opacityProperty: true})) continue;
-    const label = (menu ? source.textContent : target.innerText).trim();
+  const local = new Map();
+  function fragment(link) {
+    try { return decodeURIComponent(link.hash.slice(1)); }
+    catch { return link.getAttribute('href').slice(1); }
+  }
+  for (const link of pane.querySelectorAll('nav.blog-points a[href^="#"],.as-local a[href^="#"]')) {
+    const id = fragment(link);
+    if (!local.has(id)) local.set(id, []);
+    local.get(id).push(link);
+  }
+  // The old generated menu may contain only the first two levels.
+  const labels = new Map();
+  for (const link of document.querySelectorAll('body > .toc a[href^="#"]')) {
+    labels.set(fragment(link), link.textContent.trim());
+  }
+  const stack = [];
+  const excluded = 'details,.quiz-card,.quiz,.quiz-answer,.answer,.predict,[hidden],[inert],[aria-hidden="true"],' +
+    'figure,table,nav,[role="navigation"],aside,svg,pre,code,samp,dialog,template,[data-blog-nav],#sources';
+  const controls = '[data-blog-nav],.as-back,.reader-copy,.reader-block-action,button,[hidden],[aria-hidden="true"]';
+  const headings = pane.querySelectorAll('.prose :is(h2,h3,h4,h5,h6,.assignment-a,.blog-answer[data-blog-level])[id]');
+  for (const target of headings) {
+    if (!target.id || target.closest(excluded) || document.getElementById(target.id) !== target ||
+        !target.checkVisibility({visibilityProperty: true, opacityProperty: true})) continue;
+    const answer = target.matches('.assignment-a,.blog-answer');
+    let label, level;
+    if (answer) {
+      // Answer bodies can contain spoilers. Only publish explicit labels or the legacy identifier.
+      if (target.matches('.blog-answer')) {
+        if (!/^[2-6]$/.test(target.dataset.blogLevel)) continue;
+        level = Number(target.dataset.blogLevel);
+        label = target.dataset.blogLabel?.trim();
+      } else {
+        level = 4;
+        label = target.dataset.blogLabel?.trim() || '作答 · ' + target.id.replace(/^answer-/, '').replace(/^p/, 'P');
+      }
+    } else {
+      level = Number(target.tagName.slice(1));
+      const title = target.querySelector(controls) ? target.cloneNode(true) : null;
+      title?.querySelectorAll(controls).forEach(node => node.remove());
+      label = (target.dataset.title || (title ? title.textContent : labels.get(target.id) || target.innerText)).trim();
+    }
     if (!label) continue;
-    if (target.tagName === 'H2') section = add(target, label);
-    if (target.tagName === 'H3' && section) add(target, label, section);
+    while (stack.length && stack.at(-1).level >= level) stack.pop();
+    const entry = add(target, label, stack.at(-1));
+    entry.level = level;
+    if (!answer) stack.push(entry);
+    if (answer || level >= 4) {
+      if (answer) entry.row.classList.add('as-navanswer');
+      else if (target.matches('.as-subhead,h4[id^="例题"]')) {
+        entry.row.classList.add('as-navpoint');
+      }
+      const number = answer ? entry.parent?.label || '' : entry.parent?.label.split(/\s/)[0] || '';
+      entry.text = normalize([label, target.id, number, ...(local.get(target.id) || []).map(a => a.textContent)].join(' '));
+    }
   }
   const sources = pane.querySelector('#sources');
   if (sources) add(sources, sources.querySelector('h2')?.textContent.trim() || '参考资料');
@@ -4375,12 +4676,15 @@ function mountOutline(host, pane, visit) {
   }
 
   function highlight() {
+    const path = new Set();
+    for (let owner = current.parent; owner; owner = owner.parent) path.add(owner);
     for (const entry of entries) {
       if (!entry.children) continue;
-      if (!filtering) expand(entry, entry.open ?? (current.parent === entry || entry.children.contains(document.activeElement)));
-      entry.row.classList.toggle('wk-ancestor', current.parent === entry);
+      if (!filtering) expand(entry, entry.open ?? (path.has(entry) || entry.children.contains(document.activeElement)));
+      entry.row.classList.toggle('wk-ancestor', path.has(entry));
     }
-    const selected = current.parent?.children.hidden ? current.parent : current;
+    let selected = current;
+    for (const owner of path) if (owner.children.hidden) selected = owner;
     list.querySelector('[aria-current]')?.removeAttribute('aria-current');
     selected.link.setAttribute('aria-current', 'location');
   }
@@ -4391,7 +4695,7 @@ function mountOutline(host, pane, visit) {
   }
   function sync(force = true) {
     // The original reader treats the opening as the first chapter and omits sources.
-    const limit = pane.getBoundingClientRect().top + Math.min(120, pane.clientHeight / 4);
+    const limit = pane.getBoundingClientRect().top + Math.min(56, pane.clientHeight / 4);
     let lo = 0, hi = entries.length;
     while (lo + 1 < hi) {
       const mid = (lo + hi) >> 1;
@@ -4402,6 +4706,11 @@ function mountOutline(host, pane, visit) {
     const next = pane.scrollTop <= 0 ? top : bottom ? entries.at(-1) : entries[lo];
     if (next === current && !force) return;
     if (next !== current) {
+      for (const link of local.get(current?.target?.id) || []) link.removeAttribute('aria-current');
+      for (const link of local.get(next.target?.id) || []) link.setAttribute('aria-current', 'location');
+      for (let owner = next.parent; owner; owner = owner.parent) {
+        if (!owner.row.classList.contains('wk-ancestor')) owner.open = undefined;
+      }
       current = next;
       highlight();
     }
@@ -4427,7 +4736,7 @@ function mountOutline(host, pane, visit) {
         entry.button.hidden = filtering;
         if (filtering) expand(entry, true);
       }
-      if (match && entry.parent) entry.parent.row.hidden = false;
+      if (match) for (let owner = entry.parent; owner; owner = owner.parent) owner.row.hidden = false;
       if (match && !firstMatch) firstMatch = entry;
     }
     empty.hidden = !!firstMatch;
@@ -4985,5 +5294,621 @@ function mountOutline(host, pane, visit) {
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', captions, {once:true});
   else captions();
+})();
+</script><script data-blog-reading>/* Add inline inspection to ordinary blog figures. The reader still owns the
+   modal viewer, its SVG ID namespace, zoom, pan and accessible close action. */
+;(() => {
+  'use strict';
+  const article = document.querySelector('body[data-blog-reading][data-layout=unified] article.prose');
+  const pane = article?.closest('.reading-page');
+  const viewer = document.getElementById('image-viewer');
+  if (!pane || !viewer || article.hasAttribute('data-blog-figures')) return;
+  article.setAttribute('data-blog-figures', '');
+
+  const excluded = 'details,summary,.quiz-card,.quiz,.answer,.quiz-answer,.predict,.solution,[data-answer],[data-quiz],.mechanism-pair,.formula-spread,[hidden],[inert],[aria-hidden=true]';
+  function ordinary(node) {
+    if (node.closest(excluded)) return false;
+    let parent = node.parentElement;
+    while (parent !== article && parent.matches('section')) parent = parent.parentElement;
+    return parent === article;
+  }
+  // A plain, unlinked image may be the only content in a Markdown paragraph.
+  // Keep its actual node (including loading, ID, srcset and alternative text).
+  for (const image of article.querySelectorAll('img:not(figure img)')) {
+    const block = image.parentElement.matches('p') ? image.parentElement : image;
+    if (!ordinary(block) || image.closest(excluded) || (block !== image &&
+        (block.children.length !== 1 || block.textContent.trim() || block.hasAttribute('class')))) continue;
+    if (block === image && [image.previousSibling, image.nextSibling].some(
+        n => n?.nodeType === Node.TEXT_NODE && n.textContent.trim())) continue;
+    const figure = document.createElement('figure');
+    figure.innerHTML = '<div class="figure-media"><div class="figure-trigger" role="img"></div>' +
+      '<button type="button" class="figure-zoom">↗</button></div>';
+    const trigger = figure.querySelector('.figure-trigger');
+    trigger.setAttribute('aria-label', image.alt || '图片');
+    if (block !== image && block.id) figure.id = block.id;
+    block.replaceWith(figure);
+    trigger.append(image);
+    // These nodes were not present when reader.js registered its handlers.
+    const button = figure.querySelector('button');
+    button.addEventListener('click', () => {
+      const clone = image.cloneNode();
+      clone.removeAttribute('id');
+      clone.loading = 'eager';
+      viewer.querySelector('.viewer-canvas').replaceChildren(clone);
+      viewer.querySelector('.viewer-label').textContent = image.alt || '图片';
+      const top = pane.scrollTop;
+      viewer.addEventListener('close', () => {
+        pane.scrollTo({top, behavior:'instant'});
+        button.focus({preventScroll:true});
+      }, {once:true});
+      viewer.showModal();
+      document.body.classList.add('viewer-open');
+    });
+  }
+
+  const entries = new Map();
+  // Older published pages register their caption pass on DOMContentLoaded.
+  // Mark titles already handled here so e.g. "Fig. 2" never gains a second number.
+  const legacyCaptions = document.querySelector('script[data-site-pairs]');
+  const numbered = /^(?:原(?:文|论文)?\s*)?(?:图|Fig(?:ure)?\.?)\s*([A-Z]?\d+(?:[.-]\d+)*[a-z]?|[一二三四五六七八九十百]+)/i;
+  const used = new Set();
+  for (const figure of article.querySelectorAll('figure')) {
+    if (!ordinary(figure)) continue;
+    const media = figure.querySelector(':scope > .figure-media');
+    const image = media?.querySelector(':scope > .figure-trigger > :is(img,svg)');
+    const button = media?.querySelector(':scope > button.figure-zoom');
+    if (!image || !button || figure.querySelector(':scope > :not(.figure-media,figcaption)')) continue;
+    let caption = figure.querySelector(':scope > figcaption');
+    const alt = image.parentElement.getAttribute('aria-label') || image.alt || '图片';
+    if (!caption) caption = figure.appendChild(document.createElement('figcaption'));
+    if (!caption.textContent.trim() || /^来源[：:]/.test(caption.textContent.trim())) {
+      if (caption.textContent.trim()) caption.prepend(document.createElement('br'));
+      caption.prepend(alt);
+    }
+    const id = caption.textContent.trim().match(numbered)?.[1];
+    if (id) used.add(id);
+    entries.set(figure, {figure, media, image, button, caption, id, alt});
+  }
+  if (!entries.size) return;
+  let number = 1;
+  function label(entry, expanded) {
+    const {button, alt} = entry;
+    const action = expanded ? '收起' : '展开';
+    button.title = '单击' + action + '，双击全屏查看';
+    button.setAttribute('aria-label', action + '图片：' + alt + '，Shift+Enter 全屏查看');
+    button.setAttribute('aria-expanded', String(expanded));
+  }
+  function dimensions(entry) {
+    const {image, figure} = entry;
+    const box = image.viewBox?.baseVal;
+    const w = box?.width || image.naturalWidth || Number(image.getAttribute('width'));
+    const h = box?.height || image.naturalHeight || Number(image.getAttribute('height'));
+    if (!(w > 0 && h > 0)) return;
+    entry.ratio = w / h;
+    figure.style.setProperty('--blog-ratio', entry.ratio);
+    if (figure.parentElement.classList.contains('blog-figure-row')) align(figure.parentElement);
+  }
+  function align(row) {
+    const [a, b] = [...row.children].map(child => entries.get(child).ratio);
+    row.classList.toggle('blog-paired', !!(a && b && a+b <= 6 && Math.max(a,b) <= 2 * Math.min(a,b)));
+  }
+  for (const entry of entries.values()) {
+    const {figure, image, caption, button} = entry;
+    if (!entry.id) {
+      while (used.has(String(number))) number++;
+      caption.prepend('图 ' + number++ + '　');
+    }
+    if (legacyCaptions) caption.classList.add('site-caption');
+    figure.classList.add('blog-figure');
+    button.setAttribute('aria-keyshortcuts', 'Shift+Enter');
+    label(entry, false);
+    dimensions(entry);
+    if (image instanceof HTMLImageElement) image.addEventListener('load', () => dimensions(entry));
+  }
+  // Never move an image across an intervening paragraph, anchor or section.
+  for (const figure of entries.keys()) {
+    const next = figure.nextElementSibling;
+    if (!entries.has(next) || figure.parentElement.classList.contains('blog-figure-row')) continue;
+    let sibling = figure.nextSibling;
+    while (sibling !== next && !sibling.textContent.trim()) sibling = sibling.nextSibling;
+    if (sibling !== next) continue;
+    const row = document.createElement('div');
+    row.className = 'blog-figure-row';
+    figure.before(row);
+    row.append(figure, next);
+    align(row);
+  }
+
+  // The standard reader handles wide images and wiki thumbnails. Paired
+  // figures in standalone articles can be below its minimum trigger width.
+  const fine = matchMedia('(hover:hover) and (pointer:fine)');
+  let hoverTimer, hovered;
+  function clearHover() {
+    clearTimeout(hoverTimer);
+    hovered?.media.classList.remove('blog-hover');
+    hovered = null;
+  }
+  for (const entry of entries.values()) {
+    const {image, media, figure} = entry;
+    image.addEventListener('pointerenter', event => {
+      if (!fine.matches || event.pointerType === 'touch' || event.buttons ||
+          media.classList.contains('figure-hover-ready') || figure.classList.contains('blog-expanded')) return;
+      clearHover();
+      hoverTimer = setTimeout(() => {
+        if (viewer.open || !image.matches(':hover') || !getSelection().isCollapsed ||
+            media.classList.contains('figure-hover-ready') || figure.classList.contains('blog-expanded')) return;
+        const r = image.getBoundingClientRect(), column = article.getBoundingClientRect();
+        const area = pane.getBoundingClientRect();
+        const left = Math.max(column.left, area.left) + 6, right = Math.min(column.right, area.right) - 6;
+        const top = Math.max(0,area.top) + 8, bottom = Math.min(innerHeight,area.bottom) - 8;
+        const scale = Math.min(2.4, (right-left)/r.width, (bottom-top)/r.height);
+        if (scale < 1.12) return;
+        const shift = (a,size,start,end) =>
+          Math.min(end - a - size*scale, Math.max(start - a, -size*(scale-1)/2));
+        const dx = shift(r.left, r.width, left, right);
+        const dy = shift(r.top, r.height, top, bottom);
+        media.style.setProperty('--blog-hover', `translate(${dx}px,${dy}px) scale(${scale})`);
+        media.classList.add('blog-hover');
+        hovered = entry;
+      }, 200);
+    });
+    image.addEventListener('pointerleave', clearHover);
+  }
+  pane.addEventListener('scroll', clearHover, {passive:true});
+  window.addEventListener('resize', clearHover);
+  let active = null, pending = null, opening = null;
+  const cancel = () => { pending = null; };
+  const center = figure => figure.scrollIntoView({block:'center', inline:'nearest', behavior:'instant'});
+  const top = figure => figure.getBoundingClientRect().top;
+  function setExpanded(entry, expanded) {
+    entry.figure.classList.toggle('blog-expanded', expanded);
+    label(entry, expanded);
+  }
+  function fold(restore) {
+    if (!active) return;
+    const {entry, origin, expandedTop, width} = active;
+    const near = width === article.clientWidth && Math.abs(top(entry.figure) - expandedTop) < 48;
+    setExpanded(entry, false);
+    active = null;
+    if (!restore) return;
+    entry.button.focus({preventScroll:true});
+    if (near) pane.scrollBy({top:top(entry.figure) - origin, behavior:'instant'});
+    else center(entry.figure);
+  }
+  function toggle(entry) {
+    clearHover();
+    if (entry === active?.entry) return fold(true);
+    fold(false);
+    active = {entry, origin:top(entry.figure), width:article.clientWidth};
+    setExpanded(entry, true);
+    entry.button.focus({preventScroll:true});
+    center(entry.figure);
+    active.expandedTop = top(entry.figure);
+  }
+  function full(entry) {
+    clearHover();
+    opening = entry.button;
+    try { opening.click(); } finally { opening = null; }
+  }
+  function sameSpot(event) {
+    return pending && event.button === 0 && pending.type === event.pointerType &&
+      event.timeStamp - pending.time <= 300 && Math.hypot(event.clientX - pending.x,
+        event.clientY - pending.y) <= (pending.type === 'touch' ? 16 : 6);
+  }
+  function checkScroll() {
+    if (pending && (pane.scrollTop !== pending.after || window.scrollY !== pending.windowY)) cancel();
+  }
+  pane.addEventListener('scroll', checkScroll, {passive:true});
+  window.addEventListener('scroll', checkScroll, {passive:true});
+  // The first click focuses the zoom button. A second press on the image
+  // blurs that button, which is different from the browser losing focus.
+  window.addEventListener('blur', cancel);
+  for (const type of ['resize','hashchange','pagehide','pointercancel','visibilitychange']) {
+    window.addEventListener(type, cancel, true);
+  }
+  window.addEventListener('pointerdown', event => {
+    if (!event.isPrimary || !sameSpot(event)) cancel();
+  }, true);
+  // The first click reflows immediately. A second click at its old coordinates
+  // can hit the next paragraph or the other member of the pair.
+  window.addEventListener('click', event => {
+    if (viewer.open || event.target === opening || event.button !== 0) return;
+    checkScroll();
+    const first = pending;
+    const double = sameSpot(event) && pane.contains(event.target);
+    cancel();
+    if (double) {
+      event.preventDefault();
+      event.stopPropagation();
+      fold(false);
+      active = first.previous;
+      if (active) setExpanded(active.entry, true);
+      pane.scrollTo({top:first.origin, behavior:'instant'});
+      full(first.entry);
+      return;
+    }
+    const entry = entries.get(event.target.closest('figure'));
+    if (!entry || (!entry.button.contains(event.target) && !entry.image.contains(event.target))) return;
+    if (event.target.closest('text,tspan,a') || (entry.image.contains(event.target) && !getSelection().isCollapsed)) return;
+    event.preventDefault();
+    event.stopPropagation();
+    const previous = active, origin = pane.scrollTop;
+    toggle(entry);
+    if (event.detail || event.pointerType) {
+      pending = {entry, previous, origin, after:pane.scrollTop, windowY:window.scrollY,
+        x:event.clientX, y:event.clientY, time:event.timeStamp, type:event.pointerType};
+    }
+  }, true);
+  window.addEventListener('keydown', event => {
+    cancel();
+    if (event.key === 'Escape') clearHover();
+    if (event.defaultPrevented || event.repeat || viewer.open ||
+        document.querySelector('dialog[open],#blog-preview:not([hidden])')) return;
+    const entry = entries.get(event.target.closest('figure'));
+    if (entry && event.target === entry.button && event.key === 'Enter' && event.shiftKey) {
+      event.preventDefault();
+      full(entry);
+    } else if (active && event.key === 'Escape' && !event.target.closest('input,textarea,[contenteditable=true]')) {
+      event.preventDefault();
+      event.stopPropagation();
+      fold(true);
+    }
+  }, true);
+
+  const tools = viewer.querySelector('.viewer-tools');
+  if (!tools) return;
+  const [, plus, fit, save] = tools.querySelectorAll('button');
+  const close = viewer.querySelector('[data-close]');
+  const canvas = viewer.querySelector('.viewer-canvas');
+  canvas.autofocus = true;
+  canvas.setAttribute('aria-label', canvas.title);
+  close.textContent = '×';
+  close.setAttribute('aria-label', '关闭');
+  close.title = '关闭 (Esc)';
+  fit.className = 'blog-fit';
+  fit.setAttribute('aria-label', '适合窗口');
+  fit.title = '适合窗口 (0)';
+  fit.replaceChildren(tools.querySelector('output'));
+  plus.before(fit);
+  const saveEmbedded = save.onclick;
+  const offline = location.protocol === 'file:';
+  function updateSave() {
+    const image = canvas.firstElementChild;
+    const external = offline && image instanceof HTMLImageElement && !image.src.startsWith('data:');
+    save.textContent = external ? '↗' : '↓';
+    save.title = external ? '在新标签页打开原图' : '保存图片';
+    save.setAttribute('aria-label', save.title);
+  }
+  new MutationObserver(updateSave).observe(canvas, {childList:true});
+  save.onclick = event => {
+    const image = canvas.firstElementChild;
+    if (!(image instanceof HTMLImageElement) || image.src.startsWith('data:')) {
+      return saveEmbedded.call(save, event);
+    }
+    const link = document.createElement('a');
+    link.href = image.currentSrc || image.src;
+    if (offline) {
+      link.target = '_blank';
+      link.rel = 'noopener';
+    } else link.download = '';
+    link.click();
+  };
+  let timeout;
+  function wake() {
+    clearTimeout(timeout);
+    viewer.classList.remove('blog-idle');
+    if (viewer.open) timeout = setTimeout(() => viewer.classList.add('blog-idle'), 1600);
+  }
+  for (const type of ['pointermove','pointerdown','focusin','wheel','keydown']) {
+    viewer.addEventListener(type, wake, {passive:true});
+  }
+  new MutationObserver(wake).observe(viewer, {attributes:true, attributeFilter:['open']});
+})();
+
+;
+(() => {
+  const article = document.querySelector('body[data-blog-reading] article.prose');
+  if (!article || document.getElementById('blog-preview')) return;
+  const pane = article.closest('.reading-page');
+  const excluded = 'nav,footer,aside,details,template,[hidden],[inert],[aria-hidden=true],[data-blog-nav],.toc,.footnote,.footnotes,.footnote-ref,.quiz-card,.predict,.assignment-q,.assignment-a,.as-quiz,.as-task,.as-analysis,.as-head,.as-local,.answer,.solution,.blog-answer,.blog-question,[data-answer],[data-quiz]';
+  const heading = 'h1,h2,h3,h4,h5,h6';
+  const forbidden = /^(?:返回|回到|回看正文|上一篇|下一篇|上一节|下一节|上级|目录|导航|自测|测验|答案|题解|作答|例题|练习|back\b|↩|↑)/i;
+  const supplement = /附录|推导|补充|数据表|明细|表格|^表\s*[\d一二三四五六七八九十]|appendix|derivation|supplement/i;
+  const restricted = /自测|测验|题解|参考答案|揭晓|课后练习|小测试|^(?:答案|作答|练习|quiz\b|solutions?\b)/i;
+  // A quiz can be plain headings and paragraphs without a dedicated wrapper.
+  const protectedBlocks = new WeakSet();
+  let boundary;
+  for (const block of article.children) {
+    if (block.matches(heading)) {
+      if (boundary && block.tagName <= boundary) boundary = null;
+      if (!boundary && restricted.test(block.textContent.trim())) boundary = block.tagName;
+    }
+    if (boundary) protectedBlocks.add(block);
+  }
+  function protectedNode(node) {
+    while (node && node !== article) {
+      if (protectedBlocks.has(node)) return true;
+      node = node.parentElement;
+    }
+    return false;
+  }
+  const imageData = /^data:image\/(?:png|jpe?g|webp|gif|avif|svg\+xml)(?:;[^,]*)?,/i;
+  const visible = node => !node.closest(excluded) && getComputedStyle(node).display !== 'none' &&
+    getComputedStyle(node).visibility === 'visible';
+  function source(image) {
+    if (!image) return '';
+    if (image.localName === 'svg') {
+      const svg = image.cloneNode(true);
+      svg.querySelectorAll('script,foreignObject').forEach(n => n.remove());
+      return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(new XMLSerializer().serializeToString(svg));
+    }
+    const src = image.currentSrc || image.getAttribute('src') || '';
+    return imageData.test(src) ? src : '';
+  }
+  function describe(a) {
+    if (a.hasAttribute('download') && (!a.hasAttribute('data-blog-image') || !imageData.test(a.href))) return;
+    if (a.matches('[data-a1-peek],[role=doc-noteref],[role=doc-backlink]') ||
+        (a.target && a.target !== '_self') || a.closest('sup,figure,' + heading) || !visible(a) ||
+        protectedNode(a) || forbidden.test(a.textContent.trim())) return;
+    const caption = a.dataset.caption || a.title || a.textContent.trim();
+    if (a.hasAttribute('data-blog-image')) {
+      const src = a.hasAttribute('download') ? a.href : a.dataset.blogImage || a.href;
+      if (imageData.test(src)) return {src, caption};
+      return;
+    }
+    if (!a.hash || a.href.split('#')[0] !== location.href.split('#')[0]) return;
+    let target;
+    try {
+      const id = decodeURIComponent(a.hash.slice(1));
+      target = document.getElementById(id) || article.querySelector('a[name="' + CSS.escape(id) + '"]');
+    } catch { return; }
+    if (!target || !article.contains(target) || !visible(target) ||
+        /^(?:fn|footnote|quiz|answer|solution|toc|predict)(?:[-_:0-9]|$)/i.test(target.id)) return;
+    let node = target;
+    if (node.matches('a:empty,span:empty') && node.parentElement.matches('p') &&
+        !node.parentElement.textContent.trim()) node = node.parentElement.nextElementSibling;
+    while (node?.matches('span:empty,a:empty')) node = node.nextElementSibling;
+    if (!node || !visible(node) || protectedNode(node) || !node.getClientRects().length) return;
+    node = node.closest('table') || node;
+    const title = node.matches(heading) ? node.textContent.trim() : '';
+    if (forbidden.test(title) || restricted.test(title)) return;
+    const figure = node.closest('figure') || (node.matches('img') && node);
+    if (figure) {
+      const image = figure.matches('img') ? figure : figure.querySelector('.figure-trigger :is(img,svg),img,svg');
+      if (!image || !visible(image)) return;
+      const src = source(image);
+      if (src) return {src, caption:a.dataset.caption || a.title || figure.querySelector('figcaption')?.textContent.trim() || image.alt || caption,target};
+      return;
+    }
+    if (!a.hasAttribute('data-blog-preview') && !a.title && !(target.id || target.name || '').startsWith('detail-') &&
+        !node.matches('table,.table-wrap') && !supplement.test(title) && !supplement.test(a.textContent.trim())) return;
+    return {node, target, caption:title || caption};
+  }
+
+  // Rebuild inert content. Never clone a live control, lazy source, event attribute or duplicate ID.
+  const allowed = new Set('p div span section blockquote ul ol li dl dt dd strong em b i u s small br sub sup pre code kbd mark figure figcaption table caption thead tbody tfoot tr th td h2 h3 h4 h5 h6'.split(' '));
+  function copy(n, parent) {
+    if (n.nodeType === Node.TEXT_NODE) { parent.append(n.data); return; }
+    if (!(n instanceof Element) || protectedBlocks.has(n) ||
+        n.matches('script,style,button,textarea,select,form,dialog,audio,video,iframe,object,.katex-html,.as-links,.figure-zoom') || !visible(n)) return;
+    if (n.matches('.katex')) {
+      const native = n.querySelector('math');
+      if (native) copy(native,parent);
+      return;
+    }
+    if (n.matches('img,svg')) {
+      const src = source(n);
+      if (src) {
+        const img = new Image();
+        img.src = src;
+        img.alt = n.getAttribute('alt') || n.getAttribute('aria-label') || '插图';
+        img.tabIndex = 0;
+        img.setAttribute('role','button');
+        parent.append(img);
+      }
+      return;
+    }
+    const math = n.namespaceURI === 'http://www.w3.org/1998/Math/MathML';
+    if (math && n.matches('annotation,annotation-xml')) return;
+    if (allowed.has(n.localName) || math) {
+      const clone = document.createElementNS(n.namespaceURI,n.localName);
+      for (const k of ['colspan','rowspan','display','mathvariant','aria-label','stretchy','fence','columnalign','accent','width']) {
+        if (n.hasAttribute(k) && (math || k !== 'width')) clone.setAttribute(k,n.getAttribute(k));
+      }
+      parent.append(clone);
+      parent = clone;
+    }
+    for (const child of n.childNodes) copy(child,parent);
+  }
+  function content(info) {
+    const result = document.createDocumentFragment();
+    if (info.src) {
+      const fig = document.createElement('figure'), cap = document.createElement('figcaption');
+      const img = new Image();
+      img.src = info.src;
+      img.alt = cap.textContent = info.caption;
+      img.tabIndex = 0;
+      img.setAttribute('role','button');
+      fig.append(img,cap);
+      result.append(fig);
+    } else if (info.node.matches(heading)) {
+      for (let n = info.node.nextElementSibling; n; n = n.nextElementSibling) {
+        if (n.matches(heading) && (n.tagName <= info.node.tagName || forbidden.test(n.textContent.trim()) || restricted.test(n.textContent.trim()))) break;
+        if (n.matches('p') && n.querySelector('a') && forbidden.test(n.textContent.trim())) continue;
+        copy(n,result);
+      }
+    } else copy(info.node,result);
+    return result;
+  }
+  const links = new Map();
+  for (const a of article.querySelectorAll('a[href]')) {
+    const info = describe(a);
+    if (info) links.set(a,info);
+  }
+  if (!links.size) return;
+  const panel = document.createElement('div'), tip = document.createElement('div');
+  panel.id = 'blog-preview';
+  panel.setAttribute('role','region');
+  panel.setAttribute('aria-labelledby','bp-heading');
+  panel.innerHTML = '<div class="bp-head"><strong id="bp-heading"></strong><a class="bp-original">查看原文</a><button type="button" aria-label="关闭预览">×</button></div><div class="bp-content" tabindex="0"></div>';
+  tip.id = 'blog-preview-tip';
+  tip.setAttribute('role','tooltip');
+  panel.hidden = tip.hidden = true;
+  document.body.append(panel,tip);
+  const body = panel.lastElementChild, original = panel.querySelector('a');
+  const zoom = document.createElement('dialog');
+  zoom.id = 'blog-preview-zoom';
+  zoom.setAttribute('aria-label','查看大图');
+  zoom.innerHTML = '<div><button type="button" aria-label="缩小">−</button><button type="button" aria-label="放大">＋</button><button type="button" aria-label="关闭大图">×</button></div><div tabindex="0"><img draggable="false"></div><p></p>';
+  document.body.append(zoom);
+  const canvas = zoom.children[1], photo = canvas.firstChild;
+  let active, pinned, timer, closing, restoring, opener, drag;
+  function enlarge(img) {
+    opener = img;
+    pinned = true;
+    photo.src = img.src;
+    photo.alt = zoom.lastElementChild.textContent = img.closest('figure')?.querySelector('figcaption')?.textContent || img.alt;
+    zoom.showModal();
+    photo.style.width = Math.max(canvas.clientWidth,img.clientWidth * 1.5) + 'px';
+    canvas.scrollTo(0,0);
+  }
+  zoom.addEventListener('close', () => {
+    photo.removeAttribute('src');
+    opener?.focus({preventScroll:true});
+    opener = drag = null;
+  });
+  zoom.firstChild.addEventListener('click', e => {
+    if (!e.target.matches('button')) return;
+    if (e.target === zoom.firstChild.lastChild) return zoom.close();
+    const factor = e.target === zoom.firstChild.firstChild ? .8 : 1.25;
+    photo.style.width = Math.max(120, Math.min(12000,photo.width * factor)) + 'px';
+  });
+  canvas.addEventListener('pointerdown', e => {
+    if (e.button || e.pointerType === 'touch') return;
+    canvas.setPointerCapture(e.pointerId);
+    drag = [canvas.scrollLeft + e.clientX, canvas.scrollTop + e.clientY];
+  });
+  canvas.addEventListener('pointermove', e => {
+    if (drag && canvas.hasPointerCapture(e.pointerId)) canvas.scrollTo(drag[0]-e.clientX,drag[1]-e.clientY);
+  });
+  canvas.addEventListener('lostpointercapture', () => {drag = null;});
+
+  function hide(focus = false) {
+    if (zoom.open) return;
+    clearTimeout(timer);
+    clearTimeout(closing);
+    const link = active;
+    active = pinned = null;
+    panel.hidden = tip.hidden = true;
+    body.replaceChildren();
+    if (focus && link) {
+      restoring = true;
+      link.focus({preventScroll:true});
+      restoring = false;
+    }
+  }
+  function show(a, pin) {
+    const info = links.get(a);
+    if (!info || !visible(a) || (info.target && !visible(info.target))) return false;
+    const tooltip = info.src && !pin;
+    const fragment = tooltip ? null : content(info);
+    if (fragment && !fragment.textContent.trim() && !fragment.querySelector('img,math')) return false;
+    hide();
+    active = a;
+    pinned = pin;
+    const box = tooltip ? tip : panel;
+    if (tooltip) tip.textContent = info.caption;
+    else {
+      panel.querySelector('strong').textContent = info.caption;
+      original.hidden = !info.target;
+      if (info.target) original.href = a.href;
+      else original.removeAttribute('href');
+      body.replaceChildren(fragment);
+      body.scrollTop = 0;
+    }
+    const r = a.getBoundingClientRect(), below = innerHeight-r.bottom-16, above = r.top-16;
+    const tiny = !tooltip && Math.max(above,below) < 170;
+    box.style.maxHeight = (tiny ? innerHeight-16 : Math.max(above,below)) + 'px';
+    box.hidden = false;
+    box.style.left = Math.max(8,Math.min(document.documentElement.clientWidth-box.offsetWidth-8,(r.left+r.right-box.offsetWidth)/2)) + 'px';
+    box.style.top = tiny ? '8px' : below >= above ? r.bottom+8+'px' : 'auto';
+    box.style.bottom = tiny || below >= above ? 'auto' : innerHeight-r.top+8+'px';
+    return true;
+  }
+  function leave() {
+    clearTimeout(closing);
+    closing = setTimeout(() => {if (!pinned && !panel.contains(document.activeElement)) hide();},300);
+  }
+  for (const a of links.keys()) {
+    a.removeAttribute('title');
+    a.setAttribute('aria-controls',panel.id);
+    a.addEventListener('pointerenter', e => {
+      if (e.pointerType !== 'mouse' || pinned) return;
+      clearTimeout(closing);
+      clearTimeout(timer);
+      timer = setTimeout(() => {if (a.matches(':hover') && !pinned) show(a,false);},200);
+    });
+    a.addEventListener('pointerleave', () => {
+      clearTimeout(timer);
+      if (active === a && !pinned) leave();
+    });
+    a.addEventListener('focus', () => {if (!restoring && a.matches(':focus-visible')) show(a,false);});
+    a.addEventListener('click', e => {
+      if (e.defaultPrevented || e.button || e.altKey || e.metaKey || e.ctrlKey || e.shiftKey) return;
+      if (active === a && pinned) hide();
+      else if (!show(a,true)) return;
+      e.preventDefault();
+      if (pinned && !e.detail) (original.hidden ? panel.querySelector('button') : original).focus({preventScroll:true});
+    });
+  }
+  panel.addEventListener('pointerenter', () => clearTimeout(closing));
+  panel.addEventListener('pointerleave', leave);
+  panel.querySelector('button').onclick = () => hide(true);
+  body.addEventListener('click', e => {if (e.target.matches('img')) enlarge(e.target);});
+  document.addEventListener('pointerdown', e => {
+    if (!panel.contains(e.target) && !links.has(e.target.closest('a'))) hide();
+  },true);
+  document.addEventListener('focusin', e => {
+    if (active && !panel.contains(e.target) && active !== e.target && !zoom.contains(e.target)) hide();
+  });
+  window.addEventListener('keydown', e => {
+    if (zoom.open) return;
+    if (e.key === 'Escape' && active) {
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      hide(panel.contains(e.target));
+    } else if (body.contains(e.target) && e.target.matches('img') && ['Enter',' '].includes(e.key)) {
+      e.preventDefault();
+      enlarge(e.target);
+    }
+  },true);
+  for (const event of ['resize','hashchange','pagehide']) window.addEventListener(event, () => hide());
+  (pane || window).addEventListener('scroll', () => hide(),{passive:true});
+
+  // Match the exact history edge. A fragment alone cannot identify a manual reading position.
+  const historyEdges = new Map();
+  let pending, previous;
+  original.addEventListener('click', e => {
+    if (!e.button && !e.altKey && !e.metaKey && !e.ctrlKey && !e.shiftKey && active && original.href !== location.href) {
+      pending = {from:window.navigation?.currentEntry?.key,link:active,top:active.getBoundingClientRect().top,
+        target:links.get(active).target, href:original.href};
+    }
+    setTimeout(() => {pending = null; hide();},0);
+  });
+  window.addEventListener('popstate', () => {
+    const prior = previous, key = previous = window.navigation?.currentEntry?.key;
+    if (!key) return;
+    if (pending?.from && pending.href === location.href) {
+      historyEdges.set(key,pending);
+      pending = null;
+      return;
+    }
+    const back = historyEdges.get(prior), forward = historyEdges.get(key);
+    requestAnimationFrame(() => {
+      if (window.navigation?.currentEntry?.key !== key) return;
+      if (back?.from === key) (pane || window).scrollBy({top:back.link.getBoundingClientRect().top-back.top,behavior:'instant'});
+      else if (prior && forward?.from === prior) forward.target.scrollIntoView({behavior:'instant'});
+    });
+  });
 })();
 </script></body></html>

@@ -1162,8 +1162,11 @@ body[data-wiki] .wk-panel {
   color:var(--wk-ink); font-size:14px; scrollbar-width:thin
 }
 body[data-wiki] > .wk-left {
-  left:var(--wk-edge);height:fit-content;max-height:50dvh
+  --wk-rail-top:38px;--wk-rail-bottom:24px;
+  left:var(--wk-edge);top:var(--wk-rail-top);bottom:var(--wk-rail-bottom);
+  height:fit-content;max-height:calc(100dvh - var(--wk-rail-top) - var(--wk-rail-bottom))
 }
+body[data-wiki][data-wk-compact] > .wk-left {--wk-rail-top:16px}
 body[data-wiki][data-wk-compact] .wk-symbol {display:none}
 body[data-wiki=blog] > .wk-left {overflow:auto;overscroll-behavior:contain}
 body[data-wiki=blog] .wk-left > .wk-blog-topics {overflow:visible;flex:none}
@@ -1228,7 +1231,7 @@ body[data-wiki] .wk-up {
   content:"";position:absolute;bottom:4px;inset-inline:3px;height:2px;
   background:linear-gradient(to right,var(--wk-link) var(--wk-progress),var(--wk-rule) var(--wk-progress))
 }
-body[data-wiki]:has(> .wk-up:not([hidden])) > .wk-left {bottom:64px}
+body[data-wiki]:has(> .wk-up:not([hidden])) > .wk-left {--wk-rail-bottom:68px}
 body[data-wiki][data-wk-broad] {
   --wk-edge:18px;--wk-side:clamp(164px,13vw,208px);--wk-gap:54px;
   --wk-before:84px;--wk-after:108px
@@ -1336,7 +1339,7 @@ body[data-wiki][data-wk-compact] .wk-cap {gap:4px}
 body[data-wiki][data-wk-compact] .wk-outline input {font-size:16px}
 body[data-wiki][data-wk-compact] .wk-tone button {min-height:42px}
 /* Keep the copy action beside progress, below the open chapter list. */
-body[data-wiki=article][data-wk-left] > .wk-left {bottom:68px}
+body[data-wiki=article][data-wk-left] > .wk-left {--wk-rail-bottom:68px}
 body[data-wiki=article][data-wk-left] > :is(.reader-block-action,.reader-copy)[data-copy-edge] {
   left:calc(var(--wk-edge) + var(--wk-side) - 42px)!important;
   top:auto!important;bottom:16px
@@ -1416,6 +1419,9 @@ body[data-wiki=article][data-wk-left] > :is(.reader-block-action,.reader-copy)[d
 }
 .wk-outline li { position: relative; }
 .wk-outline li ul { margin-left: 15px; font-size: 14px; }
+.wk-outline li li ul { margin-left: 8px; font-size: 13px; }
+.wk-outline li li li:not(:has(> button)) > a { padding-left: 10px; }
+body[data-wk-compact] .wk-outline li ul { margin-left: 6px; }
 .wk-outline a {
   display: block;
   padding: 5px 4px 5px 25px;
@@ -2166,7 +2172,8 @@ body[data-wiki=article] .document article.prose[data-cs="a1"] .as-local{display:
 body[data-wiki=article] .document article.prose[data-cs="a1"] .as-jumps{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:.26em .8em;font:450 .9em/1.65 var(--wk-sans);align-items:center}
 .as-jumps span{display:inline-flex;align-items:baseline;gap:.62em}
 .as-jumps strong{min-width:4em;font-weight:500}
-.wk-outline .as-navpoint a{font-size:13px;line-height:1.55;padding-block:5px;font-variant-numeric:tabular-nums}
+.wk-outline .as-navanswer a{font-size:13px;color:var(--wk-muted)}
+.wk-outline .as-navpoint a{font-size:13px;line-height:1.55;padding:5px 4px 5px 12px;text-wrap:pretty;font-variant-numeric:tabular-nums}
 .wk-outline .as-navpoint a[aria-current]{font-weight:650}
 .wk-outline li ul li ul{margin-left:8px}
 body[data-wiki=article] .document article.prose[data-cs="a1"] .assignment-a strong{font-weight:700;color:inherit}
@@ -2177,14 +2184,6 @@ body[data-wiki=article] .document article.prose[data-cs="a1"] .as-jumps strong{d
 body[data-wiki=article] .document article.prose[data-cs="a1"] .as-subhead{font-size:1em}
 .as-local a{padding:.18em 0}
 }
-</style><style>
-body[data-wiki=article] > .wk-left {
-  --a1-top:38px;
-  top:var(--a1-top);
-  bottom:68px;
-  max-height:calc(100dvh - var(--a1-top) - 68px);
-}
-body[data-wiki=article][data-wk-compact] > .wk-left {--a1-top:16px}
 </style></head>
 <body data-paper="white" data-kind="article" data-layout="unified"><script>(() => {
   const body = document.body;
@@ -4369,7 +4368,7 @@ function mountOutline(host, pane, visit) {
       // Leave section links to native fragment navigation, including Back.
       requestAnimationFrame(() => {
         if (filtering) {
-          if (parent) parent.open = true;
+          for (let owner = parent; owner; owner = owner.parent) owner.open = true;
           clear();
         }
         sync();
@@ -4380,20 +4379,48 @@ function mountOutline(host, pane, visit) {
   }
 
   const top = add(null, '开头');
-  let section;
-  // Short posts can have chapter anchors without a generated reader menu.
-  const menu = document.querySelector('body > .toc');
-  const headings = menu ? menu.querySelectorAll('a[href^="#"]') :
-    pane.querySelectorAll('.prose h2[id],.prose h3[id]');
-  const excluded = 'details,.quiz-card,.quiz,.quiz-answer,.answer,[hidden],[aria-hidden="true"],figure,table,nav,aside,svg';
-  for (const source of headings) {
-    const target = menu ? document.getElementById(source.getAttribute('href').slice(1)) : source;
-    if (!target?.id || !pane.contains(target) || target.closest(excluded)) continue;
-    if (!menu && !target.checkVisibility({visibilityProperty: true, opacityProperty: true})) continue;
-    const label = (menu ? source.textContent : target.innerText).trim();
+  const local = new Map();
+  function fragment(link) {
+    try { return decodeURIComponent(link.hash.slice(1)); }
+    catch { return link.getAttribute('href').slice(1); }
+  }
+  for (const link of pane.querySelectorAll('nav.blog-points a[href^="#"],.as-local a[href^="#"]')) {
+    const id = fragment(link);
+    if (!local.has(id)) local.set(id, []);
+    local.get(id).push(link);
+  }
+  // The old generated menu may contain only the first two levels.
+  const labels = new Map();
+  for (const link of document.querySelectorAll('body > .toc a[href^="#"]')) {
+    labels.set(fragment(link), link.textContent.trim());
+  }
+  const stack = [];
+  const excluded = 'details,.quiz-card,.quiz,.quiz-answer,.answer,.predict,[hidden],[inert],[aria-hidden="true"],' +
+    'figure,table,nav,[role="navigation"],aside,svg,pre,code,samp,dialog,template,[data-blog-nav],#sources';
+  const controls = '[data-blog-nav],.as-back,.reader-copy,.reader-block-action,button,[hidden],[aria-hidden="true"]';
+  const headings = pane.querySelectorAll('.prose :is(h2,h3,h4,h5,h6)[id],.prose[data-cs="a1"] .assignment-a[id^="answer-p"]');
+  for (const target of headings) {
+    if (!target.id || target.closest(excluded) || document.getElementById(target.id) !== target ||
+        !target.checkVisibility({visibilityProperty: true, opacityProperty: true})) continue;
+    const answer = target.matches('.assignment-a');
+    const level = answer ? 4 : Number(target.tagName.slice(1));
+    const title = target.querySelector(controls) ? target.cloneNode(true) : null;
+    title?.querySelectorAll(controls).forEach(node => node.remove());
+    const label = answer ? '作答 · ' + target.id.slice(7).replace(/^p/, 'P') :
+      (target.dataset.title || (title ? title.textContent : labels.get(target.id) || target.innerText)).trim();
     if (!label) continue;
-    if (target.tagName === 'H2') section = add(target, label);
-    if (target.tagName === 'H3' && section) add(target, label, section);
+    while (stack.length && stack.at(-1).level >= level) stack.pop();
+    const entry = add(target, label, stack.at(-1));
+    entry.level = level;
+    stack.push(entry);
+    if (level >= 4) {
+      if (answer) entry.row.classList.add('as-navanswer');
+      else if (target.matches('.as-subhead,.prose[data-cs="a1"] h4[id^="例题"]')) {
+        entry.row.classList.add('as-navpoint');
+      }
+      const number = entry.parent?.label.split(/\s/)[0] || '';
+      entry.text = normalize([label, target.id, number, ...(local.get(target.id) || []).map(a => a.textContent)].join(' '));
+    }
   }
   const sources = pane.querySelector('#sources');
   if (sources) add(sources, sources.querySelector('h2')?.textContent.trim() || '参考资料');
@@ -4405,12 +4432,15 @@ function mountOutline(host, pane, visit) {
   }
 
   function highlight() {
+    const path = new Set();
+    for (let owner = current.parent; owner; owner = owner.parent) path.add(owner);
     for (const entry of entries) {
       if (!entry.children) continue;
-      if (!filtering) expand(entry, entry.open ?? (current.parent === entry || entry.children.contains(document.activeElement)));
-      entry.row.classList.toggle('wk-ancestor', current.parent === entry);
+      if (!filtering) expand(entry, entry.open ?? (path.has(entry) || entry.children.contains(document.activeElement)));
+      entry.row.classList.toggle('wk-ancestor', path.has(entry));
     }
-    const selected = current.parent?.children.hidden ? current.parent : current;
+    let selected = current;
+    for (const owner of path) if (owner.children.hidden) selected = owner;
     list.querySelector('[aria-current]')?.removeAttribute('aria-current');
     selected.link.setAttribute('aria-current', 'location');
   }
@@ -4421,7 +4451,7 @@ function mountOutline(host, pane, visit) {
   }
   function sync(force = true) {
     // The original reader treats the opening as the first chapter and omits sources.
-    const limit = pane.getBoundingClientRect().top + Math.min(120, pane.clientHeight / 4);
+    const limit = pane.getBoundingClientRect().top + Math.min(56, pane.clientHeight / 4);
     let lo = 0, hi = entries.length;
     while (lo + 1 < hi) {
       const mid = (lo + hi) >> 1;
@@ -4432,6 +4462,11 @@ function mountOutline(host, pane, visit) {
     const next = pane.scrollTop <= 0 ? top : bottom ? entries.at(-1) : entries[lo];
     if (next === current && !force) return;
     if (next !== current) {
+      for (const link of local.get(current?.target?.id) || []) link.removeAttribute('aria-current');
+      for (const link of local.get(next.target?.id) || []) link.setAttribute('aria-current', 'location');
+      for (let owner = next.parent; owner; owner = owner.parent) {
+        if (!owner.row.classList.contains('wk-ancestor')) owner.open = undefined;
+      }
       current = next;
       highlight();
     }
@@ -4457,7 +4492,7 @@ function mountOutline(host, pane, visit) {
         entry.button.hidden = filtering;
         if (filtering) expand(entry, true);
       }
-      if (match && entry.parent) entry.parent.row.hidden = false;
+      if (match) for (let owner = entry.parent; owner; owner = owner.parent) owner.row.hidden = false;
       if (match && !firstMatch) firstMatch = entry;
     }
     empty.hidden = !!firstMatch;
