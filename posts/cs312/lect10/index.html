@@ -5024,7 +5024,7 @@ function mountOutline(host, pane, visit) {
   }
   pane.addEventListener('scroll', clearHover, {passive:true});
   window.addEventListener('resize', clearHover);
-  let active = null, pending = null, opening = null;
+  let active = new Map(), pending = null, opening = null;
   const cancel = () => { pending = null; };
   const center = figure => figure.scrollIntoView({block:'center', inline:'nearest', behavior:'instant'});
   const top = figure => figure.getBoundingClientRect().top;
@@ -5032,26 +5032,23 @@ function mountOutline(host, pane, visit) {
     entry.figure.classList.toggle('blog-expanded', expanded);
     label(entry, expanded);
   }
-  function fold(restore) {
-    if (!active) return;
-    const {entry, origin, expandedTop, width} = active;
+  function fold(entry) {
+    const {origin, expandedTop, width} = active.get(entry);
     const near = width === article.clientWidth && Math.abs(top(entry.figure) - expandedTop) < 48;
     setExpanded(entry, false);
-    active = null;
-    if (!restore) return;
+    active.delete(entry);
     entry.button.focus({preventScroll:true});
     if (near) pane.scrollBy({top:top(entry.figure) - origin, behavior:'instant'});
     else center(entry.figure);
   }
   function toggle(entry) {
     clearHover();
-    if (entry === active?.entry) return fold(true);
-    fold(false);
-    active = {entry, origin:top(entry.figure), width:article.clientWidth};
+    if (active.has(entry)) return fold(entry);
+    const origin = top(entry.figure), width = article.clientWidth;
     setExpanded(entry, true);
     entry.button.focus({preventScroll:true});
     center(entry.figure);
-    active.expandedTop = top(entry.figure);
+    active.set(entry, {origin, width, expandedTop:top(entry.figure)});
   }
   function full(entry) {
     clearHover();
@@ -5088,9 +5085,8 @@ function mountOutline(host, pane, visit) {
     if (double) {
       event.preventDefault();
       event.stopPropagation();
-      fold(false);
       active = first.previous;
-      if (active) setExpanded(active.entry, true);
+      setExpanded(first.entry, active.has(first.entry));
       pane.scrollTo({top:first.origin, behavior:'instant'});
       full(first.entry);
       return;
@@ -5100,7 +5096,8 @@ function mountOutline(host, pane, visit) {
     if (event.target.closest('text,tspan,a') || (entry.image.contains(event.target) && !getSelection().isCollapsed)) return;
     event.preventDefault();
     event.stopPropagation();
-    const previous = active, origin = pane.scrollTop;
+    // A double click must also restore insertion order for subsequent Escape presses.
+    const previous = new Map(active), origin = pane.scrollTop;
     toggle(entry);
     if (event.detail || event.pointerType) {
       pending = {entry, previous, origin, after:pane.scrollTop, windowY:window.scrollY,
@@ -5116,10 +5113,10 @@ function mountOutline(host, pane, visit) {
     if (entry && event.target === entry.button && event.key === 'Enter' && event.shiftKey) {
       event.preventDefault();
       full(entry);
-    } else if (active && event.key === 'Escape' && !event.target.closest('input,textarea,[contenteditable=true]')) {
+    } else if (active.size && event.key === 'Escape' && !event.target.closest('input,textarea,[contenteditable=true]')) {
       event.preventDefault();
       event.stopPropagation();
-      fold(true);
+      fold(active.has(entry) ? entry : [...active.keys()].at(-1));
     }
   }, true);
 
