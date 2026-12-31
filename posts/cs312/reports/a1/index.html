@@ -1866,7 +1866,7 @@ body[data-wiki] .reading-page .document .prose figure figcaption.site-caption {
   padding:6px 2px 2px;
   margin:4px auto 0;
   color:var(--wk-ink);
-  font-size:14px;
+  font-size:13px;
   line-height:1.6;
   text-align:center;
   text-wrap:pretty;
@@ -2280,7 +2280,7 @@ body[data-wiki=article] .document article.prose[data-cs="a1"] .as-subhead{font-s
 #a1-peek-panel th {font-weight:600; background:color-mix(in srgb,var(--wk-link) 7%,var(--wk-paper))}
 #a1-peek-panel td.a1-peek-number {white-space:nowrap}
 #a1-peek-panel img {display:block; width:100%; height:auto; max-height:none; background:white; border-radius:4px; cursor:zoom-in; touch-action:pan-y pinch-zoom}
-#a1-peek-panel figcaption {font-size:.9em; line-height:1.6; margin-top:.5em; text-align:center}
+#a1-peek-panel figcaption {font-size:clamp(13px,.8em,15px); line-height:1.6; margin-top:.5em; text-align:center}
 @media (max-width:520px), (max-height:450px) {
   #a1-peek-panel .a1-peek-head {gap:6px; padding:4px 6px 4px 10px}
   #a1-peek-panel .a1-peek-body {padding:10px}
@@ -2304,6 +2304,65 @@ body[data-wiki=article] .document article.prose[data-cs="a1"] .as-subhead{font-s
   #a1-peek-panel .a1-peek-head:has(.a1-surface-switch) .a1-peek-title {min-width:95px; font-size:14px}
 }
 @media print {#a1-peek-panel,#a1-peek-caption {display:none}}
+:is(#blog-preview,#a1-peek-panel).preview-expanded {
+  width:min(1440px,100% - 16px) !important;
+  max-height:calc(100vh - 16px) !important;
+  top:50% !important;
+  left:50% !important;
+  bottom:auto !important;
+  transform:translate(-50%,-50%);
+}
+:is(#blog-preview,#a1-peek-panel) .preview-image {
+  display:contents;
+}
+:is(#blog-preview,#a1-peek-panel) .preview-image img {
+  touch-action:manipulation;
+  user-select:none;
+}
+:is(#blog-preview,#a1-peek-panel).preview-expanded .preview-image:not(.enlarged) img {
+  max-width:min(100%,var(--preview-original));
+  margin:auto;
+}
+:is(#blog-preview,#a1-peek-panel) .preview-image.enlarged {
+  display:block;
+  overflow-x:auto;
+  overscroll-behavior-x:contain;
+}
+:is(#blog-preview,#a1-peek-panel) .preview-image.enlarged img {
+  width:var(--preview-width);
+  max-width:none;
+  height:auto;
+  margin:auto;
+  cursor:zoom-out;
+}
+:is(#blog-preview,#a1-peek-panel) .preview-image img:focus-visible {
+  outline:2px solid var(--wk-link,#1759ad);
+  outline-offset:-2px;
+}
+:is(#blog-preview,#a1-peek-panel) button.preview-fullscreen {
+  flex:none;
+  width:auto;
+  min-height:44px;
+  padding:0 12px;
+  font:550 14px/1.4 var(--wk-sans,system-ui);
+  background:#1759ad;
+  color:white;
+  border-radius:7px;
+  white-space:nowrap;
+}
+:is(#blog-preview,#a1-peek-panel) button.preview-fullscreen:hover {
+  background:#104b9c;
+}
+@media (max-width:520px) {
+  :is(#blog-preview,#a1-peek-panel).preview-expanded > :first-child {
+    flex-wrap:wrap;
+    column-gap:6px;
+    row-gap:2px;
+  }
+  :is(#blog-preview,#a1-peek-panel).preview-expanded :is(#bp-heading,.a1-peek-title) {
+    min-width:90px;
+  }
+}
 
 #a1-peek-panel pre{white-space:pre;overflow:auto;padding:.8em;background:color-mix(in srgb,var(--wk-link) 5%,var(--wk-paper));line-height:1.55}
 #a1-peek-panel pre code{white-space:pre}
@@ -5866,7 +5925,6 @@ for name in ("base", "const", "drop", "hot"):
     viewerScroll = scrollPosition();
     const copy = new Image();
     copy.alt = image.alt;
-    const previewWidth = image.getBoundingClientRect().width;
     copy.src = image.currentSrc || image.src;
     canvas.replaceChildren(copy);
     label.textContent = image.alt || '大图';
@@ -5878,14 +5936,6 @@ for name in ("base", "const", "drop", "hot"):
     dialog.showModal();
     document.body.classList.add('viewer-open');
     canvas.scrollTop = canvas.scrollLeft = 0;
-    // A tall preview can be wider than a fit-to-window image. Make the first tap enlarge it.
-    const ensureZoom = () => requestAnimationFrame(() => {
-      if (!dialog.open || canvas.firstElementChild !== copy || !copy.clientWidth) return;
-      const plus = dialog.querySelector('.viewer-tools button[aria-label="放大"]');
-      for (let n=0; plus && n<12 && copy.getBoundingClientRect().width < previewWidth * 1.24; n++) plus.click();
-    });
-    if (copy.complete) ensureZoom();
-    else copy.addEventListener('load', ensureZoom, {once:true});
   });
   // Hover magnification is a visual transform: the article's flow and scroll
   // position remain unchanged. The full trigger box stays put to avoid flicker.
@@ -7939,39 +7989,26 @@ function mountOutline(host, pane, visit) {
   const page = article.closest('.reading-page');
 
   const expanded = new Map();
-  let sequence = 0;
-  let pending = null;
+  const controls = document.createElement('style');
+  controls.textContent = `
+    @media screen {
+      .reading-page article.prose figure.a1-expanded .figure-fullscreen {
+        position:absolute; top:calc(100% + 6px); right:36px; min-height:32px;
+        padding:0 9px; border:0; border-radius:4px; background:transparent;
+        color:var(--wk-link,var(--accent)); font:500 14px/1.5 sans-serif;
+        cursor:pointer; touch-action:manipulation;
+      }
+      .reading-page article.prose figure.a1-expanded .figure-fullscreen:is(:hover,:focus-visible) {
+        background:color-mix(in srgb,currentColor 9%,transparent);
+      }
+      body[data-wiki=article] .reading-page article.prose figure.a1-expanded figcaption {
+        padding-right:94px;
+      }
+    }
+    @media print { .figure-fullscreen {display:none} }`;
+  document.head.append(controls);
+
   let opening = null;
-
-  function cancelClick() {
-    pending = null;
-  }
-
-  function matchesClick(event) {
-    return pending && event.button === 0 &&
-      event.pointerType === pending.type && event.timeStamp - pending.time <= 300 &&
-      Math.hypot(event.clientX - pending.x, event.clientY - pending.y) <=
-        (pending.type === 'touch' ? 16 : 6);
-  }
-  document.addEventListener('pointerdown', event => {
-    if (!event.isPrimary || !matchesClick(event)) cancelClick();
-  }, true);
-  function cancelOnScroll() {
-    if (pending && (page.scrollTop !== pending.top || window.scrollY !== pending.yOffset)) cancelClick();
-  }
-  page.addEventListener('scroll', cancelOnScroll, {passive: true});
-  window.addEventListener('scroll', cancelOnScroll, {passive: true});
-  window.addEventListener('pagehide', cancelClick);
-  window.addEventListener('hashchange', cancelClick);
-  window.addEventListener('resize', cancelClick);
-  window.addEventListener('blur', cancelClick);
-  document.addEventListener('pointercancel', cancelClick, true);
-  document.addEventListener('visibilitychange', cancelClick);
-
-  function openViewer(zoom) {
-    opening = zoom;
-    try { zoom.click(); } finally { opening = null; }
-  }
 
   function center(figure) {
     figure.scrollIntoView({block: 'center', inline: 'nearest', behavior: 'instant'});
@@ -7980,12 +8017,12 @@ function mountOutline(host, pane, visit) {
   function fold(figure, restore) {
     const entry = expanded.get(figure);
     if (!entry) return;
-    const {collapse, zoom, title, label, top, width, height, expandedTop} = entry;
+    const {fullscreen, zoom, title, label, top, width, height, expandedTop} = entry;
     figure.dispatchEvent(new Event('a1:figure-reflow', {bubbles: true}));
     const nearOrigin = width === article.clientWidth && height === page.clientHeight &&
       Math.abs(figure.getBoundingClientRect().top - expandedTop) < 48;
     expanded.delete(figure);
-    collapse.remove();
+    fullscreen.remove();
     figure.classList.remove('a1-expanded');
     zoom.title = title;
     zoom.setAttribute('aria-label', label);
@@ -8002,26 +8039,26 @@ function mountOutline(host, pane, visit) {
 
   for (const zoom of article.querySelectorAll('figure .figure-zoom')) {
     zoom.setAttribute('aria-expanded', 'false');
-    zoom.title = '单击在正文中展开，双击全屏查看';
-    zoom.setAttribute('aria-label', '展开' + zoom.closest('figure').querySelector('.figure-trigger').getAttribute('aria-label') + '，Shift+Enter 全屏查看');
-    zoom.setAttribute('aria-keyshortcuts', 'Shift+Enter');
+    zoom.title = '单击在正文中展开';
+    zoom.setAttribute('aria-label', '展开' + zoom.closest('figure').querySelector('.figure-trigger').getAttribute('aria-label'));
   }
 
   function toggleFigure(figure, zoom) {
     if (viewer.open || !figure.getClientRects().length) return;
     if (expanded.has(figure)) return fold(figure, true);
     figure.dispatchEvent(new Event('a1:figure-reflow', {bubbles: true}));
-    const collapse = document.createElement('button');
-    collapse.type = 'button';
-    collapse.className = 'a1-collapse';
-    collapse.textContent = '收起';
-    collapse.title = '收起图片 (Esc)';
-    collapse.addEventListener('click', () => {
-      cancelClick();
-      fold(figure, true);
+    const fullscreen = document.createElement('button');
+    fullscreen.type = 'button';
+    fullscreen.className = 'figure-fullscreen';
+    fullscreen.textContent = '全屏';
+    fullscreen.setAttribute('aria-haspopup', 'dialog');
+    fullscreen.addEventListener('click', () => {
+      viewer.addEventListener('close', () => fullscreen.focus({preventScroll:true}), {once:true});
+      opening = zoom;
+      try { zoom.click(); } finally { opening = null; }
     });
     const entry = {
-      collapse, order: ++sequence,
+      fullscreen,
       figure, zoom, title: zoom.title, label: zoom.getAttribute('aria-label'),
       top: figure.getBoundingClientRect().top, width: article.clientWidth, height: page.clientHeight
     };
@@ -8032,39 +8069,16 @@ function mountOutline(host, pane, visit) {
   }
 
   function expand(entry) {
-    const {figure, zoom, collapse} = entry;
+    const {figure, zoom, fullscreen} = entry;
     expanded.set(figure, entry);
     figure.classList.add('a1-expanded');
     zoom.setAttribute('aria-expanded', 'true');
-    zoom.title = '单击收起，双击全屏查看';
-    zoom.setAttribute('aria-label', '收起' + figure.querySelector('.figure-trigger').getAttribute('aria-label') + '，Shift+Enter 全屏查看');
-    zoom.after(collapse);
+    zoom.title = '单击收起';
+    zoom.setAttribute('aria-label', '收起' + figure.querySelector('.figure-trigger').getAttribute('aria-label'));
+    zoom.after(fullscreen);
   }
 
-  article.addEventListener('keydown', event => {
-    const zoom = event.target.closest('.figure-zoom');
-    if (!zoom || event.key !== 'Enter' || !event.shiftKey || viewer.open) return;
-    event.preventDefault();
-    cancelClick();
-    if (!event.repeat) openViewer(zoom);
-  }, true);
-
-  // The first click reflows the page immediately. The second may land on text
-  // or another image at the same viewport coordinates.
   window.addEventListener('click', event => {
-    cancelOnScroll();
-    const first = pending;
-    const double = matchesClick(event);
-    cancelClick();
-    if (double && !viewer.open && page.contains(event.target)) {
-      event.preventDefault();
-      event.stopPropagation();
-      if (first.previous) expand(first.previous);
-      else fold(first.figure, false);
-      page.scrollTo({top: first.origin, behavior: 'instant'});
-      openViewer(first.zoom);
-      return;
-    }
     if (!article.contains(event.target)) return;
     const target = event.target.closest('.figure-zoom, .figure-trigger > img, .figure-trigger > svg');
     if (!target || target === opening || viewer.open) return;
@@ -8076,31 +8090,22 @@ function mountOutline(host, pane, visit) {
     event.stopPropagation();
     event.preventDefault();
     if (event.button !== 0) return;
-    const previous = expanded.get(figure), origin = page.scrollTop;
     toggleFigure(figure, zoom);
-    if (!event.detail && !event.pointerType) return;
-    pending = {figure, zoom, previous, origin, x: event.clientX, y: event.clientY,
-      time: event.timeStamp, type: event.pointerType, top: page.scrollTop, yOffset: window.scrollY};
   }, true);
 
   article.addEventListener('toggle', event => {
     if (!event.target.matches('details') || event.target.open) return;
-    if (pending && event.target.contains(pending.figure)) cancelClick();
     for (const figure of expanded.keys()) {
       if (event.target.contains(figure)) fold(figure, false);
     }
   }, true);
   window.addEventListener('keydown', event => {
-    cancelClick();
     if (!expanded.size || event.key !== 'Escape' || event.repeat || viewer.open ||
-        event.defaultPrevented || document.querySelector('dialog[open]') ||
+        event.defaultPrevented || document.querySelector('dialog[open],#a1-peek-panel:not([hidden])') ||
         event.target.closest('input,textarea,[contenteditable=true]')) return;
     event.preventDefault();
     event.stopPropagation();
-    // Restoring an older entry after a double click changes Map insertion order.
-    const focused = event.target.closest('figure');
-    const target = expanded.get(focused) || [...expanded.values()].reduce(
-      (latest, entry) => entry.order > latest.order ? entry : latest);
+    const target = expanded.get(event.target.closest('figure')) || [...expanded.values()].at(-1);
     fold(target.figure, true);
   }, true);
 })();
@@ -8197,7 +8202,142 @@ function mountOutline(host, pane, visit) {
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mount, {once:true});
   else mount();
 })();
-</script><script>(() => {
+</script><script>window.installPreviewImages = function ({panel, body, viewer, pin, fullscreen}) {
+  const expanded = new Set();
+  let origin, press, current;
+  const button = document.createElement('button');
+  button.type = 'button';
+  button.className = 'preview-fullscreen';
+  button.textContent = '全屏';
+  function select(img) {
+    current = img;
+    button.title = '全屏查看 ' + (img.alt || '图片');
+  }
+  function selectVisible() {
+    if (!expanded.size) return;
+    const area = body.getBoundingClientRect();
+    let best = -1, target;
+    for (const img of expanded) {
+      const box = img.getBoundingClientRect();
+      const overlap = Math.min(area.bottom,box.bottom) - Math.max(area.top,box.top);
+      if (overlap > best || (overlap === best && img === current)) {
+        best = overlap;
+        target = img;
+      }
+    }
+    select(target || Array.from(expanded).pop());
+  }
+  body.addEventListener('scroll', selectVisible, {passive:true});
+  body.addEventListener('focusin', e => { if (expanded.has(e.target)) select(e.target); });
+  button.addEventListener('click', () => { if (current) fullscreen(current); });
+  const imageAt = target => target instanceof HTMLImageElement && body.contains(target) ? target : null;
+  const position = () => [body.scrollLeft, body.scrollTop];
+  function mark(img, open) {
+    img.setAttribute('aria-expanded', String(open));
+    img.title = open ? '单击收起，点标题栏的“全屏”查看大图' : '单击放大';
+    img.parentElement.classList.toggle('enlarged', open);
+  }
+  function toggle(img) {
+    const frame = img.parentElement;
+    if (expanded.delete(img)) {
+      mark(img, false);
+      if (!expanded.size) {
+        current = null;
+        button.remove();
+        panel.classList.remove('preview-expanded');
+        body.scrollTo(...origin);
+      } else selectVisible();
+      return;
+    }
+    const before = img.getBoundingClientRect();
+    if (!expanded.size) {
+      origin = position();
+      const widths = Array.from(body.querySelectorAll('img'), image => [image,image.clientWidth]);
+      for (const [image,width] of widths) {
+        image.parentElement.style.setProperty('--preview-original', width ? width + 'px' : '100%');
+      }
+      panel.classList.add('preview-expanded');
+      panel.firstElementChild.lastElementChild.before(button);
+    }
+    expanded.add(img);
+    select(img);
+    mark(img, true);
+    const ratio = before.height ? before.width / before.height : 1;
+    const inset = getComputedStyle(body);
+    const caption = img.closest('figure')?.querySelector('figcaption');
+    const margins = caption && getComputedStyle(caption);
+    const note = caption ? caption.getBoundingClientRect().height +
+      parseFloat(margins.marginTop) + parseFloat(margins.marginBottom) : 0;
+    const room = parseFloat(getComputedStyle(panel).maxHeight) - (panel.offsetHeight-panel.clientHeight)
+      - panel.firstElementChild.getBoundingClientRect().height
+      - parseFloat(inset.paddingTop) - parseFloat(inset.paddingBottom) - note - 2;
+    const fit = Math.min(frame.clientWidth, Math.floor(room * ratio));
+    // If fitting would barely change the image, make the detail horizontally pannable.
+    const width = fit > before.width * 1.1 ? fit : before.width * 1.6;
+    frame.style.setProperty('--preview-width', Math.round(width) + 'px');
+    frame.scrollLeft = (frame.scrollWidth - frame.clientWidth) / 2;
+    const box = frame.getBoundingClientRect();
+    body.scrollTop += box.top - body.getBoundingClientRect().top - Math.max(0,(body.clientHeight-box.height-note)/2);
+  }
+  function reset() {
+    press = null;
+    for (const img of expanded) toggle(img);
+  }
+  function prepare() {
+    for (const img of body.querySelectorAll('img')) {
+      if (!img.parentElement.classList.contains('preview-image')) {
+        const frame = document.createElement('span');
+        frame.className = 'preview-image';
+        img.replaceWith(frame);
+        frame.append(img);
+      }
+      img.draggable = false;
+      img.tabIndex = 0;
+      img.setAttribute('role','button');
+      mark(img, false);
+    }
+  }
+  body.addEventListener('pointerdown', e => {
+    press = null;
+    const img = imageAt(e.target);
+    if (!img || e.button || !e.isPrimary) return;
+    pin();
+    press = {img, id:e.pointerId, x:e.clientX, y:e.clientY, top:body.scrollTop, left:img.parentElement.scrollLeft};
+  }, true);
+  window.addEventListener('pointermove', e => {
+    if (press?.id === e.pointerId && Math.hypot(e.clientX-press.x,e.clientY-press.y) > 8) press.moved = true;
+  }, true);
+  window.addEventListener('pointercancel', () => { press = null; }, true);
+  window.addEventListener('click', e => {
+    const down = press;
+    press = null;
+    const img = imageAt(e.target);
+    if (!img || panel.hidden || viewer?.open || e.button) return;
+    e.preventDefault();
+    e.stopImmediatePropagation();
+    if (e.detail && down && (down.img !== img || down.moved || down.top !== body.scrollTop ||
+        down.left !== img.parentElement.scrollLeft)) return;
+    pin();
+    toggle(img);
+  }, true);
+  window.addEventListener('keydown', e => {
+    if (viewer?.open || panel.hidden) return;
+    let img = imageAt(e.target);
+    if (e.key === 'Escape' && expanded.size) {
+      if (!expanded.has(img)) img = current;
+    } else if (!img || (e.key !== 'Enter' && e.key !== ' ')) return;
+    e.preventDefault();
+    e.stopImmediatePropagation();
+    if (e.repeat) return;
+    press = null;
+    pin();
+    if (e.shiftKey && e.key === 'Enter') return;
+    toggle(img);
+  }, true);
+  return {prepare, reset};
+};
+;
+(() => {
   const panel = document.createElement('div');
   panel.id = 'a1-peek-panel';
   panel.hidden = true;
@@ -8220,9 +8360,13 @@ function mountOutline(host, pane, visit) {
   const selector = 'a[data-a1-peek]';
   const reader = document.querySelector('body > .reading-page');
   const viewer = document.getElementById('image-viewer');
-  let press;
   let anchorTop, dismissed;
   let active, pending, opening, closing, restoring = false, pinned = false;
+
+  const images = window.installPreviewImages({
+    panel, body, viewer, fullscreen: enlarge,
+    pin() { pinned = true; clearTimeout(closing); cancel(); }
+  });
 
   function cancel() {
     clearTimeout(opening);
@@ -8233,6 +8377,7 @@ function mountOutline(host, pane, visit) {
     cancel();
     clearTimeout(closing);
     if (!active) return;
+    images.reset();
     const owner = active;
     active = null;
     if (!tip.hidden) {
@@ -8315,9 +8460,6 @@ function mountOutline(host, pane, visit) {
       catch (error) { node.replaceChildren(...fallback); node.dataset.katexRendered = 'error'; console.error('KaTeX rendering failed:', error); }
     });
     for (const image of fragment.querySelectorAll('img')) {
-      image.tabIndex = 0;
-      image.draggable = false;
-      image.setAttribute('role','button');
       const caption = image.closest('figure')?.querySelector('figcaption')?.textContent;
       image.setAttribute('aria-label','放大查看 ' + (caption || image.alt || title.textContent));
     }
@@ -8342,6 +8484,7 @@ function mountOutline(host, pane, visit) {
       detail.textContent = '谷底放大';
       caption.setAttribute('aria-live','polite');
       detail.onclick = () => {
+        images.reset();
         const local = image.getAttribute('src') === full;
         const src = local ? surface.dataset.valley : full;
         const desc = local ? surface.dataset.detail : overview;
@@ -8351,6 +8494,7 @@ function mountOutline(host, pane, visit) {
         image.setAttribute('aria-label','放大查看 ' + desc);
         detail.textContent = local ? '返回全图' : '谷底放大';
         body.scrollTop = 0;
+        images.prepare();
       };
     } else {
       original.removeAttribute('aria-label');
@@ -8372,6 +8516,7 @@ function mountOutline(host, pane, visit) {
     }
     panel.style.left = Math.max(10,Math.min(w - width - 10,left)) + 'px';
     body.scrollTop = 0;
+    images.prepare();
   }
 
   // Only actual pointer movement starts a timer. Scrolling a link under a stationary cursor does not.
@@ -8405,26 +8550,12 @@ function mountOutline(host, pane, visit) {
     pinned = true;
     viewer.dispatchEvent(new CustomEvent('a1:preview-open',{detail:{image}}));
   }
-  body.addEventListener('pointerdown', e => {
-    press = {id:e.pointerId, x:e.clientX, y:e.clientY, top:body.scrollTop, moved:false};
-  });
-  function track(e) {
-    if (press?.id === e.pointerId && (e.type === 'pointercancel' ||
-        Math.hypot(e.clientX - press.x,e.clientY - press.y) > 8)) press.moved = true;
-  }
-  for (const type of ['pointermove','pointerup','pointercancel']) body.addEventListener(type,track);
   document.addEventListener('pointerdown', e => {
     if (viewer?.open) return;
     if (!tip.hidden || (!panel.contains(e.target) && e.target.closest(selector) !== active)) hide();
   },true);
   window.addEventListener('click', e => {
     if (viewer?.open || viewer?.contains(e.target)) return;
-    if (body.contains(e.target) && e.target instanceof HTMLImageElement) {
-      e.preventDefault();
-      e.stopImmediatePropagation();
-      if (!e.detail || !press || (!press.moved && press.top === body.scrollTop)) enlarge(e.target);
-      return;
-    }
     const link = e.target.closest?.(selector);
     if (!panel.contains(e.target) && (!link || link !== active)) hide();
     if (e.button || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
@@ -8448,13 +8579,6 @@ function mountOutline(host, pane, visit) {
   });
   window.addEventListener('keydown', e => {
     if (viewer?.open || viewer?.contains(e.target)) return;
-    if (body.contains(e.target) && e.target instanceof HTMLImageElement &&
-        (e.key === 'Enter' || e.key === ' ')) {
-      e.preventDefault();
-      e.stopImmediatePropagation();
-      if (!e.repeat) enlarge(e.target);
-      return;
-    }
     if (e.key === 'Escape' && (pending || active)) {
       e.stopPropagation();
       hide(panel.contains(e.target));
@@ -9417,7 +9541,7 @@ function mountOutline(host, pane, visit) {
 </tbody>
 </table></template>
 <template id="a1-material-100" data-title="起始代码与记录方式" data-kind="section" data-caption=""><p>从课程仓库取代码，运行 <code>uv sync</code>，在 <code>utils.py</code> 设置用户名和环境。<code>experiments/a1_basics/p*_*.py</code> 中的 <code>RUNS</code> 列出配置，调用 <code>launch_training_jobs(RUNS)</code> 才提交训练。保留 W&amp;B 日志。复算 P2、P7 只需结果表。</p><p>最初 235 组的初始结果与主结果表按 <code>id</code> 关联。<code>config</code> 仅列相对d8 默认配置的改动，<code>edit</code> 记数据改动，<code>steps</code> 记更新次数。<code>validation_loss</code> 和 <code>train_last</code> 分别为末次验证和最后一批训练损失。<code>prediction</code> 仅含 P2a 七个留出值，空白不计零。</p></template>
-<template id="a1-material-101" data-title="LR 与 batch 的热力图" data-kind="image" data-caption="每格是末次验证损失。底色越黄，损失越低。"><figure><img src="../images/A1/md_figures/p1b_lr_batch.png" width="1911" height="1235" alt="LR 与 batch 的热力图。橙字表示行最低，蓝字表示列最低，粉字表示行列均最低，红星表示全图最低。" decoding="async"><figcaption>每格是末次验证损失。底色越黄，损失越低。</figcaption></figure></template>
+<template id="a1-material-101" data-title="LR 与 batch 的热力图" data-kind="image" data-caption="每格是末次验证损失。底色越黄，损失越低。"><figure><img src="../images/A1/md_figures/p1b_lr_batch.png" width="1911" height="1180" alt="LR 与 batch 的热力图。橙字表示行最低，蓝字表示列最低，粉字表示行列均最低，红星表示全图最低。" decoding="async"><figcaption>每格是末次验证损失。底色越黄，损失越低。</figcaption></figure></template>
 <template id="a1-material-102" data-title="固定 batch 再选 LR" data-kind="image" data-caption="按 batch 选 LR"><figure><img src="../images/A1/md_figures/p1b_profile_batch_lr.png" width="1600" height="856" alt="batch 单项扫描与不同 batch size 分别调 LR 后的最低验证损失" decoding="async"><figcaption>按 batch 选 LR</figcaption></figure></template>
 <template id="a1-material-103" data-title="固定 LR 再选 batch" data-kind="image" data-caption="按 LR 选 batch"><figure><img src="../images/A1/md_figures/p1b_profile_lr_batch.png" width="1600" height="856" alt="LR 单项扫描与不同 LR 分别调 batch 后的最低验证损失" decoding="async"><figcaption>按 LR 选 batch</figcaption></figure></template>
 <template id="a1-material-104" data-title="例题（简单） · batch 翻倍后怎样给三组配方排序？" data-kind="section" data-caption=""><p>以标准 d8 为基线，把 batch 从 64 翻倍到 128，同时调整 LR，其余设置不变。将 LR 的三个取值 0.001、0.003、0.009 与 batch 的两个取值 64、128 交叉组合，从六组中选出下面三组，按最终损失从低到高排序。六组 LR 与 batch 的生成代码</p><table>
@@ -9446,24 +9570,24 @@ function mountOutline(host, pane, visit) {
 </tr>
 </tbody>
 </table><p>预测　□ &lt; □ &lt; □</p><p>A 的 LR 和 batch 都通过了单项粗筛。B、C 的 batch 翻倍，更新次数减半，LR 又都偏离了 P1b 中适合 batch 128 的 0.003，预计 A 最好。B 的峰值只有 A 的三分之一，累计 LR 约为 A 的六分之一。C 的峰值虽高，降速时仍可能追上。P1a 中 LR 过低的代价更大，因此预计 C 优于 B。</p></template>
-<template id="a1-material-105" data-title="LR × batch · 预算内的热力图" data-kind="image" data-caption="每格是末次验证损失。底色越黄，损失越低。"><figure><img src="../images/A1/md_figures/budget_b_lr_batch_small.png" width="1911" height="1059" alt="LR × batch · 预算内的热力图。橙字表示行最低，蓝字表示列最低，粉字表示行列均最低，红星表示全图最低。" decoding="async"><figcaption>每格是末次验证损失。底色越黄，损失越低。</figcaption></figure></template>
+<template id="a1-material-105" data-title="LR × batch · 预算内的热力图" data-kind="image" data-caption="每格是末次验证损失。底色越黄，损失越低。"><figure><img src="../images/A1/md_figures/budget_b_lr_batch_small.png" width="1911" height="1004" alt="LR × batch · 预算内的热力图。橙字表示行最低，蓝字表示列最低，粉字表示行列均最低，红星表示全图最低。" decoding="async"><figcaption>每格是末次验证损失。底色越黄，损失越低。</figcaption></figure></template>
 <template id="a1-material-106" data-title="不同 Warmup 对应的最佳 LR" data-kind="image" data-caption="按 Warmup 选 LR"><figure><img src="../images/A1/md_figures/p1b_profile_warmup_lr.png" width="1600" height="856" alt="Warmup 单项扫描与不同 Warmup 分别调 LR 后的最低验证损失" decoding="async"><figcaption>按 Warmup 选 LR</figcaption></figure></template>
 <template id="a1-material-107" data-title="不同 LR 下重选 Warmup 的效果" data-kind="image" data-caption="按 LR 选 Warmup"><figure><img src="../images/A1/md_figures/p1b_profile_lr_warmup.png" width="1600" height="856" alt="LR 单项扫描与不同 LR 分别调 Warmup 后的最低验证损失" decoding="async"><figcaption>按 LR 选 Warmup</figcaption></figure></template>
-<template id="a1-material-108" data-title="LR × Warmup · 预算内的热力图" data-kind="image" data-caption="每格是末次验证损失。底色越黄，损失越低。"><figure><img src="../images/A1/md_figures/budget_b_lr_warmup_small.png" width="1937" height="1061" alt="LR × Warmup · 预算内的热力图。橙字表示行最低，蓝字表示列最低，粉字表示行列均最低，红星表示全图最低。" decoding="async"><figcaption>每格是末次验证损失。底色越黄，损失越低。</figcaption></figure></template>
-<template id="a1-material-109" data-title="LR 与 weight decay 的热力图" data-kind="image" data-caption="每格是末次验证损失。底色越黄，损失越低。"><figure><img src="../images/A1/md_figures/p1b_lr_wd.png" width="1900" height="1376" alt="LR 与 weight decay 的热力图。橙字表示行最低，蓝字表示列最低，粉字表示行列均最低，红星表示全图最低。" decoding="async"><figcaption>每格是末次验证损失。底色越黄，损失越低。</figcaption></figure></template>
+<template id="a1-material-108" data-title="LR × Warmup · 预算内的热力图" data-kind="image" data-caption="每格是末次验证损失。底色越黄，损失越低。"><figure><img src="../images/A1/md_figures/budget_b_lr_warmup_small.png" width="1937" height="1004" alt="LR × Warmup · 预算内的热力图。橙字表示行最低，蓝字表示列最低，粉字表示行列均最低，红星表示全图最低。" decoding="async"><figcaption>每格是末次验证损失。底色越黄，损失越低。</figcaption></figure></template>
+<template id="a1-material-109" data-title="LR 与 weight decay 的热力图" data-kind="image" data-caption="每格是末次验证损失。底色越黄，损失越低。"><figure><img src="../images/A1/md_figures/p1b_lr_wd.png" width="1900" height="1321" alt="LR 与 weight decay 的热力图。橙字表示行最低，蓝字表示列最低，粉字表示行列均最低，红星表示全图最低。" decoding="async"><figcaption>每格是末次验证损失。底色越黄，损失越低。</figcaption></figure></template>
 <template id="a1-material-110" data-title="为每个 LR 取值选择 weight decay" data-kind="image" data-caption="按 LR 选 WD"><figure><img src="../images/A1/md_figures/p1b_profile_lr_wd.png" width="1600" height="856" alt="LR 单项扫描与不同 LR 分别调 weight decay 后的最低验证损失" decoding="async"><figcaption>按 LR 选 WD</figcaption></figure></template>
 <template id="a1-material-111" data-title="固定 weight decay 再选 LR" data-kind="image" data-caption="按 WD 选 LR"><figure><img src="../images/A1/md_figures/p1b_profile_wd_lr.png" width="1600" height="856" alt="weight decay 单项扫描与不同 weight decay 分别调 LR 后的最低验证损失" decoding="async"><figcaption>按 WD 选 LR</figcaption></figure></template>
-<template id="a1-material-112" data-title="LR × weight decay · 预算内的热力图" data-kind="image" data-caption="每格是末次验证损失。底色越黄，损失越低。"><figure><img src="../images/A1/md_figures/budget_b_lr_wd_small.png" width="1900" height="1059" alt="LR × weight decay · 预算内的热力图。橙字表示行最低，蓝字表示列最低，粉字表示行列均最低，红星表示全图最低。" decoding="async"><figcaption>每格是末次验证损失。底色越黄，损失越低。</figcaption></figure></template>
-<template id="a1-material-113" data-title="batch × Warmup 热力图" data-kind="image" data-caption="每格是末次验证损失。底色越黄，损失越低。"><figure><img src="../images/A1/md_figures/p1b_batch_warmup.png" width="1908" height="1316" alt="batch × Warmup 热力图。橙字表示行最低，蓝字表示列最低，粉字表示行列均最低，红星表示全图最低。" decoding="async"><figcaption>每格是末次验证损失。底色越黄，损失越低。</figcaption></figure></template>
+<template id="a1-material-112" data-title="LR × weight decay · 预算内的热力图" data-kind="image" data-caption="每格是末次验证损失。底色越黄，损失越低。"><figure><img src="../images/A1/md_figures/budget_b_lr_wd_small.png" width="1900" height="1004" alt="LR × weight decay · 预算内的热力图。橙字表示行最低，蓝字表示列最低，粉字表示行列均最低，红星表示全图最低。" decoding="async"><figcaption>每格是末次验证损失。底色越黄，损失越低。</figcaption></figure></template>
+<template id="a1-material-113" data-title="batch × Warmup 热力图" data-kind="image" data-caption="每格是末次验证损失。底色越黄，损失越低。"><figure><img src="../images/A1/md_figures/p1b_batch_warmup.png" width="1908" height="1261" alt="batch × Warmup 热力图。橙字表示行最低，蓝字表示列最低，粉字表示行列均最低，红星表示全图最低。" decoding="async"><figcaption>每格是末次验证损失。底色越黄，损失越低。</figcaption></figure></template>
 <template id="a1-material-114" data-title="不同 batch size 分别选 Warmup" data-kind="image" data-caption="按 batch 选 Warmup"><figure><img src="../images/A1/md_figures/p1b_profile_batch_warmup.png" width="1600" height="856" alt="batch 单项扫描与不同 batch size 分别调 Warmup 后的最低验证损失" decoding="async"><figcaption>按 batch 选 Warmup</figcaption></figure></template>
 <template id="a1-material-115" data-title="按 Warmup 比例选 batch" data-kind="image" data-caption="按 Warmup 选 batch"><figure><img src="../images/A1/md_figures/p1b_profile_warmup_batch.png" width="1600" height="856" alt="Warmup 单项扫描与不同 Warmup 分别调 batch 后的最低验证损失" decoding="async"><figcaption>按 Warmup 选 batch</figcaption></figure></template>
-<template id="a1-material-116" data-title="batch × Warmup · 预算内的热力图" data-kind="image" data-caption="每格是末次验证损失。底色越黄，损失越低。"><figure><img src="../images/A1/md_figures/budget_b_batch_warmup_small.png" width="1908" height="1059" alt="batch × Warmup · 预算内的热力图。橙字表示行最低，蓝字表示列最低，粉字表示行列均最低，红星表示全图最低。" decoding="async"><figcaption>每格是末次验证损失。底色越黄，损失越低。</figcaption></figure></template>
+<template id="a1-material-116" data-title="batch × Warmup · 预算内的热力图" data-kind="image" data-caption="每格是末次验证损失。底色越黄，损失越低。"><figure><img src="../images/A1/md_figures/budget_b_batch_warmup_small.png" width="1908" height="1004" alt="batch × Warmup · 预算内的热力图。橙字表示行最低，蓝字表示列最低，粉字表示行列均最低，红星表示全图最低。" decoding="async"><figcaption>每格是末次验证损失。底色越黄，损失越低。</figcaption></figure></template>
 <template id="a1-material-117" data-title="按 batch 重选 weight decay 的损失对照图" data-kind="image" data-caption="按 batch 选 WD"><figure><img src="../images/A1/md_figures/p1b_profile_batch_wd.png" width="1600" height="856" alt="横轴为 batch。蓝线固定 weight decay 0.1，橙线为每种 batch size 重选 weight decay，点旁标出所选值" decoding="async"><figcaption>按 batch 选 WD</figcaption></figure></template>
 <template id="a1-material-118" data-title="固定 weight decay，再选 batch" data-kind="image" data-caption="按 WD 选 batch"><figure><img src="../images/A1/md_figures/p1b_profile_wd_batch.png" width="1600" height="856" alt="横轴为 weight decay。蓝线固定 batch 64，橙线为每个 WD 取值重选 batch，点旁标出所选值" decoding="async"><figcaption>按 WD 选 batch</figcaption></figure></template>
 <template id="a1-material-119" data-title="P1b · 固定 batch 重选 weight decay" data-kind="csv" data-caption=""><p>P1b-profile-values.csv · 全表 84 行，预览其中 5 行</p><table><thead><tr><th>batch</th><th>weight decay 0.1 时的损失</th><th>最佳 weight decay</th><th>最低损失</th></tr></thead><tbody><tr><td>16</td><td>2.9282</td><td>0.1</td><td>2.9282</td></tr><tr><td>32</td><td>2.9186</td><td>0.1</td><td>2.9186</td></tr><tr><td>64</td><td>2.9256</td><td>0.3</td><td>2.9202</td></tr><tr><td>128</td><td>2.9509</td><td>0.5</td><td>2.9269</td></tr><tr><td>256</td><td>3.0122</td><td>1</td><td>2.9706</td></tr></tbody></table></template>
 <template id="a1-material-120" data-title="P1b 固定 batch=64，扫描 weight decay" data-kind="gallery" data-caption="左图为百步平均训练损失，右图为验证损失。"><p>左图为最近 100 步的平均训练损失，右图为各次验证的原始损失。</p><figure><img src="../images/A1/md_figures/overlay_focus_3_1_2.png" width="1364" height="493" alt="P1b 固定 batch=64，扫描 weight decay" decoding="async"></figure></template>
 <template id="a1-material-121" data-title="P1b 固定 batch=32，扫描 weight decay" data-kind="gallery" data-caption="左图为百步平均训练损失，右图为验证损失。"><p>左图为最近 100 步的平均训练损失，右图为各次验证的原始损失。</p><figure><img src="../images/A1/md_figures/overlay_focus_3_1_1.png" width="1364" height="493" alt="P1b 固定 batch=32，扫描 weight decay" decoding="async"></figure></template>
-<template id="a1-material-122" data-title="batch × weight decay · 预算内的热力图" data-kind="image" data-caption="每格是末次验证损失。底色越黄，损失越低。"><figure><img src="../images/A1/md_figures/budget_b_batch_wd_small.png" width="1908" height="1059" alt="batch × weight decay · 预算内的热力图。橙字表示行最低，粉字表示行列均最低，红星表示全图最低。" decoding="async"><figcaption>每格是末次验证损失。底色越黄，损失越低。</figcaption></figure></template>
+<template id="a1-material-122" data-title="batch × weight decay · 预算内的热力图" data-kind="image" data-caption="每格是末次验证损失。底色越黄，损失越低。"><figure><img src="../images/A1/md_figures/budget_b_batch_wd_small.png" width="1908" height="1004" alt="batch × weight decay · 预算内的热力图。橙字表示行最低，粉字表示行列均最低，红星表示全图最低。" decoding="async"><figcaption>每格是末次验证损失。底色越黄，损失越低。</figcaption></figure></template>
 <template id="a1-material-123" data-title="四种 Warmup 比例的 LR 曲线" data-kind="image" data-caption="四种 Warmup 比例的 LR 调度，10% 与 30% 两组约在训练四分之一处相交"><figure><img src="../images/A1/md_figures/a1_warmup_lr.png" width="1400" height="650" alt="四种 Warmup 比例的 LR 调度，10% 与 30% 两组约在训练四分之一处相交" decoding="async"><figcaption>四种 Warmup 比例的 LR 调度，10% 与 30% 两组约在训练四分之一处相交</figcaption></figure></template>
 <template id="a1-material-124" data-title="P1b　为什么 LR 曲线的面积不够用？ · 摘选" data-kind="section" data-caption=""><p>记 Adam 调整后的更新方向为 <span><span class="katex-source" data-katex-tex="U" data-katex-display="false"><math aria-label="U" display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>U</mi></mrow></math></span></span>，参与 weight decay 的矩阵按 <span><span class="katex-source" data-katex-tex="W'=(1-\eta\lambda)W-\eta U" data-katex-display="false"><math aria-label="W'=(1-\eta\lambda)W-\eta U" display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msup><mi>W</mi><mi>′</mi></msup><mo>=</mo><mo stretchy="false">(</mo><mn>1</mn><mo>−</mo><mi>η</mi><mi>λ</mi><mo stretchy="false">)</mo><mi>W</mi><mo>−</mo><mi>η</mi><mi>U</mi></mrow></math></span></span> 更新。展开更新前后的平方和之差，得</p><div class="peek-equation"><span class="katex-source" data-katex-tex="\begin{aligned}
 \|W'\|_F^2-\|W\|_F^2
@@ -9477,10 +9601,10 @@ function mountOutline(host, pane, visit) {
 &amp;\quad-2\eta(1-\eta\lambda)\langle W,U\rangle_F.
 \end{aligned}" display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mtable><mtr><mtd columnalign="right"><mo fence="false" stretchy="false">‖</mo><msup><mi>W</mi><mi>′</mi></msup><msubsup><mo fence="false" stretchy="false">‖</mo><mi>F</mi><mn>2</mn></msubsup><mo>−</mo><mo fence="false" stretchy="false">‖</mo><mi>W</mi><msubsup><mo fence="false" stretchy="false">‖</mo><mi>F</mi><mn>2</mn></msubsup></mtd><mtd columnalign="left"><mo>=</mo><mo stretchy="false">(</mo><mo>−</mo><mn>2</mn><mi>η</mi><mi>λ</mi><mo>+</mo><msup><mi>η</mi><mn>2</mn></msup><msup><mi>λ</mi><mn>2</mn></msup><mo stretchy="false">)</mo><mo fence="false" stretchy="false">‖</mo><mi>W</mi><msubsup><mo fence="false" stretchy="false">‖</mo><mi>F</mi><mn>2</mn></msubsup></mtd></mtr><mtr><mtd columnalign="right"></mtd><mtd columnalign="left"><mspace width="1em"></mspace><mo>+</mo><msup><mi>η</mi><mn>2</mn></msup><mo fence="false" stretchy="false">‖</mo><mi>U</mi><msubsup><mo fence="false" stretchy="false">‖</mo><mi>F</mi><mn>2</mn></msubsup></mtd></mtr><mtr><mtd columnalign="right"></mtd><mtd columnalign="left"><mspace width="1em"></mspace><mo>−</mo><mn>2</mn><mi>η</mi><mo stretchy="false">(</mo><mn>1</mn><mo>−</mo><mi>η</mi><mi>λ</mi><mo stretchy="false">)</mo><mi>⟨</mi><mi>W</mi><mo>,</mo><mi>U</mi><msub><mi>⟩</mi><mi>F</mi></msub><mo>.</mo></mtd></mtr></mtable></mrow></math></span></div><p>第一项使旧权重收缩，第二项非负，第三项取决于权重与更新方向的夹角。即使 LR 总和相同，后两项也可能不同。在Warmup 与 weight decay 的对照中，短预热组虽然早期衰减更强，参数 RMS 却增长得更快。</p></template>
 <template id="a1-material-125" data-title="四组全局参数 RMS 曲线" data-kind="image" data-caption="四组全局参数 RMS 在前 1500 次更新和全程的变化"><figure><img src="../images/A1/md_figures/a1_wd_rms.png" width="1680" height="810" alt="四组全局参数 RMS 在前 1500 次更新和全程的变化" decoding="async"><figcaption>四组全局参数 RMS 在前 1500 次更新和全程的变化</figcaption></figure></template>
-<template id="a1-material-126" data-title="Warmup × weight decay 热力图" data-kind="image" data-caption="每格是末次验证损失。底色越黄，损失越低。"><figure><img src="../images/A1/md_figures/p1b_warmup_wd.png" width="1937" height="1600" alt="Warmup × weight decay 热力图。橙字表示行最低，蓝字表示列最低，粉字表示行列均最低，红星表示全图最低。" decoding="async"><figcaption>每格是末次验证损失。底色越黄，损失越低。</figcaption></figure></template>
+<template id="a1-material-126" data-title="Warmup × weight decay 热力图" data-kind="image" data-caption="每格是末次验证损失。底色越黄，损失越低。"><figure><img src="../images/A1/md_figures/p1b_warmup_wd.png" width="1937" height="1543" alt="Warmup × weight decay 热力图。橙字表示行最低，蓝字表示列最低，粉字表示行列均最低，红星表示全图最低。" decoding="async"><figcaption>每格是末次验证损失。底色越黄，损失越低。</figcaption></figure></template>
 <template id="a1-material-127" data-title="按 Warmup 比例选 weight decay" data-kind="image" data-caption="按 Warmup 选 WD"><figure><img src="../images/A1/md_figures/p1b_profile_warmup_wd.png" width="1600" height="856" alt="Warmup 单项扫描与不同 Warmup 分别调 weight decay 后的最低验证损失" decoding="async"><figcaption>按 Warmup 选 WD</figcaption></figure></template>
 <template id="a1-material-128" data-title="固定 weight decay 再选 Warmup" data-kind="image" data-caption="按 WD 选 Warmup"><figure><img src="../images/A1/md_figures/p1b_profile_wd_warmup.png" width="1600" height="856" alt="weight decay 单项扫描与不同 weight decay 分别调 Warmup 后的最低验证损失" decoding="async"><figcaption>按 WD 选 Warmup</figcaption></figure></template>
-<template id="a1-material-129" data-title="Warmup × weight decay · 预算内的热力图" data-kind="image" data-caption="每格是末次验证损失。底色越黄，损失越低。"><figure><img src="../images/A1/md_figures/budget_b_warmup_wd_small.png" width="1937" height="1061" alt="Warmup × weight decay · 预算内的热力图。橙字表示行最低，粉字表示行列均最低，红星表示全图最低。" decoding="async"><figcaption>每格是末次验证损失。底色越黄，损失越低。</figcaption></figure></template>
+<template id="a1-material-129" data-title="Warmup × weight decay · 预算内的热力图" data-kind="image" data-caption="每格是末次验证损失。底色越黄，损失越低。"><figure><img src="../images/A1/md_figures/budget_b_warmup_wd_small.png" width="1937" height="1004" alt="Warmup × weight decay · 预算内的热力图。橙字表示行最低，粉字表示行列均最低，红星表示全图最低。" decoding="async"><figcaption>每格是末次验证损失。底色越黄，损失越低。</figcaption></figure></template>
 <template id="a1-material-130" data-title="P1 补充对照与推导 · 摘选" data-kind="section" data-caption=""><p>提高 LR 时，半程权重和激活的 RMS 增大，梯度 RMS 多数减小。即使验证损失已经开始回升，这些统计量也可能继续沿原方向变化。</p></template>
 <template id="a1-material-131" data-title="采样与配对方法" data-kind="section" data-caption=""><p>512 条运行的分阶段读数按 ID 关联配置。A、W、G 分别为激活、参数和裁剪前梯度 RMS，G 的单位为 10⁻⁶。后缀为目标进度百分比，step 为实际步号。按步号减一取最近点，100 指末次采样。短程采样稀疏，点间变化未知。</p><p>各组对照统计与逐对运行 ID配套使用。l、b、w、d 对应 LR、batch、Warmup、weight decay。full 含基线轴额外点，adjacent 固定另一项比较相邻两个取值。up、down 不计持平，median_ratio 取改动值与参照值之比的中位数。随机来源分组用样本标准差除以均值。</p></template>
 <template id="a1-material-132" data-title="附录 B1 模型规模拟合与实测值 · 摘选" data-kind="section" data-caption=""><p><strong>P2a 的幂律外推。</strong> 每行拟合 <span><span class="katex-source" data-katex-tex="L=c+aC^{-\alpha}" data-katex-display="false"><math aria-label="L=c+aC^{-\alpha}" display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>L</mi><mo>=</mo><mi>c</mi><mo>+</mo><mi>a</mi><msup><mi>C</mi><mrow><mo>−</mo><mi>α</mi></mrow></msup></mrow></math></span></span>，<span><span class="katex-source" data-katex-tex="C=(d/8)^3" data-katex-display="false"><math aria-label="C=(d/8)^3" display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>C</mi><mo>=</mo><mo>(</mo><mi>d</mi><mo>/</mo><mn>8</mn><msup><mo>)</mo><mn>3</mn></msup></mrow></math></span></span>。前四列取自主结果表。<span><span class="katex-source" data-katex-tex="c" data-katex-display="false"><math aria-label="c" display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>c</mi></mrow></math></span></span> 是拟合截距，不能视为真实损失下限。</p><table>
@@ -9698,15 +9822,15 @@ function mountOutline(host, pane, visit) {
 </tbody>
 </table></template>
 <template id="a1-material-163" data-title="诊断采样" data-kind="csv" data-caption=""><p>A1-diagnostics.csv · 全表 435 行，预览其中 8 行</p><table><thead><tr><th>运行ID</th><th>采样步</th><th>激活RMS</th><th>参数RMS</th><th>梯度RMS</th></tr></thead><tbody><tr><td>baseline</td><td>1</td><td>0.9370762</td><td>0.04216852</td><td>0.002681623</td></tr><tr><td>baseline</td><td>101</td><td>1.560143</td><td>0.04355253</td><td>7.110834e-05</td></tr><tr><td>baseline</td><td>501</td><td>2.571417</td><td>0.06210239</td><td>2.737785e-05</td></tr><tr><td>baseline</td><td>901</td><td>3.022628</td><td>0.0741135</td><td>1.956772e-05</td></tr><tr><td>baseline</td><td>1901</td><td>3.427672</td><td>0.09016949</td><td>1.883932e-05</td></tr><tr><td>baseline</td><td>2301</td><td>3.45145</td><td>0.09345634</td><td>1.782127e-05</td></tr><tr><td>baseline</td><td>4601</td><td>3.196142</td><td>0.09787606</td><td>2.050011e-05</td></tr><tr><td>baseline</td><td>4701</td><td>3.142944</td><td>0.09776749</td><td>1.889138e-05</td></tr></tbody></table></template>
-<template id="a1-material-164" data-title="LR · 预算内的热力图" data-kind="image" data-caption="每格是末次验证损失。蓝色刻度表示默认值，红星标出最低点。"><figure><img src="../images/A1/md_figures/budget_a_lr_small.png" width="2039" height="531" alt="LR · 预算内的热力图。橙字表示最低损失，红星表示最低点。" decoding="async"><figcaption>每格是末次验证损失。蓝色刻度表示默认值，红星标出最低点。</figcaption></figure></template>
-<template id="a1-material-165" data-title="LR · 热力图" data-kind="image" data-caption="每格是末次验证损失。蓝色刻度表示默认值，红星标出最低点。"><figure><img src="../images/A1/md_figures/budget_a_lr_full.png" width="2039" height="531" alt="LR · 热力图。橙字表示最低损失，红星表示最低点。" decoding="async"><figcaption>每格是末次验证损失。蓝色刻度表示默认值，红星标出最低点。</figcaption></figure></template>
-<template id="a1-material-166" data-title="batch · 预算内的热力图" data-kind="image" data-caption="每格是末次验证损失。蓝色刻度表示默认值，红星标出最低点。"><figure><img src="../images/A1/md_figures/budget_a_batch_small.png" width="2039" height="531" alt="batch · 预算内的热力图。橙字表示最低损失，红星表示最低点。" decoding="async"><figcaption>每格是末次验证损失。蓝色刻度表示默认值，红星标出最低点。</figcaption></figure></template>
-<template id="a1-material-167" data-title="batch · 热力图" data-kind="image" data-caption="每格是末次验证损失。蓝色刻度表示默认值，红星标出最低点。"><figure><img src="../images/A1/md_figures/budget_a_batch_full.png" width="2039" height="531" alt="batch · 热力图。橙字表示最低损失，红星表示最低点。" decoding="async"><figcaption>每格是末次验证损失。蓝色刻度表示默认值，红星标出最低点。</figcaption></figure></template>
+<template id="a1-material-164" data-title="LR · 预算内的热力图" data-kind="image" data-caption="每格是末次验证损失。蓝色刻度表示默认值，红星标出最低点。"><figure><img src="../images/A1/md_figures/budget_a_lr_small.png" width="2039" height="472" alt="LR · 预算内的热力图。橙字表示最低损失，红星表示最低点。" decoding="async"><figcaption>每格是末次验证损失。蓝色刻度表示默认值，红星标出最低点。</figcaption></figure></template>
+<template id="a1-material-165" data-title="LR · 热力图" data-kind="image" data-caption="每格是末次验证损失。蓝色刻度表示默认值，红星标出最低点。"><figure><img src="../images/A1/md_figures/budget_a_lr_full.png" width="2039" height="472" alt="LR · 热力图。橙字表示最低损失，红星表示最低点。" decoding="async"><figcaption>每格是末次验证损失。蓝色刻度表示默认值，红星标出最低点。</figcaption></figure></template>
+<template id="a1-material-166" data-title="batch · 预算内的热力图" data-kind="image" data-caption="每格是末次验证损失。蓝色刻度表示默认值，红星标出最低点。"><figure><img src="../images/A1/md_figures/budget_a_batch_small.png" width="2039" height="472" alt="batch · 预算内的热力图。橙字表示最低损失，红星表示最低点。" decoding="async"><figcaption>每格是末次验证损失。蓝色刻度表示默认值，红星标出最低点。</figcaption></figure></template>
+<template id="a1-material-167" data-title="batch · 热力图" data-kind="image" data-caption="每格是末次验证损失。蓝色刻度表示默认值，红星标出最低点。"><figure><img src="../images/A1/md_figures/budget_a_batch_full.png" width="2039" height="472" alt="batch · 热力图。橙字表示最低损失，红星表示最低点。" decoding="async"><figcaption>每格是末次验证损失。蓝色刻度表示默认值，红星标出最低点。</figcaption></figure></template>
 <template id="a1-material-168" data-title="P5c　哪些曲线能提示训练异常？" data-kind="section" data-caption=""><p>训练损失下降而验证损失持续回升，提示过拟合。无 Warmup 组的尖峰出现较晚，解释不了此前的验证差距。</p></template>
-<template id="a1-material-169" data-title="Warmup · 预算内的热力图" data-kind="image" data-caption="每格是末次验证损失。蓝色刻度表示默认值，红星标出最低点。"><figure><img src="../images/A1/md_figures/budget_a_warmup_small.png" width="2039" height="531" alt="Warmup · 预算内的热力图。橙字表示最低损失，红星表示最低点。" decoding="async"><figcaption>每格是末次验证损失。蓝色刻度表示默认值，红星标出最低点。</figcaption></figure></template>
-<template id="a1-material-170" data-title="Warmup · 热力图" data-kind="image" data-caption="每格是末次验证损失。蓝色刻度表示默认值，红星标出最低点。"><figure><img src="../images/A1/md_figures/budget_a_warmup_full.png" width="2039" height="531" alt="Warmup · 热力图。橙字表示最低损失，红星表示最低点。" decoding="async"><figcaption>每格是末次验证损失。蓝色刻度表示默认值，红星标出最低点。</figcaption></figure></template>
-<template id="a1-material-171" data-title="weight decay · 预算内的热力图" data-kind="image" data-caption="每格是末次验证损失。蓝色刻度表示默认值，红星标出最低点。"><figure><img src="../images/A1/md_figures/budget_a_wd_small.png" width="2039" height="531" alt="weight decay · 预算内的热力图。橙字表示最低损失，红星表示最低点。" decoding="async"><figcaption>每格是末次验证损失。蓝色刻度表示默认值，红星标出最低点。</figcaption></figure></template>
-<template id="a1-material-172" data-title="weight decay · 热力图" data-kind="image" data-caption="每格是末次验证损失。蓝色刻度表示默认值，红星标出最低点。"><figure><img src="../images/A1/md_figures/budget_a_wd_full.png" width="2039" height="531" alt="weight decay · 热力图。橙字表示最低损失，红星表示最低点。" decoding="async"><figcaption>每格是末次验证损失。蓝色刻度表示默认值，红星标出最低点。</figcaption></figure></template>
+<template id="a1-material-169" data-title="Warmup · 预算内的热力图" data-kind="image" data-caption="每格是末次验证损失。蓝色刻度表示默认值，红星标出最低点。"><figure><img src="../images/A1/md_figures/budget_a_warmup_small.png" width="2039" height="472" alt="Warmup · 预算内的热力图。橙字表示最低损失，红星表示最低点。" decoding="async"><figcaption>每格是末次验证损失。蓝色刻度表示默认值，红星标出最低点。</figcaption></figure></template>
+<template id="a1-material-170" data-title="Warmup · 热力图" data-kind="image" data-caption="每格是末次验证损失。蓝色刻度表示默认值，红星标出最低点。"><figure><img src="../images/A1/md_figures/budget_a_warmup_full.png" width="2039" height="472" alt="Warmup · 热力图。橙字表示最低损失，红星表示最低点。" decoding="async"><figcaption>每格是末次验证损失。蓝色刻度表示默认值，红星标出最低点。</figcaption></figure></template>
+<template id="a1-material-171" data-title="weight decay · 预算内的热力图" data-kind="image" data-caption="每格是末次验证损失。蓝色刻度表示默认值，红星标出最低点。"><figure><img src="../images/A1/md_figures/budget_a_wd_small.png" width="2039" height="472" alt="weight decay · 预算内的热力图。橙字表示最低损失，红星表示最低点。" decoding="async"><figcaption>每格是末次验证损失。蓝色刻度表示默认值，红星标出最低点。</figcaption></figure></template>
+<template id="a1-material-172" data-title="weight decay · 热力图" data-kind="image" data-caption="每格是末次验证损失。蓝色刻度表示默认值，红星标出最低点。"><figure><img src="../images/A1/md_figures/budget_a_wd_full.png" width="2039" height="472" alt="weight decay · 热力图。橙字表示最低损失，红星表示最低点。" decoding="async"><figcaption>每格是末次验证损失。蓝色刻度表示默认值，红星标出最低点。</figcaption></figure></template>
 <template id="a1-material-173" data-title="03　Warmup × weight decay" data-kind="section" data-caption=""><p>固定 batch 64、LR 0.003。</p><figure><img src="../images/A1/md_figures/p1b_profile_warmup_wd.png" width="1600" height="856" alt="横轴为 Warmup 比例（%）。蓝线固定 WD 0.1，橙线为每种 Warmup 比例重选 WD，标注为所选 WD。" decoding="async"><figcaption>按 Warmup 选 WD</figcaption></figure><figure><img src="../images/A1/md_figures/p1b_profile_wd_warmup.png" width="1600" height="856" alt="横轴为 WD。蓝线固定 Warmup 1%，橙线为每个 WD 取值重选 Warmup，标注为百分比。" decoding="async"><figcaption>按 WD 选 Warmup</figcaption></figure><p>左图中，Warmup 从 10% 延到 30% 后，最佳 WD 从 0.3 降到 0.1。右图中，WD 较小时，延长 Warmup 能明显降低损失。WD 较大时，两条线几乎重合。</p><p>沿用短预热时选出的 WD 0.3，会低估延长 Warmup 的收益。</p></template>
 <template id="a1-material-174" data-title="TensorBoard 标量" data-kind="csv" data-caption=""><p>a1_wd_tb.csv · 全表 34,992 行，预览其中 8 行</p><table><thead><tr><th>运行ID</th><th>步数</th><th>指标</th><th>读数</th></tr></thead><tbody><tr><td>warmup10</td><td>1</td><td>logging/rms/model.layers.2.mlp.gate_proj/parameter</td><td>0.04359968</td></tr><tr><td>warmup10</td><td>101</td><td>logging/rms/model.layers.2.mlp.gate_proj/parameter</td><td>0.04359641</td></tr><tr><td>warmup10</td><td>201</td><td>logging/rms/model.layers.2.mlp.gate_proj/parameter</td><td>0.04367329</td></tr><tr><td>warmup10</td><td>301</td><td>logging/rms/model.layers.2.mlp.gate_proj/parameter</td><td>0.0440087</td></tr><tr><td>warmup10</td><td>401</td><td>logging/rms/model.layers.2.mlp.gate_proj/parameter</td><td>0.04473507</td></tr><tr><td>warmup10</td><td>501</td><td>logging/rms/model.layers.2.mlp.gate_proj/parameter</td><td>0.0457834</td></tr><tr><td>warmup10</td><td>601</td><td>logging/rms/model.layers.2.mlp.gate_proj/parameter</td><td>0.04717671</td></tr><tr><td>warmup10</td><td>701</td><td>logging/rms/model.layers.2.mlp.gate_proj/parameter</td><td>0.04934594</td></tr></tbody></table></template>
 <template id="a1-material-175" data-title="全局参数 RMS" data-kind="csv" data-caption=""><p>a1_wd_summary.csv · 全表 4 行</p><table><thead><tr><th>运行ID</th><th>Warmup</th><th>weight decay</th><th>900步</th><th>4700步</th><th>9300步</th></tr></thead><tbody><tr><td>warmup10</td><td>0.1</td><td>0.1</td><td>0.05606643</td><td>0.09890674</td><td>0.0901909</td></tr><tr><td>pair_w10_wd30</td><td>0.1</td><td>0.3</td><td>0.04904735</td><td>0.06603079</td><td>0.05781211</td></tr><tr><td>warmup30</td><td>0.3</td><td>0.1</td><td>0.04387796</td><td>0.1001269</td><td>0.09298012</td></tr><tr><td>p1b_wu30_wd30</td><td>0.3</td><td>0.3</td><td>0.04118562</td><td>0.06885667</td><td>0.05929116</td></tr></tbody></table></template>
@@ -9714,10 +9838,10 @@ function mountOutline(host, pane, visit) {
 <template id="a1-material-177" data-title="运行配对" data-kind="csv" data-caption=""><p>A1-family-pairs.csv · 全表 841 行，预览其中 8 行</p><table><thead><tr><th>比较组</th><th>参照</th><th>改动</th></tr></thead><tbody><tr><td>P1a l adjacent</td><td>lr0001</td><td>lr0003</td></tr><tr><td>P1a l adjacent</td><td>lr0003</td><td>lr001</td></tr><tr><td>P1a l adjacent</td><td>lr001</td><td>mild_d8</td></tr><tr><td>P1a l adjacent</td><td>mild_d8</td><td>baseline</td></tr><tr><td>P1a l adjacent</td><td>baseline</td><td>p2c_lr006_d8</td></tr><tr><td>P1a l adjacent</td><td>p2c_lr006_d8</td><td>lr009</td></tr><tr><td>P1a l adjacent</td><td>lr009</td><td>lr01</td></tr><tr><td>P1a l adjacent</td><td>lr01</td><td>grid_0p027_64_0p01_0p1_linear</td></tr></tbody></table></template>
 <template id="a1-material-178" data-title="波动 · 相对标准差（%）" data-kind="csv" data-caption=""><p>A1-family-spread.csv · 全表 4 行</p><table><thead><tr><th>组别</th><th>半程参数</th><th>半程激活</th><th>半程梯度</th><th>终点损失</th></tr></thead><tbody><tr><td>joint</td><td>0.1888985</td><td>1.643147</td><td>2.574928</td><td>0.1024777</td></tr><tr><td>card</td><td>0.03656401</td><td>0.337821</td><td>0.2013977</td><td>0.05112149</td></tr><tr><td>init</td><td>0.04256407</td><td>0.7602235</td><td>2.721435</td><td>0.1196883</td></tr><tr><td>order</td><td>0.03712434</td><td>1.439606</td><td>4.386684</td><td>0.06432052</td></tr></tbody></table></template>
 <template id="a1-material-179" data-title="03　补测前后的答案" data-kind="section" data-caption=""><p>预算内已有完整结果的五组中，高动量组均未胜出，只缺降速期占比为 50% 时的高动量结果。补测后这组的差值约为 2.9539 − 2.9187 = +0.0352，六个配对差值最小也有 +0.0314。</p></template>
-<template id="a1-material-180" data-title="LR × 调度 · 预算内的热力图" data-kind="image" data-caption="每行是一种调度，底色表示与该行最低损失的差。蓝色横轴刻度表示默认值。"><figure><img src="../images/A1/md_figures/budget_c_lr_small.png" width="2027" height="1004" alt="LR × 调度 · 预算内的热力图。橙字表示行最低，蓝字表示列最低，粉字表示行列均最低，红星表示全图最低。" decoding="async"><figcaption>每行是一种调度，底色表示与该行最低损失的差。蓝色横轴刻度表示默认值。</figcaption></figure></template>
-<template id="a1-material-181" data-title="batch × 调度 · 预算内的热力图" data-kind="image" data-caption="每行是一种调度，底色表示与该行最低损失的差。蓝色横轴刻度表示默认值。"><figure><img src="../images/A1/md_figures/budget_c_batch_small.png" width="2027" height="1004" alt="batch × 调度 · 预算内的热力图。橙字表示行最低，蓝字表示列最低，粉字表示行列均最低，红星表示全图最低。" decoding="async"><figcaption>每行是一种调度，底色表示与该行最低损失的差。蓝色横轴刻度表示默认值。</figcaption></figure></template>
-<template id="a1-material-182" data-title="Warmup × 调度 · 预算内的热力图" data-kind="image" data-caption="每行是一种调度，底色表示与该行最低损失的差。蓝色横轴刻度表示默认值。"><figure><img src="../images/A1/md_figures/budget_c_warmup_small.png" width="2027" height="840" alt="Warmup × 调度 · 预算内的热力图。橙字表示行最低，蓝字表示列最低，粉字表示行列均最低，红星表示全图最低。" decoding="async"><figcaption>每行是一种调度，底色表示与该行最低损失的差。蓝色横轴刻度表示默认值。</figcaption></figure></template>
-<template id="a1-material-183" data-title="weight decay × 调度 · 预算内的热力图" data-kind="image" data-caption="每行是一种调度，底色表示与该行最低损失的差。蓝色横轴刻度表示默认值。"><figure><img src="../images/A1/md_figures/budget_c_wd_small.png" width="2027" height="1004" alt="weight decay × 调度 · 预算内的热力图。橙字表示行最低，蓝字表示列最低，粉字表示行列均最低，红星表示全图最低。" decoding="async"><figcaption>每行是一种调度，底色表示与该行最低损失的差。蓝色横轴刻度表示默认值。</figcaption></figure></template>
+<template id="a1-material-180" data-title="LR × 调度 · 预算内的热力图" data-kind="image" data-caption="每行是一种调度，底色表示与该行最低损失的差。蓝色横轴刻度表示默认值。"><figure><img src="../images/A1/md_figures/budget_c_lr_small.png" width="2027" height="963" alt="LR × 调度 · 预算内的热力图。橙字表示行最低，蓝字表示列最低，粉字表示行列均最低，红星表示全图最低。" decoding="async"><figcaption>每行是一种调度，底色表示与该行最低损失的差。蓝色横轴刻度表示默认值。</figcaption></figure></template>
+<template id="a1-material-181" data-title="batch × 调度 · 预算内的热力图" data-kind="image" data-caption="每行是一种调度，底色表示与该行最低损失的差。蓝色横轴刻度表示默认值。"><figure><img src="../images/A1/md_figures/budget_c_batch_small.png" width="2027" height="963" alt="batch × 调度 · 预算内的热力图。橙字表示行最低，蓝字表示列最低，粉字表示行列均最低，红星表示全图最低。" decoding="async"><figcaption>每行是一种调度，底色表示与该行最低损失的差。蓝色横轴刻度表示默认值。</figcaption></figure></template>
+<template id="a1-material-182" data-title="Warmup × 调度 · 预算内的热力图" data-kind="image" data-caption="每行是一种调度，底色表示与该行最低损失的差。蓝色横轴刻度表示默认值。"><figure><img src="../images/A1/md_figures/budget_c_warmup_small.png" width="2027" height="799" alt="Warmup × 调度 · 预算内的热力图。橙字表示行最低，蓝字表示列最低，粉字表示行列均最低，红星表示全图最低。" decoding="async"><figcaption>每行是一种调度，底色表示与该行最低损失的差。蓝色横轴刻度表示默认值。</figcaption></figure></template>
+<template id="a1-material-183" data-title="weight decay × 调度 · 预算内的热力图" data-kind="image" data-caption="每行是一种调度，底色表示与该行最低损失的差。蓝色横轴刻度表示默认值。"><figure><img src="../images/A1/md_figures/budget_c_wd_small.png" width="2027" height="963" alt="weight decay × 调度 · 预算内的热力图。橙字表示行最低，蓝字表示列最低，粉字表示行列均最低，红星表示全图最低。" decoding="async"><figcaption>每行是一种调度，底色表示与该行最低损失的差。蓝色横轴刻度表示默认值。</figcaption></figure></template>
 <template id="a1-material-184" data-title="各调度的损失差对照图" data-kind="image" data-caption="箭头左侧为基线，右侧为改动。横轴为改后减基线的末次验证损失（×10⁻³），负值表示改善。"><figure><img src="../images/A1/md_figures/extra/p1c.png" width="1903" height="783" alt="箭头左侧为基线，右侧为改动。横轴为改后减基线的末次验证损失（×10⁻³），负值表示改善。" decoding="async"><figcaption>箭头左侧为基线，右侧为改动。横轴为改后减基线的末次验证损失（×10⁻³），负值表示改善。</figcaption></figure></template>
 <template id="a1-material-185" data-title="const 调度下的 LR 与 batch" data-kind="image" data-caption="P1c const 调度下分别调整 LR 与 batch"><figure><img src="../images/A1/md_figures/overlay_extra_p1c_const.png" width="1375" height="493" alt="P1c const 调度下分别调整 LR 与 batch" decoding="async"><figcaption>P1c const 调度下分别调整 LR 与 batch</figcaption></figure></template>
 <template id="a1-material-186" data-title="cosine 的 batch、weight decay 与 Warmup" data-kind="image" data-caption="P1c cosine 调度下分别调整 batch、weight decay 与 Warmup"><figure><img src="../images/A1/md_figures/overlay_extra_p1c_cos.png" width="1375" height="493" alt="P1c cosine 调度下分别调整 batch、weight decay 与 Warmup" decoding="async"><figcaption>P1c cosine 调度下分别调整 batch、weight decay 与 Warmup</figcaption></figure></template>
@@ -9730,19 +9854,19 @@ function mountOutline(host, pane, visit) {
 <template id="a1-material-193" data-title="P1b 的 230 个配置" data-kind="csv" data-caption=""><p>p1b-warmup.csv · 全表 230 行，预览其中 3 行</p><table><thead><tr><th>LR</th><th>batch</th><th>Warmup 占比</th><th>weight decay</th><th>验证损失</th></tr></thead><tbody><tr><td>0.003</td><td>64</td><td>0.01</td><td>0.1</td><td>2.9256</td></tr><tr><td>0.003</td><td>64</td><td>0.1</td><td>0.1</td><td>2.9213</td></tr><tr><td>0.003</td><td>64</td><td>0.3</td><td>0.1</td><td>2.9182</td></tr></tbody></table></template>
 <template id="a1-material-194" data-title="P1c 的 380 个网格读数" data-kind="csv" data-caption=""><p>p1c-joint.csv · 共 380 行。六组联调各取一对实测值，const 调度不使用 Warmup。</p><table><thead><tr><th>调度</th><th>参数对（pair）</th><th>LR</th><th>batch</th><th>Warmup（wu）</th><th>WD</th><th>验证损失</th></tr></thead><tbody><tr><td>constant</td><td>LR × batch</td><td>0.001</td><td>64</td><td>—</td><td>0.1</td><td>3.0633</td></tr><tr><td>constant</td><td>LR × batch</td><td>0.001</td><td>128</td><td>—</td><td>0.1</td><td>3.0813</td></tr><tr><td>constant</td><td>LR × WD</td><td>0.001</td><td>64</td><td>—</td><td>0.1</td><td>3.0633</td></tr><tr><td>constant</td><td>LR × WD</td><td>0.001</td><td>64</td><td>—</td><td>0.03</td><td>3.0497</td></tr><tr><td>linear</td><td>LR × Warmup</td><td>0.003</td><td>64</td><td>0.1</td><td>0.1</td><td>2.9213</td></tr><tr><td>linear</td><td>LR × Warmup</td><td>0.01</td><td>64</td><td>0.1</td><td>0.1</td><td>2.9163</td></tr><tr><td>wsd0.2</td><td>batch × Warmup</td><td>0.003</td><td>64</td><td>0.1</td><td>0.1</td><td>2.9335</td></tr><tr><td>wsd0.2</td><td>batch × Warmup</td><td>0.003</td><td>32</td><td>0.1</td><td>0.1</td><td>2.9448</td></tr><tr><td>wsd0.2</td><td>batch × WD</td><td>0.003</td><td>64</td><td>0.01</td><td>0.03</td><td>2.9347</td></tr><tr><td>wsd0.2</td><td>batch × WD</td><td>0.003</td><td>32</td><td>0.01</td><td>0.03</td><td>2.9328</td></tr><tr><td>wsd0.2</td><td>Warmup × WD</td><td>0.003</td><td>64</td><td>0.3</td><td>0.1</td><td>2.9345</td></tr><tr><td>wsd0.2</td><td>Warmup × WD</td><td>0.003</td><td>64</td><td>0.3</td><td>0.03</td><td>2.9272</td></tr></tbody></table></template>
 <template id="a1-material-195" data-title="AdamW 与 WSD 的 15 组对照" data-kind="csv" data-caption=""><p>p1c-adamw.csv · 全表 15 行，预览其中 8 行</p><table><thead><tr><th>调度</th><th>参数</th><th>取值</th><th>验证损失</th><th>相对参照的差值</th></tr></thead><tbody><tr><td>cos</td><td>beta1</td><td>0.98</td><td>2.9815</td><td>0.0483</td></tr><tr><td>constant</td><td>beta1</td><td>0.98</td><td>3.2881</td><td>0.1068</td></tr><tr><td>linear</td><td>beta2</td><td>0.99</td><td>2.9200</td><td>-0.0056</td></tr><tr><td>cos</td><td>beta2</td><td>0.99</td><td>2.9300</td><td>-0.0032</td></tr><tr><td>wsd0.2</td><td>beta2</td><td>0.99</td><td>2.9345</td><td>-0.0010</td></tr><tr><td>constant</td><td>beta2</td><td>0.99</td><td>3.1704</td><td>-0.0108</td></tr><tr><td>linear</td><td>beta1</td><td>0.98</td><td>2.9722</td><td>0.0466</td></tr><tr><td>wsd0.2</td><td>beta1</td><td>0.98</td><td>2.9680</td><td>0.0325</td></tr></tbody></table></template>
-<template id="a1-material-196" data-title="LR × Warmup · 热力图" data-kind="image" data-caption="每格是末次验证损失。底色越黄，损失越低。"><figure><img src="../images/A1/md_figures/p1b_lr_warmup.png" width="1937" height="1800" alt="LR × Warmup · 热力图。橙字表示行最低，蓝字表示列最低，粉字表示行列均最低，红星表示全图最低。" decoding="async"><figcaption>每格是末次验证损失。底色越黄，损失越低。</figcaption></figure></template>
-<template id="a1-material-202" data-title="Warmup 30% · LR × batch 热力图" data-kind="image" data-caption="每格是末次验证损失。底色越黄，损失越低。"><figure><img src="../images/A1/md_figures/p1b_wu30_lr_batch.png" width="1901" height="1108" alt="Warmup 30% · LR × batch 热力图。橙字表示行最低，蓝字表示列最低，粉字表示行列均最低，红星表示全图最低。" decoding="async"><figcaption>每格是末次验证损失。底色越黄，损失越低。</figcaption></figure></template>
-<template id="a1-material-203" data-title="Warmup 30% · LR × WD 热力图" data-kind="image" data-caption="每格是末次验证损失。底色越黄，损失越低。"><figure><img src="../images/A1/md_figures/p1b_wu30_lr_wd.png" width="1910" height="1248" alt="Warmup 30% · LR × WD 热力图。橙字表示行最低，蓝字表示列最低，粉字表示行列均最低，红星表示全图最低。" decoding="async"><figcaption>每格是末次验证损失。底色越黄，损失越低。</figcaption></figure></template>
-<template id="a1-material-201" data-title="Warmup 1% · batch × WD 热力图" data-kind="image" data-caption="每格是末次验证损失。底色越黄，损失越低。"><figure><img src="../images/A1/md_figures/p1b_batch_wd.png" width="1908" height="1235" alt="Warmup 1% · batch × WD 热力图。橙字表示行最低，蓝字表示列最低，粉字表示行列均最低，红星表示全图最低。" decoding="async"><figcaption>每格是末次验证损失。底色越黄，损失越低。</figcaption></figure></template>
-<template id="a1-material-204" data-title="Warmup 30% · batch × WD 热力图" data-kind="image" data-caption="每格是末次验证损失。底色越黄，损失越低。"><figure><img src="../images/A1/md_figures/p1b_wu30_batch_wd.png" width="1901" height="1108" alt="Warmup 30% · batch × WD 热力图。橙字表示行最低，蓝字表示列最低，粉字表示行列均最低，红星表示全图最低。" decoding="async"><figcaption>每格是末次验证损失。底色越黄，损失越低。</figcaption></figure></template>
+<template id="a1-material-196" data-title="LR × Warmup · 热力图" data-kind="image" data-caption="每格是末次验证损失。底色越黄，损失越低。"><figure><img src="../images/A1/md_figures/p1b_lr_warmup.png" width="1937" height="1743" alt="LR × Warmup · 热力图。橙字表示行最低，蓝字表示列最低，粉字表示行列均最低，红星表示全图最低。" decoding="async"><figcaption>每格是末次验证损失。底色越黄，损失越低。</figcaption></figure></template>
+<template id="a1-material-202" data-title="Warmup 30% · LR × batch 热力图" data-kind="image" data-caption="每格是末次验证损失。底色越黄，损失越低。"><figure><img src="../images/A1/md_figures/p1b_wu30_lr_batch.png" width="1901" height="1053" alt="Warmup 30% · LR × batch 热力图。橙字表示行最低，蓝字表示列最低，粉字表示行列均最低，红星表示全图最低。" decoding="async"><figcaption>每格是末次验证损失。底色越黄，损失越低。</figcaption></figure></template>
+<template id="a1-material-203" data-title="Warmup 30% · LR × WD 热力图" data-kind="image" data-caption="每格是末次验证损失。底色越黄，损失越低。"><figure><img src="../images/A1/md_figures/p1b_wu30_lr_wd.png" width="1910" height="1193" alt="Warmup 30% · LR × WD 热力图。橙字表示行最低，蓝字表示列最低，粉字表示行列均最低，红星表示全图最低。" decoding="async"><figcaption>每格是末次验证损失。底色越黄，损失越低。</figcaption></figure></template>
+<template id="a1-material-201" data-title="Warmup 1% · batch × WD 热力图" data-kind="image" data-caption="每格是末次验证损失。底色越黄，损失越低。"><figure><img src="../images/A1/md_figures/p1b_batch_wd.png" width="1908" height="1180" alt="Warmup 1% · batch × WD 热力图。橙字表示行最低，蓝字表示列最低，粉字表示行列均最低，红星表示全图最低。" decoding="async"><figcaption>每格是末次验证损失。底色越黄，损失越低。</figcaption></figure></template>
+<template id="a1-material-204" data-title="Warmup 30% · batch × WD 热力图" data-kind="image" data-caption="每格是末次验证损失。底色越黄，损失越低。"><figure><img src="../images/A1/md_figures/p1b_wu30_batch_wd.png" width="1901" height="1053" alt="Warmup 30% · batch × WD 热力图。橙字表示行最低，蓝字表示列最低，粉字表示行列均最低，红星表示全图最低。" decoding="async"><figcaption>每格是末次验证损失。底色越黄，损失越低。</figcaption></figure></template>
 <template id="a1-material-205" data-title="末步训练与末次验证的损失绝对差" data-kind="image" data-caption="各组与同一步的未扰动组取损失绝对差（×10⁻³ nat/token）。左图看末步训练，右图看末次验证。"><figure><img src="../images/A1/md_figures/detail_p4_grid.png" width="2553" height="1346" decoding="async" alt="各组与同一步的未扰动组取损失绝对差（×10⁻³ nat/token）。左图看末步训练，右图看末次验证。"><figcaption>各组与同一步的未扰动组取损失绝对差（×10⁻³ nat/token）。左图看末步训练，右图看末次验证。</figcaption></figure></template>
 <template id="a1-material-206" data-title="按公式选 WD 与实测最优的损失差" data-kind="image" data-caption="左图沿用 1% Warmup 的换算起点，右图按 Warmup 分别校准后比较另外四种 batch size。零表示选中最优取值。"><figure><img src="../images/A1/md_figures/p1b_wd_estimate_gap.png" width="2160" height="900" decoding="async" alt="左图沿用 1% Warmup 的换算起点，右图按 Warmup 分别校准后比较另外四种 batch size。零表示选中最优取值。"><figcaption>左图沿用 1% Warmup 的换算起点，右图按 Warmup 分别校准后比较另外四种 batch size。零表示选中最优取值。</figcaption></figure></template>
-<template id="a1-material-207" data-title="LR × batch 热力图" data-kind="image" data-caption="固定 WD 0.1，比较峰值 LR 与 batch。各调度共用色标，红星分别标出每个子图的最低点。"><figure><img src="../images/A1/md_figures/p1c_joint_lr_batch.png" width="2021" height="1527" decoding="async" alt="LR × batch 热力图。橙字表示行最低，蓝字表示列最低，粉字表示行列均最低，红星表示各子图最低。"><figcaption>固定 WD 0.1，比较峰值 LR 与 batch。各调度共用色标，红星分别标出每个子图的最低点。</figcaption></figure></template>
-<template id="a1-material-208" data-title="LR × WD 热力图" data-kind="image" data-caption="固定 batch 64，比较峰值 LR 与 weight decay。各调度共用色标，红星分别标出每个子图的最低点。"><figure><img src="../images/A1/md_figures/p1c_joint_lr_wd.png" width="2029" height="1527" decoding="async" alt="LR × WD 热力图。橙字表示行最低，蓝字表示列最低，粉字表示行列均最低，红星表示各子图最低。"><figcaption>固定 batch 64，比较峰值 LR 与 weight decay。各调度共用色标，红星分别标出每个子图的最低点。</figcaption></figure></template>
-<template id="a1-material-209" data-title="LR × Warmup 热力图" data-kind="image" data-caption="固定 batch 64、WD 0.1，比较峰值 LR 与 Warmup。各调度共用色标，红星分别标出每个子图的最低点。"><figure><img src="../images/A1/md_figures/p1c_joint_lr_warmup.png" width="1281" height="1862" decoding="async" alt="LR × Warmup 热力图。橙字表示行最低，蓝字表示列最低，粉字表示行列均最低，红星表示各子图最低。"><figcaption>固定 batch 64、WD 0.1，比较峰值 LR 与 Warmup。各调度共用色标，红星分别标出每个子图的最低点。</figcaption></figure></template>
-<template id="a1-material-210" data-title="batch × Warmup 热力图" data-kind="image" data-caption="固定 LR 0.003、WD 0.1，比较 batch 与 Warmup。各调度共用色标，红星分别标出每个子图的最低点。"><figure><img src="../images/A1/md_figures/p1c_joint_batch_warmup.png" width="1281" height="1862" decoding="async" alt="batch × Warmup 热力图。橙字表示行最低，蓝字表示列最低，粉字表示行列均最低，红星表示各子图最低。"><figcaption>固定 LR 0.003、WD 0.1，比较 batch 与 Warmup。各调度共用色标，红星分别标出每个子图的最低点。</figcaption></figure></template>
-<template id="a1-material-211" data-title="batch × WD 热力图" data-kind="image" data-caption="固定 LR 0.003，比较 batch 与 weight decay。各调度共用色标，红星分别标出每个子图的最低点。"><figure><img src="../images/A1/md_figures/p1c_joint_batch_wd.png" width="2029" height="1527" decoding="async" alt="batch × WD 热力图。橙字表示行最低，蓝字表示列最低，粉字表示行列均最低，红星表示各子图最低。"><figcaption>固定 LR 0.003，比较 batch 与 weight decay。各调度共用色标，红星分别标出每个子图的最低点。</figcaption></figure></template>
-<template id="a1-material-212" data-title="Warmup × WD 热力图" data-kind="image" data-caption="固定 LR 0.003、batch 64，比较 Warmup 与 weight decay。各调度共用色标，红星分别标出每个子图的最低点。"><figure><img src="../images/A1/md_figures/p1c_joint_warmup_wd.png" width="1280" height="1862" decoding="async" alt="Warmup × WD 热力图。橙字表示行最低，蓝字表示列最低，粉字表示行列均最低，红星表示各子图最低。"><figcaption>固定 LR 0.003、batch 64，比较 Warmup 与 weight decay。各调度共用色标，红星分别标出每个子图的最低点。</figcaption></figure></template>
+<template id="a1-material-207" data-title="LR × batch 热力图" data-kind="image" data-caption="固定 WD 0.1，比较峰值 LR 与 batch。各调度共用色标，红星分别标出每个子图的最低点。"><figure><img src="../images/A1/md_figures/p1c_joint_lr_batch.png" width="2021" height="1470" decoding="async" alt="LR × batch 热力图。橙字表示行最低，蓝字表示列最低，粉字表示行列均最低，红星表示各子图最低。"><figcaption>固定 WD 0.1，比较峰值 LR 与 batch。各调度共用色标，红星分别标出每个子图的最低点。</figcaption></figure></template>
+<template id="a1-material-208" data-title="LR × WD 热力图" data-kind="image" data-caption="固定 batch 64，比较峰值 LR 与 weight decay。各调度共用色标，红星分别标出每个子图的最低点。"><figure><img src="../images/A1/md_figures/p1c_joint_lr_wd.png" width="2029" height="1470" decoding="async" alt="LR × WD 热力图。橙字表示行最低，蓝字表示列最低，粉字表示行列均最低，红星表示各子图最低。"><figcaption>固定 batch 64，比较峰值 LR 与 weight decay。各调度共用色标，红星分别标出每个子图的最低点。</figcaption></figure></template>
+<template id="a1-material-209" data-title="LR × Warmup 热力图" data-kind="image" data-caption="固定 batch 64、WD 0.1，比较峰值 LR 与 Warmup。各调度共用色标，红星分别标出每个子图的最低点。"><figure><img src="../images/A1/md_figures/p1c_joint_lr_warmup.png" width="1281" height="1825" decoding="async" alt="LR × Warmup 热力图。橙字表示行最低，蓝字表示列最低，粉字表示行列均最低，红星表示各子图最低。"><figcaption>固定 batch 64、WD 0.1，比较峰值 LR 与 Warmup。各调度共用色标，红星分别标出每个子图的最低点。</figcaption></figure></template>
+<template id="a1-material-210" data-title="batch × Warmup 热力图" data-kind="image" data-caption="固定 LR 0.003、WD 0.1，比较 batch 与 Warmup。各调度共用色标，红星分别标出每个子图的最低点。"><figure><img src="../images/A1/md_figures/p1c_joint_batch_warmup.png" width="1281" height="1825" decoding="async" alt="batch × Warmup 热力图。橙字表示行最低，蓝字表示列最低，粉字表示行列均最低，红星表示各子图最低。"><figcaption>固定 LR 0.003、WD 0.1，比较 batch 与 Warmup。各调度共用色标，红星分别标出每个子图的最低点。</figcaption></figure></template>
+<template id="a1-material-211" data-title="batch × WD 热力图" data-kind="image" data-caption="固定 LR 0.003，比较 batch 与 weight decay。各调度共用色标，红星分别标出每个子图的最低点。"><figure><img src="../images/A1/md_figures/p1c_joint_batch_wd.png" width="2029" height="1470" decoding="async" alt="batch × WD 热力图。橙字表示行最低，蓝字表示列最低，粉字表示行列均最低，红星表示各子图最低。"><figcaption>固定 LR 0.003，比较 batch 与 weight decay。各调度共用色标，红星分别标出每个子图的最低点。</figcaption></figure></template>
+<template id="a1-material-212" data-title="Warmup × WD 热力图" data-kind="image" data-caption="固定 LR 0.003、batch 64，比较 Warmup 与 weight decay。各调度共用色标，红星分别标出每个子图的最低点。"><figure><img src="../images/A1/md_figures/p1c_joint_warmup_wd.png" width="1280" height="1825" decoding="async" alt="Warmup × WD 热力图。橙字表示行最低，蓝字表示列最低，粉字表示行列均最低，红星表示各子图最低。"><figcaption>固定 LR 0.003、batch 64，比较 Warmup 与 weight decay。各调度共用色标，红星分别标出每个子图的最低点。</figcaption></figure></template>
 <template id="a1-material-215" data-title="两种 Warmup 比例的激活 RMS" data-kind="section" data-caption=""><p>固定 batch 32、峰值 LR 0.003、WD 0.1，比较全局激活 RMS。</p><table class="md-table">
 <thead>
 <tr><th>采样步</th><th align="right">Warmup 1%</th><th align="right">Warmup 10%</th></tr>
@@ -9773,7 +9897,7 @@ function mountOutline(host, pane, visit) {
 <template id="a1-material-220" data-title="const 调度下不同 LR 的实测损失" data-kind="image" data-caption="每个 LR 取值分别比较基线（batch 64、WD 0.1）、只把 batch 改为 128 和只把 WD 改为 0.03 的末次验证损失。"><figure><img src="../images/A1/md_figures/p1c_loss_constant.png" width="1854" height="778" alt="每个 LR 取值分别比较基线（batch 64、WD 0.1）、只把 batch 改为 128 和只把 WD 改为 0.03 的末次验证损失。" decoding="async"><figcaption>每个 LR 取值分别比较基线（batch 64、WD 0.1）、只把 batch 改为 128 和只把 WD 改为 0.03 的末次验证损失。</figcaption></figure></template>
 <template id="a1-material-221" data-title="三种调度下不同 Warmup 的实测损失" data-kind="image" data-caption="每种调度、每种 Warmup 比例分别比较基线（LR 0.003、batch 64、WD 0.1）、只把 LR 改为 0.01 和只把 batch 改为 32 的末次验证损失。"><figure><img src="../images/A1/md_figures/p1c_loss_warmup.png" width="2124" height="831" alt="每种调度、每种 Warmup 比例分别比较基线（LR 0.003、batch 64、WD 0.1）、只把 LR 改为 0.01 和只把 batch 改为 32 的末次验证损失。" decoding="async"><figcaption>每种调度、每种 Warmup 比例分别比较基线（LR 0.003、batch 64、WD 0.1）、只把 LR 改为 0.01 和只把 batch 改为 32 的末次验证损失。</figcaption></figure></template>
 <template id="a1-material-222" data-title="WSD 下两组对照的实测损失" data-kind="image" data-caption="WSD 末段 20% 降速，LR 0.003。左图固定 Warmup 1%，比较同一 WD 下 batch 64 与 32 的末次验证损失。右图固定 batch 64，比较同一 Warmup 下 WD 0.1 与 0.03 的末次验证损失。"><figure><img src="../images/A1/md_figures/p1c_loss_wsd.png" width="1992" height="755" alt="WSD 末段 20% 降速，LR 0.003。左图固定 Warmup 1%，比较同一 WD 下 batch 64 与 32 的末次验证损失。右图固定 batch 64，比较同一 Warmup 下 WD 0.1 与 0.03 的末次验证损失。" decoding="async"><figcaption>WSD 末段 20% 降速，LR 0.003。左图固定 Warmup 1%，比较同一 WD 下 batch 64 与 32 的末次验证损失。右图固定 batch 64，比较同一 Warmup 下 WD 0.1 与 0.03 的末次验证损失。</figcaption></figure></template>
-<template id="rev-p67-rms" data-title="均方根（RMS）" data-kind="section" data-caption=""><p>把每个元素平方，取平均，再开平方。例如向量 <span class="katex-source" data-katex-tex="(3,4)" data-katex-display="false">(3,4)</span> 的均方根为</p><div class="rev-formula peek-equation"><span class="katex-source" data-katex-tex="\mathrm{RMS}=\sqrt{\frac{3^2+4^2}{2}}=\sqrt{\frac{25}{2}}\approx3.54" data-katex-display="true">\mathrm{RMS}=\sqrt{\frac{3^2+4^2}{2}}=\sqrt{\frac{25}{2}}\approx3.54</span></div><p>整段重复一遍，RMS 不变，便于比较元素数不同的张量。少数极端值还要查最大绝对值或高分位数。</p></template><template id="rev-p67-proj" data-title="投影层" data-kind="section" data-caption=""><p>注意力用 o_proj 合并各头的信息，MLP 用 down_proj 把中间表示映回残差流的维度。两者都是分支末端的线性变换。</p></template><template id="rev-p5-variance" data-title="为什么 GBS 增至四倍时，抖动约减半？" data-kind="section" data-caption=""><p>固定模型，假设一批 <span class="katex-source" data-katex-tex="B" data-katex-display="false">B</span> 条样本彼此独立，每条样本的损失 <span class="katex-source" data-katex-tex="L_i" data-katex-display="false">L_i</span> 的方差都是 <span class="katex-source" data-katex-tex="\sigma^2" data-katex-display="false">\sigma^2</span>。批均值 <span class="katex-source" data-katex-tex="\bar L" data-katex-display="false">\bar L</span> 是各项之和除以 <span class="katex-source" data-katex-tex="B" data-katex-display="false">B</span>。</p><div class="rev-formula peek-equation"><span class="katex-source" data-katex-tex="\operatorname{Var}(\bar L)=\frac{\sum_{i=1}^{B}\operatorname{Var}(L_i)}{B^2}=\frac{B\sigma^2}{B^2}=\frac{\sigma^2}{B}" data-katex-display="true">\operatorname{Var}(\bar L)=\frac{\sum_{i=1}^{B}\operatorname{Var}(L_i)}{B^2}=\frac{B\sigma^2}{B^2}=\frac{\sigma^2}{B}</span></div><p>独立变量相加时方差相加。取平均时除以 <span class="katex-source" data-katex-tex="B" data-katex-display="false">B</span>，方差就除以 <span class="katex-source" data-katex-tex="B^2" data-katex-display="false">B^2</span>。开平方得到标准差 <span class="katex-source" data-katex-tex="\sigma/\sqrt B" data-katex-display="false">\sigma/\sqrt B</span>。GBS 增至 <span class="katex-source" data-katex-tex="4B" data-katex-display="false">4B</span> 时，标准差变为</p><div class="rev-formula peek-equation"><span class="katex-source" data-katex-tex="\frac{\sigma}{\sqrt{4B}}=\frac{\sigma}{2\sqrt B}" data-katex-display="true">\frac{\sigma}{\sqrt{4B}}=\frac{\sigma}{2\sqrt B}</span></div><p>实际训练中参数也在变化，所以减半只是参考。</p></template><template id="rev-p34-sd" data-title="样本标准差" data-kind="section" data-caption=""><p>记 <span class="katex-source" data-katex-tex="n" data-katex-display="false">n</span> 次实验的验证损失为 <span class="katex-source" data-katex-tex="L_i" data-katex-display="false">L_i</span>，平均值为 <span class="katex-source" data-katex-tex="m" data-katex-display="false">m</span>。每个结果减去均值，平方后求和。</p><div class="rev-formula peek-equation"><span class="katex-source" data-katex-tex="s=\sqrt{\frac{\sum_{i=1}^{n}(L_i-m)^2}{n-1}}" data-katex-display="true">s=\sqrt{\frac{\sum_{i=1}^{n}(L_i-m)^2}{n-1}}</span></div><p>偏差之和固定为零，因此只有 <span class="katex-source" data-katex-tex="n-1" data-katex-display="false">n-1</span> 个可以独立变化。用这个数作分母，再开平方，得到与 loss 同单位的样本标准差。代入四次重跑的结果，得到</p><div class="rev-formula peek-equation"><span class="katex-source" data-katex-tex="s\approx\sqrt{\frac{0.000027}{3}}=0.003" data-katex-display="true">s\approx\sqrt{\frac{0.000027}{3}}=0.003</span></div></template><template id="rev-p34-abs" data-title="损失绝对差" data-kind="section" data-caption=""><p>先算带符号的差 <span class="katex-source" data-katex-tex="\Delta" data-katex-display="false">\Delta</span>，用扰动组损失减去对照组损失。正值表示损失升高，负值表示降低。</p><p>若两对分别相差 +0.003 和 −0.003，直接平均得到 0，取绝对值再平均得到 0.003。后者回答改动影响有多大。</p></template><template id="rev-p2-power" data-title="幂律与算力翻倍的收益" data-kind="section" data-caption=""><p>这里用幂律描述损失随算力的变化。算力每翻一倍，损失超出下限的部分就按固定比例缩小。</p><p>从 <span class="katex-source" data-katex-tex="L(C)=c+aC^{-\alpha}" data-katex-display="false">L(C)=c+aC^{-\alpha}</span> 两边减去拟合下限 <span class="katex-source" data-katex-tex="c" data-katex-display="false">c</span>，得到 <span class="katex-source" data-katex-tex="L(C)-c=aC^{-\alpha}" data-katex-display="false">L(C)-c=aC^{-\alpha}</span>。</p><p>把 <span class="katex-source" data-katex-tex="C" data-katex-display="false">C</span> 换成 <span class="katex-source" data-katex-tex="2C" data-katex-display="false">2C</span>，得到</p><div class="rev-formula peek-equation"><span class="katex-source" data-katex-tex="L(2C)-c=a\times2^{-\alpha}\times C^{-\alpha}" data-katex-display="true">L(2C)-c=a\times2^{-\alpha}\times C^{-\alpha}</span></div><p>两式相除，<span class="katex-source" data-katex-tex="a" data-katex-display="false">a</span> 和 <span class="katex-source" data-katex-tex="C^{-\alpha}" data-katex-display="false">C^{-\alpha}</span> 都消去，只剩 <span class="katex-source" data-katex-tex="2^{-\alpha}" data-katex-display="false">2^{-\alpha}</span>。</p><div class="rev-formula peek-equation"><span class="katex-source" data-katex-tex="\frac{L(2C)-c}{L(C)-c}=2^{-\alpha}" data-katex-display="true">\frac{L(2C)-c}{L(C)-c}=2^{-\alpha}</span></div><p>例如 <span class="katex-source" data-katex-tex="\alpha=0.2" data-katex-display="false">\alpha=0.2</span> 时，超出拟合下限的部分还剩约 87%。对超出下限的部分和算力分别取自然对数，得到斜率为 <span class="katex-source" data-katex-tex="-\alpha" data-katex-display="false">-\alpha</span> 的直线。</p><div class="rev-formula peek-equation"><span class="katex-source" data-katex-tex="\ln(L-c)=\ln a-\alpha\ln C" data-katex-display="true">\ln(L-c)=\ln a-\alpha\ln C</span></div></template><template id="rev-p2-qk" data-title="QK Norm 怎样影响注意力？" data-kind="section" data-caption=""><p>QK Norm 在计算注意力分数之前，先对查询向量（Q）和键向量（K）做归一化。</p><p>注意力分数是查询 <span class="katex-source" data-katex-tex="q" data-katex-display="false">q</span> 与键 <span class="katex-source" data-katex-tex="k" data-katex-display="false">k</span> 的点积除以头维度的平方根。点积等于两向量长度的乘积再乘夹角的余弦值。</p><p>QK Norm 限制了长度变化对分数的影响。关掉它以后，即使方向不变，长度增长也可能拉大分数差，让 softmax 更集中。本实验没有记录分数，无法确认这条机制。</p></template><template id="rev-p1c-budget" data-title="扩大扫描后，哪些选择变了？" data-kind="section" data-caption=""><table><thead><tr><th>调整项</th><th>原预算</th><th>扩大后</th></tr></thead><tbody><tr><td>Warmup · linear、cosine、WSD</td><td>1%</td><td>20%</td></tr><tr><td>WD · const、WSD</td><td>0.1</td><td>0</td></tr></tbody></table><p>只比较预算内各组都测过的取值。LR 和 GBS 的选择没有改变。</p></template><template id="peek-budget_c_lr_full" data-kind="image" data-title="峰值 LR 热力图" data-caption="每行是一种调度，底色表示与该行最低损失的差。蓝色横轴刻度表示默认值。"><figure><img src="../images/A1/md_figures/budget_c_lr_full.png" width="2027" height="1004" loading="lazy" decoding="async" alt="峰值 LR 热力图。橙字表示行最低，蓝字表示列最低，粉字表示行列均最低，红星表示全图最低。"><figcaption>每行是一种调度，底色表示与该行最低损失的差。蓝色横轴刻度表示默认值。</figcaption></figure></template><template id="peek-budget_c_batch_full" data-kind="image" data-title="GBS 热力图" data-caption="每行是一种调度，底色表示与该行最低损失的差。蓝色横轴刻度表示默认值。"><figure><img src="../images/A1/md_figures/budget_c_batch_full.png" width="2027" height="1004" loading="lazy" decoding="async" alt="GBS 热力图。橙字表示行最低，蓝字表示列最低，粉字表示行列均最低，红星表示全图最低。"><figcaption>每行是一种调度，底色表示与该行最低损失的差。蓝色横轴刻度表示默认值。</figcaption></figure></template><template id="peek-budget_c_warmup_full" data-kind="image" data-title="Warmup 热力图" data-caption="每行是一种调度，底色表示与该行最低损失的差。蓝色横轴刻度表示默认值。"><figure><img src="../images/A1/md_figures/budget_c_warmup_full.png" width="2027" height="840" loading="lazy" decoding="async" alt="Warmup 热力图。橙字表示行最低，蓝字表示列最低，粉字表示行列均最低，红星表示全图最低。"><figcaption>每行是一种调度，底色表示与该行最低损失的差。蓝色横轴刻度表示默认值。</figcaption></figure></template><template id="peek-budget_c_wd_full" data-kind="image" data-title="WD 热力图" data-caption="每行是一种调度，底色表示与该行最低损失的差。蓝色横轴刻度表示默认值。"><figure><img src="../images/A1/md_figures/budget_c_wd_full.png" width="2027" height="1004" loading="lazy" decoding="async" alt="WD 热力图。橙字表示行最低，蓝字表示列最低，粉字表示行列均最低，红星表示全图最低。"><figcaption>每行是一种调度，底色表示与该行最低损失的差。蓝色横轴刻度表示默认值。</figcaption></figure></template><template id="rev-p1c-shrink" data-title="累计收缩更强" data-kind="section" data-caption=""><p>记第 <span class="katex-source" data-katex-tex="t" data-katex-display="false">t</span> 步 LR 为 <span class="katex-source" data-katex-tex="\eta_t" data-katex-display="false">\eta_t</span>，WD 为 <span class="katex-source" data-katex-tex="\lambda" data-katex-display="false">\lambda</span>。忽略梯度更新，每步保留原参数的 <span class="katex-source" data-katex-tex="1-\lambda\eta_t" data-katex-display="false">1-\lambda\eta_t</span>。当每步 <span class="katex-source" data-katex-tex="\lambda\eta_t" data-katex-display="false">\lambda\eta_t</span> 很小时，全程保留比例约为</p><div class="rev-formula peek-equation"><span class="katex-source" data-katex-tex="R=\prod_t(1-\lambda\eta_t)\approx\exp\!\left(-\lambda\sum_t\eta_t\right)" data-katex-display="true">R=\prod_t(1-\lambda\eta_t)\approx\exp\!\left(-\lambda\sum_t\eta_t\right)</span></div><p>LR 总和 <span class="katex-source" data-katex-tex="\sum_t\eta_t" data-katex-display="false">\sum_t\eta_t</span> 约等于图中面积乘以峰值 LR，再乘以总步数。</p></template><template id="peek-p1b_wu_lr_gbs" data-kind="image" data-title="两图合看" data-caption="左图为不同 batch size 的最佳 LR。右图在同一 batch 和 Warmup 下，用 LR 0.006 的末次验证损失减去 LR 0.003 的值。0 表示持平，负值表示翻倍后更好。"><figure><img alt="左图为不同 batch size 的最佳 LR。右图在同一 batch 和 Warmup 下，用 LR 0.006 的末次验证损失减去 LR 0.003 的值。0 表示持平，负值表示翻倍后更好。" decoding="async" height="856" loading="lazy" src="../images/A1/md_figures/p1b_wu_lr_gbs.png" width="1600"><figcaption>左图为不同 batch size 的最佳 LR。右图在同一 batch 和 Warmup 下，用 LR 0.006 的末次验证损失减去 LR 0.003 的值。0 表示持平，负值表示翻倍后更好。</figcaption></figure></template><template id="rev-p1b-contrast" data-title="10% Warmup 的对照" data-kind="section" data-caption=""><p>10% Warmup 只比较了 LR 0.003 和 0.006。提高 LR 后，GBS 16、32 的损失升高，64、128、256 的损失降低，方向与 30% 时一致。</p><p>分别重选 LR 后，GBS 256 与五组中的最低损失的差距从 1% 时的 0.0936 缩至 30% 时的 0.0272。延长 Warmup 也会改变后半程的 LR。</p></template><template id="rev-p1b-decay" data-title="累计衰减强度" data-kind="section" data-caption=""><p>只看 AdamW 的衰减项。每一步用 LR（<span class="katex-source" data-katex-tex="\eta_t" data-katex-display="false">\eta_t</span>）和 WD（<span class="katex-source" data-katex-tex="\lambda" data-katex-display="false">\lambda</span>）决定旧权重的保留比例。</p><div class="rev-formula peek-equation"><span class="katex-source" data-katex-tex="R=\prod_t(1-\lambda\eta_t)" data-katex-display="true">R=\prod_t(1-\lambda\eta_t)</span></div><p>每步 <span class="katex-source" data-katex-tex="\lambda\eta_t" data-katex-display="false">\lambda\eta_t</span> 很小时，可以用 <span class="katex-source" data-katex-tex="\ln(1-x)\approx-x" data-katex-display="false">\ln(1-x)\approx-x</span>。对连乘取对数，得到累计衰减强度 <span class="katex-source" data-katex-tex="C" data-katex-display="false">C</span>。</p><div class="rev-formula peek-equation"><span class="katex-source" data-katex-tex="C=-\ln R\approx\lambda\sum_t\eta_t" data-katex-display="true">C=-\ln R\approx\lambda\sum_t\eta_t</span></div><p>linear 的 LR 曲线是三角形，平均 LR 约为峰值 <span class="katex-source" data-katex-tex="\eta_{\max}" data-katex-display="false">\eta_{\max}</span> 的一半。<span class="katex-source" data-katex-tex="N" data-katex-display="false">N</span> 条序列共更新约 <span class="katex-source" data-katex-tex="N/\mathrm{GBS}" data-katex-display="false">N/\mathrm{GBS}</span> 步，所以</p><div class="rev-formula peek-equation"><span class="katex-source" data-katex-tex="C\approx\frac{\lambda\eta_{\max}N}{2\,\mathrm{GBS}}" data-katex-display="true">C\approx\frac{\lambda\eta_{\max}N}{2\,\mathrm{GBS}}</span></div></template><template id="peek-p1b_wu_wd" data-kind="image" data-title="最佳 WD 与 LR、batch 的关系原图" data-caption="两种 Warmup 比例下，最佳 WD 随 LR 和 batch 的变化"><figure><img alt="左图固定 batch 64，按 LR 选 WD。右图固定 LR 0.003，按 batch 选 WD。" decoding="async" height="856" loading="lazy" src="../images/A1/md_figures/p1b_wu_wd.png" width="1600"><figcaption>两种 Warmup 比例下，最佳 WD 随 LR 和 batch 的变化</figcaption></figure></template><template id="rev-units" data-title="loss 是怎样算的？" data-kind="section" data-caption=""><p>设模型给正确 token 的概率为 <span class="katex-source" data-katex-tex="p" data-katex-display="false">p</span>，这个位置的损失是 <span class="katex-source" data-katex-tex="-\ln p" data-katex-display="false">-\ln p</span>。对所有位置取平均，得到每个 token 的平均损失。</p><div class="rev-formula peek-equation"><span class="katex-source" data-katex-tex="-\ln(0.1)\approx2.303\qquad-\ln(0.5)\approx0.693" data-katex-display="true">-\ln(0.1)\approx2.303\qquad-\ln(0.5)\approx0.693</span></div><p>用自然对数时，单位叫 nat。文中所有损失都用同一单位，数值越低越好。</p></template><template id="rev-reference" data-title="默认 d8 的重跑波动" data-kind="section" data-caption=""><p>模型和数据种子配对取 4～13，十次验证损失的样本标准差约为 0.0030。这里用它作量级参照，比较两个配方仍需同种子重跑。</p></template><template id="peek-curves_lr" data-kind="image" data-title="不同 LR 的训练与验证曲线" data-caption="不同 LR 的训练与验证曲线"><figure><img src="../images/A1/md_figures/curves_lr.png" width="2216" height="874" loading="lazy" decoding="async" alt="不同 LR 的训练与验证曲线"><figcaption>不同 LR 的训练与验证曲线</figcaption></figure></template><template id="peek-p5a_wsd_tail" data-kind="image" data-title="WSD 后半程的训练损失" data-caption="WSD 后半程的训练损失"><figure><img src="../images/A1/md_figures/p5a_wsd_tail.png" width="2160" height="729" loading="lazy" decoding="async" alt="WSD 后半程的训练损失"><figcaption>WSD 后半程的训练损失</figcaption></figure></template><template id="peek-p5" data-kind="image" data-title="不同 GBS 的抖动" data-caption="不同 GBS 的抖动"><figure><img src="../images/A1/md_figures/p5.png" width="1776" height="764" loading="lazy" decoding="async" alt="不同 GBS 的抖动"><figcaption>不同 GBS 的抖动</figcaption></figure></template><template id="peek-detail_p5_jitter" data-kind="image" data-title="四种调度下的抖动" data-caption="四种调度下的抖动"><figure><img src="../images/A1/md_figures/detail_p5_jitter.png" width="1405" height="580" loading="lazy" decoding="async" alt="四种调度下的抖动"><figcaption>四种调度下的抖动</figcaption></figure></template><template id="peek-rev-p1b-map" data-kind="image" data-title="不同 GBS 下的最佳 LR 与 WD 换算示例" data-caption="左侧是三个 GBS 取值下实测的最佳 LR。右侧按固定训练量和 linear 调度估算 WD，用来选择下一轮的搜索范围。"><figure><img src="../images/A1/md_figures/rev-p1b-map.png" width="2095" height="691" loading="lazy" decoding="async" alt="左侧是三个 GBS 取值下实测的最佳 LR。右侧按固定训练量和 linear 调度估算 WD，用来选择下一轮的搜索范围。"><figcaption>左侧是三个 GBS 取值下实测的最佳 LR。右侧按固定训练量和 linear 调度估算 WD，用来选择下一轮的搜索范围。</figcaption></figure></template><template id="brief-wd-gaps" data-kind="section" data-title="两组实验的平均和最大损失差" data-caption=""><table class="md-table">
+<template id="rev-p67-rms" data-title="均方根（RMS）" data-kind="section" data-caption=""><p>把每个元素平方，取平均，再开平方。例如向量 <span class="katex-source" data-katex-tex="(3,4)" data-katex-display="false">(3,4)</span> 的均方根为</p><div class="rev-formula peek-equation"><span class="katex-source" data-katex-tex="\mathrm{RMS}=\sqrt{\frac{3^2+4^2}{2}}=\sqrt{\frac{25}{2}}\approx3.54" data-katex-display="true">\mathrm{RMS}=\sqrt{\frac{3^2+4^2}{2}}=\sqrt{\frac{25}{2}}\approx3.54</span></div><p>整段重复一遍，RMS 不变，便于比较元素数不同的张量。少数极端值还要查最大绝对值或高分位数。</p></template><template id="rev-p67-proj" data-title="投影层" data-kind="section" data-caption=""><p>注意力用 o_proj 合并各头的信息，MLP 用 down_proj 把中间表示映回残差流的维度。两者都是分支末端的线性变换。</p></template><template id="rev-p5-variance" data-title="为什么 GBS 增至四倍时，抖动约减半？" data-kind="section" data-caption=""><p>固定模型，假设一批 <span class="katex-source" data-katex-tex="B" data-katex-display="false">B</span> 条样本彼此独立，每条样本的损失 <span class="katex-source" data-katex-tex="L_i" data-katex-display="false">L_i</span> 的方差都是 <span class="katex-source" data-katex-tex="\sigma^2" data-katex-display="false">\sigma^2</span>。批均值 <span class="katex-source" data-katex-tex="\bar L" data-katex-display="false">\bar L</span> 是各项之和除以 <span class="katex-source" data-katex-tex="B" data-katex-display="false">B</span>。</p><div class="rev-formula peek-equation"><span class="katex-source" data-katex-tex="\operatorname{Var}(\bar L)=\frac{\sum_{i=1}^{B}\operatorname{Var}(L_i)}{B^2}=\frac{B\sigma^2}{B^2}=\frac{\sigma^2}{B}" data-katex-display="true">\operatorname{Var}(\bar L)=\frac{\sum_{i=1}^{B}\operatorname{Var}(L_i)}{B^2}=\frac{B\sigma^2}{B^2}=\frac{\sigma^2}{B}</span></div><p>独立变量相加时方差相加。取平均时除以 <span class="katex-source" data-katex-tex="B" data-katex-display="false">B</span>，方差就除以 <span class="katex-source" data-katex-tex="B^2" data-katex-display="false">B^2</span>。开平方得到标准差 <span class="katex-source" data-katex-tex="\sigma/\sqrt B" data-katex-display="false">\sigma/\sqrt B</span>。GBS 增至 <span class="katex-source" data-katex-tex="4B" data-katex-display="false">4B</span> 时，标准差变为</p><div class="rev-formula peek-equation"><span class="katex-source" data-katex-tex="\frac{\sigma}{\sqrt{4B}}=\frac{\sigma}{2\sqrt B}" data-katex-display="true">\frac{\sigma}{\sqrt{4B}}=\frac{\sigma}{2\sqrt B}</span></div><p>实际训练中参数也在变化，所以减半只是参考。</p></template><template id="rev-p34-sd" data-title="样本标准差" data-kind="section" data-caption=""><p>记 <span class="katex-source" data-katex-tex="n" data-katex-display="false">n</span> 次实验的验证损失为 <span class="katex-source" data-katex-tex="L_i" data-katex-display="false">L_i</span>，平均值为 <span class="katex-source" data-katex-tex="m" data-katex-display="false">m</span>。每个结果减去均值，平方后求和。</p><div class="rev-formula peek-equation"><span class="katex-source" data-katex-tex="s=\sqrt{\frac{\sum_{i=1}^{n}(L_i-m)^2}{n-1}}" data-katex-display="true">s=\sqrt{\frac{\sum_{i=1}^{n}(L_i-m)^2}{n-1}}</span></div><p>偏差之和固定为零，因此只有 <span class="katex-source" data-katex-tex="n-1" data-katex-display="false">n-1</span> 个可以独立变化。用这个数作分母，再开平方，得到与 loss 同单位的样本标准差。代入四次重跑的结果，得到</p><div class="rev-formula peek-equation"><span class="katex-source" data-katex-tex="s\approx\sqrt{\frac{0.000027}{3}}=0.003" data-katex-display="true">s\approx\sqrt{\frac{0.000027}{3}}=0.003</span></div></template><template id="rev-p34-abs" data-title="损失绝对差" data-kind="section" data-caption=""><p>先算带符号的差 <span class="katex-source" data-katex-tex="\Delta" data-katex-display="false">\Delta</span>，用扰动组损失减去对照组损失。正值表示损失升高，负值表示降低。</p><p>若两对分别相差 +0.003 和 −0.003，直接平均得到 0，取绝对值再平均得到 0.003。后者回答改动影响有多大。</p></template><template id="rev-p2-power" data-title="幂律与算力翻倍的收益" data-kind="section" data-caption=""><p>这里用幂律描述损失随算力的变化。算力每翻一倍，损失超出下限的部分就按固定比例缩小。</p><p>从 <span class="katex-source" data-katex-tex="L(C)=c+aC^{-\alpha}" data-katex-display="false">L(C)=c+aC^{-\alpha}</span> 两边减去拟合下限 <span class="katex-source" data-katex-tex="c" data-katex-display="false">c</span>，得到 <span class="katex-source" data-katex-tex="L(C)-c=aC^{-\alpha}" data-katex-display="false">L(C)-c=aC^{-\alpha}</span>。</p><p>把 <span class="katex-source" data-katex-tex="C" data-katex-display="false">C</span> 换成 <span class="katex-source" data-katex-tex="2C" data-katex-display="false">2C</span>，得到</p><div class="rev-formula peek-equation"><span class="katex-source" data-katex-tex="L(2C)-c=a\times2^{-\alpha}\times C^{-\alpha}" data-katex-display="true">L(2C)-c=a\times2^{-\alpha}\times C^{-\alpha}</span></div><p>两式相除，<span class="katex-source" data-katex-tex="a" data-katex-display="false">a</span> 和 <span class="katex-source" data-katex-tex="C^{-\alpha}" data-katex-display="false">C^{-\alpha}</span> 都消去，只剩 <span class="katex-source" data-katex-tex="2^{-\alpha}" data-katex-display="false">2^{-\alpha}</span>。</p><div class="rev-formula peek-equation"><span class="katex-source" data-katex-tex="\frac{L(2C)-c}{L(C)-c}=2^{-\alpha}" data-katex-display="true">\frac{L(2C)-c}{L(C)-c}=2^{-\alpha}</span></div><p>例如 <span class="katex-source" data-katex-tex="\alpha=0.2" data-katex-display="false">\alpha=0.2</span> 时，超出拟合下限的部分还剩约 87%。对超出下限的部分和算力分别取自然对数，得到斜率为 <span class="katex-source" data-katex-tex="-\alpha" data-katex-display="false">-\alpha</span> 的直线。</p><div class="rev-formula peek-equation"><span class="katex-source" data-katex-tex="\ln(L-c)=\ln a-\alpha\ln C" data-katex-display="true">\ln(L-c)=\ln a-\alpha\ln C</span></div></template><template id="rev-p2-qk" data-title="QK Norm 怎样影响注意力？" data-kind="section" data-caption=""><p>QK Norm 在计算注意力分数之前，先对查询向量（Q）和键向量（K）做归一化。</p><p>注意力分数是查询 <span class="katex-source" data-katex-tex="q" data-katex-display="false">q</span> 与键 <span class="katex-source" data-katex-tex="k" data-katex-display="false">k</span> 的点积除以头维度的平方根。点积等于两向量长度的乘积再乘夹角的余弦值。</p><p>QK Norm 限制了长度变化对分数的影响。关掉它以后，即使方向不变，长度增长也可能拉大分数差，让 softmax 更集中。本实验没有记录分数，无法确认这条机制。</p></template><template id="rev-p1c-budget" data-title="扩大扫描后，哪些选择变了？" data-kind="section" data-caption=""><table><thead><tr><th>调整项</th><th>原预算</th><th>扩大后</th></tr></thead><tbody><tr><td>Warmup · linear、cosine、WSD</td><td>1%</td><td>20%</td></tr><tr><td>WD · const、WSD</td><td>0.1</td><td>0</td></tr></tbody></table><p>只比较预算内各组都测过的取值。LR 和 GBS 的选择没有改变。</p></template><template id="peek-budget_c_lr_full" data-kind="image" data-title="峰值 LR 热力图" data-caption="每行是一种调度，底色表示与该行最低损失的差。蓝色横轴刻度表示默认值。"><figure><img src="../images/A1/md_figures/budget_c_lr_full.png" width="2027" height="963" loading="lazy" decoding="async" alt="峰值 LR 热力图。橙字表示行最低，蓝字表示列最低，粉字表示行列均最低，红星表示全图最低。"><figcaption>每行是一种调度，底色表示与该行最低损失的差。蓝色横轴刻度表示默认值。</figcaption></figure></template><template id="peek-budget_c_batch_full" data-kind="image" data-title="GBS 热力图" data-caption="每行是一种调度，底色表示与该行最低损失的差。蓝色横轴刻度表示默认值。"><figure><img src="../images/A1/md_figures/budget_c_batch_full.png" width="2027" height="963" loading="lazy" decoding="async" alt="GBS 热力图。橙字表示行最低，蓝字表示列最低，粉字表示行列均最低，红星表示全图最低。"><figcaption>每行是一种调度，底色表示与该行最低损失的差。蓝色横轴刻度表示默认值。</figcaption></figure></template><template id="peek-budget_c_warmup_full" data-kind="image" data-title="Warmup 热力图" data-caption="每行是一种调度，底色表示与该行最低损失的差。蓝色横轴刻度表示默认值。"><figure><img src="../images/A1/md_figures/budget_c_warmup_full.png" width="2027" height="799" loading="lazy" decoding="async" alt="Warmup 热力图。橙字表示行最低，蓝字表示列最低，粉字表示行列均最低，红星表示全图最低。"><figcaption>每行是一种调度，底色表示与该行最低损失的差。蓝色横轴刻度表示默认值。</figcaption></figure></template><template id="peek-budget_c_wd_full" data-kind="image" data-title="WD 热力图" data-caption="每行是一种调度，底色表示与该行最低损失的差。蓝色横轴刻度表示默认值。"><figure><img src="../images/A1/md_figures/budget_c_wd_full.png" width="2027" height="963" loading="lazy" decoding="async" alt="WD 热力图。橙字表示行最低，蓝字表示列最低，粉字表示行列均最低，红星表示全图最低。"><figcaption>每行是一种调度，底色表示与该行最低损失的差。蓝色横轴刻度表示默认值。</figcaption></figure></template><template id="rev-p1c-shrink" data-title="累计收缩更强" data-kind="section" data-caption=""><p>记第 <span class="katex-source" data-katex-tex="t" data-katex-display="false">t</span> 步 LR 为 <span class="katex-source" data-katex-tex="\eta_t" data-katex-display="false">\eta_t</span>，WD 为 <span class="katex-source" data-katex-tex="\lambda" data-katex-display="false">\lambda</span>。忽略梯度更新，每步保留原参数的 <span class="katex-source" data-katex-tex="1-\lambda\eta_t" data-katex-display="false">1-\lambda\eta_t</span>。当每步 <span class="katex-source" data-katex-tex="\lambda\eta_t" data-katex-display="false">\lambda\eta_t</span> 很小时，全程保留比例约为</p><div class="rev-formula peek-equation"><span class="katex-source" data-katex-tex="R=\prod_t(1-\lambda\eta_t)\approx\exp\!\left(-\lambda\sum_t\eta_t\right)" data-katex-display="true">R=\prod_t(1-\lambda\eta_t)\approx\exp\!\left(-\lambda\sum_t\eta_t\right)</span></div><p>LR 总和 <span class="katex-source" data-katex-tex="\sum_t\eta_t" data-katex-display="false">\sum_t\eta_t</span> 约等于图中面积乘以峰值 LR，再乘以总步数。</p></template><template id="peek-p1b_wu_lr_gbs" data-kind="image" data-title="两图合看" data-caption="左图为不同 batch size 的最佳 LR。右图在同一 batch 和 Warmup 下，用 LR 0.006 的末次验证损失减去 LR 0.003 的值。0 表示持平，负值表示翻倍后更好。"><figure><img alt="左图为不同 batch size 的最佳 LR。右图在同一 batch 和 Warmup 下，用 LR 0.006 的末次验证损失减去 LR 0.003 的值。0 表示持平，负值表示翻倍后更好。" decoding="async" height="856" loading="lazy" src="../images/A1/md_figures/p1b_wu_lr_gbs.png" width="1600"><figcaption>左图为不同 batch size 的最佳 LR。右图在同一 batch 和 Warmup 下，用 LR 0.006 的末次验证损失减去 LR 0.003 的值。0 表示持平，负值表示翻倍后更好。</figcaption></figure></template><template id="rev-p1b-contrast" data-title="10% Warmup 的对照" data-kind="section" data-caption=""><p>10% Warmup 只比较了 LR 0.003 和 0.006。提高 LR 后，GBS 16、32 的损失升高，64、128、256 的损失降低，方向与 30% 时一致。</p><p>分别重选 LR 后，GBS 256 与五组中的最低损失的差距从 1% 时的 0.0936 缩至 30% 时的 0.0272。延长 Warmup 也会改变后半程的 LR。</p></template><template id="rev-p1b-decay" data-title="累计衰减强度" data-kind="section" data-caption=""><p>只看 AdamW 的衰减项。每一步用 LR（<span class="katex-source" data-katex-tex="\eta_t" data-katex-display="false">\eta_t</span>）和 WD（<span class="katex-source" data-katex-tex="\lambda" data-katex-display="false">\lambda</span>）决定旧权重的保留比例。</p><div class="rev-formula peek-equation"><span class="katex-source" data-katex-tex="R=\prod_t(1-\lambda\eta_t)" data-katex-display="true">R=\prod_t(1-\lambda\eta_t)</span></div><p>每步 <span class="katex-source" data-katex-tex="\lambda\eta_t" data-katex-display="false">\lambda\eta_t</span> 很小时，可以用 <span class="katex-source" data-katex-tex="\ln(1-x)\approx-x" data-katex-display="false">\ln(1-x)\approx-x</span>。对连乘取对数，得到累计衰减强度 <span class="katex-source" data-katex-tex="C" data-katex-display="false">C</span>。</p><div class="rev-formula peek-equation"><span class="katex-source" data-katex-tex="C=-\ln R\approx\lambda\sum_t\eta_t" data-katex-display="true">C=-\ln R\approx\lambda\sum_t\eta_t</span></div><p>linear 的 LR 曲线是三角形，平均 LR 约为峰值 <span class="katex-source" data-katex-tex="\eta_{\max}" data-katex-display="false">\eta_{\max}</span> 的一半。<span class="katex-source" data-katex-tex="N" data-katex-display="false">N</span> 条序列共更新约 <span class="katex-source" data-katex-tex="N/\mathrm{GBS}" data-katex-display="false">N/\mathrm{GBS}</span> 步，所以</p><div class="rev-formula peek-equation"><span class="katex-source" data-katex-tex="C\approx\frac{\lambda\eta_{\max}N}{2\,\mathrm{GBS}}" data-katex-display="true">C\approx\frac{\lambda\eta_{\max}N}{2\,\mathrm{GBS}}</span></div></template><template id="peek-p1b_wu_wd" data-kind="image" data-title="最佳 WD 与 LR、batch 的关系原图" data-caption="两种 Warmup 比例下，最佳 WD 随 LR 和 batch 的变化"><figure><img alt="左图固定 batch 64，按 LR 选 WD。右图固定 LR 0.003，按 batch 选 WD。" decoding="async" height="856" loading="lazy" src="../images/A1/md_figures/p1b_wu_wd.png" width="1600"><figcaption>两种 Warmup 比例下，最佳 WD 随 LR 和 batch 的变化</figcaption></figure></template><template id="rev-units" data-title="loss 是怎样算的？" data-kind="section" data-caption=""><p>设模型给正确 token 的概率为 <span class="katex-source" data-katex-tex="p" data-katex-display="false">p</span>，这个位置的损失是 <span class="katex-source" data-katex-tex="-\ln p" data-katex-display="false">-\ln p</span>。对所有位置取平均，得到每个 token 的平均损失。</p><div class="rev-formula peek-equation"><span class="katex-source" data-katex-tex="-\ln(0.1)\approx2.303\qquad-\ln(0.5)\approx0.693" data-katex-display="true">-\ln(0.1)\approx2.303\qquad-\ln(0.5)\approx0.693</span></div><p>用自然对数时，单位叫 nat。文中所有损失都用同一单位，数值越低越好。</p></template><template id="rev-reference" data-title="默认 d8 的重跑波动" data-kind="section" data-caption=""><p>模型和数据种子配对取 4～13，十次验证损失的样本标准差约为 0.0030。这里用它作量级参照，比较两个配方仍需同种子重跑。</p></template><template id="peek-curves_lr" data-kind="image" data-title="不同 LR 的训练与验证曲线" data-caption="不同 LR 的训练与验证曲线"><figure><img src="../images/A1/md_figures/curves_lr.png" width="2216" height="874" loading="lazy" decoding="async" alt="不同 LR 的训练与验证曲线"><figcaption>不同 LR 的训练与验证曲线</figcaption></figure></template><template id="peek-p5a_wsd_tail" data-kind="image" data-title="WSD 后半程的训练损失" data-caption="WSD 后半程的训练损失"><figure><img src="../images/A1/md_figures/p5a_wsd_tail.png" width="2160" height="729" loading="lazy" decoding="async" alt="WSD 后半程的训练损失"><figcaption>WSD 后半程的训练损失</figcaption></figure></template><template id="peek-p5" data-kind="image" data-title="不同 GBS 的抖动" data-caption="不同 GBS 的抖动"><figure><img src="../images/A1/md_figures/p5.png" width="1776" height="764" loading="lazy" decoding="async" alt="不同 GBS 的抖动"><figcaption>不同 GBS 的抖动</figcaption></figure></template><template id="peek-detail_p5_jitter" data-kind="image" data-title="四种调度下的抖动" data-caption="四种调度下的抖动"><figure><img src="../images/A1/md_figures/detail_p5_jitter.png" width="1405" height="580" loading="lazy" decoding="async" alt="四种调度下的抖动"><figcaption>四种调度下的抖动</figcaption></figure></template><template id="peek-rev-p1b-map" data-kind="image" data-title="不同 GBS 下的最佳 LR 与 WD 换算示例" data-caption="左侧是三个 GBS 取值下实测的最佳 LR。右侧按固定训练量和 linear 调度估算 WD，用来选择下一轮的搜索范围。"><figure><img src="../images/A1/md_figures/rev-p1b-map.png" width="2095" height="691" loading="lazy" decoding="async" alt="左侧是三个 GBS 取值下实测的最佳 LR。右侧按固定训练量和 linear 调度估算 WD，用来选择下一轮的搜索范围。"><figcaption>左侧是三个 GBS 取值下实测的最佳 LR。右侧按固定训练量和 linear 调度估算 WD，用来选择下一轮的搜索范围。</figcaption></figure></template><template id="brief-wd-gaps" data-kind="section" data-title="两组实验的平均和最大损失差" data-caption=""><table class="md-table">
     <caption>按公式选 WD 比实测最低损失多多少？两组各含同一个基准点，合计时只算一次。</caption>
     <thead><tr><th>参数对</th><th>Warmup</th><th>平均增量</th><th>最大增量</th></tr></thead>
     <tbody><tr><td>LR × WD（9 组）</td><td>1%</td><td>0.0000</td><td>0.0000</td></tr>

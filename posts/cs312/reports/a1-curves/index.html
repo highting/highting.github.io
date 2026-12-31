@@ -1843,7 +1843,7 @@ body[data-wiki] .reading-page .document .prose figure figcaption.site-caption {
   padding:6px 2px 2px;
   margin:4px auto 0;
   color:var(--wk-ink);
-  font-size:14px;
+  font-size:13px;
   line-height:1.6;
   text-align:center;
   text-wrap:pretty;
@@ -5123,39 +5123,26 @@ function mountOutline(host, pane, visit) {
   const page = article.closest('.reading-page');
 
   const expanded = new Map();
-  let sequence = 0;
-  let pending = null;
+  const controls = document.createElement('style');
+  controls.textContent = `
+    @media screen {
+      .reading-page article.prose figure.a1-expanded .figure-fullscreen {
+        position:absolute; top:calc(100% + 6px); right:36px; min-height:32px;
+        padding:0 9px; border:0; border-radius:4px; background:transparent;
+        color:var(--wk-link,var(--accent)); font:500 14px/1.5 sans-serif;
+        cursor:pointer; touch-action:manipulation;
+      }
+      .reading-page article.prose figure.a1-expanded .figure-fullscreen:is(:hover,:focus-visible) {
+        background:color-mix(in srgb,currentColor 9%,transparent);
+      }
+      body[data-wiki=article] .reading-page article.prose figure.a1-expanded figcaption {
+        padding-right:94px;
+      }
+    }
+    @media print { .figure-fullscreen {display:none} }`;
+  document.head.append(controls);
+
   let opening = null;
-
-  function cancelClick() {
-    pending = null;
-  }
-
-  function matchesClick(event) {
-    return pending && event.button === 0 &&
-      event.pointerType === pending.type && event.timeStamp - pending.time <= 300 &&
-      Math.hypot(event.clientX - pending.x, event.clientY - pending.y) <=
-        (pending.type === 'touch' ? 16 : 6);
-  }
-  document.addEventListener('pointerdown', event => {
-    if (!event.isPrimary || !matchesClick(event)) cancelClick();
-  }, true);
-  function cancelOnScroll() {
-    if (pending && (page.scrollTop !== pending.top || window.scrollY !== pending.yOffset)) cancelClick();
-  }
-  page.addEventListener('scroll', cancelOnScroll, {passive: true});
-  window.addEventListener('scroll', cancelOnScroll, {passive: true});
-  window.addEventListener('pagehide', cancelClick);
-  window.addEventListener('hashchange', cancelClick);
-  window.addEventListener('resize', cancelClick);
-  window.addEventListener('blur', cancelClick);
-  document.addEventListener('pointercancel', cancelClick, true);
-  document.addEventListener('visibilitychange', cancelClick);
-
-  function openViewer(zoom) {
-    opening = zoom;
-    try { zoom.click(); } finally { opening = null; }
-  }
 
   function center(figure) {
     figure.scrollIntoView({block: 'center', inline: 'nearest', behavior: 'instant'});
@@ -5164,12 +5151,12 @@ function mountOutline(host, pane, visit) {
   function fold(figure, restore) {
     const entry = expanded.get(figure);
     if (!entry) return;
-    const {collapse, zoom, title, label, top, width, height, expandedTop} = entry;
+    const {fullscreen, zoom, title, label, top, width, height, expandedTop} = entry;
     figure.dispatchEvent(new Event('a1:figure-reflow', {bubbles: true}));
     const nearOrigin = width === article.clientWidth && height === page.clientHeight &&
       Math.abs(figure.getBoundingClientRect().top - expandedTop) < 48;
     expanded.delete(figure);
-    collapse.remove();
+    fullscreen.remove();
     figure.classList.remove('a1-expanded');
     zoom.title = title;
     zoom.setAttribute('aria-label', label);
@@ -5186,26 +5173,26 @@ function mountOutline(host, pane, visit) {
 
   for (const zoom of article.querySelectorAll('figure .figure-zoom')) {
     zoom.setAttribute('aria-expanded', 'false');
-    zoom.title = '单击在正文中展开，双击全屏查看';
-    zoom.setAttribute('aria-label', '展开' + zoom.closest('figure').querySelector('.figure-trigger').getAttribute('aria-label') + '，Shift+Enter 全屏查看');
-    zoom.setAttribute('aria-keyshortcuts', 'Shift+Enter');
+    zoom.title = '单击在正文中展开';
+    zoom.setAttribute('aria-label', '展开' + zoom.closest('figure').querySelector('.figure-trigger').getAttribute('aria-label'));
   }
 
   function toggleFigure(figure, zoom) {
     if (viewer.open || !figure.getClientRects().length) return;
     if (expanded.has(figure)) return fold(figure, true);
     figure.dispatchEvent(new Event('a1:figure-reflow', {bubbles: true}));
-    const collapse = document.createElement('button');
-    collapse.type = 'button';
-    collapse.className = 'a1-collapse';
-    collapse.textContent = '收起';
-    collapse.title = '收起图片 (Esc)';
-    collapse.addEventListener('click', () => {
-      cancelClick();
-      fold(figure, true);
+    const fullscreen = document.createElement('button');
+    fullscreen.type = 'button';
+    fullscreen.className = 'figure-fullscreen';
+    fullscreen.textContent = '全屏';
+    fullscreen.setAttribute('aria-haspopup', 'dialog');
+    fullscreen.addEventListener('click', () => {
+      viewer.addEventListener('close', () => fullscreen.focus({preventScroll:true}), {once:true});
+      opening = zoom;
+      try { zoom.click(); } finally { opening = null; }
     });
     const entry = {
-      collapse, order: ++sequence,
+      fullscreen,
       figure, zoom, title: zoom.title, label: zoom.getAttribute('aria-label'),
       top: figure.getBoundingClientRect().top, width: article.clientWidth, height: page.clientHeight
     };
@@ -5216,39 +5203,16 @@ function mountOutline(host, pane, visit) {
   }
 
   function expand(entry) {
-    const {figure, zoom, collapse} = entry;
+    const {figure, zoom, fullscreen} = entry;
     expanded.set(figure, entry);
     figure.classList.add('a1-expanded');
     zoom.setAttribute('aria-expanded', 'true');
-    zoom.title = '单击收起，双击全屏查看';
-    zoom.setAttribute('aria-label', '收起' + figure.querySelector('.figure-trigger').getAttribute('aria-label') + '，Shift+Enter 全屏查看');
-    zoom.after(collapse);
+    zoom.title = '单击收起';
+    zoom.setAttribute('aria-label', '收起' + figure.querySelector('.figure-trigger').getAttribute('aria-label'));
+    zoom.after(fullscreen);
   }
 
-  article.addEventListener('keydown', event => {
-    const zoom = event.target.closest('.figure-zoom');
-    if (!zoom || event.key !== 'Enter' || !event.shiftKey || viewer.open) return;
-    event.preventDefault();
-    cancelClick();
-    if (!event.repeat) openViewer(zoom);
-  }, true);
-
-  // The first click reflows the page immediately. The second may land on text
-  // or another image at the same viewport coordinates.
   window.addEventListener('click', event => {
-    cancelOnScroll();
-    const first = pending;
-    const double = matchesClick(event);
-    cancelClick();
-    if (double && !viewer.open && page.contains(event.target)) {
-      event.preventDefault();
-      event.stopPropagation();
-      if (first.previous) expand(first.previous);
-      else fold(first.figure, false);
-      page.scrollTo({top: first.origin, behavior: 'instant'});
-      openViewer(first.zoom);
-      return;
-    }
     if (!article.contains(event.target)) return;
     const target = event.target.closest('.figure-zoom, .figure-trigger > img, .figure-trigger > svg');
     if (!target || target === opening || viewer.open) return;
@@ -5260,31 +5224,22 @@ function mountOutline(host, pane, visit) {
     event.stopPropagation();
     event.preventDefault();
     if (event.button !== 0) return;
-    const previous = expanded.get(figure), origin = page.scrollTop;
     toggleFigure(figure, zoom);
-    if (!event.detail && !event.pointerType) return;
-    pending = {figure, zoom, previous, origin, x: event.clientX, y: event.clientY,
-      time: event.timeStamp, type: event.pointerType, top: page.scrollTop, yOffset: window.scrollY};
   }, true);
 
   article.addEventListener('toggle', event => {
     if (!event.target.matches('details') || event.target.open) return;
-    if (pending && event.target.contains(pending.figure)) cancelClick();
     for (const figure of expanded.keys()) {
       if (event.target.contains(figure)) fold(figure, false);
     }
   }, true);
   window.addEventListener('keydown', event => {
-    cancelClick();
     if (!expanded.size || event.key !== 'Escape' || event.repeat || viewer.open ||
-        event.defaultPrevented || document.querySelector('dialog[open]') ||
+        event.defaultPrevented || document.querySelector('dialog[open],#a1-peek-panel:not([hidden])') ||
         event.target.closest('input,textarea,[contenteditable=true]')) return;
     event.preventDefault();
     event.stopPropagation();
-    // Restoring an older entry after a double click changes Map insertion order.
-    const focused = event.target.closest('figure');
-    const target = expanded.get(focused) || [...expanded.values()].reduce(
-      (latest, entry) => entry.order > latest.order ? entry : latest);
+    const target = expanded.get(event.target.closest('figure')) || [...expanded.values()].at(-1);
     fold(target.figure, true);
   }, true);
 })();

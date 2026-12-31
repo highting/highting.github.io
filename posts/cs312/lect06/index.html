@@ -1621,7 +1621,7 @@ body[data-wiki] .reading-page .document .prose figure figcaption.site-caption {
   padding:6px 2px 2px;
   margin:4px auto 0;
   color:var(--wk-ink);
-  font-size:14px;
+  font-size:13px;
   line-height:1.6;
   text-align:center;
   text-wrap:pretty;
@@ -1666,18 +1666,58 @@ body[data-blog-reading] article.prose :is(.blog-point-back,.blog-jump,.blog-poin
 body[data-blog-reading] article.prose :is(.blog-question,.blog-answer) > strong:first-child {
   color: var(--wk-link, var(--accent, #1759ad));
 }
+body[data-blog-reading] article.prose :is(.blog-question,.blog-answer,.blog-analysis) {
+  clear: both;
+  text-indent: 0;
+  --point-paper: var(--wk-paper, var(--paper, Canvas));
+  --point-blue: var(--wk-link, var(--accent, #1759ad));
+}
+body[data-blog-reading] article.prose :is(.blog-question,.blog-answer) > strong:first-child {
+  display: block;
+  margin-bottom: .3em;
+  font: 700 .94em/1.65 var(--wk-sans, system-ui);
+}
 body[data-blog-reading] article.prose .blog-question {
-  border-inline-start: 3px solid var(--wk-link, var(--accent, #1759ad));
-  padding-inline-start: .85em;
+  margin-block: .78em .94em;
+  padding: .78em 1.06em;
+  background: color-mix(in srgb, var(--point-blue) 4%, var(--point-paper));
+  border-inline-start: 3px solid color-mix(in srgb, var(--point-blue) 60%, var(--point-paper));
+  border-radius: 0 5px 5px 0;
 }
 body[data-blog-reading] article.prose .blog-analysis {
-  margin-block: 1.35em .45em;
+  margin-block: 1.15em .45em;
+}
+/* Keep any prose after the label in normal inline flow. */
+body[data-blog-reading] article.prose .blog-analysis > strong:first-child {
+  display: flex;
+  align-items: center;
+  gap: .62em;
+  font-weight: 750;
+  letter-spacing: .04em;
+}
+body[data-blog-reading] article.prose .blog-analysis > strong:first-child::after {
+  content: "";
+  flex: 1 0 1em;
+  height: 1px;
+  background: var(--wk-rule, var(--rule, #abbaca));
 }
 body[data-blog-reading] article.prose .blog-answer {
-  clear: both;
-  border: 1px solid var(--wk-link, var(--accent, #1759ad));
-  padding: .75em 1em;
-  margin-block: 1.35em;
+  border: 1px solid color-mix(in srgb, #4385db 42%, var(--point-paper));
+  border-inline-start: 3px solid #337dd7;
+  background: color-mix(in srgb, #408df5 8%, var(--point-paper));
+  border-radius: 6px;
+  padding: .85em 1.05em;
+  margin-block: 1.1em 1.8em;
+}
+body[data-blog-reading]:is([data-wk-tone="dark"],[data-paper="dark"]) article.prose .blog-answer {
+  background: #0b2039;
+  border-color: #264c78;
+  border-inline-start-color: #61a6fa;
+}
+@media (max-width: 640px) {
+  body[data-blog-reading] article.prose :is(.blog-question,.blog-answer) {
+    padding: .73em .8em;
+  }
 }
 @media print {
   body[data-blog-reading] article.prose [data-blog-nav] { display: none !important; }
@@ -1733,7 +1773,7 @@ body[data-blog-reading] article.prose .blog-answer {
     margin: 6px auto 0;
     padding: 3px 38px 0 0;
     min-height: 34px;
-    font-size: 14px;
+    font-size: 13px;
     line-height: 1.6;
     overflow-wrap: anywhere;
     color: var(--wk-ink, var(--ink));
@@ -1848,26 +1888,89 @@ body[data-blog-reading] article.prose .blog-answer {
 #blog-preview:not([hidden]) {display:flex;flex-direction:column}
 #blog-preview[hidden], #blog-preview-tip[hidden], #blog-preview [hidden] {display:none}
 #blog-preview-tip {width:max-content; max-width:min(420px, calc(100% - 16px));padding:8px 12px;font-size:14px;pointer-events:none}
-#blog-preview .bp-head {display:flex;align-items:center;gap:10px;padding-left:14px;border-bottom:1px solid var(--rule,#aaa)}
+#blog-preview .bp-head {display:flex;flex:none;align-items:center;gap:10px;padding-left:14px;border-bottom:1px solid var(--rule,#aaa)}
 #bp-heading {flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#blog-preview .bp-original {display:flex;align-items:center;min-height:44px;color:var(--wk-link,var(--accent,#1759ad))}
+#blog-preview .bp-head a:not([hidden]) {display:flex;flex:none;white-space:nowrap;align-items:center;min-height:44px;color:var(--wk-link,var(--accent,#1759ad))}
 #blog-preview button,#blog-preview-zoom button {font:normal 24px system-ui;cursor:pointer;color:inherit;background:none;border:0;min-width:44px;min-height:44px}
 #blog-preview .bp-content {overflow:auto;overscroll-behavior:contain;padding:12px 14px;min-height:0}
 #blog-preview :is(p,figure,pre,blockquote,table) {margin:0 0 .8em}
 #blog-preview .bp-content > :last-child {margin-bottom:0}
 #blog-preview img {display:block;max-width:100%;width:auto;height:auto;margin:auto;cursor:zoom-in}
-#blog-preview figcaption {font-size:.9em;margin-top:6px;text-align:center}
+#blog-preview figcaption {font-size:clamp(13px,.8em,15px);margin-top:6px;text-align:center}
 #blog-preview table {display:block;min-width:0;width:max-content;max-width:100%;overflow:auto;border-collapse:collapse}
 #blog-preview :is(td,th) {padding:.35em .55em;border:1px solid var(--rule,#aaa);white-space:nowrap}
 #blog-preview pre,#blog-preview pre code {white-space:pre;overflow:auto}
 #blog-preview math[display=block] {max-width:100%;overflow:auto;display:block math}
+#blog-preview .bp-formula {display:inline-flex;position:relative;vertical-align:baseline;max-width:100%;overflow:auto;white-space:nowrap;padding-block:.12em}
+#blog-preview .bp-formula.bp-display {display:block}
+#blog-preview .bp-formula > * {flex:none;width:max-content;min-width:0}
+#blog-preview .bp-formula.bp-display > * {margin-inline:auto}
 #blog-preview-zoom {box-sizing:border-box;width:100%;max-width:none;height:100%;max-height:none;background:#141619;color:#fff;border:none;padding:0;margin:0}
 #blog-preview-zoom[open] {display:grid;grid-template-rows:auto minmax(0,1fr) auto}
 #blog-preview-zoom > :first-child {text-align:right}
 #blog-preview-zoom > :nth-child(2) {overflow:auto;overscroll-behavior:contain;cursor:grab}
 #blog-preview-zoom img {display:block;max-width:none;height:auto;margin:auto;user-select:none}
-#blog-preview-zoom p {text-align:center;padding:8px 14px;margin:0;max-height:18vh;overflow:auto}
+#blog-preview-zoom p {font-size:clamp(13px,.8em,15px);text-align:center;padding:8px 14px;margin:0;max-height:18vh;overflow:auto}
 @media print {#blog-preview,#blog-preview-tip,#blog-preview-zoom {display:none!important}}
+:is(#blog-preview,#a1-peek-panel).preview-expanded {
+  width:min(1440px,100% - 16px) !important;
+  max-height:calc(100vh - 16px) !important;
+  top:50% !important;
+  left:50% !important;
+  bottom:auto !important;
+  transform:translate(-50%,-50%);
+}
+:is(#blog-preview,#a1-peek-panel) .preview-image {
+  display:contents;
+}
+:is(#blog-preview,#a1-peek-panel) .preview-image img {
+  touch-action:manipulation;
+  user-select:none;
+}
+:is(#blog-preview,#a1-peek-panel).preview-expanded .preview-image:not(.enlarged) img {
+  max-width:min(100%,var(--preview-original));
+  margin:auto;
+}
+:is(#blog-preview,#a1-peek-panel) .preview-image.enlarged {
+  display:block;
+  overflow-x:auto;
+  overscroll-behavior-x:contain;
+}
+:is(#blog-preview,#a1-peek-panel) .preview-image.enlarged img {
+  width:var(--preview-width);
+  max-width:none;
+  height:auto;
+  margin:auto;
+  cursor:zoom-out;
+}
+:is(#blog-preview,#a1-peek-panel) .preview-image img:focus-visible {
+  outline:2px solid var(--wk-link,#1759ad);
+  outline-offset:-2px;
+}
+:is(#blog-preview,#a1-peek-panel) button.preview-fullscreen {
+  flex:none;
+  width:auto;
+  min-height:44px;
+  padding:0 12px;
+  font:550 14px/1.4 var(--wk-sans,system-ui);
+  background:#1759ad;
+  color:white;
+  border-radius:7px;
+  white-space:nowrap;
+}
+:is(#blog-preview,#a1-peek-panel) button.preview-fullscreen:hover {
+  background:#104b9c;
+}
+@media (max-width:520px) {
+  :is(#blog-preview,#a1-peek-panel).preview-expanded > :first-child {
+    flex-wrap:wrap;
+    column-gap:6px;
+    row-gap:2px;
+  }
+  :is(#blog-preview,#a1-peek-panel).preview-expanded :is(#bp-heading,.a1-peek-title) {
+    min-width:90px;
+  }
+}
 
 .blog-reading:has(> .blog-stats > span:nth-child(3)) {
   display:flex; flex-wrap:wrap; gap:0 12px;
@@ -5281,12 +5384,30 @@ function mountOutline(host, pane, visit) {
     entries.set(figure, {figure, media, image, button, caption, id, alt});
   }
   if (!entries.size) return;
+  const controls = document.createElement('style');
+  controls.textContent = `
+    @media screen {
+      .reading-page article.prose figure.blog-expanded .figure-fullscreen {
+        position:absolute; top:calc(100% + 6px); right:36px; min-height:32px;
+        padding:0 9px; border:0; border-radius:4px; background:transparent;
+        color:var(--wk-link,var(--accent)); font:500 14px/1.5 sans-serif;
+        cursor:pointer; touch-action:manipulation;
+      }
+      .reading-page article.prose figure.blog-expanded .figure-fullscreen:is(:hover,:focus-visible) {
+        background:color-mix(in srgb,currentColor 9%,transparent);
+      }
+      body[data-blog-reading] .reading-page article.prose figure.blog-expanded figcaption {
+        padding-right:94px;
+      }
+    }
+    @media print { .figure-fullscreen {display:none} }`;
+  document.head.append(controls);
   let number = 1;
   function label(entry, expanded) {
     const {button, alt} = entry;
     const action = expanded ? '收起' : '展开';
-    button.title = '单击' + action + '，双击全屏查看';
-    button.setAttribute('aria-label', action + '图片：' + alt + '，Shift+Enter 全屏查看');
+    button.title = '单击' + action;
+    button.setAttribute('aria-label', action + '图片：' + alt);
     button.setAttribute('aria-expanded', String(expanded));
   }
   function dimensions(entry) {
@@ -5304,14 +5425,13 @@ function mountOutline(host, pane, visit) {
     row.classList.toggle('blog-paired', !!(a && b && a+b <= 6 && Math.max(a,b) <= 2 * Math.min(a,b)));
   }
   for (const entry of entries.values()) {
-    const {figure, image, caption, button} = entry;
+    const {figure, image, caption} = entry;
     if (!entry.id) {
       while (used.has(String(number))) number++;
       caption.prepend('图 ' + number++ + '　');
     }
     if (legacyCaptions) caption.classList.add('site-caption');
     figure.classList.add('blog-figure');
-    button.setAttribute('aria-keyshortcuts', 'Shift+Enter');
     label(entry, false);
     dimensions(entry);
     if (image instanceof HTMLImageElement) image.addEventListener('load', () => dimensions(entry));
@@ -5367,13 +5487,25 @@ function mountOutline(host, pane, visit) {
   }
   pane.addEventListener('scroll', clearHover, {passive:true});
   window.addEventListener('resize', clearHover);
-  let active = new Map(), pending = null, opening = null;
-  const cancel = () => { pending = null; };
+  const active = new Map();
+  let opening = null;
   const center = figure => figure.scrollIntoView({block:'center', inline:'nearest', behavior:'instant'});
   const top = figure => figure.getBoundingClientRect().top;
   function setExpanded(entry, expanded) {
     entry.figure.classList.toggle('blog-expanded', expanded);
     label(entry, expanded);
+    if (!expanded) {
+      entry.fullscreen.remove();
+      return;
+    }
+    const fullscreen = document.createElement('button');
+    fullscreen.type = 'button';
+    fullscreen.className = 'figure-fullscreen';
+    fullscreen.textContent = '全屏';
+    fullscreen.setAttribute('aria-haspopup', 'dialog');
+    fullscreen.addEventListener('click', () => full(entry));
+    entry.button.after(fullscreen);
+    entry.fullscreen = fullscreen;
   }
   function fold(entry) {
     const {origin, expandedTop, width} = active.get(entry);
@@ -5395,68 +5527,25 @@ function mountOutline(host, pane, visit) {
   }
   function full(entry) {
     clearHover();
+    viewer.addEventListener('close', () => entry.fullscreen.focus({preventScroll:true}), {once:true});
     opening = entry.button;
     try { opening.click(); } finally { opening = null; }
   }
-  function sameSpot(event) {
-    return pending && event.button === 0 && pending.type === event.pointerType &&
-      event.timeStamp - pending.time <= 300 && Math.hypot(event.clientX - pending.x,
-        event.clientY - pending.y) <= (pending.type === 'touch' ? 16 : 6);
-  }
-  function checkScroll() {
-    if (pending && (pane.scrollTop !== pending.after || window.scrollY !== pending.windowY)) cancel();
-  }
-  pane.addEventListener('scroll', checkScroll, {passive:true});
-  window.addEventListener('scroll', checkScroll, {passive:true});
-  // The first click focuses the zoom button. A second press on the image
-  // blurs that button, which is different from the browser losing focus.
-  window.addEventListener('blur', cancel);
-  for (const type of ['resize','hashchange','pagehide','pointercancel','visibilitychange']) {
-    window.addEventListener(type, cancel, true);
-  }
-  window.addEventListener('pointerdown', event => {
-    if (!event.isPrimary || !sameSpot(event)) cancel();
-  }, true);
-  // The first click reflows immediately. A second click at its old coordinates
-  // can hit the next paragraph or the other member of the pair.
   window.addEventListener('click', event => {
     if (viewer.open || event.target === opening || event.button !== 0) return;
-    checkScroll();
-    const first = pending;
-    const double = sameSpot(event) && pane.contains(event.target);
-    cancel();
-    if (double) {
-      event.preventDefault();
-      event.stopPropagation();
-      active = first.previous;
-      setExpanded(first.entry, active.has(first.entry));
-      pane.scrollTo({top:first.origin, behavior:'instant'});
-      full(first.entry);
-      return;
-    }
     const entry = entries.get(event.target.closest('figure'));
     if (!entry || (!entry.button.contains(event.target) && !entry.image.contains(event.target))) return;
     if (event.target.closest('text,tspan,a') || (entry.image.contains(event.target) && !getSelection().isCollapsed)) return;
     event.preventDefault();
     event.stopPropagation();
-    // A double click must also restore insertion order for subsequent Escape presses.
-    const previous = new Map(active), origin = pane.scrollTop;
     toggle(entry);
-    if (event.detail || event.pointerType) {
-      pending = {entry, previous, origin, after:pane.scrollTop, windowY:window.scrollY,
-        x:event.clientX, y:event.clientY, time:event.timeStamp, type:event.pointerType};
-    }
   }, true);
   window.addEventListener('keydown', event => {
-    cancel();
     if (event.key === 'Escape') clearHover();
     if (event.defaultPrevented || event.repeat || viewer.open ||
         document.querySelector('dialog[open],#blog-preview:not([hidden])')) return;
     const entry = entries.get(event.target.closest('figure'));
-    if (entry && event.target === entry.button && event.key === 'Enter' && event.shiftKey) {
-      event.preventDefault();
-      full(entry);
-    } else if (active.size && event.key === 'Escape' && !event.target.closest('input,textarea,[contenteditable=true]')) {
+    if (active.size && event.key === 'Escape' && !event.target.closest('input,textarea,[contenteditable=true]')) {
       event.preventDefault();
       event.stopPropagation();
       fold(active.has(entry) ? entry : [...active.keys()].at(-1));
@@ -5514,6 +5603,141 @@ function mountOutline(host, pane, visit) {
 })();
 
 ;
+window.installPreviewImages = function ({panel, body, viewer, pin, fullscreen}) {
+  const expanded = new Set();
+  let origin, press, current;
+  const button = document.createElement('button');
+  button.type = 'button';
+  button.className = 'preview-fullscreen';
+  button.textContent = '全屏';
+  function select(img) {
+    current = img;
+    button.title = '全屏查看 ' + (img.alt || '图片');
+  }
+  function selectVisible() {
+    if (!expanded.size) return;
+    const area = body.getBoundingClientRect();
+    let best = -1, target;
+    for (const img of expanded) {
+      const box = img.getBoundingClientRect();
+      const overlap = Math.min(area.bottom,box.bottom) - Math.max(area.top,box.top);
+      if (overlap > best || (overlap === best && img === current)) {
+        best = overlap;
+        target = img;
+      }
+    }
+    select(target || Array.from(expanded).pop());
+  }
+  body.addEventListener('scroll', selectVisible, {passive:true});
+  body.addEventListener('focusin', e => { if (expanded.has(e.target)) select(e.target); });
+  button.addEventListener('click', () => { if (current) fullscreen(current); });
+  const imageAt = target => target instanceof HTMLImageElement && body.contains(target) ? target : null;
+  const position = () => [body.scrollLeft, body.scrollTop];
+  function mark(img, open) {
+    img.setAttribute('aria-expanded', String(open));
+    img.title = open ? '单击收起，点标题栏的“全屏”查看大图' : '单击放大';
+    img.parentElement.classList.toggle('enlarged', open);
+  }
+  function toggle(img) {
+    const frame = img.parentElement;
+    if (expanded.delete(img)) {
+      mark(img, false);
+      if (!expanded.size) {
+        current = null;
+        button.remove();
+        panel.classList.remove('preview-expanded');
+        body.scrollTo(...origin);
+      } else selectVisible();
+      return;
+    }
+    const before = img.getBoundingClientRect();
+    if (!expanded.size) {
+      origin = position();
+      const widths = Array.from(body.querySelectorAll('img'), image => [image,image.clientWidth]);
+      for (const [image,width] of widths) {
+        image.parentElement.style.setProperty('--preview-original', width ? width + 'px' : '100%');
+      }
+      panel.classList.add('preview-expanded');
+      panel.firstElementChild.lastElementChild.before(button);
+    }
+    expanded.add(img);
+    select(img);
+    mark(img, true);
+    const ratio = before.height ? before.width / before.height : 1;
+    const inset = getComputedStyle(body);
+    const caption = img.closest('figure')?.querySelector('figcaption');
+    const margins = caption && getComputedStyle(caption);
+    const note = caption ? caption.getBoundingClientRect().height +
+      parseFloat(margins.marginTop) + parseFloat(margins.marginBottom) : 0;
+    const room = parseFloat(getComputedStyle(panel).maxHeight) - (panel.offsetHeight-panel.clientHeight)
+      - panel.firstElementChild.getBoundingClientRect().height
+      - parseFloat(inset.paddingTop) - parseFloat(inset.paddingBottom) - note - 2;
+    const fit = Math.min(frame.clientWidth, Math.floor(room * ratio));
+    // If fitting would barely change the image, make the detail horizontally pannable.
+    const width = fit > before.width * 1.1 ? fit : before.width * 1.6;
+    frame.style.setProperty('--preview-width', Math.round(width) + 'px');
+    frame.scrollLeft = (frame.scrollWidth - frame.clientWidth) / 2;
+    const box = frame.getBoundingClientRect();
+    body.scrollTop += box.top - body.getBoundingClientRect().top - Math.max(0,(body.clientHeight-box.height-note)/2);
+  }
+  function reset() {
+    press = null;
+    for (const img of expanded) toggle(img);
+  }
+  function prepare() {
+    for (const img of body.querySelectorAll('img')) {
+      if (!img.parentElement.classList.contains('preview-image')) {
+        const frame = document.createElement('span');
+        frame.className = 'preview-image';
+        img.replaceWith(frame);
+        frame.append(img);
+      }
+      img.draggable = false;
+      img.tabIndex = 0;
+      img.setAttribute('role','button');
+      mark(img, false);
+    }
+  }
+  body.addEventListener('pointerdown', e => {
+    press = null;
+    const img = imageAt(e.target);
+    if (!img || e.button || !e.isPrimary) return;
+    pin();
+    press = {img, id:e.pointerId, x:e.clientX, y:e.clientY, top:body.scrollTop, left:img.parentElement.scrollLeft};
+  }, true);
+  window.addEventListener('pointermove', e => {
+    if (press?.id === e.pointerId && Math.hypot(e.clientX-press.x,e.clientY-press.y) > 8) press.moved = true;
+  }, true);
+  window.addEventListener('pointercancel', () => { press = null; }, true);
+  window.addEventListener('click', e => {
+    const down = press;
+    press = null;
+    const img = imageAt(e.target);
+    if (!img || panel.hidden || viewer?.open || e.button) return;
+    e.preventDefault();
+    e.stopImmediatePropagation();
+    if (e.detail && down && (down.img !== img || down.moved || down.top !== body.scrollTop ||
+        down.left !== img.parentElement.scrollLeft)) return;
+    pin();
+    toggle(img);
+  }, true);
+  window.addEventListener('keydown', e => {
+    if (viewer?.open || panel.hidden) return;
+    let img = imageAt(e.target);
+    if (e.key === 'Escape' && expanded.size) {
+      if (!expanded.has(img)) img = current;
+    } else if (!img || (e.key !== 'Enter' && e.key !== ' ')) return;
+    e.preventDefault();
+    e.stopImmediatePropagation();
+    if (e.repeat) return;
+    press = null;
+    pin();
+    if (e.shiftKey && e.key === 'Enter') return;
+    toggle(img);
+  }, true);
+  return {prepare, reset};
+};
+;
 (() => {
   const article = document.querySelector('body[data-blog-reading] article.prose');
   if (!article || document.getElementById('blog-preview')) return;
@@ -5525,9 +5749,14 @@ function mountOutline(host, pane, visit) {
   const restricted = /自测|测验|题解|参考答案|揭晓|课后练习|小测试|^(?:答案|作答|练习|quiz\b|solutions?\b)/i;
   // A quiz can be plain headings and paragraphs without a dedicated wrapper.
   const protectedBlocks = new WeakSet();
+  const appendixTerms = new WeakSet();
+  const appendixTitle = /^(?:附录|详细推导|补充材料|补充数据|推导与补充对照|Appendix|Appendices)(?:$|[\s:：·.、｜|—–-]|[A-Z0-9一二三四五六七八九十]+(?:$|\s))/i;
+  let appendix = false;
   let boundary;
   for (const block of article.children) {
     if (block.matches(heading)) {
+      if (block.matches('h1,h2')) appendix = block.hasAttribute('data-appendix') || appendixTitle.test(block.textContent.trim());
+      else if (appendix) appendixTerms.add(block);
       if (boundary && block.tagName <= boundary) boundary = null;
       if (!boundary && restricted.test(block.textContent.trim())) boundary = block.tagName;
     }
@@ -5588,7 +5817,8 @@ function mountOutline(host, pane, visit) {
       if (src) return {src, caption:a.dataset.caption || a.title || figure.querySelector('figcaption')?.textContent.trim() || image.alt || caption,target};
       return;
     }
-    if (!a.hasAttribute('data-blog-preview') && !a.title && !(target.id || target.name || '').startsWith('detail-') &&
+    const term = node.matches(heading) && (appendixTerms.has(node) || node.closest('[data-appendix]'));
+    if (!term && !a.hasAttribute('data-blog-preview') && !a.title && !(target.id || target.name || '').startsWith('detail-') &&
         !node.matches('table,.table-wrap') && !supplement.test(title) && !supplement.test(a.textContent.trim())) return;
     return {node, target, caption:title || caption};
   }
@@ -5599,6 +5829,29 @@ function mountOutline(host, pane, visit) {
     if (n.nodeType === Node.TEXT_NODE) { parent.append(n.data); return; }
     if (!(n instanceof Element) || protectedBlocks.has(n) ||
         n.matches('script,style,button,textarea,select,form,dialog,audio,video,iframe,object,.katex-html,.as-links,.figure-zoom') || !visible(n)) return;
+    if (n.matches('.katex-source[data-katex-tex]')) {
+      const formula = document.createElement('span');
+      const displayMode = n.dataset.katexDisplay === 'true';
+      formula.className = 'bp-formula' + (displayMode ? ' bp-display' : '');
+      formula.style.fontSize = getComputedStyle(n).fontSize;
+      if (window.katex?.render) {
+        try {
+          window.katex.render(n.dataset.katexTex, formula, {displayMode, throwOnError:true, trust:false});
+          const rendered = formula.querySelector('.katex'), source = n.querySelector('.katex');
+          if (source && rendered) rendered.style.fontSize = getComputedStyle(source).fontSize;
+          parent.append(formula);
+          return;
+        } catch {
+          formula.replaceChildren();
+        }
+      }
+      const native = n.querySelector('math');
+      if (native) {
+        copy(native,formula);
+        parent.append(formula);
+      }
+      return;
+    }
     if (n.matches('.katex')) {
       const native = n.querySelector('math');
       if (native) copy(native,parent);
@@ -5658,12 +5911,12 @@ function mountOutline(host, pane, visit) {
   panel.id = 'blog-preview';
   panel.setAttribute('role','region');
   panel.setAttribute('aria-labelledby','bp-heading');
-  panel.innerHTML = '<div class="bp-head"><strong id="bp-heading"></strong><a class="bp-original">查看原文</a><button type="button" aria-label="关闭预览">×</button></div><div class="bp-content" tabindex="0"></div>';
+  panel.innerHTML = '<div class="bp-head"><strong id="bp-heading"></strong><a class="bp-original">查看原文</a><a class="bp-save" download>保存原图</a><button type="button" aria-label="关闭预览">×</button></div><div class="bp-content" tabindex="0"></div>';
   tip.id = 'blog-preview-tip';
   tip.setAttribute('role','tooltip');
   panel.hidden = tip.hidden = true;
   document.body.append(panel,tip);
-  const body = panel.lastElementChild, original = panel.querySelector('a');
+  const body = panel.lastElementChild, original = panel.querySelector('.bp-original'), save = panel.querySelector('.bp-save');
   const zoom = document.createElement('dialog');
   zoom.id = 'blog-preview-zoom';
   zoom.setAttribute('aria-label','查看大图');
@@ -5671,13 +5924,22 @@ function mountOutline(host, pane, visit) {
   document.body.append(zoom);
   const canvas = zoom.children[1], photo = canvas.firstChild;
   let active, pinned, timer, closing, restoring, opener, drag;
+  const images = window.installPreviewImages({
+    panel, body, viewer:zoom, fullscreen:enlarge,
+    pin() {
+      pinned = true;
+      clearTimeout(closing);
+      clearTimeout(timer);
+    }
+  });
   function enlarge(img) {
     opener = img;
     pinned = true;
     photo.src = img.src;
     photo.alt = zoom.lastElementChild.textContent = img.closest('figure')?.querySelector('figcaption')?.textContent || img.alt;
     zoom.showModal();
-    photo.style.width = Math.max(canvas.clientWidth,img.clientWidth * 1.5) + 'px';
+    const ratio = img.naturalHeight ? img.naturalWidth / img.naturalHeight : img.clientWidth / img.clientHeight;
+    photo.style.width = Math.min(canvas.clientWidth, canvas.clientHeight * ratio) + 'px';
     canvas.scrollTo(0,0);
   }
   zoom.addEventListener('close', () => {
@@ -5707,7 +5969,9 @@ function mountOutline(host, pane, visit) {
     clearTimeout(closing);
     const link = active;
     active = pinned = null;
+    images.reset();
     panel.hidden = tip.hidden = true;
+    save.removeAttribute('href');
     body.replaceChildren();
     if (focus && link) {
       restoring = true;
@@ -5731,6 +5995,11 @@ function mountOutline(host, pane, visit) {
       original.hidden = !info.target;
       if (info.target) original.href = a.href;
       else original.removeAttribute('href');
+      save.hidden = !info.src || !imageData.test(info.src);
+      if (!save.hidden) {
+        save.href = info.src;
+        save.download = a.download || '';
+      }
       body.replaceChildren(fragment);
       body.scrollTop = 0;
     }
@@ -5741,6 +6010,7 @@ function mountOutline(host, pane, visit) {
     box.style.left = Math.max(8,Math.min(document.documentElement.clientWidth-box.offsetWidth-8,(r.left+r.right-box.offsetWidth)/2)) + 'px';
     box.style.top = tiny ? '8px' : below >= above ? r.bottom+8+'px' : 'auto';
     box.style.bottom = tiny || below >= above ? 'auto' : innerHeight-r.top+8+'px';
+    if (!tooltip) images.prepare();
     return true;
   }
   function leave() {
@@ -5766,13 +6036,12 @@ function mountOutline(host, pane, visit) {
       if (active === a && pinned) hide();
       else if (!show(a,true)) return;
       e.preventDefault();
-      if (pinned && !e.detail) (original.hidden ? panel.querySelector('button') : original).focus({preventScroll:true});
+      if (pinned && !e.detail) (original.hidden ? save : original).focus({preventScroll:true});
     });
   }
   panel.addEventListener('pointerenter', () => clearTimeout(closing));
   panel.addEventListener('pointerleave', leave);
   panel.querySelector('button').onclick = () => hide(true);
-  body.addEventListener('click', e => {if (e.target.matches('img')) enlarge(e.target);});
   document.addEventListener('pointerdown', e => {
     if (!panel.contains(e.target) && !links.has(e.target.closest('a'))) hide();
   },true);
@@ -5785,9 +6054,6 @@ function mountOutline(host, pane, visit) {
       e.preventDefault();
       e.stopImmediatePropagation();
       hide(panel.contains(e.target));
-    } else if (body.contains(e.target) && e.target.matches('img') && ['Enter',' '].includes(e.key)) {
-      e.preventDefault();
-      enlarge(e.target);
     }
   },true);
   for (const event of ['resize','hashchange','pagehide']) window.addEventListener(event, () => hide());
