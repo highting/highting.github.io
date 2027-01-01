@@ -3578,18 +3578,15 @@ body[data-blog-reading]:is([data-wk-tone="dark"],[data-paper="dark"]) article.pr
       (viewport?.offsetTop || 0) + (viewport?.height || window.innerHeight)) - 8;
     return {left, right, top, bottom};
   }
-  function fitHover(box, button) {
-    const bounds = hoverBounds();
+  function fitHover(box, button, bounds, dock) {
     if (!box.width || !box.height) return null;
     if (button) {
       const column = button.closest('.prose').getBoundingClientRect();
-      bounds.left = Math.max(bounds.left, column.left);
-      bounds.right = Math.min(bounds.right, column.right);
-      bounds.bottom -= button.offsetHeight;
+      bounds = {...bounds, left:Math.max(bounds.left, column.left),
+        right:Math.min(bounds.right, column.right), bottom:bounds.bottom - button.offsetHeight};
     }
     const centerX = (box.left + box.right) / 2, centerY = (box.top + box.bottom) / 2;
     // A zoomed image can extend past the text column into the controls' gutter.
-    const dock = controls.getBoundingClientRect();
     const available = dock.bottom > bounds.top
       ? [{...bounds, left:Math.max(bounds.left, dock.right + 8)},
          {...bounds, top:Math.max(bounds.top, dock.bottom + 8)}]
@@ -3606,21 +3603,23 @@ body[data-blog-reading]:is([data-wk-tone="dark"],[data-paper="dark"]) article.pr
     return candidates.filter(candidate => candidate.scale >= largest - .04)
       .sort((a, b) => Math.hypot(a.x, a.y) - Math.hypot(b.x, b.y))[0];
   }
-  function prepareHover(state) {
+  function measureHover(state, bounds, dock) {
     const box = state.image.getBoundingClientRect();
     // Wiki figures are mounted after the reader starts. Their media can be
     // narrower than the trigger (especially for a height-limited portrait).
     state.thumbButton = state.media.closest('body[data-wiki=article] figure.wk-thumb') && state.button;
     if (state.thumbButton) {
-      state.media.classList.toggle('figure-hover-ready', !!(hoverQuery.matches && fitHover(box, state.thumbButton)));
-      return;
+      return {ready:!!(hoverQuery.matches && fitHover(box, state.thumbButton, bounds, dock))};
     }
-    const width = state.trigger.clientWidth * .85;
+    const triggerWidth = state.trigger.clientWidth;
+    const width = triggerWidth * .85;
+    const gutter = (triggerWidth - box.width) / 2;
+    const inset = box.width < 88 && gutter >= 40 ? -40 : 4;
     const height = box.width ? width * box.height / box.width : 0;
     // Eligibility depends on space alone, even when the figure is far offscreen.
-    const ready = !!(hoverQuery.matches && state.trigger.clientWidth >= 500 && height &&
-      fitHover({left:0, right:width, top:0, bottom:height, width, height}));
-    state.media.classList.toggle('figure-hover-ready', ready);
+    const ready = !!(hoverQuery.matches && triggerWidth >= 500 && height &&
+      fitHover({left:0, right:width, top:0, bottom:height, width, height}, null, bounds, dock));
+    return {ready};
   }
   function hitFigure(target) {
     if (!pointer || !hoverQuery.matches || dialog.open || openMenu || (toc && !toc.hidden)) return null;
@@ -3646,7 +3645,7 @@ body[data-blog-reading]:is([data-wk-tone="dark"],[data-paper="dark"]) article.pr
   }
   function showHover(state) {
     const box = state.image.getBoundingClientRect();
-    const target = fitHover(box, state.thumbButton);
+    const target = fitHover(box, state.thumbButton, hoverBounds(), controls.getBoundingClientRect());
     if (!target) return closeHover();
     const dx = box.width * (target.scale - 1) / 2, dy = box.height * (target.scale - 1) / 2;
     let zoomX = target.x + dx, zoomY = target.y - dy;
@@ -3687,7 +3686,7 @@ body[data-blog-reading]:is([data-wk-tone="dark"],[data-paper="dark"]) article.pr
       const state = {media, trigger, button, image:original};
       hoverFigures.push(state);
       byMedia.set(media, state);
-      if (original.tagName.toLowerCase() === 'img') original.addEventListener('load', () => prepareHover(state));
+
     }
     const open = () => {
       if (!original) return;
@@ -3721,28 +3720,42 @@ body[data-blog-reading]:is([data-wk-tone="dark"],[data-paper="dark"]) article.pr
     });
   });
   if (hoverFigures.length) {
-    const updateHover = () => {
-      closeHover();
-      hoverFigures.forEach(prepareHover);
-      reconsiderHover();
-    };
+    const loaded = new Set();
+    function prepareHover(batch) {
+      const recheck = batch === hoverFigures || batch.includes(activeHover) || batch.includes(pendingHover);
+      if (recheck) closeHover();
+      const bounds = hoverBounds(), dock = controls.getBoundingClientRect();
+      const measurements = batch.map(state => measureHover(state, bounds, dock));
+      batch.forEach((state, index) => {
+        loaded.delete(state);
+        const {ready, right} = measurements[index];
+        if (right !== undefined) state.media.style.setProperty('--figure-button-right', `${right}px`);
+        state.media.classList.toggle('figure-hover-ready', ready);
+      });
+      if (recheck) reconsiderHover();
+    }
+    const updateHover = () => prepareHover(hoverFigures);
+    let loadFrame;
+    for (const state of hoverFigures) {
+      if (state.image.tagName.toLowerCase() !== 'img') continue;
+      state.image.addEventListener('load', () => {
+        loaded.add(state);
+        if (!loadFrame) loadFrame = requestAnimationFrame(() => {
+          loadFrame = 0;
+          if (loaded.size) prepareHover([...loaded]);
+        });
+      });
+    }
     if (window.ResizeObserver) {
       const states = new Map(hoverFigures.map(state => [state.trigger, state]));
       const observer = new window.ResizeObserver(entries => {
-        for (const entry of entries) {
-          // The pane can change height without resizing individual figures.
-          if (entry.target === readingPage) { updateHover(); continue; }
-          const state = states.get(entry.target);
-          const hovering = activeHover === state || pendingHover === state;
-          if (hovering) closeHover();
-          prepareHover(state);
-          if (hovering) reconsiderHover();
-        }
+        // A pane resize (including initial observation) covers all trigger entries.
+        if (entries.some(entry => entry.target === readingPage)) updateHover();
+        else prepareHover(entries.map(entry => states.get(entry.target)));
       });
       observer.observe(readingPage);
       hoverFigures.forEach(state => observer.observe(state.trigger));
-    }
-    hoverFigures.forEach(prepareHover);
+    } else updateHover();
     hoverQuery.addEventListener?.('change', updateHover);
     window.addEventListener('resize', updateHover);
     const trackPointer = event => {
@@ -4797,7 +4810,7 @@ function mountOutline(host, pane, visit) {
   empty.setAttribute('role', 'status');
   empty.hidden = true;
   empty.textContent = '没有匹配的章节';
-  host.append(search, empty, list);
+
 
   const entries = [];
   const normalize = text => text.normalize('NFKC').toLowerCase();
@@ -4914,7 +4927,7 @@ function mountOutline(host, pane, visit) {
   }
   const sources = pane.querySelector('#sources');
   if (sources) add(sources, sources.querySelector('h2')?.textContent.trim() || '参考资料');
-  if (entries.length < 6) search.remove();
+  if (entries.length >= 6) host.append(search); host.append(empty, list);
 
   function expand(entry, open) {
     entry.children.hidden = !open;
